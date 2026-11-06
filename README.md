@@ -144,14 +144,47 @@ done
 python3 scripts/fsa.py status --out "$BUILD_OUT"
 ```
 
-确认所有要求的阶段均完成后继续。原始NM37固定仿真是4×4，板上仍为16×16；seq1024是序列长度，不是1024×1024 PE阵列。优化版已完成sim16后可追加下面测试，原始三种板卡迁移基线跳过：
+确认所有要求的阶段均完成后继续。**original-nm37到这里就完成固定仿真，直接进入第6节；不需要执行sim16或seq1024追加测试。**
+
+| 参数 / 配置 | 控制什么 | original-nm37的取值 |
+|---|---|---|
+| `SIM_SIZES`、`sim --array-size` | Verilator仿真PE阵列 | `4`表示4×4 |
+| `sim-extra --seq` | 输入序列长度 | 不改变PE阵列规模 |
+| 板级`EmptyNM37Config` | elaborate/implement生成的真实硬件 | `Configs.fsa16x16.copy(nMemPorts = 1)`，16×16 |
+
+仿真用`AXI4FSA4X4Fp16Config`，板级用`EmptyNM37Config`；后端分别选取配置。`SIM_SIZES`不是板级生成器参数，不会把bitstream变为4×4，也无需在elaborate前把它改成16。sim4通过只能证明对应小规模回归，不代表已经运行过16×16仿真。
+
+可选：优化版已完成sim16后追加长序列验证。下面检查当前profile及声明的仿真规模，original-nm37会自动跳过：
 
 ```bash
-timeout --signal=TERM --kill-after=10s 7200s \
-  python3 scripts/fsa.py sim-extra --out "$BUILD_OUT" \
-  --array-size 16 --seq 1024 --max-cycles 10000000 \
-  --result-out "$WORK/sim-seq1024-attempt01"
+if python3 -c 'import json; p=json.load(open("profiles/current.json")); raise SystemExit(0 if 16 in p["array_sizes"] else 1)' \
+   && [[ " $SIM_SIZES " == *" 16 "* ]]; then
+  timeout --signal=TERM --kill-after=10s 7200s \
+    python3 scripts/fsa.py sim-extra --out "$BUILD_OUT" \
+    --array-size 16 --seq 1024 --max-cycles 10000000 \
+    --result-out "$WORK/sim-seq1024-attempt01"
+else
+  echo 'SKIP: 本次不执行16×16追加仿真，继续第6节。'
+fi
 ```
+
+若旧命令在original-nm37上报`Invalid array/sequence/max-cycles`，原因是profile只允许`array_sizes: [4]`而传入了16；该检查在启动仿真和绑定输出前执行，不破坏已经完成的sim4。无需删除结果、重新build或修改profile。
+
+展开后可核对本次生成的两套配置（在elaborate完成后执行）：
+
+```bash
+python3 - "$BUILD_OUT" <<'PYCONFIG'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for pattern in ('sim4/**/*.FSAConfig.json', 'NM37/fpga/**/*.FSAConfig.json'):
+    for path in sorted(root.glob(pattern)):
+        c = json.loads(path.read_text())
+        print(path.relative_to(root), 'PE:', c['sa_rows'], 'x', c['sa_cols'])
+PYCONFIG
+```
+
+original-nm37预期仿真配置输出4×4，NM37板级配置输出16×16。不要修改profile列表来绕过参数检查；如需新增16×16原始基线回归，应另行实现并验证。
 
 ## 6. 展开RTL、完整布局布线、导出bitstream
 
