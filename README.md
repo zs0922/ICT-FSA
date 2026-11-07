@@ -110,6 +110,19 @@ python3 scripts/fsa.py deps --report "$WORK/dependencies.json"
 
 本地来源必须包含目标版本的Git对象；脚本独立复制依赖并核对pin，不修改旧源码，也不依赖旧目录永久存在。节省网络下载但仍占独立磁盘空间。不要软链接共享依赖源码。
 
+**优化版本先安装形式验证工具，再运行doctor/build。** A100/A110等在build准备阶段就记录Yosys，不能等到verify时才安装。original-nm37等无verify后端的基线跳过。
+
+```bash
+if [ "$RUN_VERIFY" = 1 ]; then
+  python3 -m venv "$WORK/formal-env" && \
+  "$WORK/formal-env/bin/pip" install -r "$SRC/scripts/ict/formal-requirements.txt" && \
+  export YOSYS="$WORK/formal-env/bin/yowasp-yosys" && \
+  "$YOSYS" -V
+fi
+```
+
+安装或版本命令失败时先停止，不继续build。缺少ensurepip时安装系统python3-venv；无需sudo pip。新终端需要重新export YOSYS，或恢复完整环境。
+
 随后检查工具并创建Python环境：
 
 ```bash
@@ -120,9 +133,13 @@ export FSA_PYTHON="$SRC/generators/fsa/python/.venv/bin/python"
 "$FSA_PYTHON" -c 'import numpy, torch, pyeasyfloat; print("Python imports OK")'
 ```
 
-doctor检查JDK20.0.2、firtool1.75、Verilator5.022、GCC/G++13.3和对应Vivado等；工具存在不代表构建通过。`RUN_VERIFY=1`的优化版还需按所选分支环境文档准备形式验证工具；original-nm37不需要这套工具。
+doctor检查JDK20.0.2、firtool1.75、Verilator5.022、GCC/G++13.3和对应Vivado等；工具存在不代表构建通过。默认分支新版doctor对存在verify后端的profile检查`${YOSYS:-yowasp-yosys}`是否可执行及`-V`是否成功；无verify后端则不强制安装。它不替代形式证明，也不保证任意Yosys版本兼容，安装应使用仓库固定requirements。
+
+**表中历史固定commit不会自动获得新版doctor。** 正在复现A100的用户不应在已有构建源码中pull/cherry-pick；执行上面的安装和`"$YOSYS" -V`即可。保持原commit及构建结果不变。
 
 ## 5. 编译、验证和仿真
+
+每个阶段在同一输出目录只执行一次。`verify`可能显示verify-0.log、verify-1.log等多个子命令日志，最后`COMPLETE: verify`表示整阶段成功。再次调用得到`verify already has status=completed`是重复运行保护，不是验证失败；执行status确认后继续sim，不删除receipt、不为此重新build。若仅因缺工具导致build失败，补齐环境后选新的BUILD_OUT/EXPORT_OUT，保留原日志和下载缓存。
 
 ```bash
 # Scala/Chisel生成器编译，不是FPGA综合。

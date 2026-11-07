@@ -139,8 +139,34 @@ def run_phase(a, p):
                     metadata['routed_artifact_scope']='produced by this implementation attempt; backend completion/CDC acceptance remains separate'
         metadata['finished_utc'] = datetime.now(timezone.utc).isoformat(); save(receipt, metadata)
 
+def formal_tool_check(p):
+    # Match the backend requirement, not the optional README RUN_VERIFY variable.
+    if not p.get('driver', {}).get('commands', {}).get('verify'):
+        return None
+    command = os.environ.get('YOSYS', 'yowasp-yosys')
+    exe = shutil.which(command)
+    hint = ('Install scripts/ict/formal-requirements.txt in $WORK/formal-env, '
+            'then export YOSYS="$WORK/formal-env/bin/yowasp-yosys" before doctor/build.')
+    check = {'tool': 'YOSYS', 'command': command, 'path': exe, 'ok': False,
+             'required_by': 'profile verify backend', 'recovery': hint}
+    if exe is None:
+        check['version'] = 'MISSING'
+        return check
+    try:
+        result = subprocess.run([exe, '-V'], text=True, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=180)
+        check.update(ok=result.returncode == 0, version=result.stdout[:1000],
+                     returncode=result.returncode)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        check['version'] = str(exc)
+    return check
+
+
 def doctor(a, p):
     checks = []
+    formal = formal_tool_check(p)
+    if formal is not None:
+        checks.append(formal)
     versions = {'java':['-version'], 'firtool':['--version'], 'verilator':['--version'], 'vivado':['-version'], 'make':['--version'], 'g++':['--version']}
     for tool, arguments in versions.items():
         exe = shutil.which(tool)
