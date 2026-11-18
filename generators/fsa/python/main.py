@@ -7,7 +7,8 @@ from fa_ref import *
 from fsa.tensor import MTile, ATile, STile
 
 @F.kernel
-def scaled_dot_product_attention(Q: MTile, K: MTile, V_t: MTile, br: int, bc: int) -> MTile:
+def scaled_dot_product_attention(Q: MTile, K: MTile, V_t: MTile, br: int, bc: int,
+                                 *, serialize_output_store: bool = False) -> MTile:
     assert (len(Q.shape), len(K.shape), len(V_t.shape)) == (2, 2, 2)
     seq_q, d = Q.shape
     seq_k, dk = K.shape
@@ -60,6 +61,9 @@ def scaled_dot_product_attention(Q: MTile, K: MTile, V_t: MTile, br: int, bc: in
         F.mx_reciprocal(L_tile, None)
         F.mx_attn_lse_norm(O_t_tile, sem_o, aq=False, rl=True)
         F.store_tile(O_t_tile, O_t_BLOCKS[i], sem_o)
+        if serialize_output_store:
+            # Experimental dependency guard: do not reuse O_t_tile until DMA drained.
+            F.fence(mx=True, dma=True, stop=False)
     F.fence(mx=True, dma=True, stop=True)
     return O_t
 

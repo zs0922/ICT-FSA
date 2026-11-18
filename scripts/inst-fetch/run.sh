@@ -44,7 +44,7 @@ case "$phase" in
       FSA_SIM_FETCH="$mode" FSA_SIM_FETCH_PRELOAD=1 PYTHONPATH="$ROOT/generators/easyfloat" \
         "${FSA_PYTHON:?Set project Python interpreter}" "$ROOT/scripts/inst-fetch/verify_system.py" \
         --binary "$sim/simulator" --config "$sim/generated-src/$name/$name.FSAConfig.json" \
-        --seq "$seq" --out "$result" > "$result/test.log" 2>&1
+        --seq "$seq" --serialize-output-store --out "$result" > "$result/test.log" 2>&1
     done
   done
   ;;

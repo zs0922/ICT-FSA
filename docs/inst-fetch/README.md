@@ -26,6 +26,26 @@ R按ID分流。其他DMA端口及写通道不变。NM37的这些端口经既有A
 这避免提前停止后留下指令污染下一任务。非法的提前stop或缺少stop会超时，不静默接受。
 矩阵/DMA最终完成仍由原fence规则控制，程序末尾应使用同时等待矩阵和DMA的stop fence。
 
+## Attention程序的输出复用边界
+
+快速取指不能直接套用旧attention指令流：其所有Q块复用同一个`O_t_tile`，
+提交store后没有显式等待DMA消费完成。旧MMIO的供指空隙可能掩盖这个依赖缺口。
+在本实验中，原调度的fetch seq256/1024数值失败；每块store后插入等待则seq256通过，
+长流结果见RESULTS.md。不能用原调度的低周期数作为正确性能结果。
+
+本分支增加显式软件选项：
+
+```python
+scaled_dot_product_attention(q, k, v_transposed, br, bc,
+                             serialize_output_store=True)
+```
+
+它在每块输出store后插入`fence(mx=True, dma=True, stop=False)`，再允许下一块计算。
+`run.sh sim`在两种供指模式下均使用该选项；`verify_system.py`手动调用须传
+`--serialize-output-store`。seq1024因此增加64条fence，指令字数由70,529变为70,593。
+此为保守的正确性边界，后续可研究输出双缓冲或更精确的完成依赖以降低等待。
+PE和算术流水不变。旧后端默认行为保留，尚未接入新的硬件取指寄存器。
+
 ## 寄存器（相对FSA控制基址）
 
 旧0x00..0x30含义不变。启用功能后新增：
@@ -106,7 +126,11 @@ run.sh保留每阶段日志、拒绝覆盖已存在的阶段目录。build失败
 检查error/emitted与最终计算done，并保存包含上传的端到端时间。当前固定旧bit哈希的
 FsaBackend刻意不接受新实验bit，不能跳过其身份校验来冒充旧A150结果。
 
-当前实际验证进度、产物路径和限制见 RESULTS.md。
+当前实际验证进度、产物路径和限制见 [RESULTS.md](RESULTS.md)，
+仿真对照表见 [SIMULATION.md](SIMULATION.md)。
+
+构建入口关闭sbt assembly的旧输出路径缓存；仍复用Scala增量编译和下载缓存。
+成功前检查JAR非空、必要类/资源及ZIP CRC，避免新目录被touch出空JAR。
 
 ## 为什么先做取指，而不是继续加深PE流水
 

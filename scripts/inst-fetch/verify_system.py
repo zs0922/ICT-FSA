@@ -18,6 +18,7 @@ p.add_argument('--config', required=True)
 p.add_argument('--out', required=True)
 p.add_argument('--seq', required=True, type=int)
 p.add_argument('--max-cycles', type=int, default=1000000)
+p.add_argument('--serialize-output-store', action='store_true')
 args = p.parse_args()
 if os.environ.get("FSA_SIM_FETCH_PRELOAD") not in (None, "1"):
     p.error("FSA_SIM_FETCH_PRELOAD must be unset or 1")
@@ -47,13 +48,15 @@ engine = FetchSimulator(
     dram_sim_ini_dir=str(root / 'generators/testchipip/src/main/resources/dramsim2_ini'),
 )
 result = engine.execute(scaled_dot_product_attention(
-    F.from_numpy(q), F.from_numpy(k), F.from_numpy(v.T), cfg.sa_rows, cfg.sa_cols))
+    F.from_numpy(q), F.from_numpy(k), F.from_numpy(v.T), cfg.sa_rows, cfg.sa_cols,
+    serialize_output_store=args.serialize_output_store))
 actual = np.ascontiguousarray(F.to_numpy(result).T)
 expected = np.ascontiguousarray(ref_pyeasyfloat(q, k, v, cfg.sa_rows, cfg.sa_cols, False))
 np.save(Path(args.out) / 'actual.npy', actual)
 np.save(Path(args.out) / 'expected.npy', expected)
 equal = bool(np.array_equal(actual.view(np.uint32), expected.view(np.uint32)))
 summary = dict(bitwise_equal=equal, shape=list(actual.shape),
+               serialize_output_store=args.serialize_output_store,
                instruction_mode="fetch" if os.environ.get("FSA_SIM_FETCH") == "1" else "mmio",
                instruction_transport="elf_preload" if os.environ.get("FSA_SIM_FETCH") == "1" and os.environ.get("FSA_SIM_FETCH_PRELOAD") == "1" else "tsi",
                board_performance_evidence=False,

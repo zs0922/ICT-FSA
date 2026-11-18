@@ -71,3 +71,34 @@ DPI的svGetBitArrElemVecVal写入32bit临时量，原代码却传入8bit数组�
 full08的sbt assembly成功且有JAR SHA；驱动收尾因执行期间编辑run.sh而读到旧文件偏移，
 退出码2，日志保留。当前run.sh已通过bash -n；后续阶段显式使用已完成的JAR，
 不伪造整阶段成功标记，也不把该收尾错误隐藏为无错误构建。
+
+## 采集器修复后仍有执行顺序问题
+
+full08的fetch seq1024仍失败，输出原始文件SHA与full07失败结果相同。
+因此采集器缺陷确实需要修正，但不是本次数值差异的原因，不作错误归因。
+
+输出块共享`O_t_tile`，旧程序提交store后未等待其消费完成。新增显式
+`serialize_output_store=True`选项，在每块store后等待矩阵/DMA完成：
+
+|16×16 seq256|原取指调度|store后等待|
+|---|---:|---:|
+|数值逐位一致|否|是|
+|指令字数|4,577|4,593|
+|执行周期|36,440（无效性能结果）|39,262|
+|matrix bubble|165|2,987|
+
+路径：`inst-fetch-full08/sim16/mode1-seq256`和`mode1-seq256-store-fence`。
+这是输出复用依赖的A/B证据；保守fence也等待其他未完成DMA，后续仍可细化依赖。
+seq1024的修正调度对照在`inst-fetch-safe01`进行，不能提前宣称通过。
+
+## 干净构建入口修正
+
+full09再次暴露sbt assembly复用旧输出位置的问题，新路径由Make touch成零字节。
+此产物无效、未用于任何仿真。现在关闭`assemblyCacheOutput`，且成功前校验必要
+class/resource及ZIP CRC；零字节JAR的负例检查已按预期返回2。
+
+`inst-fetch-full10`从干净提交`86c5dc96`完成完整build与unit，JAR SHA256为
+`a36ddad6e08917eb3fea4205b731a14c3eb1c3e6e9dfefa5e0371ccf21515602`，
+与full08的有效JAR逐字节一致。因此full08的模型回归也对应此次完整构建产物。
+修复采集器前后的280个SV模块一致，仅TestHarness SV连接改变；记录见
+`inst-fetch-full08/core-rtl-identity.json`。不将仿真采集器修复称作计算RTL改动。
