@@ -19,6 +19,7 @@ int main(int argc,char **argv) {
   require(d.io_start_ready,"not ready for next job");
   d.io_start_valid=1;d.io_start_bits_address=base;d.io_start_bits_words=n;tick(d);d.io_start_valid=0;
   uint32_t pendingAddr=0;unsigned pending=0,received=0;bool held=false;
+  bool arStalled=false,outStalled=false;uint32_t oldAddress=0,oldLen=0,oldWord=0;
   for(unsigned cycles=0;cycles<3000000 && !d.io_done;cycles++) {
    d.io_ar_ready=(rng()%4)!=0;d.io_out_ready=(rng()%3)!=0;
    if(pending && (held || rng()%3)) {
@@ -26,6 +27,10 @@ int main(int argc,char **argv) {
     for(unsigned i=0;i<8;i++)d.io_r_bits_data[i]=value(pendingAddr+4*i);
    } else d.io_r_valid=0;
    d.eval();
+   if(arStalled) require(d.io_ar_valid && d.io_ar_bits_address==oldAddress && d.io_ar_bits_len==oldLen,"AR changed under backpressure");
+   if(outStalled) require(d.io_out_valid && d.io_out_bits==oldWord,"word changed under backpressure");
+   arStalled=d.io_ar_valid&&!d.io_ar_ready;oldAddress=d.io_ar_bits_address;oldLen=d.io_ar_bits_len;
+   outStalled=d.io_out_valid&&!d.io_out_ready;oldWord=d.io_out_bits;
    bool af=d.io_ar_valid&&d.io_ar_ready,rf=d.io_r_valid&&d.io_r_ready;
    uint32_t aa=d.io_ar_bits_address;unsigned ab=d.io_ar_bits_len+1;
    if(d.io_out_valid && d.io_out_ready) {
@@ -52,7 +57,7 @@ int main(int argc,char **argv) {
  // SLVERR / malformed RLAST poison output rather than silently execute data.
  for(unsigned kind=0;kind<2;kind++) {
   reset(d);d.io_start_valid=1;d.io_start_bits_address=0;d.io_start_bits_words=16;tick(d);d.io_start_valid=0;
-  d.io_ar_ready=1;tick(d);d.io_ar_ready=0;d.io_r_valid=1;d.io_r_bits_resp=kind==0?2:0;d.io_r_bits_last=1;tick(d);d.io_r_valid=0;
+  d.io_ar_ready=1;tick(d);d.io_ar_ready=0;d.io_r_valid=1;d.io_r_bits_resp=kind==0?2:0;d.io_r_bits_last=kind==1;tick(d);d.io_r_valid=0;
   require(d.io_error&&!d.io_out_valid&&!d.io_start_ready,"bad R accepted");
  }
  printf("PASS: %u repeated jobs, %u ordered words; randomized AR/R/output stalls, 4K split, partial beat, invalid descriptors and bus errors\n",jobs,words);

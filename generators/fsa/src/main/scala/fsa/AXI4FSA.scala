@@ -125,7 +125,7 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
       rawInstQueue.io.enq.bits := Mux(activeFetch, fetch.io.out.bits, mmioInst.bits)
       fetch.io.out.ready := activeFetch && rawInstQueue.io.enq.ready
       mmioInst.ready := !activeFetch && rawInstQueue.io.enq.ready
-      fetchComplete := !activeFetch || (fetch.io.done && !rawInstQueue.io.deq.valid)
+      fetchComplete := !activeFetch || (fetch.io.done && rawInstQueue.io.count === 1.U)
       Seq(
         0x34 -> Seq(RegField(32, fetchMode)),
         0x38 -> Seq(RegField(32, fetchAddressLow)),
