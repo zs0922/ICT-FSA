@@ -7,7 +7,7 @@
 **当前模型是随机权重、非因果Transformer编码器，不是自回归LLM，不生成文本。**
 它包括token embedding、位置编码、2层2头attention、投影、MLP和分类头，
 head_dim=16。FPGA路径只执行attention，每次forward应完成4次FPGA调用。
-本轮用户要求仅软件验证，板测和实际FPGA参与验收仍待确认。
+软件验证后，用户确认A150加载并授权设备访问；现已完成attention和模型板测，见[板测报告](board-results.md)。
 
 ## 建立独立源码与环境
 
@@ -58,7 +58,7 @@ attention覆盖16/32/64/128/256，以及Q16/KV32、Q32/KV16和再次Q16/KV16。
 非FP16、非连续或非有限输入；不自动padding、不回退。
 Torch参考用FP32计算、FP16量化输入，和旧main.py的FP16 Torch输出口径不同。
 
-## FPGA验证（当前未执行，先确认加载身份）
+## FPGA验证（已完成一次验收；复跑前重新确认加载身份）
 
 不要自动烧录。操作者确认板上加载固定A150 bit，并确认没有其他程序访问板卡后：
 
@@ -92,7 +92,7 @@ d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba。
 严格FPGA数值标准是和PyEasyFloat逐位一致，错误时停止并保存数组，不改成宽松阈值。
 模型预热+5次forward应有24次已完成FPGA调用、0次回退。attention应有48次。
 软件参考的fpga_calls始终为0，不能作为FPGA参与证据。
-本轮尚未运行这些FPGA命令，不能声称板测通过。
+已完成的运行见board-results.md；复跑需换新的结果目录，仍应重新确认加载身份。
 
 ## 读结果与恢复
 

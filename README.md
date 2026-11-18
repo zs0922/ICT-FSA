@@ -1,7 +1,7 @@
 # A150 attention 后端实验分支
 
 本分支的新增入口：[独立attention后端与非因果微型模型](docs/llm/README.md)。
-基于固定A150 commit；不修改RTL；本轮仅软件验证，未完成FPGA接入验收，不是自回归LLM。
+基于固定A150 commit；不修改RTL；已完成覆盖范围内的FPGA attention与非因果小模型验证，不是自回归LLM。
 
 ---
 

@@ -1,0 +1,274 @@
+{
+  "attention-fpga-01": {
+    "source_commit": "f41952a140ed1b898e963ab5c8df12ff99cdee2f",
+    "dirty": "",
+    "status": "passed",
+    "fpga_calls": 48,
+    "fallback_calls": 0,
+    "submitted_tasks": 48,
+    "loaded_confirmation": "User confirmed A150 GUI programming and xdma0 BDF 18:00.0 on 2026-11-18; no hardware identity readback",
+    "device": "xdma0",
+    "bdf": "0000:18:00.0",
+    "timing_summary": {
+      "0": {
+        "median_s": 0.0017584760000772803,
+        "min_s": 0.001306152000097427,
+        "max_s": 0.0023302229999444535
+      },
+      "1": {
+        "median_s": 0.0011041090001526754,
+        "min_s": 0.0010831630002030579,
+        "max_s": 0.0011508469999625959
+      },
+      "2": {
+        "median_s": 0.0027249400000073365,
+        "min_s": 0.0025973520000661665,
+        "max_s": 0.003026535000117292
+      },
+      "3": {
+        "median_s": 0.008000151000032929,
+        "min_s": 0.007885700000088036,
+        "max_s": 0.011587707999979102
+      },
+      "4": {
+        "median_s": 0.02840001399999892,
+        "min_s": 0.028253178999875672,
+        "max_s": 0.0289823380001053
+      },
+      "5": {
+        "median_s": 0.0008166029999756574,
+        "min_s": 0.0007509049999043782,
+        "max_s": 0.0008276540002043475
+      },
+      "6": {
+        "median_s": 0.0008563320000121166,
+        "min_s": 0.0008515380000062578,
+        "max_s": 0.0009718100000100094
+      },
+      "7": {
+        "median_s": 0.0007014789998720516,
+        "min_s": 0.0006354529998588987,
+        "max_s": 0.0007682390000809391
+      }
+    },
+    "semantics": "noncausal_attention",
+    "python": "3.13.17",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/attention-fpga-01/manifest.json",
+    "manifest_sha256": "ee03922338587163b51241ca2bc69d8008b15425a55f785bd5f95679e19a9ea6",
+    "independent_array_checks": 40,
+    "maxerr_vs_torch": 8.752197027206421e-05,
+    "phases": [
+      {
+        "q_shape": [
+          16,
+          16
+        ],
+        "kv_shape": [
+          16,
+          16
+        ],
+        "median_hardware_ms": 0.03843333333333333,
+        "median_build_ms": 0.4587509999964823,
+        "median_backend_ms": 1.6594859998804168,
+        "stage_ms": {
+          "instruction_encode_s": 0.4960489998211415,
+          "input_dma_s": 0.2310289999059023,
+          "activate_s": 0.027232000093135866,
+          "instruction_submit_s": 0.02752699992925045,
+          "completion_wait_s": 0.008460000117338495,
+          "output_dma_s": 0.050467999926695484
+        }
+      },
+      {
+        "q_shape": [
+          32,
+          16
+        ],
+        "kv_shape": [
+          32,
+          16
+        ],
+        "median_hardware_ms": 0.03124,
+        "median_build_ms": 0.2434250000078464,
+        "median_backend_ms": 1.0639380000156962,
+        "stage_ms": {
+          "instruction_encode_s": 0.48272499998347485,
+          "input_dma_s": 0.10981800005538389,
+          "activate_s": 0.009589000001142267,
+          "instruction_submit_s": 0.027485999908094527,
+          "completion_wait_s": 0.003319999905215809,
+          "output_dma_s": 0.030418000051213312
+        }
+      },
+      {
+        "q_shape": [
+          64,
+          16
+        ],
+        "kv_shape": [
+          64,
+          16
+        ],
+        "median_hardware_ms": 0.08586666666666666,
+        "median_build_ms": 0.5685510000148497,
+        "median_backend_ms": 2.656031000014991,
+        "stage_ms": {
+          "instruction_encode_s": 1.5368870001566393,
+          "input_dma_s": 0.16800200000943732,
+          "activate_s": 0.0108950000594632,
+          "instruction_submit_s": 0.08240600004683074,
+          "completion_wait_s": 0.00366800009032886,
+          "output_dma_s": 0.03107199995611154
+        }
+      },
+      {
+        "q_shape": [
+          128,
+          16
+        ],
+        "kv_shape": [
+          128,
+          16
+        ],
+        "median_hardware_ms": 0.30074,
+        "median_build_ms": 1.667766000082338,
+        "median_backend_ms": 7.8752059998805635,
+        "stage_ms": {
+          "instruction_encode_s": 5.507246999968629,
+          "input_dma_s": 0.1722750000681117,
+          "activate_s": 0.010224999869024032,
+          "instruction_submit_s": 0.29650999999830674,
+          "completion_wait_s": 0.003535000132615096,
+          "output_dma_s": 0.03342900004099647
+        }
+      },
+      {
+        "q_shape": [
+          256,
+          16
+        ],
+        "kv_shape": [
+          256,
+          16
+        ],
+        "median_hardware_ms": 1.06184,
+        "median_build_ms": 5.617151000024023,
+        "median_backend_ms": 28.1381979998514,
+        "stage_ms": {
+          "instruction_encode_s": 20.975775999886537,
+          "input_dma_s": 0.1736669998990692,
+          "activate_s": 0.010813000017151353,
+          "instruction_submit_s": 1.057891999835192,
+          "completion_wait_s": 0.0034439999581081793,
+          "output_dma_s": 0.09494599999015918
+        }
+      },
+      {
+        "q_shape": [
+          16,
+          16
+        ],
+        "kv_shape": [
+          32,
+          16
+        ],
+        "median_hardware_ms": 0.02152,
+        "median_build_ms": 0.19697999982781766,
+        "median_backend_ms": 0.7742410000446398,
+        "stage_ms": {
+          "instruction_encode_s": 0.2780649999749585,
+          "input_dma_s": 0.08496700002069701,
+          "activate_s": 0.01051700019161217,
+          "instruction_submit_s": 0.01717600002848485,
+          "completion_wait_s": 0.00341999998454412,
+          "output_dma_s": 0.028167999971628888
+        }
+      },
+      {
+        "q_shape": [
+          32,
+          16
+        ],
+        "kv_shape": [
+          16,
+          16
+        ],
+        "median_hardware_ms": 0.023546666666666667,
+        "median_build_ms": 0.20279999989725184,
+        "median_backend_ms": 0.8182000001397682,
+        "stage_ms": {
+          "instruction_encode_s": 0.314466999952856,
+          "input_dma_s": 0.0895600001058483,
+          "activate_s": 0.009670999816080439,
+          "instruction_submit_s": 0.019597999880716088,
+          "completion_wait_s": 0.0033290000374108786,
+          "output_dma_s": 0.029866999966543517
+        }
+      },
+      {
+        "q_shape": [
+          16,
+          16
+        ],
+        "kv_shape": [
+          16,
+          16
+        ],
+        "median_hardware_ms": 0.01662,
+        "median_build_ms": 0.15317699990191613,
+        "median_backend_ms": 0.6664929999260494,
+        "stage_ms": {
+          "instruction_encode_s": 0.17898900000545837,
+          "input_dma_s": 0.15658999996048806,
+          "activate_s": 0.009544000022287946,
+          "instruction_submit_s": 0.012385999980324414,
+          "completion_wait_s": 0.0033490000532765407,
+          "output_dma_s": 0.028729999939969275
+        }
+      }
+    ]
+  },
+  "model-fpga-01": {
+    "source_commit": "f41952a140ed1b898e963ab5c8df12ff99cdee2f",
+    "dirty": "",
+    "status": "passed",
+    "fpga_calls": 24,
+    "fallback_calls": 0,
+    "submitted_tasks": 24,
+    "loaded_confirmation": "User confirmed A150 GUI programming and xdma0 BDF 18:00.0 on 2026-11-18; no hardware identity readback",
+    "device": "xdma0",
+    "bdf": "0000:18:00.0",
+    "timing_summary": {
+      "median_s": 0.0077443850000236125,
+      "min_s": 0.005821882999953232,
+      "max_s": 0.013446505000047182
+    },
+    "semantics": "noncausal_random_weight_encoder",
+    "python": "3.13.17",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/model-fpga-01/manifest.json",
+    "manifest_sha256": "5da742a6b6edf2120a76d031e843e52f1b7cc5c3b288e981947160f074de5f55",
+    "independent_array_checks": 25,
+    "maxerr_vs_torch": 0.00010956823825836182
+  },
+  "model-torch-board01": {
+    "source_commit": "f41952a140ed1b898e963ab5c8df12ff99cdee2f",
+    "dirty": "",
+    "status": "completed",
+    "fpga_calls": 0,
+    "fallback_calls": 0,
+    "timing_summary": {
+      "median_s": 0.0017726159999256197,
+      "min_s": 0.0016429739998784498,
+      "max_s": 0.0020473419999689213
+    },
+    "semantics": "noncausal_random_weight_encoder",
+    "python": "3.13.17",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "manifest_sha256": "55fbcf5f2bec4cf6532913bfca44b86234e6231f690fa27d4b759bce6ab6177b"
+  }
+}
