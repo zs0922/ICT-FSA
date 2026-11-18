@@ -27,11 +27,19 @@ void fsa_tsi_t::run() {
     load_instructions(target_args()[0]);
     while(!should_exit()) {
         int state = fsa_tsi_t::STATE_IDLE;
+        unsigned polls=0;
         while (state != fsa_tsi_t::STATE_DONE) {
+            if (fetch_mode && polls == 0) std::cerr << "FETCH: reading state" << std::endl;
             read_chunk(0x8008, sizeof(int), &state);
+            if (fetch_mode && polls == 0) std::cerr << "FETCH: state read=" << state << std::endl;
             if (fetch_mode) {
                 uint32_t status = 0;
                 read_chunk(0x8044, 4, &status);
+                if ((polls++ < 4) || polls % 10000 == 0) {
+                    uint32_t emitted=0;
+                    read_chunk(0x8048, 4, &emitted);
+                    std::cerr << "FETCH: state=" << state << " status=" << status << " emitted=" << emitted << std::endl;
+                }
                 if (status & 4) throw std::runtime_error("Instruction fetch reported AXI/descriptor error");
             }
         }
@@ -79,23 +87,34 @@ void fsa_tsi_t::load_instructions(const std::string& path) {
 
     uint32_t *data = static_cast<uint32_t *>(mapped);
     if (fetch_mode) {
+        std::cerr << "FETCH: checking capability" << std::endl;
         uint32_t capability = 0;
         read_chunk(0x8050, 4, &capability);
+        std::cerr << "FETCH: capability=" << std::hex << capability << std::dec << std::endl;
         if (capability != 0x49463031) throw std::runtime_error("Simulator lacks IF01 capability");
         if (!filesize || filesize > 4*1024*1024) throw std::runtime_error("Invalid fetch image length");
         // Simulation-only reserved region; fixture tensors must stay below it.
         const uint32_t base = 0x8f000000;
         std::vector<uint32_t> image((filesize+31)/32*8, 0);
         std::memcpy(image.data(), data, filesize);
-        for (size_t off=0; off<image.size()*4; off+=32)
-            write_chunk(base+off, 32, reinterpret_cast<const char*>(image.data())+off);
+        if (!std::getenv("FSA_SIM_FETCH_PRELOAD")) {
+            for (size_t off=0; off<image.size()*4; off+=32)
+                write_chunk(base+off, 32, reinterpret_cast<const char*>(image.data())+off);
+            uint32_t firstWord=0;
+            read_chunk(base, 4, &firstWord);
+            if (firstWord != data[0]) throw std::runtime_error("Instruction upload readback mismatch");
+        }
         uint32_t zero=0, one=1;
         fetch_words = filesize/4;
         write_chunk(0x8038, 4, &base);
         write_chunk(0x803c, 4, &zero);
         write_chunk(0x8040, 4, &fetch_words);
         write_chunk(0x8034, 4, &one);
+        uint32_t observed=0;
+        read_chunk(0x8040, 4, &observed);
+        std::cerr << "FETCH: descriptor readback=" << observed << std::endl;
         reset();
+        std::cerr << "FETCH: activated" << std::endl;
     } else {
         for (size_t i = 0; i < filesize / sizeof(uint32_t); i++) {
             write_chunk(0x8000, sizeof(uint32_t), data);

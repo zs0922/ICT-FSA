@@ -1,3 +1,6 @@
+> 当前分支是 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）。
+> 请先阅读 [实验入口](docs/inst-fetch/README.md)；下方既有版本表不代表本实验已通过板测。
+
 # A150 attention 后端实验分支
 
 本分支的新增入口：[独立attention后端与非因果微型模型](docs/llm/README.md)。

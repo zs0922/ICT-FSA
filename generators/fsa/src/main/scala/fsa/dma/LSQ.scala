@@ -147,7 +147,10 @@ class StoreQueue
   w.bits.last := wBeatCnt === (nBeats - 1).U
   writeQueue.io.deq.ready := w.ready
   b.ready := true.B
-  assert(b.bits.id === 0.U && b.bits.resp === AXI4Parameters.RESP_OKAY)
+  // AXI payload is unspecified while VALID is low (including idle ID bits).
+  when(b.valid) {
+    assert(b.bits.id === 0.U && b.bits.resp === AXI4Parameters.RESP_OKAY)
+  }
   when(w.fire) {
     wBeatCnt := Mux(w.bits.last, 0.U, wBeatCnt + 1.U)
   }

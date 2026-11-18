@@ -6,6 +6,7 @@ OUT=${IFETCH_OUT:?Set IFETCH_OUT to a fresh absolute experiment output directory
 [[ "$OUT" = /* && "$OUT" != *' '* ]] || { echo 'Absolute output path without spaces required'; exit 2; }
 export RISCV=${RISCV:?Set RISCV to the installed simulator libraries/toolchain}
 export USE_CHISEL6=1
+export SBT_OPTS=${SBT_OPTS:-"-Dsbt.ivy.home=$HOME/.ivy2 -Dsbt.global.base=$HOME/.sbt -Dsbt.boot.directory=$HOME/.sbt/boot -Dsbt.supershell=false -Dsbt.server.autostart=false"}
 export CHISEL_FIRTOOL_PATH=${CHISEL_FIRTOOL_PATH:-$(dirname "$(command -v firtool)")}
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dfsa.pePipeline=true -Dfsa.pipelineConservative=false -Dfsa.fanoutSplit=false -Dfsa.nm37MHz=150 -Dfsa.instructionFetch=true"
 phase=${1:-help}
@@ -31,12 +32,13 @@ case "$phase" in
   [[ -f "$jar" && ! -e "$sim" ]] || { echo 'Require generator.jar and unused sim output'; exit 2; }
   mkdir "$sim"
   make -C "$ROOT/sims/verilator" -j"${IFETCH_JOBS:-8}" CONFIG="$cfg" \
+    CC="${CC:-/usr/bin/gcc}" CXX="${CXX:-/usr/bin/g++}" LINK="${CXX:-/usr/bin/g++}" \
     GENERATOR_CLASSPATH="$jar" -o "$jar" build_dir="$sim/generated-src/$name" sim="$sim/simulator" default > "$sim/build.log" 2>&1
   for mode in 0 1; do
     for seq in "$n" "$((n*2))" "$((n*4))"; do
       result="$sim/mode$mode-seq$seq"; mkdir "$result"
-      FSA_SIM_FETCH="$mode" PYTHONPATH="$ROOT/generators/easyfloat" \
-        "${FSA_PYTHON:?Set project Python interpreter}" "$ROOT/scripts/nm37-a150/verify_sim.py" \
+      FSA_SIM_FETCH="$mode" FSA_SIM_FETCH_PRELOAD=1 PYTHONPATH="$ROOT/generators/easyfloat" \
+        "${FSA_PYTHON:?Set project Python interpreter}" "$ROOT/scripts/inst-fetch/verify_system.py" \
         --binary "$sim/simulator" --config "$sim/generated-src/$name/$name.FSAConfig.json" \
         --seq "$seq" --out "$result" > "$result/test.log" 2>&1
     done
