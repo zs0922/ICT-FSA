@@ -30,8 +30,8 @@ R按ID分流。其他DMA端口及写通道不变。NM37的这些端口经既有A
 
 快速取指不能直接套用旧attention指令流：其所有Q块复用同一个`O_t_tile`，
 提交store后没有显式等待DMA消费完成。旧MMIO的供指空隙可能掩盖这个依赖缺口。
-在本实验中，原调度的fetch seq256/1024数值失败；每块store后插入等待则seq256通过，
-长流结果见RESULTS.md。不能用原调度的低周期数作为正确性能结果。
+在本实验中，原调度的fetch seq256/1024数值失败；每块store后插入等待后，seq256/1024均通过。
+详细结果见RESULTS.md。不能用原调度的低周期数作为正确性能结果。
 
 本分支增加显式软件选项：
 
@@ -114,6 +114,29 @@ TSI只写描述符并启动。保留区为0x8f000000；验证脚本检查其与�
 独立的TSI上传实验在第一笔内存写等待ACK时超时，尚未闭环，见RESULTS.md。
 没有通过伪造写完成绕过该问题。板上将使用XDMA上传，与TSI测试路径不同，但也必须单独验证。
 仿真地址不是板级地址，不可直接用于HBM板测。
+
+长序列验收不能省略：早期seq≤64通过，但seq256/1024暴露了输出缓冲复用问题。
+完成sim16后，在同一二进制上运行两种模式（同样启用输出等待）：
+
+```bash
+NAME=chipyard.harness.TestHarness.FSA16X16Fp16Config
+for MODE in 0 1; do
+  RESULT="$IFETCH_OUT/sim16/mode${MODE}-seq1024"
+  mkdir "$RESULT" || break
+  FSA_SIM_FETCH="$MODE" FSA_SIM_FETCH_PRELOAD=1 \
+    PYTHONPATH="$SRC/generators/easyfloat" "$FSA_PYTHON" \
+    scripts/inst-fetch/verify_system.py \
+    --binary "$IFETCH_OUT/sim16/simulator" \
+    --config "$IFETCH_OUT/sim16/generated-src/$NAME/$NAME.FSAConfig.json" \
+    --seq 1024 --max-cycles 10000000 --serialize-output-store --out "$RESULT" \
+    > "$RESULT/test.log" 2>&1 || break
+done
+python3 scripts/inst-fetch/summarize_sim.py --require-long --build "$IFETCH_OUT" \
+  --out "$IFETCH_OUT/sim-comparison.md"
+```
+
+检查每个result.json的`bitwise_equal=true`和test.log中的执行计数。
+仿真器的`*** PASSED ***`只说明执行结束，必须等Python数值比较也通过。
 
 run.sh保留每阶段日志、拒绝覆盖已存在的阶段目录。build失败应换新输出目录，保留日志，
 源码中的sbt增量编译缓存及下载缓存可以复用。unit结果包含生成器SHA256，不能用早期

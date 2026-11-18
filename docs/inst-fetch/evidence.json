@@ -1,0 +1,471 @@
+{
+  "logic_commit": "f0250725",
+  "generator_sha256": "a36ddad6e08917eb3fea4205b731a14c3eb1c3e6e9dfefa5e0371ccf21515602",
+  "generator_clean_build": "/home/zhangsi/tmp/FSA-m1/inst-fetch-full10",
+  "simulator_build": "/home/zhangsi/tmp/FSA-m1/inst-fetch-full08",
+  "board_tested": false,
+  "results": [
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode0-seq1024/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          1024,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+        "expected_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+        "seed": 0,
+        "seq": 1024
+      },
+      "counters": {
+        "dmaActive": 348887,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 8320,
+        "execTime": 776754,
+        "fence": 65,
+        "frontendEmpty": 690728,
+        "mxActive": 741876,
+        "mxBubble": 220067,
+        "mxInst": 12416,
+        "mxSemWait": 143487,
+        "rawInst": 70593
+      },
+      "instructions_sha256": "9c6ed6dfb3fe8b22812b47b2a54b638fc130271caea1334436eb76ef7098c907",
+      "log_sha256": "3a5073bd1ddd5e2c0e9d010d82d247fca5fee0c2c38d57ff720518c1653a281e"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode0-seq16/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          16,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+        "expected_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+        "seed": 0,
+        "seq": 16
+      },
+      "counters": {
+        "dmaActive": 83,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 445,
+        "fence": 2,
+        "frontendEmpty": 248,
+        "mxActive": 267,
+        "mxBubble": 111,
+        "mxInst": 5,
+        "mxSemWait": 0,
+        "rawInst": 33
+      },
+      "instructions_sha256": "faca63c9106fd079fe1949222afbc6d1825fa5ced025fb136ac1a3497f51daba",
+      "log_sha256": "1f02ea00d45ac3702832935eb171022f36a0a94540f390a78ab7e3214453a4ef"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode0-seq32/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          32,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+        "expected_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+        "seed": 0,
+        "seq": 32
+      },
+      "counters": {
+        "dmaActive": 259,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 1187,
+        "fence": 3,
+        "frontendEmpty": 801,
+        "mxActive": 824,
+        "mxBubble": 330,
+        "mxInst": 16,
+        "mxSemWait": 17,
+        "rawInst": 99
+      },
+      "instructions_sha256": "78492d75c1d63da92407d96c72c4448f377538c396158c806f96580cadd2a249",
+      "log_sha256": "98b607a4cd5c85c70206ed30de6acb6882a9d6dcfd93e3e3200dd2ea051eaa5c"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode0-seq64/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          64,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+        "expected_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+        "seed": 0,
+        "seq": 64
+      },
+      "counters": {
+        "dmaActive": 1013,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 3796,
+        "fence": 5,
+        "frontendEmpty": 2822,
+        "mxActive": 2772,
+        "mxBubble": 1089,
+        "mxInst": 56,
+        "mxSemWait": 51,
+        "rawInst": 333
+      },
+      "instructions_sha256": "3257030e0f413bc990acb16ea36f8424d6331c6b4bfba36c1ccbfd67e298a01e",
+      "log_sha256": "8a11961a40a442ddaef264439cd943684aa07808e6eaa8463f25848723145c51"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode1-seq1024/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          1024,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+        "expected_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+        "seed": 0,
+        "seq": 1024
+      },
+      "counters": {
+        "dmaActive": 349506,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 8320,
+        "execTime": 568290,
+        "fence": 65,
+        "frontendEmpty": 0,
+        "mxActive": 556598,
+        "mxBubble": 11647,
+        "mxInst": 12416,
+        "mxSemWait": 1565,
+        "rawInst": 70593
+      },
+      "instructions_sha256": "9c6ed6dfb3fe8b22812b47b2a54b638fc130271caea1334436eb76ef7098c907",
+      "log_sha256": "346f3771596771c286737d80e369abecb12349068d5ddd350b2c0088c3c18569"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode1-seq16/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          16,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+        "expected_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+        "seed": 0,
+        "seq": 16
+      },
+      "counters": {
+        "dmaActive": 66,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 323,
+        "fence": 2,
+        "frontendEmpty": 0,
+        "mxActive": 253,
+        "mxBubble": 38,
+        "mxInst": 5,
+        "mxSemWait": 18,
+        "rawInst": 33
+      },
+      "instructions_sha256": "faca63c9106fd079fe1949222afbc6d1825fa5ced025fb136ac1a3497f51daba",
+      "log_sha256": "1998495de2fd7fb2c737b6843c9099c2b9968b0bc75fec514da3e354ed5fe128"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode1-seq32/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          32,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+        "expected_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+        "seed": 0,
+        "seq": 32
+      },
+      "counters": {
+        "dmaActive": 237,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 945,
+        "fence": 3,
+        "frontendEmpty": 0,
+        "mxActive": 774,
+        "mxBubble": 132,
+        "mxInst": 16,
+        "mxSemWait": 40,
+        "rawInst": 99
+      },
+      "instructions_sha256": "78492d75c1d63da92407d96c72c4448f377538c396158c806f96580cadd2a249",
+      "log_sha256": "3dd23e0413a0ecec7c614d61ab7f1723a390c6fd8fa244c1687f0ae3ded07888"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim16/mode1-seq64/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          64,
+          16
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+        "expected_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+        "seed": 0,
+        "seq": 64
+      },
+      "counters": {
+        "dmaActive": 964,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 3091,
+        "fence": 5,
+        "frontendEmpty": 0,
+        "mxActive": 2620,
+        "mxBubble": 428,
+        "mxInst": 56,
+        "mxSemWait": 74,
+        "rawInst": 333
+      },
+      "instructions_sha256": "3257030e0f413bc990acb16ea36f8424d6331c6b4bfba36c1ccbfd67e298a01e",
+      "log_sha256": "210e5ad632dd7cfba81a1ac74f59fe4a97a483290c70906cdafe7183f61d4a82"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode0-seq16/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          16,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "ece7cb112bd968f7691f05555ff90f5066a20cdd1d48eb91c1fd82697fd34231",
+        "expected_sha256": "ece7cb112bd968f7691f05555ff90f5066a20cdd1d48eb91c1fd82697fd34231",
+        "seed": 0,
+        "seq": 16
+      },
+      "counters": {
+        "dmaActive": 204,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 3669,
+        "fence": 5,
+        "frontendEmpty": 3203,
+        "mxActive": 1488,
+        "mxBubble": 2530,
+        "mxInst": 56,
+        "mxSemWait": 0,
+        "rawInst": 333
+      },
+      "instructions_sha256": "93d68ca136a7caefc26e1df0a2fe219ac945b9bb1e4f46801ff3c9e0b7518156",
+      "log_sha256": "798f70573432b8131903f35f28ad4d37b8101d6f43ad3a4a754d4dce91574c5e"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode0-seq4/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          4,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "246254d73d3885b65b1fc3476fec2999381f13734835811a5b7f382358cf6d3c",
+        "expected_sha256": "246254d73d3885b65b1fc3476fec2999381f13734835811a5b7f382358cf6d3c",
+        "seed": 0,
+        "seq": 4
+      },
+      "counters": {
+        "dmaActive": 22,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 369,
+        "fence": 2,
+        "frontendEmpty": 248,
+        "mxActive": 162,
+        "mxBubble": 154,
+        "mxInst": 5,
+        "mxSemWait": 0,
+        "rawInst": 33
+      },
+      "instructions_sha256": "bc55aa89c210d0111d10eaaeffad565b51402d1e4ac51eb9392f2342f0d17a2f",
+      "log_sha256": "4af393cae3d32ead0539264815a60f8dec66c728da76105f268efff465ed690f"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode0-seq8/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          8,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "mmio",
+        "instruction_transport": "tsi",
+        "board_performance_evidence": false,
+        "actual_sha256": "42582643b7a6651270af53556ac54d6dc4fc6fb7727463280966b09b2a6254bd",
+        "expected_sha256": "42582643b7a6651270af53556ac54d6dc4fc6fb7727463280966b09b2a6254bd",
+        "seed": 0,
+        "seq": 8
+      },
+      "counters": {
+        "dmaActive": 68,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 1095,
+        "fence": 3,
+        "frontendEmpty": 893,
+        "mxActive": 464,
+        "mxBubble": 658,
+        "mxInst": 16,
+        "mxSemWait": 0,
+        "rawInst": 99
+      },
+      "instructions_sha256": "5bd369303f0d276f9f26092e49804082f045399699d902f4311ebfd6757cfdb4",
+      "log_sha256": "d5002507cb77006bf81027710e27c293245c1b229824b794df8ec45b9389cd06"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode1-seq16/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          16,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "ece7cb112bd968f7691f05555ff90f5066a20cdd1d48eb91c1fd82697fd34231",
+        "expected_sha256": "ece7cb112bd968f7691f05555ff90f5066a20cdd1d48eb91c1fd82697fd34231",
+        "seed": 0,
+        "seq": 16
+      },
+      "counters": {
+        "dmaActive": 228,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 1313,
+        "fence": 5,
+        "frontendEmpty": 0,
+        "mxActive": 1188,
+        "mxBubble": 105,
+        "mxInst": 56,
+        "mxSemWait": 52,
+        "rawInst": 333
+      },
+      "instructions_sha256": "93d68ca136a7caefc26e1df0a2fe219ac945b9bb1e4f46801ff3c9e0b7518156",
+      "log_sha256": "510c3ad1c440fe656dc10dbc3e4989e504567d7f4b11f718a647e1d5823f0a89"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode1-seq4/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          4,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "246254d73d3885b65b1fc3476fec2999381f13734835811a5b7f382358cf6d3c",
+        "expected_sha256": "246254d73d3885b65b1fc3476fec2999381f13734835811a5b7f382358cf6d3c",
+        "seed": 0,
+        "seq": 4
+      },
+      "counters": {
+        "dmaActive": 23,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 178,
+        "fence": 2,
+        "frontendEmpty": 0,
+        "mxActive": 146,
+        "mxBubble": 11,
+        "mxInst": 5,
+        "mxSemWait": 9,
+        "rawInst": 33
+      },
+      "instructions_sha256": "bc55aa89c210d0111d10eaaeffad565b51402d1e4ac51eb9392f2342f0d17a2f",
+      "log_sha256": "e726a9a0928607b24cafd21394e53e26d0cf75340104ba3c76bc95366e22c0b8"
+    },
+    {
+      "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-safe01/sim4/mode1-seq8/result.json",
+      "result": {
+        "bitwise_equal": true,
+        "shape": [
+          8,
+          4
+        ],
+        "serialize_output_store": true,
+        "instruction_mode": "fetch",
+        "instruction_transport": "elf_preload",
+        "board_performance_evidence": false,
+        "actual_sha256": "42582643b7a6651270af53556ac54d6dc4fc6fb7727463280966b09b2a6254bd",
+        "expected_sha256": "42582643b7a6651270af53556ac54d6dc4fc6fb7727463280966b09b2a6254bd",
+        "seed": 0,
+        "seq": 8
+      },
+      "counters": {
+        "dmaActive": 76,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 456,
+        "fence": 3,
+        "frontendEmpty": 0,
+        "mxActive": 394,
+        "mxBubble": 42,
+        "mxInst": 16,
+        "mxSemWait": 23,
+        "rawInst": 99
+      },
+      "instructions_sha256": "5bd369303f0d276f9f26092e49804082f045399699d902f4311ebfd6757cfdb4",
+      "log_sha256": "c89b5d064750be18ff177433bba0160c6ffa8d96a6f15bf025cc6e7023e5348a"
+    }
+  ]
+}
