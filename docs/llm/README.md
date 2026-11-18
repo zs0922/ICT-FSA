@@ -108,3 +108,25 @@ timing_summary给出预热后5次的中位数、最小、最大；软件参考�
 异常后保留目录和日志，换新目录重试。硬件异常将当前后端标为不可继续使用；
 不会自动复位或烧录。先检查设备状态、驱动及占用，不能直接假设重新打开就恢复。
 外部timeout终止可能留下status=started，应作为未完成，不能手动改passed。
+
+## 在自己的Python程序中使用
+
+先让解释器找到本工作区源码：
+
+    export PYTHONPATH="$SRC/generators/fsa/python:$SRC/generators/easyfloat"
+
+接口示例（仅在确认板卡后执行）：
+
+    import numpy as np
+    from fsa.attention_backend import FsaBackend
+
+    with FsaBackend(export=export_dir, device=device, bdf=bdf,
+                    loaded_confirmation=operator_record) as backend:
+        q = np.zeros((16, 16), dtype=np.float16)
+        k = np.zeros((32, 16), dtype=np.float16)
+        v = np.ones((32, 16), dtype=np.float16)
+        output = backend.attention(q, k, v, causal=False)
+        # 可连续调用；不要在此期间并发使用legacy F.init或其他板测程序。
+        print(output.shape, backend.fpga_calls, backend.records[-1])
+
+所有模式均不静默回退；causal=True会立即报错，不会执行错误的无mask attention。

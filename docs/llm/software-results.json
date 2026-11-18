@@ -1,0 +1,192 @@
+{
+  "attention-easyfloat-final": {
+    "status": "passed",
+    "source_commit": "a0d66d6d938faba5725ada88d9513622aa37de7f",
+    "dirty": "",
+    "python": "3.13.17",
+    "interpreter": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "semantics": "noncausal_attention",
+    "fpga_calls": 0,
+    "fallback_calls": 0,
+    "repeats": 5,
+    "timing_summary": {
+      "0": {
+        "median_s": 0.06634422502247617,
+        "min_s": 0.06612811097875237,
+        "max_s": 0.08430654904805124
+      },
+      "1": {
+        "median_s": 0.26945193903520703,
+        "min_s": 0.26522251300048083,
+        "max_s": 0.32310180296190083
+      },
+      "2": {
+        "median_s": 1.0739940219791606,
+        "min_s": 1.0682941499981098,
+        "max_s": 1.3045890259672888
+      },
+      "3": {
+        "median_s": 4.352770401979797,
+        "min_s": 4.309395060001407,
+        "max_s": 4.39605447195936
+      },
+      "4": {
+        "median_s": 17.35023562697461,
+        "min_s": 17.173263880016748,
+        "max_s": 17.45116777397925
+      },
+      "5": {
+        "median_s": 0.13397060398710892,
+        "min_s": 0.13213163800537586,
+        "max_s": 0.1346109010046348
+      },
+      "6": {
+        "median_s": 0.13482227397616953,
+        "min_s": 0.132670214981772,
+        "max_s": 0.13519565796013921
+      },
+      "7": {
+        "median_s": 0.06708608800545335,
+        "min_s": 0.06672521901782602,
+        "max_s": 0.06811221200041473
+      }
+    },
+    "numerical_acceptance": "bitwise_pyeasyfloat",
+    "manifest_sha256": "047ce748a6ce82c0be4eba0fbb3b59651da9ecf5cf630accd58c7df439d643bc",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/attention-easyfloat-final/manifest.json",
+    "records": 40,
+    "maxerr_vs_torch": 8.752197027206421e-05,
+    "maxerr_vs_easyfloat": 0.0,
+    "all_bitwise_easyfloat": true
+  },
+  "attention-torch-final": {
+    "status": "completed",
+    "source_commit": "a0d66d6d938faba5725ada88d9513622aa37de7f",
+    "dirty": "",
+    "python": "3.13.17",
+    "interpreter": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "semantics": "noncausal_attention",
+    "fpga_calls": 0,
+    "fallback_calls": 0,
+    "repeats": 5,
+    "timing_summary": {
+      "0": {
+        "median_s": 0.00020394899183884263,
+        "min_s": 0.00018191500566899776,
+        "max_s": 0.00020891899475827813
+      },
+      "1": {
+        "median_s": 0.00020869600120931864,
+        "min_s": 0.00020562700228765607,
+        "max_s": 0.00023967999732121825
+      },
+      "2": {
+        "median_s": 0.0002554960083216429,
+        "min_s": 0.0002474350039847195,
+        "max_s": 0.0003074160194955766
+      },
+      "3": {
+        "median_s": 0.0004074019961990416,
+        "min_s": 0.00035178998950868845,
+        "max_s": 0.00042613298865035176
+      },
+      "4": {
+        "median_s": 0.0008165370090864599,
+        "min_s": 0.0007570520392619073,
+        "max_s": 0.0008514889632351696
+      },
+      "5": {
+        "median_s": 0.00020982499700039625,
+        "min_s": 0.00013383699115365744,
+        "max_s": 0.00024265400134027004
+      },
+      "6": {
+        "median_s": 0.00021214905427768826,
+        "min_s": 0.0001731489901430905,
+        "max_s": 0.00021911499788984656
+      },
+      "7": {
+        "median_s": 0.0002062079729512334,
+        "min_s": 0.0001591700129210949,
+        "max_s": 0.00022572895977646112
+      }
+    },
+    "numerical_acceptance": "measured_only_no_torch_tolerance",
+    "manifest_sha256": "7c9548932b90589ccee9cdf7cd99107397b2e08b8bd0556a1e29eda933b6d28c",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/attention-torch-final/manifest.json",
+    "records": 40,
+    "maxerr_vs_torch": 0.0,
+    "maxerr_vs_easyfloat": 8.752197027206421e-05,
+    "all_bitwise_easyfloat": false
+  },
+  "model-easyfloat-final": {
+    "status": "passed",
+    "source_commit": "a0d66d6d938faba5725ada88d9513622aa37de7f",
+    "dirty": "",
+    "python": "3.13.17",
+    "interpreter": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "semantics": "noncausal_random_weight_encoder",
+    "fpga_calls": 0,
+    "fallback_calls": 0,
+    "repeats": 5,
+    "timing_summary": {
+      "median_s": 0.2746002950007096,
+      "min_s": 0.27126067801145837,
+      "max_s": 0.277691807015799
+    },
+    "numerical_acceptance": "bitwise_pyeasyfloat",
+    "manifest_sha256": "99cc05b1cee3f8f60b2d2b6b0253615515d8d69352086365e5c1b6db79e1be31",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/model-easyfloat-final/manifest.json",
+    "records": 5,
+    "maxerr_vs_torch": 0.00010956823825836182,
+    "maxerr_vs_easyfloat": 0.0,
+    "all_bitwise_easyfloat": true
+  },
+  "model-torch-final": {
+    "status": "completed",
+    "source_commit": "a0d66d6d938faba5725ada88d9513622aa37de7f",
+    "dirty": "",
+    "python": "3.13.17",
+    "interpreter": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python",
+    "numpy": "2.2.5",
+    "torch": "2.6.0+cu124",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "semantics": "noncausal_random_weight_encoder",
+    "fpga_calls": 0,
+    "fallback_calls": 0,
+    "repeats": 5,
+    "timing_summary": {
+      "median_s": 0.0018095020204782486,
+      "min_s": 0.0014996560057625175,
+      "max_s": 0.0023499010130763054
+    },
+    "numerical_acceptance": "measured_only_no_torch_tolerance",
+    "manifest_sha256": "0c3997061d2f4532e489644036ef0041fc6cb8327510d7fd62c3c66369e1a962",
+    "path": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/model-torch-final/manifest.json",
+    "records": 5,
+    "maxerr_vs_torch": 0.0,
+    "maxerr_vs_easyfloat": 0.00010956823825836182,
+    "all_bitwise_easyfloat": false
+  }
+}

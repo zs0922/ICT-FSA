@@ -34,3 +34,7 @@ store。因此同时保留外部timeout；这也不能保证可中断内核不�
 当前微型模型只使用本地确定性随机权重，不下载模型、不训练、不宣称语言能力。
 非attention部分在CPU Torch FP32执行，Q/K/V明确量化为FP16，attention输出FP32。
 软件参考与混合路径保持相同输入、权重和量化策略。
+
+enq/deq计数器是设备累计值，不当作每次任务指令数；rawInst等执行计数以任务窗口读取。
+成功运行manifest中的submitted_tasks表示成功写入启动寄存器的次数，不等于数值验证通过次数。
+API的fpga_calls表示已完成并回读的调用；mock单元测试的调用计数不是板测证据。
