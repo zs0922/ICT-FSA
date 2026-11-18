@@ -2,7 +2,7 @@
 
 本分支 codex/a150-llm-backend 基于固定 A150/APB100
 1e07e6b09422435ce2914cbbb8a34bf793df708b。没有RTL变动，不重新生成bitstream。
-[兼容性审计](compatibility.md) · [实现与计时](architecture.md) · [验证记录](results.md)
+[兼容性审计](compatibility.md) · [实现与计时](architecture.md) · [验证记录](results.md) · [主机优化与复跑](host-optimization.md)
 
 **当前模型是随机权重、非因果Transformer编码器，不是自回归LLM，不生成文本。**
 它包括token embedding、位置编码、2层2头attention、投影、MLP和分类头，
@@ -70,7 +70,7 @@ Torch参考用FP32计算、FP16量化输入，和旧main.py的FP16 Torch输出�
     export EXPORT="$HOME/ICT-FSA/ict-fsa-nm37-A150-attempt01/bits-attempt01"
     (cd "$EXPORT" && sha256sum -c SHA256SUMS)
 
-设备编号不固定。2026-11-18只读检查已无xdma0，不能复用历史编号。
+设备编号不固定。本次优化验收重新确认 xdma0 对应 0000:18:00.0；复跑时仍需检查，不能仅复用历史编号。
 根据实际映射设置DEVICE/BDF，以下为占位值，必须替换：
 
     export DEVICE=xdmaN

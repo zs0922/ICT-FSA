@@ -1,0 +1,742 @@
+{
+  "source_commit": "d272257b",
+  "date": "2026-11-18",
+  "device": "xdma0",
+  "bdf": "0000:18:00.0",
+  "software_tests": 31,
+  "independent_saved_output_checks": 108,
+  "runs": [
+    {
+      "source_commit": "d272257b1c4a0efc7c3842aad0bd7976c94d4953",
+      "source_status": "",
+      "source_sha256": {
+        "examples/llm/benchmark_plans.py": "1bb12469abfc260147b731525577f9ba250aa865e4ad4fc9fe5b224a7a992a54",
+        "generators/fsa/python/fsa/attention_backend.py": "ee92dadf1f7b0eb67dfa36a333bd6b43e7ad1e7d9c9d165837125cfe9c910211",
+        "examples/llm/tiny_model.py": "d6e24ada746a30ba1d3b370455d35a2b784587c57a3249cf93a7ebc8f4a19cc3",
+        "generators/fsa/python/fsa/attention_plan.py": "05a88f76282f0eeacad02e00ee4671dbd8806328f779cafd7f4f20a5b24d253c",
+        "generators/fsa/python/fsa/fast_encode.py": "f15d911d9d3ac375ffb40a15b1bc6c24ef9106c3aae9b5e0af02ac478a46d991"
+      },
+      "python": "3.13.17",
+      "numpy": "2.2.5",
+      "torch": "2.6.0+cu124",
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "export_manifest": {
+        "bitstream": {
+          "path": "A150-APB100_EXPERIMENTAL.bit",
+          "sha256": "773f587557a285933fd11440824e1dd30bdde7602db2bf4e5a0d91ee17020b11"
+        },
+        "cdc_review": "not_closed_by_export",
+        "clock_mhz": 150,
+        "config": {
+          "path": "FSAConfig.json",
+          "sha256": "d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba"
+        },
+        "created_utc": "2026-11-10T01:40:57.291727+00:00",
+        "dcp": "/home/zhangsi/ICT-FSA/ict-fsa-nm37-A150-attempt01/build-attempt01/A150/fpga/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj/post_route.dcp",
+        "dcp_sha256": "bdd86f9117fe5f3e07894e1851eb7c8d4da39cb4e5541036ec1784e94efe1943",
+        "profile": "A150-APB100",
+        "purpose": "EXPERIMENTAL_BOARD_TEST",
+        "release_approved": false,
+        "schema_version": 1,
+        "source": {
+          "commit": "1e07e6b09422435ce2914cbbb8a34bf793df708b",
+          "profile": "A150-APB100",
+          "profile_sha256": "ae552abffcac2865555b89c2a6519414ef0e80346a8ea43f2608c5801cd7fad1"
+        },
+        "status": "exported"
+      },
+      "fpga_calls": 72,
+      "fallback_calls": 0,
+      "reference": "easyfloat",
+      "status": "passed",
+      "task": "attention",
+      "remote_results": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/plans-attention-01",
+      "manifest_sha256": "345f73a89e569985b5141c08c70772b089a9f6af639b4bbeca9c2876d1fa91cb",
+      "rows": [
+        {
+          "seq": 16,
+          "mode": "legacy",
+          "cold_ms": 1.6710559975763317,
+          "warm_median_ms": 0.839083000755636,
+          "warm_min_ms": 0.8297309977933764,
+          "warm_max_ms": 1.1270369977864902,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.001415116999851307,
+            "encode_s": 0.0011621919948083814,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.019786666666666668,
+          "instruction_build_ms_median": 0.17840399959823117,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.18332100080442615,
+            "input_dma_s": 0.07451100100297481,
+            "activate_s": 0.009898001735564321,
+            "instruction_submit_s": 0.010897001629928127,
+            "completion_wait_s": 0.0032619973353575915,
+            "output_dma_s": 0.02476900044712238,
+            "plan_bind_s": 0.013475000741891563
+          },
+          "bubble_pct_median": 15.734501347708896
+        },
+        {
+          "seq": 16,
+          "mode": "fast_uncached",
+          "cold_ms": 1.3596870012406725,
+          "warm_median_ms": 0.7743479982309509,
+          "warm_min_ms": 0.7434770013787784,
+          "warm_max_ms": 0.9475980004935991,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.0011779289998230524,
+            "encode_s": 0.0006853560043964535,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.01576,
+          "instruction_build_ms_median": 0.17845600086729974,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.06036900231265463,
+            "input_dma_s": 0.08396699922741391,
+            "activate_s": 0.010823998309206218,
+            "instruction_submit_s": 0.011026997526641935,
+            "completion_wait_s": 0.0036720011848956347,
+            "output_dma_s": 0.027516998670762405,
+            "plan_bind_s": 0.013210999895818532
+          },
+          "bubble_pct_median": 19.812925170068027
+        },
+        {
+          "seq": 16,
+          "mode": "cached_fast",
+          "cold_ms": 1.0606739997456316,
+          "warm_median_ms": 0.3905949997715652,
+          "warm_min_ms": 0.37295699803507887,
+          "warm_max_ms": 0.43665799967129715,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.00024166999719454907,
+            "encode_s": 6.370700066327117e-05,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 4683,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.01565333333333333,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.08161400182871148,
+            "activate_s": 0.01016999885905534,
+            "instruction_submit_s": 0.011084001016570255,
+            "completion_wait_s": 0.003378998371772468,
+            "output_dma_s": 0.02726199818425812,
+            "plan_bind_s": 0.014076002116780728
+          },
+          "bubble_pct_median": 20.544982698961938
+        },
+        {
+          "seq": 64,
+          "mode": "legacy",
+          "cold_ms": 3.3978510000451934,
+          "warm_median_ms": 3.3944189999601804,
+          "warm_min_ms": 3.1525499980489258,
+          "warm_max_ms": 3.4302589992876165,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.004375279004307231,
+            "encode_s": 0.010262541003612569,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.06838666666666667,
+          "instruction_build_ms_median": 0.7297080010175705,
+          "phase_ms_median": {
+            "instruction_encode_s": 1.7083189995901193,
+            "input_dma_s": 0.10438499884912744,
+            "activate_s": 0.010299998393747956,
+            "instruction_submit_s": 0.0638130004517734,
+            "completion_wait_s": 0.003388999175513163,
+            "output_dma_s": 0.027916001272387803,
+            "plan_bind_s": 0.017378999473294243
+          },
+          "bubble_pct_median": 61.01181756030862
+        },
+        {
+          "seq": 64,
+          "mode": "fast_uncached",
+          "cold_ms": 2.070839000225533,
+          "warm_median_ms": 1.929064001160441,
+          "warm_min_ms": 1.7632509989198297,
+          "warm_max_ms": 2.0403420021466445,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.003757993999897735,
+            "encode_s": 0.0024393039966525976,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.06818,
+          "instruction_build_ms_median": 0.6607069990423042,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.4012870012957137,
+            "input_dma_s": 0.15264900139300153,
+            "activate_s": 0.010031002602772787,
+            "instruction_submit_s": 0.06393099829438142,
+            "completion_wait_s": 0.003293000190751627,
+            "output_dma_s": 0.027865000447491184,
+            "plan_bind_s": 0.016582001990173012
+          },
+          "bubble_pct_median": 60.672729050552455
+        },
+        {
+          "seq": 64,
+          "mode": "cached_fast",
+          "cold_ms": 1.9449739993433468,
+          "warm_median_ms": 0.6554440005857032,
+          "warm_min_ms": 0.4700030003732536,
+          "warm_max_ms": 0.7128299985197373,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.0005863340011273976,
+            "encode_s": 0.00040551400161348283,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 13571,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.09166666666666666,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.09526799840386957,
+            "activate_s": 0.015291003364836797,
+            "instruction_submit_s": 0.08492699998896569,
+            "completion_wait_s": 0.005423000402515754,
+            "output_dma_s": 0.027110003429697827,
+            "plan_bind_s": 0.02848299845936708
+          },
+          "bubble_pct_median": 64.42181818181818
+        },
+        {
+          "seq": 128,
+          "mode": "legacy",
+          "cold_ms": 8.741464000195265,
+          "warm_median_ms": 8.704177002073266,
+          "warm_min_ms": 8.675777000462404,
+          "warm_max_ms": 9.239825998520246,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.00986203299544286,
+            "encode_s": 0.033751605998986633,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.23219333333333333,
+          "instruction_build_ms_median": 1.6769280009611975,
+          "phase_ms_median": {
+            "instruction_encode_s": 5.543143997783773,
+            "input_dma_s": 0.15754899868625216,
+            "activate_s": 0.009964998753275722,
+            "instruction_submit_s": 0.22834199990029447,
+            "completion_wait_s": 0.003449000359978527,
+            "output_dma_s": 0.029359998734435067,
+            "plan_bind_s": 0.021060997823951766
+          },
+          "bubble_pct_median": 68.41444986171699
+        },
+        {
+          "seq": 128,
+          "mode": "fast_uncached",
+          "cold_ms": 4.567722000501817,
+          "warm_median_ms": 4.490807001275243,
+          "warm_min_ms": 4.4181980010762345,
+          "warm_max_ms": 4.675298001529882,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.009698303998447955,
+            "encode_s": 0.008082735999778379,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.23239333333333334,
+          "instruction_build_ms_median": 1.6101580004033167,
+          "phase_ms_median": {
+            "instruction_encode_s": 1.3365199993131682,
+            "input_dma_s": 0.15517200154135935,
+            "activate_s": 0.01020600029733032,
+            "instruction_submit_s": 0.2284319998580031,
+            "completion_wait_s": 0.0032620009733363986,
+            "output_dma_s": 0.029069000447634608,
+            "plan_bind_s": 0.020163999579381198
+          },
+          "bubble_pct_median": 68.73133471169308
+        },
+        {
+          "seq": 128,
+          "mode": "cached_fast",
+          "cold_ms": 4.661164002754958,
+          "warm_median_ms": 0.8647289978398476,
+          "warm_min_ms": 0.8183739992091432,
+          "warm_max_ms": 0.9522809996269643,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.0015845380003156606,
+            "encode_s": 0.001441464999516029,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 39819,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.2842733333333333,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.10230100087937899,
+            "activate_s": 0.01586399957886897,
+            "instruction_submit_s": 0.2776120018097572,
+            "completion_wait_s": 0.003383000148460269,
+            "output_dma_s": 0.029080998501740396,
+            "plan_bind_s": 0.03682900205603801
+          },
+          "bubble_pct_median": 71.58572890501442
+        },
+        {
+          "seq": 256,
+          "mode": "legacy",
+          "cold_ms": 31.752104998304276,
+          "warm_median_ms": 31.68637400085572,
+          "warm_min_ms": 31.350949000625405,
+          "warm_max_ms": 33.540788001118926,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.03495632199701504,
+            "encode_s": 0.1321126320035546,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.8691,
+          "instruction_build_ms_median": 5.765695001173299,
+          "phase_ms_median": {
+            "instruction_encode_s": 21.81417199972202,
+            "input_dma_s": 0.16084899834822863,
+            "activate_s": 0.009837000106927007,
+            "instruction_submit_s": 0.8657149992359336,
+            "completion_wait_s": 0.003730998287210241,
+            "output_dma_s": 0.032790998375276104,
+            "plan_bind_s": 0.03184500019415282
+          },
+          "bubble_pct_median": 72.03667775314116
+        },
+        {
+          "seq": 256,
+          "mode": "fast_uncached",
+          "cold_ms": 15.551598000456579,
+          "warm_median_ms": 15.683257999626221,
+          "warm_min_ms": 14.662696001323638,
+          "warm_max_ms": 16.154255001310958,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.036687155996332876,
+            "encode_s": 0.03141150300143636,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.863,
+          "instruction_build_ms_median": 6.193070999870542,
+          "phase_ms_median": {
+            "instruction_encode_s": 5.282633999740938,
+            "input_dma_s": 0.15768599769216962,
+            "activate_s": 0.0099280005088076,
+            "instruction_submit_s": 0.859488998685265,
+            "completion_wait_s": 0.003578999894671142,
+            "output_dma_s": 0.032484000257682055,
+            "plan_bind_s": 0.031965002563083544
+          },
+          "bubble_pct_median": 71.9451525685593
+        },
+        {
+          "seq": 256,
+          "mode": "cached_fast",
+          "cold_ms": 14.983724999183323,
+          "warm_median_ms": 1.56187399988994,
+          "warm_min_ms": 1.318839997111354,
+          "warm_max_ms": 1.6658009990351275,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.005782787997304695,
+            "encode_s": 0.005093474999739556,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 141399,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.8957066666666667,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.10418300007586367,
+            "activate_s": 0.010151001333724707,
+            "instruction_submit_s": 0.8882449983502738,
+            "completion_wait_s": 0.003985001967521384,
+            "output_dma_s": 0.03207600093446672,
+            "plan_bind_s": 0.04444699879968539
+          },
+          "bubble_pct_median": 72.73361750667907
+        }
+      ]
+    },
+    {
+      "source_commit": "d272257b1c4a0efc7c3842aad0bd7976c94d4953",
+      "source_status": "",
+      "source_sha256": {
+        "examples/llm/benchmark_plans.py": "1bb12469abfc260147b731525577f9ba250aa865e4ad4fc9fe5b224a7a992a54",
+        "generators/fsa/python/fsa/attention_backend.py": "ee92dadf1f7b0eb67dfa36a333bd6b43e7ad1e7d9c9d165837125cfe9c910211",
+        "examples/llm/tiny_model.py": "d6e24ada746a30ba1d3b370455d35a2b784587c57a3249cf93a7ebc8f4a19cc3",
+        "generators/fsa/python/fsa/attention_plan.py": "05a88f76282f0eeacad02e00ee4671dbd8806328f779cafd7f4f20a5b24d253c",
+        "generators/fsa/python/fsa/fast_encode.py": "f15d911d9d3ac375ffb40a15b1bc6c24ef9106c3aae9b5e0af02ac478a46d991"
+      },
+      "python": "3.13.17",
+      "numpy": "2.2.5",
+      "torch": "2.6.0+cu124",
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "export_manifest": {
+        "bitstream": {
+          "path": "A150-APB100_EXPERIMENTAL.bit",
+          "sha256": "773f587557a285933fd11440824e1dd30bdde7602db2bf4e5a0d91ee17020b11"
+        },
+        "cdc_review": "not_closed_by_export",
+        "clock_mhz": 150,
+        "config": {
+          "path": "FSAConfig.json",
+          "sha256": "d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba"
+        },
+        "created_utc": "2026-11-10T01:40:57.291727+00:00",
+        "dcp": "/home/zhangsi/ICT-FSA/ict-fsa-nm37-A150-attempt01/build-attempt01/A150/fpga/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj/post_route.dcp",
+        "dcp_sha256": "bdd86f9117fe5f3e07894e1851eb7c8d4da39cb4e5541036ec1784e94efe1943",
+        "profile": "A150-APB100",
+        "purpose": "EXPERIMENTAL_BOARD_TEST",
+        "release_approved": false,
+        "schema_version": 1,
+        "source": {
+          "commit": "1e07e6b09422435ce2914cbbb8a34bf793df708b",
+          "profile": "A150-APB100",
+          "profile_sha256": "ae552abffcac2865555b89c2a6519414ef0e80346a8ea43f2608c5801cd7fad1"
+        },
+        "status": "exported"
+      },
+      "fpga_calls": 72,
+      "fallback_calls": 0,
+      "reference": "easyfloat",
+      "status": "passed",
+      "task": "model",
+      "remote_results": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/plans-model-01",
+      "manifest_sha256": "b0f62fc8c17b6b13f4784d8f71677aa51232531aa00b7ec39489b1108bcb5d43",
+      "rows": [
+        {
+          "seq": 16,
+          "mode": "legacy",
+          "cold_ms": 6.4115530003618915,
+          "warm_median_ms": 5.154884998773923,
+          "warm_min_ms": 4.811418999452144,
+          "warm_max_ms": 5.309323998517357,
+          "cache": {
+            "hits": 0,
+            "misses": 24,
+            "compiles": 24,
+            "evictions": 0,
+            "build_s": 0.004999658001906937,
+            "encode_s": 0.004549084991595009,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.015946666666666665,
+          "instruction_build_ms_median": 0.1719899992167484,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.1926259992615087,
+            "input_dma_s": 0.15838699800951872,
+            "activate_s": 0.009601999408914708,
+            "instruction_submit_s": 0.011641999662970193,
+            "completion_wait_s": 0.0032730004022596404,
+            "output_dma_s": 0.02930000118794851,
+            "plan_bind_s": 0.011784000889747404
+          },
+          "bubble_pct_median": 25.946881395983425
+        },
+        {
+          "seq": 16,
+          "mode": "fast_uncached",
+          "cold_ms": 5.465019999974174,
+          "warm_median_ms": 8.200714997656178,
+          "warm_min_ms": 4.376337001303909,
+          "warm_max_ms": 12.905322000733577,
+          "cache": {
+            "hits": 0,
+            "misses": 24,
+            "compiles": 24,
+            "evictions": 0,
+            "build_s": 0.008895216993551003,
+            "encode_s": 0.003343332002259558,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.029303333333333334,
+          "instruction_build_ms_median": 0.38806099837529473,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.1340039998467546,
+            "input_dma_s": 0.17344600018986966,
+            "activate_s": 0.020956002117600292,
+            "instruction_submit_s": 0.02035249963228125,
+            "completion_wait_s": 0.006686501365038566,
+            "output_dma_s": 0.039554999602842145,
+            "plan_bind_s": 0.0277305025520036
+          },
+          "bubble_pct_median": 20.907210272686044
+        },
+        {
+          "seq": 16,
+          "mode": "cached_fast",
+          "cold_ms": 3.8409579974540975,
+          "warm_median_ms": 2.8688259990303777,
+          "warm_min_ms": 2.6717129985627253,
+          "warm_max_ms": 2.9247630009194836,
+          "cache": {
+            "hits": 23,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.00023623800007044338,
+            "encode_s": 7.086200275807641e-05,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 4611,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 0.014743333333333334,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.07955749970278703,
+            "activate_s": 0.009063500328920782,
+            "instruction_submit_s": 0.010732999726315029,
+            "completion_wait_s": 0.0032554999052081257,
+            "output_dma_s": 0.0264845002675429,
+            "plan_bind_s": 0.01305350087932311
+          },
+          "bubble_pct_median": 20.85886027577699
+        }
+      ]
+    },
+    {
+      "source_commit": "d272257b1c4a0efc7c3842aad0bd7976c94d4953",
+      "source_status": "",
+      "source_sha256": {
+        "examples/llm/benchmark_plans.py": "1bb12469abfc260147b731525577f9ba250aa865e4ad4fc9fe5b224a7a992a54",
+        "generators/fsa/python/fsa/attention_backend.py": "ee92dadf1f7b0eb67dfa36a333bd6b43e7ad1e7d9c9d165837125cfe9c910211",
+        "examples/llm/tiny_model.py": "d6e24ada746a30ba1d3b370455d35a2b784587c57a3249cf93a7ebc8f4a19cc3",
+        "generators/fsa/python/fsa/attention_plan.py": "05a88f76282f0eeacad02e00ee4671dbd8806328f779cafd7f4f20a5b24d253c",
+        "generators/fsa/python/fsa/fast_encode.py": "f15d911d9d3ac375ffb40a15b1bc6c24ef9106c3aae9b5e0af02ac478a46d991"
+      },
+      "python": "3.13.17",
+      "numpy": "2.2.5",
+      "torch": "2.6.0+cu124",
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "export_manifest": {
+        "bitstream": {
+          "path": "A150-APB100_EXPERIMENTAL.bit",
+          "sha256": "773f587557a285933fd11440824e1dd30bdde7602db2bf4e5a0d91ee17020b11"
+        },
+        "cdc_review": "not_closed_by_export",
+        "clock_mhz": 150,
+        "config": {
+          "path": "FSAConfig.json",
+          "sha256": "d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba"
+        },
+        "created_utc": "2026-11-10T01:40:57.291727+00:00",
+        "dcp": "/home/zhangsi/ICT-FSA/ict-fsa-nm37-A150-attempt01/build-attempt01/A150/fpga/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj/post_route.dcp",
+        "dcp_sha256": "bdd86f9117fe5f3e07894e1851eb7c8d4da39cb4e5541036ec1784e94efe1943",
+        "profile": "A150-APB100",
+        "purpose": "EXPERIMENTAL_BOARD_TEST",
+        "release_approved": false,
+        "schema_version": 1,
+        "source": {
+          "commit": "1e07e6b09422435ce2914cbbb8a34bf793df708b",
+          "profile": "A150-APB100",
+          "profile_sha256": "ae552abffcac2865555b89c2a6519414ef0e80346a8ea43f2608c5801cd7fad1"
+        },
+        "status": "exported"
+      },
+      "fpga_calls": 18,
+      "fallback_calls": 0,
+      "reference": "legacy-only",
+      "status": "passed",
+      "task": "seq1024",
+      "remote_results": "/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/results/plans-seq1024-01",
+      "manifest_sha256": "314ef20d1509839e753d298524519edbfc6349b24289c8c6dc780a5325c02a41",
+      "rows": [
+        {
+          "seq": 1024,
+          "mode": "legacy",
+          "cold_ms": 627.863851001166,
+          "warm_median_ms": 484.90732299978845,
+          "warm_min_ms": 482.1549860025698,
+          "warm_max_ms": 558.6583570002404,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.7384779990024981,
+            "encode_s": 2.022755126003176,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 16.351486666666666,
+          "instruction_build_ms_median": 92.71742700002505,
+          "phase_ms_median": {
+            "instruction_encode_s": 330.94112800245057,
+            "input_dma_s": 0.19806300042546354,
+            "activate_s": 0.011011998140020296,
+            "instruction_submit_s": 16.348297001968604,
+            "completion_wait_s": 0.006805999873904511,
+            "output_dma_s": 0.12346900257398374,
+            "plan_bind_s": 0.11576900215004571
+          },
+          "bubble_pct_median": 78.41174890111928
+        },
+        {
+          "seq": 1024,
+          "mode": "fast_uncached",
+          "cold_ms": 314.8547319979116,
+          "warm_median_ms": 227.1243940012937,
+          "warm_min_ms": 223.85950200259686,
+          "warm_max_ms": 289.3258199983393,
+          "cache": {
+            "hits": 0,
+            "misses": 6,
+            "compiles": 6,
+            "evictions": 0,
+            "build_s": 0.6885486690007383,
+            "encode_s": 0.46333951299311593,
+            "size": 0,
+            "capacity": 0,
+            "bytes": 0,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 16.315113333333333,
+          "instruction_build_ms_median": 90.97914599988144,
+          "phase_ms_median": {
+            "instruction_encode_s": 77.30551399799879,
+            "input_dma_s": 0.19102599981124513,
+            "activate_s": 0.010843999916687608,
+            "instruction_submit_s": 16.312469997501466,
+            "completion_wait_s": 0.006165999366203323,
+            "output_dma_s": 0.1210549999086652,
+            "plan_bind_s": 0.11679900126182474
+          },
+          "bubble_pct_median": 78.35785796972705
+        },
+        {
+          "seq": 1024,
+          "mode": "cached_fast",
+          "cold_ms": 226.4982989981945,
+          "warm_median_ms": 17.258140997000737,
+          "warm_min_ms": 16.918609999265755,
+          "warm_max_ms": 19.887785998434993,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "compiles": 1,
+            "evictions": 0,
+            "build_s": 0.09090450299845543,
+            "encode_s": 0.07740469999771449,
+            "size": 1,
+            "capacity": 8,
+            "bytes": 2351123,
+            "max_bytes": 33554432
+          },
+          "hardware_ms_per_call_median": 16.340833333333332,
+          "instruction_build_ms_median": 0.0,
+          "phase_ms_median": {
+            "instruction_encode_s": 0.0,
+            "input_dma_s": 0.17950199980987236,
+            "activate_s": 0.01037900074152276,
+            "instruction_submit_s": 16.326960001606494,
+            "completion_wait_s": 0.004370998794911429,
+            "output_dma_s": 0.11609899956965819,
+            "plan_bind_s": 0.08430900197708979
+          },
+          "bubble_pct_median": 78.27525839652616
+        }
+      ]
+    }
+  ]
+}
