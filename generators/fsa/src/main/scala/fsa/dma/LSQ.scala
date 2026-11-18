@@ -87,6 +87,33 @@ class StoreQueue
 
   val awPtr = Counter(nInflight)
   val rPtr = Counter(nInflight)
+  val bPtr = Counter(nInflight)
+  // SRAM consumption and external write completion are distinct boundaries.
+  // AXI ID 0 preserves response order across all requests on this port.
+  val readRepeats = Reg(Vec(nInflight, UInt(DMA_REPEAT_BITS.W)))
+  val awDone = RegInit(VecInit(Seq.fill(nInflight)(false.B)))
+  val readDone = RegInit(VecInit(Seq.fill(nInflight)(false.B)))
+  val responseDone = RegInit(VecInit(Seq.fill(nInflight)(false.B)))
+  when(io.req.fire) {
+    readRepeats(enqPtr.value) := io.req.bits.repeat
+    awDone(enqPtr.value) := false.B
+    readDone(enqPtr.value) := false.B
+    responseDone(enqPtr.value) := false.B
+  }
+  // A partition may have zero repeats. Advance each stage exactly once;
+  // completed entries can remain live while other ports/semaphores drain.
+  when(valid(awPtr) && !awDone(awPtr.value) && entries(awPtr.value).req.repeat === 0.U) {
+    awDone(awPtr.value) := true.B
+    awPtr.inc()
+  }
+  when(valid(rPtr) && !readDone(rPtr.value) && readRepeats(rPtr.value) === 0.U) {
+    readDone(rPtr.value) := true.B
+    rPtr.inc()
+  }
+  when(valid(bPtr) && !responseDone(bPtr.value) && entries(bPtr.value).rRepeat === 0.U) {
+    responseDone(bPtr.value) := true.B
+    bPtr.inc()
+  }
 
   val awEntry = entries(awPtr.value)
 
@@ -106,6 +133,7 @@ class StoreQueue
     awEntry.req.repeat := awEntry.req.repeat - 1.U
     awEntry.req.memAddr := (awEntry.req.memAddr.asSInt + awEntry.req.memStride).asUInt
     when(awEntry.req.repeat === 1.U) {
+      awDone(awPtr.value) := true.B
       awPtr.inc()
     }
   }
@@ -123,7 +151,7 @@ class StoreQueue
     Mux(writeQueue.io.deq.fire, writeQueue.io.count - 1.U, writeQueue.io.count)
   )
   val rEntry = entries(rPtr.value)
-  accRead.valid := valid(rPtr) && queueCntNext < writeQueue.entries.U
+  accRead.valid := valid(rPtr) && readRepeats(rPtr.value) =/= 0.U && queueCntNext < writeQueue.entries.U
   accRead.addr := rEntry.req.sramAddr
   accRead.subBankIdx := rBeatCnt
   writeQueue.io.enq.valid := RegNext(accRead.fire, init = false.B)
@@ -131,9 +159,10 @@ class StoreQueue
   when(accRead.fire) {
     rBeatCnt := Mux(rLast, 0.U, rBeatCnt + 1.U)
     when(rLast) {
-      rEntry.rRepeat := rEntry.rRepeat - 1.U
+      readRepeats(rPtr.value) := readRepeats(rPtr.value) - 1.U
       rEntry.req.sramAddr := (rEntry.req.sramAddr.asSInt + rEntry.req.sramStride).asUInt
-      when(rEntry.rRepeat === 1.U) {
+      when(readRepeats(rPtr.value) === 1.U) {
+        readDone(rPtr.value) := true.B
         rPtr.inc()
       }
     }
@@ -150,6 +179,15 @@ class StoreQueue
   // AXI payload is unspecified while VALID is low (including idle ID bits).
   when(b.valid) {
     assert(b.bits.id === 0.U && b.bits.resp === AXI4Parameters.RESP_OKAY)
+  }
+  when(b.fire) {
+    val bEntry = entries(bPtr.value)
+    assert(valid(bPtr) && bEntry.rRepeat =/= 0.U, "Unexpected store response")
+    bEntry.rRepeat := bEntry.rRepeat - 1.U
+    when(bEntry.rRepeat === 1.U) {
+      responseDone(bPtr.value) := true.B
+      bPtr.inc()
+    }
   }
   when(w.fire) {
     wBeatCnt := Mux(w.bits.last, 0.U, wBeatCnt + 1.U)

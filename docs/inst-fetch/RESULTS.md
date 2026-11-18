@@ -138,3 +138,26 @@ PE/算术流水深度没有改变。全部仅本地提交，无push、无板卡�
 3. 完整布局布线，验证150MHz整板时序及资源，再经确认人工烧录新bit。
 4. 同一新bit、相同输入对比MMIO和fetch，记录准备、上传、执行、回读和整体调用时间；
    再进行CPU及小模型端到端比较。当前没有新板上性能结论。
+
+## DMA写完成与上传后端（2026-11-19，进行中）
+
+`StoreQueue`将accRAM读取进度与AXI B响应进度分离：每个burst的B响应到达后才
+扣减完成计数，所有响应返回后才能释放信号量/清除busy。处理零repeat分片及
+阶段指针绕回，避免已读完但等待B的entry被重复读取；PE流水没有改变。
+
+- `inst-fetch-completion01`：沙箱不允许写已有sbt锁文件，未构建；保留日志。
+- `inst-fetch-completion02`：完整生成器构建通过；store专项22次请求（含两条同时
+  在途、零repeat、AW/W背压、延迟B、释放背压、指针回绕）通过。
+- 同目录16×16 seq16/32/64 × MMIO/fetch六个仿真逐位正确。
+- 原Python后端26项测试通过；新fetch transport七项mock测试通过。
+  mock仅证明主机流程，不证明XDMA上传或硬件数值正确。
+- 新增`FetchBackend`，强制安全输出store fence，计划缓存键区分此调度选项；
+  指令区预留在内存aperture末尾4MiB，检查所有tensor越界/重叠。
+  同步上传张量及32字节补齐指令后，读回descriptor，再启动；检查fetch错误、
+  精确发出字数、decoded rawInst、短DMA传输及超时，失败后session不可复用。
+- 独立实验manifest profile为`A150-APB100-IFETCH`，要求
+  `instruction_fetch=true, store_completion="axi-b-v1"`。旧A150导出不能传给此后端。
+  IF01只证明能力；loaded confirmation与导出SHA仍需由操作者对应实际烧录文件。
+
+正在补系统级无复位连续任务和长序列回归。整板P&R、真实上传及端到端性能尚未验收；
+不使用本阶段结果声称板上加速，也不自动烧录。

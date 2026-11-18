@@ -22,6 +22,8 @@ p.add_argument('--serialize-output-store', action='store_true')
 args = p.parse_args()
 if os.environ.get("FSA_SIM_FETCH_PRELOAD") not in (None, "1"):
     p.error("FSA_SIM_FETCH_PRELOAD must be unset or 1")
+if os.environ.get("FSA_SIM_TASKS", "1") not in tuple(map(str, range(1,9))):
+    p.error("FSA_SIM_TASKS must be 1..8")
 if args.max_cycles <= 0 or args.seq <= 0:
     p.error("seq and max-cycles must be positive")
 F.init(args.config)
@@ -55,7 +57,7 @@ expected = np.ascontiguousarray(ref_pyeasyfloat(q, k, v, cfg.sa_rows, cfg.sa_col
 np.save(Path(args.out) / 'actual.npy', actual)
 np.save(Path(args.out) / 'expected.npy', expected)
 equal = bool(np.array_equal(actual.view(np.uint32), expected.view(np.uint32)))
-summary = dict(bitwise_equal=equal, shape=list(actual.shape),
+summary = dict(bitwise_equal=equal, repeated_tasks=int(os.environ.get("FSA_SIM_TASKS", "1")), shape=list(actual.shape),
                serialize_output_store=args.serialize_output_store,
                instruction_mode="fetch" if os.environ.get("FSA_SIM_FETCH") == "1" else "mmio",
                instruction_transport="elf_preload" if os.environ.get("FSA_SIM_FETCH") == "1" and os.environ.get("FSA_SIM_FETCH_PRELOAD") == "1" else "tsi",

@@ -155,6 +155,14 @@ class PersistentFPGA(FPGA):
         self.closed=True
 
 class FsaBackend:
+    serialize_output_store = False
+
+    def _verify_export(self, export):
+        return verify_export(export)
+
+    def _make_engine(self, device, bdf, timeout_s, native):
+        return PersistentFPGA(device,bdf,timeout_s,native_queue=native)
+
     def __init__(self, *, export, device, bdf, loaded_confirmation, timeout_s=60,
                  cache_capacity=8, encoder="legacy", cache_max_bytes=32*1024*1024, native_library=None):
         if not loaded_confirmation or not loaded_confirmation.strip():
@@ -165,7 +173,7 @@ class FsaBackend:
             raise ValueError("cache_max_bytes must be a nonnegative integer")
         if encoder not in ("legacy", "fast"):
             raise ValueError("encoder must be legacy or fast")
-        self.config_path=verify_export(export)
+        self.config_path=self._verify_export(export)
         self.config_sha=sha(self.config_path)
         self._owner=uuid.uuid4().hex
         self._issued_plans=weakref.WeakValueDictionary()
@@ -174,7 +182,7 @@ class FsaBackend:
             from .native_queue import NativeQueue
             native=NativeQueue(native_library)
         self.submission_mode="native" if native else "python"
-        self.engine=PersistentFPGA(device,bdf,timeout_s,native_queue=native)
+        self.engine=self._make_engine(device,bdf,timeout_s,native)
         self.records=[];self.fpga_calls=0;self.fallback_calls=0
         self.loaded_confirmation=loaded_confirmation
         self.cache_capacity=cache_capacity;self.encoder=encoder
@@ -203,7 +211,7 @@ class FsaBackend:
         if sha(self.config_path)!=self.config_sha:
             raise ValueError("Configuration changed after verified session initialization")
         return (self.config_sha,COMPILER_VERSION,self.encoder,q_len,kv_len,16,
-                "float16","C/QK-V-transpose",0.25,"unmasked")
+                "float16","C/QK-V-transpose",0.25,"unmasked",self.serialize_output_store)
 
     def _available(self):
         if self.engine.closed or self.engine.failed:
@@ -220,7 +228,8 @@ class FsaBackend:
         t=time.perf_counter()
         q=np.zeros((key[3],16),dtype=np.float16)
         k=np.zeros((key[4],16),dtype=np.float16)
-        kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(k.T),16,16)
+        kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(k.T),16,16,
+                                            serialize_output_store=self.serialize_output_store)
         build=time.perf_counter()-t
         if len(kernel.input)!=4 or kernel.input[3] is not kernel.output:
             raise RuntimeError("Compiler allocation layout changed; update plan binder")

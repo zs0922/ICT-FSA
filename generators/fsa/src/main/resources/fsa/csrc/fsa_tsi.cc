@@ -23,9 +23,19 @@ fsa_tsi_t::fsa_tsi_t(int argc, char** argv) : tsi_t(argc, argv)
 
 void fsa_tsi_t::run() {
     fetch_mode = std::getenv("FSA_SIM_FETCH") && std::string(std::getenv("FSA_SIM_FETCH")) == "1";
-    if (!fetch_mode) reset();
-    load_instructions(target_args()[0]);
-    while(!should_exit()) {
+    unsigned tasks = 1;
+    if (const char *value = std::getenv("FSA_SIM_TASKS")) {
+        char *end = nullptr;
+        unsigned long parsed = std::strtoul(value, &end, 10);
+        if (!*value || *end || parsed < 1 || parsed > 8)
+            throw std::runtime_error("FSA_SIM_TASKS must be 1..8");
+        tasks = parsed;
+    }
+    for (unsigned task = 0; task < tasks; ++task) {
+        // reset() writes the activation register, not a hardware reset.
+        // Repeated tasks intentionally retain FIFO/DMA/allocator state.
+        if (!fetch_mode) reset();
+        load_instructions(target_args()[0]);
         int state = fsa_tsi_t::STATE_IDLE;
         unsigned polls=0;
         while (state != fsa_tsi_t::STATE_DONE) {
@@ -49,7 +59,11 @@ void fsa_tsi_t::run() {
             if (emitted != fetch_words) throw std::runtime_error("Instruction fetch word count mismatch");
             std::cerr << "FSA FETCH: emitted " << emitted << " words" << std::endl;
         }
-        htif_exit(0);
+        std::cerr << "FSA TASK COMPLETE " << (task+1) << "/" << tasks << std::endl;
+    }
+    htif_exit(0);
+    while (!should_exit()) {
+        switch_to_target();
     }
     stop();
     while (true) {

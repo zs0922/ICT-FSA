@@ -31,7 +31,7 @@ for sim in sorted(a.build.glob('sim[0-9]*')):
             if '*** PASSED ***' not in log:
                 raise SystemExit(f'Missing simulation completion: {result}')
             counters.append({k: int(v) for k, v in re.findall(r'FSA: (\w+) =\s+(\d+)', log)})
-        for key in ('seed', 'seq', 'shape', 'serialize_output_store', 'expected_sha256'):
+        for key in ('seed', 'seq', 'shape', 'serialize_output_store', 'repeated_tasks', 'expected_sha256'):
             if records[0].get(key) != records[1].get(key):
                 raise SystemExit(f'Paired input/schedule mismatch ({key}): {sim}, seq={seq}')
         if images[0] != images[1]:

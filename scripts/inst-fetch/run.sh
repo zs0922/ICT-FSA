@@ -25,6 +25,11 @@ case "$phase" in
  tracker)
   python3 "$ROOT/scripts/inst-fetch/verify_tracker.py" --out "$OUT/tracker"
   ;;
+ store)
+  python3 "$ROOT/scripts/inst-fetch/verify_store.py" --jar "$jar" \
+    --scalac "${SCALAC_JAR:?Set scala compiler jar}" \
+    --plugin "${CHISEL_PLUGIN_JAR:?Set chisel plugin jar}" --out "$OUT/store"
+  ;;
  unit)
   python3 "$ROOT/scripts/inst-fetch/verify.py" --jar "$jar" \
     --scalac "${SCALAC_JAR:?Set scala-compiler 2.13.16 jar path}" \
@@ -41,7 +46,7 @@ case "$phase" in
   for mode in 0 1; do
     for seq in "$n" "$((n*2))" "$((n*4))"; do
       result="$sim/mode$mode-seq$seq"; mkdir "$result"
-      FSA_SIM_FETCH="$mode" FSA_SIM_FETCH_PRELOAD=1 PYTHONPATH="$ROOT/generators/easyfloat" \
+      FSA_SIM_TASKS=3 FSA_SIM_FETCH="$mode" FSA_SIM_FETCH_PRELOAD=1 PYTHONPATH="$ROOT/generators/easyfloat" \
         "${FSA_PYTHON:?Set project Python interpreter}" "$ROOT/scripts/inst-fetch/verify_system.py" \
         --binary "$sim/simulator" --config "$sim/generated-src/$name/$name.FSAConfig.json" \
         --seq "$seq" --serialize-output-store --out "$result" > "$result/test.log" 2>&1
@@ -56,6 +61,6 @@ case "$phase" in
   make -C "$ROOT/fpga" SUB_PROJECT=nm37 CONFIG=EmptyNM37Config \
     GENERATOR_CLASSPATH="$jar" -o "$jar" build_dir="$build" "$build/$name.vsrcs.f" > "$OUT/board/elaborate.log" 2>&1
   ;;
- *) echo 'Phases: build, tracker, unit, sim [4|16], elaborate. Experimental: no automatic implementation/export/programming.'; exit 2;;
+ *) echo 'Phases: build, tracker, store, unit, sim [4|16], elaborate. Experimental: no automatic implementation/export/programming.'; exit 2;;
 esac
 echo "COMPLETE: $phase (this phase only; not board acceptance)"
