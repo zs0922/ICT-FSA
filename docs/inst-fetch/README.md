@@ -75,6 +75,7 @@ bash scripts/inst-fetch/run.sh build
 # 给出下载缓存中的Scala编译器和Chisel编译器插件路径。
 export SCALAC_JAR=/缓存/org/scala-lang/scala-compiler/2.13.16/scala-compiler-2.13.16.jar
 export CHISEL_PLUGIN_JAR=/缓存/org/chipsalliance/chisel-plugin_2.13.16/6.7.0/chisel-plugin_2.13.16-6.7.0.jar
+bash scripts/inst-fetch/run.sh tracker
 bash scripts/inst-fetch/run.sh unit
 
 # 同一新RTL先跑旧MMIO，再跑HBM式取指；逐位比较PyEasyFloat。

@@ -36,7 +36,9 @@ class FetchSimulator(F.VerilatorSimulator):
             image = (Path(self.output_dir) / "inst.bin").read_bytes()
             image += bytes((-len(image)) % 32)
             base = 0x8f000000
-            assert all(a+n <= base or a >= base+len(image) for a,n,_ in segments)
+            assert all(x.data_ptr+x.size <= base or x.data_ptr >= base+len(image) for x in tensors)
+            cfg = F.get_config()
+            assert cfg.mem_base <= base and base+len(image) <= cfg.mem_base+cfg.mem_size
             segments.append((base, len(image), np.frombuffer(image, dtype=np.uint8)))
         ElfWriter(segments, F.get_config().mem_align).write_elf(filename)
 

@@ -4,11 +4,12 @@ import "DPI-C" function chandle axi_tracker_init();
 import "DPI-C" function void axi_tracker_dpi(
     input chandle aw_info_ptr,
     input bit aw_fire,
-    input int unsigned aw_addr,
+    input longint unsigned aw_addr,
     input byte aw_size,
     input byte aw_len,
     input bit w_fire,
     input byte w_data[],
+    input byte w_strb[],
     input bit w_last
 );
 
@@ -25,15 +26,18 @@ module AXI4WriteTracker #(
     input [LEN_BITS-1:0]  aw_len,
     input             w_fire,
     input [DATA_BITS-1:0] w_data,
+    input [DATA_BITS/8-1:0] w_strb,
     input             w_last
 );
     reg initialized = 1'b0;
     chandle aw_info_ptr;
 
     byte __w_data[(DATA_BITS / 8)-1:0];
+    byte __w_strb[(DATA_BITS / 8)-1:0];
     generate
     for (genvar i = 0; i < DATA_BITS / 8; i++) begin
       assign __w_data[i] = w_data[i * 8 +: 8];
+      assign __w_strb[i] = {7'b0, w_strb[i]};
     end
     endgenerate
 
@@ -45,11 +49,12 @@ module AXI4WriteTracker #(
         axi_tracker_dpi(
             aw_info_ptr,
             aw_fire,
-            aw_addr,
+            64'(aw_addr),
             aw_size,
             aw_len,
             w_fire,
             __w_data,
+            __w_strb,
             w_last
         );
     end

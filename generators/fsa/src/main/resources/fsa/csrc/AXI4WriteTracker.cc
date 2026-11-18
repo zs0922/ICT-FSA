@@ -10,11 +10,12 @@
 #include <sstream>
 #include <iostream>
 #include <mutex>
+#include <memory>
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/mman.h>
 
-#include "fsa_tsi.h"
+
 
 namespace fsa
 {
@@ -137,6 +138,7 @@ extern "C" void axi_tracker_dpi(
     uint8_t aw_len,
     svBit w_fire,
     const svOpenArrayHandle w_data,
+    const svOpenArrayHandle w_strb,
     svBit w_last)
 {
     auto aw_info = (std::deque<AWInfo> *)aw_info_ptr;
@@ -151,24 +153,23 @@ extern "C" void axi_tracker_dpi(
         assert(!aw_info->empty() && "Write without preceding AW");
         // check address of the write
         uint64_t waddr = aw_info->front().addr;
+        const int bytes = svSize(w_data, 1);
+        assert(bytes > 0 && (bytes & (bytes-1)) == 0);
+        assert(svSize(w_strb, 1) == bytes);
+        // AXI byte lanes are relative to the aligned bus word, not AWADDR.
+        const uint64_t aligned = waddr & ~uint64_t(bytes-1);
         for (auto &dump : mem_dumps)
         {
-            if (waddr >= dump->start_addr && waddr < dump->start_addr + dump->size)
-            {
-                size_t offset = waddr - dump->start_addr;
-                int bytes = svSize(w_data, 1);
-                /* create a local buffer to hold the wdata here,
-                   seems that svGetBitArrElemVecVal can not write to
-                   a shared memory region directly.
-                */
-                std::vector<uint8_t> w_data_arr(bytes);
-                for (int i = 0; i < bytes; ++i)
-                {
-                    svGetBitArrElemVecVal((svBitVecVal *)(w_data_arr.data() + i), w_data, i);
-                }
-                // transfer local buffer to shared memory
-                std::lock_guard<std::mutex> lock(dump->mutex);
-                memcpy(dump->data + offset, w_data_arr.data(), bytes);
+            std::lock_guard<std::mutex> lock(dump->mutex);
+            for (int i=0; i<bytes; ++i) {
+                svBitVecVal enabled=0, value=0;
+                // DPI writes a full svBitVecVal, even for a byte element.
+                svGetBitArrElemVecVal(&enabled, w_strb, i);
+                if (!(enabled & 1)) continue;
+                const uint64_t addr = aligned+i;
+                if (addr < dump->start_addr || addr-dump->start_addr >= dump->size) continue;
+                svGetBitArrElemVecVal(&value, w_data, i);
+                dump->data[addr-dump->start_addr] = uint8_t(value);
             }
         }
         if (w_last)

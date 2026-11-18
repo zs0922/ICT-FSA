@@ -21,6 +21,9 @@ case "$phase" in
   make -C "$ROOT/fpga" SUB_PROJECT=nm37 CONFIG=EmptyNM37Config GENERATOR_CLASSPATH="$jar" "$jar" > "$OUT/logs/assembly.log" 2>&1
   sha256sum "$jar" > "$OUT/generator.sha256"
   ;;
+ tracker)
+  python3 "$ROOT/scripts/inst-fetch/verify_tracker.py" --out "$OUT/tracker"
+  ;;
  unit)
   python3 "$ROOT/scripts/inst-fetch/verify.py" --jar "$jar" \
     --scalac "${SCALAC_JAR:?Set scala-compiler 2.13.16 jar path}" \
@@ -52,6 +55,6 @@ case "$phase" in
   make -C "$ROOT/fpga" SUB_PROJECT=nm37 CONFIG=EmptyNM37Config \
     GENERATOR_CLASSPATH="$jar" -o "$jar" build_dir="$build" "$build/$name.vsrcs.f" > "$OUT/board/elaborate.log" 2>&1
   ;;
- *) echo 'Phases: build, unit, sim [4|16], elaborate. Experimental: no automatic implementation/export/programming.'; exit 2;;
+ *) echo 'Phases: build, tracker, unit, sim [4|16], elaborate. Experimental: no automatic implementation/export/programming.'; exit 2;;
 esac
 echo "COMPLETE: $phase (this phase only; not board acceptance)"

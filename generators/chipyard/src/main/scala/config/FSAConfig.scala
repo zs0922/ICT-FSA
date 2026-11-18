@@ -88,6 +88,7 @@ class WithAXI4WriteTracker extends ComposeHarnessBinder({
     axiTracker.io.aw_len := port.io.bits.aw.bits.len
     axiTracker.io.w_fire := port.io.bits.w.fire
     axiTracker.io.w_data := port.io.bits.w.bits.data
+    axiTracker.io.w_strb := port.io.bits.w.bits.strb
     axiTracker.io.w_last := port.io.bits.w.bits.last
 })
 

@@ -23,6 +23,7 @@ class AXI4WriteTracker(params: AXI4BundleParameters) extends BlackBox(
     val aw_len = Input(UInt(params.lenBits.W))
     val w_fire = Input(Bool())
     val w_data = Input(UInt(params.dataBits.W))
+    val w_strb = Input(UInt((params.dataBits / 8).W))
     val w_last = Input(Bool())
   })
 
