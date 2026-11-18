@@ -72,6 +72,16 @@ from threading import Lock
 _runtime_lock = Lock()
 
 @contextmanager
+def runtime_lock_scope():
+    """Serialize resources without parsing a potentially missing config file."""
+    if not _runtime_lock.acquire(blocking=False):
+        raise RuntimeError("Concurrent FSA calls are unsupported")
+    try:
+        yield
+    finally:
+        _runtime_lock.release()
+
+@contextmanager
 def runtime_scope(config_file):
     global __global_vars
     if not _runtime_lock.acquire(blocking=False):

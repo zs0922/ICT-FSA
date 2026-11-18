@@ -1,4 +1,5 @@
 """Serial attention runtime for the unchanged A150 bitstream. No fallback."""
+from collections import OrderedDict
 import fcntl
 import hashlib
 import json
@@ -6,10 +7,14 @@ import math
 import os
 import re
 import time
+import sys
+import uuid
+import weakref
 from pathlib import Path
 import numpy as np
-from .config import runtime_scope
+from .config import runtime_scope, runtime_lock_scope
 from .engine import FPGA
+from .attention_plan import COMPILER_VERSION, TensorLayout, CompiledAttentionPlan
 
 BASE = "1e07e6b09422435ce2914cbbb8a34bf793df708b"
 BIT_SHA = "773f587557a285933fd11440824e1dd30bdde7602db2bf4e5a0d91ee17020b11"
@@ -79,7 +84,9 @@ class PersistentFPGA(FPGA):
         if self.closed or self.failed:
             raise RuntimeError("Session closed/poisoned; inspect device before reopening")
         t=time.perf_counter(); timings={}
-        words=[word for inst in kernel.instructions for word in inst.to_ui32_list()]
+        words=getattr(kernel,"encoded_words",None)
+        if words is None:
+            words=tuple(word for inst in kernel.instructions for word in inst.to_ui32_list())
         timings["instruction_encode_s"]=time.perf_counter()-t
         start=time.perf_counter()
         self.last_record=dict(status="started",timings=timings)
@@ -142,38 +149,149 @@ class PersistentFPGA(FPGA):
         self.closed=True
 
 class FsaBackend:
-    def __init__(self, *, export, device, bdf, loaded_confirmation, timeout_s=60):
+    def __init__(self, *, export, device, bdf, loaded_confirmation, timeout_s=60,
+                 cache_capacity=8, encoder="legacy", cache_max_bytes=32*1024*1024):
         if not loaded_confirmation or not loaded_confirmation.strip():
             raise ValueError("Explicit operator confirmation of loaded A150 required")
+        if type(cache_capacity) is not int or cache_capacity < 0:
+            raise ValueError("cache_capacity must be a nonnegative integer")
+        if type(cache_max_bytes) is not int or cache_max_bytes < 0:
+            raise ValueError("cache_max_bytes must be a nonnegative integer")
+        if encoder not in ("legacy", "fast"):
+            raise ValueError("encoder must be legacy or fast")
         self.config_path=verify_export(export)
+        self.config_sha=sha(self.config_path)
+        self._owner=uuid.uuid4().hex
+        self._issued_plans=weakref.WeakValueDictionary()
         self.engine=PersistentFPGA(device,bdf,timeout_s)
         self.records=[];self.fpga_calls=0;self.fallback_calls=0
         self.loaded_confirmation=loaded_confirmation
+        self.cache_capacity=cache_capacity;self.encoder=encoder
+        self.cache_max_bytes=cache_max_bytes;self._cache_bytes=0
+        self._plans=OrderedDict()
+        self._stats=dict(hits=0,misses=0,compiles=0,evictions=0,build_s=0.,encode_s=0.)
 
-    def attention(self,q,k,v,*,causal=False,mask=None,scale=None):
-        validate(q,k,v,causal,mask,scale)
+    def cache_info(self):
+        return dict(self._stats,size=len(self._plans),capacity=self.cache_capacity,
+                    bytes=self._cache_bytes,max_bytes=self.cache_max_bytes)
+
+    def clear_cache(self):
+        with runtime_lock_scope():
+            self._plans.clear();self._cache_bytes=0
+
+    def _key(self,q_len,kv_len,head_dim=16,dtype=np.float16,
+             causal=False,mask=None,scale=None):
+        if causal or mask is not None:
+            raise ValueError("A150 backend has no causal/padding mask; no fallback")
+        if scale is not None and scale != 0.25:
+            raise ValueError("Only scale=0.25 supported")
+        if head_dim != 16 or np.dtype(dtype) != np.dtype(np.float16):
+            raise ValueError("Only head_dim=16 and float16 supported")
+        if any(type(n) is not int or n < 16 or n > 1024 or n % 16 for n in (q_len,kv_len)):
+            raise ValueError("Lengths must be integers, 16..1024, multiples of 16")
+        if sha(self.config_path)!=self.config_sha:
+            raise ValueError("Configuration changed after verified session initialization")
+        return (self.config_sha,COMPILER_VERSION,self.encoder,q_len,kv_len,16,
+                "float16","C/QK-V-transpose",0.25,"unmasked")
+
+    def _available(self):
         if self.engine.closed or self.engine.failed:
             raise RuntimeError("Session unavailable")
+
+    def _prepare(self,key):
+        if key in self._plans:
+            self._stats["hits"]+=1
+            self._plans.move_to_end(key)
+            return self._plans[key],True
+        self._stats["misses"]+=1
         import fsa as F
         from main import scaled_dot_product_attention
-        start=time.perf_counter()
+        t=time.perf_counter()
+        q=np.zeros((key[3],16),dtype=np.float16)
+        k=np.zeros((key[4],16),dtype=np.float16)
+        kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(k.T),16,16)
+        build=time.perf_counter()-t
+        if len(kernel.input)!=4 or kernel.input[3] is not kernel.output:
+            raise RuntimeError("Compiler allocation layout changed; update plan binder")
+        t=time.perf_counter()
+        if self.encoder=="fast":
+            from .fast_encode import encode_instructions
+            words=tuple(encode_instructions(kernel.instructions))
+        else:
+            words=tuple(word for inst in kernel.instructions for word in inst.to_ui32_list())
+        encode=time.perf_counter()-t
+        plan=CompiledAttentionPlan(key,self._owner,words,tuple(TensorLayout.of(x) for x in kernel.input),
+                                   TensorLayout.of(kernel.output),build,encode)
+        self._issued_plans[id(plan)]=plan
+        self._stats["compiles"]+=1
+        self._stats["build_s"]+=build;self._stats["encode_s"]+=encode
+        size=self._plan_bytes(plan)
+        if self.cache_capacity and size<=self.cache_max_bytes:
+            while self._plans and (len(self._plans)>=self.cache_capacity or self._cache_bytes+size>self.cache_max_bytes):
+                _,old=self._plans.popitem(last=False)
+                self._cache_bytes-=self._plan_bytes(old);self._stats["evictions"]+=1
+            self._plans[key]=plan;self._cache_bytes+=size
+        return plan,False
+
+    @staticmethod
+    def _plan_bytes(plan):
+        # Conservatively count Python objects, including tuple-held integers.
+        seen=set()
+        def size(obj):
+            if id(obj) in seen:return 0
+            seen.add(id(obj));n=sys.getsizeof(obj)
+            if isinstance(obj,(tuple,list)):n+=sum(size(x) for x in obj)
+            elif hasattr(obj,"__dict__"):n+=size(vars(obj))
+            elif isinstance(obj,dict):n+=sum(size(k)+size(v) for k,v in obj.items())
+            return n
+        return size(plan)
+
+    def prepare(self,q_len,kv_len,head_dim=16,dtype=np.float16,*,causal=False,mask=None,scale=None):
+        """Compile without device I/O. Global lock also protects allocator and LRU."""
+        self._available()
         with runtime_scope(self.config_path):
-            t=time.perf_counter()
-            kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(v.T),16,16)
-            build=time.perf_counter()-t
-            try:
-                result,record=self.engine.execute(kernel)
-            except BaseException:
-                self.records.append(dict(path="fpga", **getattr(self.engine,"last_record",{"status":"failed"})))
-                raise
-            actual=np.array(F.to_numpy(result).T,dtype=np.float32,order="C",copy=True)
+            key=self._key(q_len,kv_len,head_dim,dtype,causal,mask,scale)
+            return self._prepare(key)[0]
+
+    def _execute(self,plan,q,k,v,start,cache_hit,build=0.,encode=0.,plan_reused=False):
+        import fsa as F
+        t=time.perf_counter();kernel=plan.bind(q,k,v);bind=time.perf_counter()-t
+        try:
+            result,record=self.engine.execute(kernel)
+        except BaseException:
+            self.records.append(dict(path="fpga", **getattr(self.engine,"last_record",{"status":"failed"})))
+            raise
+        actual=np.array(F.to_numpy(result).T,dtype=np.float32,order="C",copy=True)
         self.fpga_calls+=1
+        record.setdefault("timings",{})["instruction_encode_s"]=encode
+        record["timings"]["plan_bind_s"]=bind
         record.update(path="fpga",instruction_build_s=build,backend_s=time.perf_counter()-start,
-                      q_shape=list(q.shape),kv_shape=list(k.shape),fpga_call=self.fpga_calls)
+                      q_shape=list(q.shape),kv_shape=list(k.shape),fpga_call=self.fpga_calls,
+                      cache_hit=cache_hit,plan_reused=plan_reused,encoder=self.encoder,cache=self.cache_info())
         self.records.append(record)
         return actual
 
-    def close(self): self.engine.close()
+    def execute(self,plan,q,k,v):
+        start=time.perf_counter()
+        validate(q,k,v);self._available()
+        # Lock remains held through DMA/output even for an already compiled plan.
+        with runtime_scope(self.config_path):
+            if not isinstance(plan,CompiledAttentionPlan) or self._issued_plans.get(id(plan)) is not plan or plan.owner!=self._owner or plan.key!=self._key(q.shape[0],k.shape[0]):
+                raise ValueError("Plan does not match inputs, configuration or compiler")
+            return self._execute(plan,q,k,v,start,False,plan_reused=True)
+
+    def attention(self,q,k,v,*,causal=False,mask=None,scale=None):
+        start=time.perf_counter()
+        validate(q,k,v,causal,mask,scale);self._available()
+        with runtime_scope(self.config_path):
+            key=self._key(q.shape[0],k.shape[0],causal=causal,mask=mask,scale=scale)
+            plan,hit=self._prepare(key)
+            return self._execute(plan,q,k,v,start,hit,
+                                 0. if hit else plan.build_s,0. if hit else plan.encode_s,plan_reused=hit)
+
+    def close(self):
+        with runtime_lock_scope():
+            self.engine.close()
     def __enter__(self): return self
     def __exit__(self,*args): self.close()
 
