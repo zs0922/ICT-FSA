@@ -19,6 +19,7 @@ case "$phase" in
   git -C "$ROOT" rev-parse HEAD > "$OUT/source-commit.txt"
   git -C "$ROOT" status --short > "$OUT/source-status.txt"
   make -C "$ROOT/fpga" SUB_PROJECT=nm37 CONFIG=EmptyNM37Config GENERATOR_CLASSPATH="$jar" "$jar" > "$OUT/logs/assembly.log" 2>&1
+  python3 "$ROOT/scripts/inst-fetch/check_jar.py" --jar "$jar" --report "$OUT/generator.check.json"
   sha256sum "$jar" > "$OUT/generator.sha256"
   ;;
  tracker)
