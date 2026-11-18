@@ -93,3 +93,46 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):e.execute(None)
 
 if __name__=="__main__":unittest.main()
+
+class TransportTests(unittest.TestCase):
+    def engine(self, state=0):
+        from types import SimpleNamespace
+        e=PersistentFPGA.__new__(PersistentFPGA)
+        e.closed=False;e.failed=False;e.timeout_s=1;e.submitted_tasks=0
+        e.read_fd=101;e.write_fd=102
+        e.STATE_OFFSET=8;e.SET_ACTIVE_OFFSET=4;e.INST_QUEUE_OFFSET=0
+        class MMIO:
+            def __init__(self):self.state=state
+            def dev_mmio_read(self,addr):return self.state if addr==8 else 8
+            def dev_mmio_write(self,addr,value):self.state=1
+            def dev_queue_mmio_write(self,addr,words):self.state=2
+        e.MMIO=MMIO()
+        k=SimpleNamespace(instructions=[SimpleNamespace(to_ui32_list=lambda:[1,2,3])],
+                          input=[SimpleNamespace(data=b"abc",data_ptr=0)],
+                          output=SimpleNamespace(data_ptr=64,size=4))
+        return e,k
+    def test_dma_offsets_including_zero(self):
+        e,k=self.engine()
+        with patch("os.lseek") as seek,patch("os.write",return_value=3),patch("os.read",return_value=b"abcd"):
+            out,r=e.execute(k)
+        self.assertEqual(out.data,b"abcd")
+        self.assertEqual(seek.call_args_list[0].args,(102,0,os.SEEK_SET))
+        self.assertEqual(r["input_bytes"],3)
+        self.assertEqual(e.submitted_tasks,1)
+    def test_short_dma_poisons(self):
+        e,k=self.engine()
+        with patch("os.lseek"),patch("os.write",return_value=1):
+            with self.assertRaises(IOError):e.execute(k)
+        self.assertTrue(e.failed)
+        self.assertEqual(e.last_record["status"],"failed")
+        with self.assertRaises(RuntimeError):e.execute(k)
+    def test_busy_rejected_before_dma(self):
+        e,k=self.engine(state=1)
+        with patch("os.write") as write:
+            with self.assertRaises(RuntimeError):e.execute(k)
+            write.assert_not_called()
+    def test_deadline(self):
+        e,k=self.engine();e.timeout_s=-1 # force expired after state check
+        with patch("os.lseek"),patch("os.write",return_value=3):
+            with self.assertRaises(TimeoutError):e.execute(k)
+        self.assertTrue(e.failed)

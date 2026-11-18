@@ -72,6 +72,8 @@ class PersistentFPGA(FPGA):
         self.timeout_s=timeout_s
         self.failed=False
         self.closed=False
+        self.submitted_tasks=0
+        self.last_record={}
 
     def execute(self,kernel):
         if self.closed or self.failed:
@@ -80,6 +82,7 @@ class PersistentFPGA(FPGA):
         words=[word for inst in kernel.instructions for word in inst.to_ui32_list()]
         timings["instruction_encode_s"]=time.perf_counter()-t
         start=time.perf_counter()
+        self.last_record=dict(status="started",timings=timings)
         deadline=start+self.timeout_s
         try:
             if self.MMIO.dev_mmio_read(self.STATE_OFFSET) not in (0,2):
@@ -95,6 +98,7 @@ class PersistentFPGA(FPGA):
             timings["input_dma_s"]=time.perf_counter()-t
             t=time.perf_counter()
             self.MMIO.dev_mmio_write(self.SET_ACTIVE_OFFSET,0xffffffff)
+            self.submitted_tasks+=1
             if self.MMIO.dev_mmio_read(self.STATE_OFFSET)!=1:
                 raise RuntimeError("Activation failed")
             timings["activate_s"]=time.perf_counter()-t
@@ -123,8 +127,9 @@ class PersistentFPGA(FPGA):
             return output,dict(timings=timings,counters=counters,input_bytes=upload,
                                output_bytes=output.size,instruction_bytes=len(words)*4,
                                hardware_ms=counters["execTime"]/150000)
-        except BaseException:
+        except BaseException as exc:
             self.failed=True
+            self.last_record.update(status="failed",error=repr(exc))
             raise
 
     def close(self):
@@ -156,7 +161,11 @@ class FsaBackend:
             t=time.perf_counter()
             kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(v.T),16,16)
             build=time.perf_counter()-t
-            result,record=self.engine.execute(kernel)
+            try:
+                result,record=self.engine.execute(kernel)
+            except BaseException:
+                self.records.append(dict(path="fpga", **getattr(self.engine,"last_record",{"status":"failed"})))
+                raise
             actual=np.array(F.to_numpy(result).T,dtype=np.float32,order="C",copy=True)
         self.fpga_calls+=1
         record.update(path="fpga",instruction_build_s=build,backend_s=time.perf_counter()-start,

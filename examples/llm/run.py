@@ -108,7 +108,9 @@ def main():
                 if not record["vs_easyfloat"]["finite"]:raise AssertionError("Nonfinite logits")
                 if a.backend in ("easyfloat","fpga") and (not record["vs_easyfloat"]["bitwise_equal"] or not all(x["bitwise_equal"] for x in layer_checks)):
                     raise AssertionError("Model/reference mismatch; no tolerance selected after observation")
-        manifest.update(status="passed",fpga_calls=backend.fpga_calls,fallback_calls=backend.fallback_calls,
+        manifest.update(status="completed" if a.backend=="torch" else "passed",
+                        numerical_acceptance="measured_only_no_torch_tolerance" if a.backend=="torch" else "bitwise_pyeasyfloat",fpga_calls=backend.fpga_calls,fallback_calls=backend.fallback_calls,
+                        submitted_tasks=getattr(getattr(backend,"engine",None),"submitted_tasks",0),
                         calls=backend.records,results=results,
                         timing_summary=dict(median_s=statistics.median(r["wall_s"] for r in results),
                                             min_s=min(r["wall_s"] for r in results),max_s=max(r["wall_s"] for r in results)))
