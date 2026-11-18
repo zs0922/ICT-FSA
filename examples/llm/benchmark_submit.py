@@ -12,6 +12,7 @@ from run import FsaBackend, TinyEncoder, np, torch, metrics, sha, ROOT
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--runs',type=Path,nargs='+',required=True)
+    p.add_argument('--modes',nargs='+',choices=['python','native'],default=['python','native'])
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--export',type=Path,required=True)
     p.add_argument('--native-library',type=Path,required=True)
@@ -20,7 +21,10 @@ def main():
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
     report=dict(status='started',source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
                 library=str(a.native_library),library_sha256=sha(a.native_library),
-                rows=[],fpga_calls=0,fallback_calls=0)
+                rows=[],fpga_calls=0,fallback_calls=0, modes=a.modes,
+                source_status=subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=no'],text=True),
+                export_manifest=json.loads((a.export/'experiment.json').read_text()),
+                device=a.device,bdf=a.bdf,loaded_confirmation=a.loaded_confirmation)
     def save():(a.out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     save()
     try:
@@ -36,7 +40,7 @@ def main():
                     model=TinyEncoder();model.load_state_dict(torch.load(folder/'weights.pt',map_location='cpu',weights_only=True))
                     tokens=[torch.from_numpy(np.load(folder/f'tokens-{i}.npy')) for i in range(6)]
                     def call(b,i):return model(tokens[i],b).numpy()
-                for mode in ('python','native'):
+                for mode in a.modes:
                     row=dict(task=m['task'],seq=n,mode=mode,source_results=str(run),samples=[])
                     report['rows'].append(row)
                     with FsaBackend(export=a.export,device=a.device,bdf=a.bdf,loaded_confirmation=a.loaded_confirmation,
