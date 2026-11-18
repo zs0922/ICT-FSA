@@ -79,6 +79,9 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
     val perfCntMxInst = addPerfCounter("mxInst")
     val perfCntDMAInst = addPerfCounter("dmaInst")
     val perfCntFence = addPerfCounter("fence")
+    val perfCntFrontendEmpty = addPerfCounter("frontendEmpty")
+    val perfCntMxSemWait = addPerfCounter("mxSemWait")
+    val perfCntDMADecodeBlocked = addPerfCounter("dmaDecodeBlocked")
 
     val mmioInst = Wire(Decoupled(UInt(instBeatBits.W)))
     val fetchMode = RegInit(0.U(32.W))
@@ -87,11 +90,20 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
     val fetchWords = RegInit(0.U(32.W))
     val activeFetch = RegInit(false.B)
     val fetchComplete = WireInit(true.B)
+    val fetchFault = WireInit(false.B)
     val fetchRegisters = if (instructionFetch) {
       val edge = memNode.out.head._2
       val fetch = Module(new InstructionFetch(edge.bundle.addrBits, edge.bundle.dataBits))
       when(set_active && state =/= s_active) { activeFetch := fetchMode(0) }
-      fetch.io.start.valid := set_active && state =/= s_active && fetchMode(0)
+      val fullAddress = Cat(fetchAddressHigh, fetchAddressLow)
+      val invalidAddress = fullAddress >= (BigInt(1) << edge.bundle.addrBits).U
+      val badDescriptor = RegInit(false.B)
+      when(set_active && state =/= s_active && fetchMode(0)) {
+        when(invalidAddress || rawInstQueue.io.deq.valid) { badDescriptor := true.B }
+      }
+      fetchFault := fetch.io.error || badDescriptor
+      fetch.io.start.valid := set_active && state =/= s_active && fetchMode(0) &&
+        !invalidAddress && !rawInstQueue.io.deq.valid && !badDescriptor
       fetch.io.start.bits.address := Cat(fetchAddressHigh, fetchAddressLow)
       fetch.io.start.bits.words := fetchWords
       val ar = dma.module.io.fetchAr.get
@@ -119,10 +131,13 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
         0x38 -> Seq(RegField(32, fetchAddressLow)),
         0x3c -> Seq(RegField(32, fetchAddressHigh)),
         0x40 -> Seq(RegField(32, fetchWords)),
-        0x44 -> Seq(RegField.r(32, Cat(0.U(29.W), fetch.io.error, fetch.io.done, fetch.io.busy))),
+        0x44 -> Seq(RegField.r(32, Cat(0.U(29.W), fetchFault, fetch.io.done && !fetchFault, fetch.io.busy))),
         0x48 -> Seq(RegField.r(32, fetch.io.emitted)),
         0x4c -> Seq(RegField.r(32, fetch.io.emptyCycles)),
-        0x50 -> Seq(RegField.r(32, "h49463031".U)) // IF01 capability, not a build identity.
+        0x50 -> Seq(RegField.r(32, "h49463031".U)), // IF01 capability, not a build identity.
+        0x54 -> Seq(RegField.r(32, perfCntFrontendEmpty)),
+        0x58 -> Seq(RegField.r(32, perfCntMxSemWait)),
+        0x5c -> Seq(RegField.r(32, perfCntDMADecodeBlocked))
       )
     } else {
       rawInstQueue.io.enq <> mmioInst
@@ -175,7 +190,7 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
       firstInstFire := false.B
     }
 
-    val is_active = state === s_active
+    val is_active = state === s_active && !fetchFault
     decoder.io.in.valid := rawInstQueue.io.deq.valid && is_active
     decoder.io.in.bits := rawInstQueue.io.deq.bits
     rawInstQueue.io.deq.ready := decoder.io.in.ready && is_active
@@ -226,6 +241,15 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
 
     when(state === s_active) {
       perfCntExecTime := perfCntExecTime + 1.U
+      when(firstInstFire && !rawInstQueue.io.deq.valid) {
+        perfCntFrontendEmpty := perfCntFrontendEmpty + 1.U
+      }
+      when(fsa.io.inst.ready && mxInst.valid && !mxDepReady) {
+        perfCntMxSemWait := perfCntMxSemWait + 1.U
+      }
+      when(decoder.io.outDMA.valid && !decoder.io.outDMA.ready) {
+        perfCntDMADecodeBlocked := perfCntDMADecodeBlocked + 1.U
+      }
       when(firstInstFire) {
         when(fsa.io.inst.ready && !fsa.io.inst.valid) {
           perfCntMxBubble := perfCntMxBubble + 1.U

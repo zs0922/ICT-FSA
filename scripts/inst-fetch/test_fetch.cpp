@@ -47,6 +47,8 @@ int main(int argc,char **argv) {
  }
  reset(d);d.io_start_valid=1;d.io_start_bits_address=4;d.io_start_bits_words=16;tick(d);d.io_start_valid=0;
  require(d.io_error,"unaligned descriptor accepted");
+ reset(d);d.io_start_valid=1;d.io_start_bits_address=0xffffffe0u;d.io_start_bits_words=16;tick(d);d.io_start_valid=0;
+ require(d.io_error&&!d.io_ar_valid,"address overflow accepted");
  // SLVERR / malformed RLAST poison output rather than silently execute data.
  for(unsigned kind=0;kind<2;kind++) {
   reset(d);d.io_start_valid=1;d.io_start_bits_address=0;d.io_start_bits_words=16;tick(d);d.io_start_valid=0;
