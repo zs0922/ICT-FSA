@@ -1,5 +1,7 @@
 # A150 板端指令取指实验
 
+最新阶段状态：[DMA写完成、批量后端和物理实现记录](DMA_COMPLETION.md)。
+
 分支 `codex/a150-inst-fetch` 从 `codex/a150-llm-backend` 的 `8c53680f` 创建。
 这是**需要新RTL的实验**，不是现有A150 bitstream上的软件开关。保留原PE、算术流水、
 150MHz DUT和100MHz APB目标。默认关闭，生成器增加 `-Dfsa.instructionFetch=true` 才启用。

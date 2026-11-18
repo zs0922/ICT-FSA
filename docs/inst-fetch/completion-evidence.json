@@ -1,0 +1,347 @@
+{
+  "build": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03",
+  "generator_commit": "9fe362b1",
+  "generator": {
+    "status": "jar_integrity_passed",
+    "jar": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/generator.jar",
+    "bytes": 1079088745,
+    "sha256": "ee76602f0c94585c9734b0324ffe0b276c3fd9a88d4f303b5c6ca326b812f9d1"
+  },
+  "store": {
+    "status": "passed",
+    "jar": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/generator.jar",
+    "jar_sha256": "ee76602f0c94585c9734b0324ffe0b276c3fd9a88d4f303b5c6ca326b812f9d1",
+    "result": "PASS: 22 stores including two outstanding entries, zero/repeated bursts, AW/W stalls, delayed B, semaphore backpressure, pointer wrap\n"
+  },
+  "fetch_unit": {
+    "status": "passed",
+    "jar": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/generator.jar",
+    "jar_sha256": "ee76602f0c94585c9734b0324ffe0b276c3fd9a88d4f303b5c6ca326b812f9d1",
+    "result": "PASS: 12 repeated jobs, 72058 ordered words; randomized AR/R/output stalls, 4K split, partial beat, invalid descriptors and bus errors\n"
+  },
+  "python_tests": {
+    "existing_backend": 26,
+    "fetch_transport_mock": 12
+  },
+  "system": [
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 1,
+      "shape": [
+        1024,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "mmio",
+      "instruction_transport": "tsi",
+      "board_performance_evidence": false,
+      "actual_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+      "expected_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+      "seed": 0,
+      "seq": 1024,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode0-seq1024",
+      "result_sha256": "e861a119e37e4e7324a6e847923bc49785cd4fa994cc14859117507b0e6c6e1d",
+      "log_sha256": "4f4239890a2a4e74c6f93a7ff0cbdd339dca30a293d1948b6e7d3e53fc98fcf1",
+      "instruction_sha256": "9c6ed6dfb3fe8b22812b47b2a54b638fc130271caea1334436eb76ef7098c907",
+      "counters": {
+        "dmaActive": 349142,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 8320,
+        "execTime": 776757,
+        "fence": 65,
+        "frontendEmpty": 690539,
+        "mxActive": 741687,
+        "mxBubble": 220070,
+        "mxInst": 12416,
+        "mxSemWait": 143298,
+        "rawInst": 70593
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/1"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        16,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "mmio",
+      "instruction_transport": "tsi",
+      "board_performance_evidence": false,
+      "actual_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+      "expected_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+      "seed": 0,
+      "seq": 16,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode0-seq16",
+      "result_sha256": "c957fa61dd2966dac374276cbef1ae9d6105ab2af2742685ea72bb61c9cac29b",
+      "log_sha256": "49d64b81b38360c27afa48bf7ec4665ba231dc8eee3b5eb05e70c75fb65568dd",
+      "instruction_sha256": "faca63c9106fd079fe1949222afbc6d1825fa5ced025fb136ac1a3497f51daba",
+      "counters": {
+        "dmaActive": 86,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 448,
+        "fence": 2,
+        "frontendEmpty": 248,
+        "mxActive": 267,
+        "mxBubble": 114,
+        "mxInst": 5,
+        "mxSemWait": 0,
+        "rawInst": 33
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        32,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "mmio",
+      "instruction_transport": "tsi",
+      "board_performance_evidence": false,
+      "actual_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+      "expected_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+      "seed": 0,
+      "seq": 32,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode0-seq32",
+      "result_sha256": "0823da21a4cf517de7329d58f71934ae1780e30790e1899a56ba0ab9966ec53c",
+      "log_sha256": "af4b66c3a29ab79be6b8c76e5477afa63ddeb9db014013a79da9cb025a836b4e",
+      "instruction_sha256": "78492d75c1d63da92407d96c72c4448f377538c396158c806f96580cadd2a249",
+      "counters": {
+        "dmaActive": 263,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 1190,
+        "fence": 3,
+        "frontendEmpty": 798,
+        "mxActive": 824,
+        "mxBubble": 333,
+        "mxInst": 16,
+        "mxSemWait": 17,
+        "rawInst": 99
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        64,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "mmio",
+      "instruction_transport": "tsi",
+      "board_performance_evidence": false,
+      "actual_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+      "expected_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+      "seed": 0,
+      "seq": 64,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode0-seq64",
+      "result_sha256": "4a3866d3872867dea0af2cf29cce4c492a56c7c8732e4de23ca9ff15ccca88e7",
+      "log_sha256": "b621bd0070bca85142fe8f83a7993a4a71032607a1d34fe8e3a9d30c5a8a9ace",
+      "instruction_sha256": "3257030e0f413bc990acb16ea36f8424d6331c6b4bfba36c1ccbfd67e298a01e",
+      "counters": {
+        "dmaActive": 1025,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 3799,
+        "fence": 5,
+        "frontendEmpty": 2813,
+        "mxActive": 2772,
+        "mxBubble": 1092,
+        "mxInst": 56,
+        "mxSemWait": 51,
+        "rawInst": 333
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 1,
+      "shape": [
+        1024,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "fetch",
+      "instruction_transport": "elf_preload",
+      "board_performance_evidence": false,
+      "actual_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+      "expected_sha256": "b7f9f8ec3d9d6efc5f38c1f79b58ce911bb65a00f0b03f1e28a54d8fb2e9f131",
+      "seed": 0,
+      "seq": 1024,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode1-seq1024",
+      "result_sha256": "1e10a708b05e8a33452f47e2386210e83f9e5a4a66627ec8ea3441754df9ab48",
+      "log_sha256": "586c4aedbc159a5e696ccbc4389398ea45b2e05e12a2f92c5ccedea6f9508266",
+      "instruction_sha256": "9c6ed6dfb3fe8b22812b47b2a54b638fc130271caea1334436eb76ef7098c907",
+      "counters": {
+        "dmaActive": 349698,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 8320,
+        "execTime": 568482,
+        "fence": 65,
+        "frontendEmpty": 0,
+        "mxActive": 556598,
+        "mxBubble": 11839,
+        "mxInst": 12416,
+        "mxSemWait": 1565,
+        "rawInst": 70593
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/1"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        16,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "fetch",
+      "instruction_transport": "elf_preload",
+      "board_performance_evidence": false,
+      "actual_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+      "expected_sha256": "8301342a7ede27a230080c6aa86ec4f393e99b421cab234ac64436dd17488e0d",
+      "seed": 0,
+      "seq": 16,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode1-seq16",
+      "result_sha256": "9a878d15409ad379d818d924e6a7f67c72e1e55dccb556aa74196c59f620db6b",
+      "log_sha256": "633493527e6ed2237336f7f784da5e1e3604cdd485543f89aa4daa54130a4ec0",
+      "instruction_sha256": "faca63c9106fd079fe1949222afbc6d1825fa5ced025fb136ac1a3497f51daba",
+      "counters": {
+        "dmaActive": 69,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 4,
+        "execTime": 326,
+        "fence": 2,
+        "frontendEmpty": 0,
+        "mxActive": 253,
+        "mxBubble": 41,
+        "mxInst": 5,
+        "mxSemWait": 18,
+        "rawInst": 33
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        32,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "fetch",
+      "instruction_transport": "elf_preload",
+      "board_performance_evidence": false,
+      "actual_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+      "expected_sha256": "4cbe4b2e2c63af6ba4c8a28086b07503164c29ee900817c5f61d991f7f204cb3",
+      "seed": 0,
+      "seq": 32,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode1-seq32",
+      "result_sha256": "d7f5ea12820692811f570b985772961c11c6a64d98b5432280f668b14afa9e7d",
+      "log_sha256": "4585ebb411964ccb6039363d971fc246e9a28c070446729adeb9d454e29fdae4",
+      "instruction_sha256": "78492d75c1d63da92407d96c72c4448f377538c396158c806f96580cadd2a249",
+      "counters": {
+        "dmaActive": 243,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 12,
+        "execTime": 951,
+        "fence": 3,
+        "frontendEmpty": 0,
+        "mxActive": 774,
+        "mxBubble": 138,
+        "mxInst": 16,
+        "mxSemWait": 40,
+        "rawInst": 99
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "repeated_tasks": 3,
+      "shape": [
+        64,
+        16
+      ],
+      "serialize_output_store": true,
+      "instruction_mode": "fetch",
+      "instruction_transport": "elf_preload",
+      "board_performance_evidence": false,
+      "actual_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+      "expected_sha256": "d9b1a5feea470367d00a3eb02f3530e555df09ce0aacadac737494156c294ec2",
+      "seed": 0,
+      "seq": 64,
+      "directory": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/sim16/mode1-seq64",
+      "result_sha256": "c7fe4ef9c173bcc080bcf37ce9c4fcf298f2a086cb2e5c5542b11e142a98f2de",
+      "log_sha256": "3ba512ab16c4f93c12bae58b74ceb3278b6274d13d557b3ee9b3fcf5e2b996f7",
+      "instruction_sha256": "3257030e0f413bc990acb16ea36f8424d6331c6b4bfba36c1ccbfd67e298a01e",
+      "counters": {
+        "dmaActive": 976,
+        "dmaDecodeBlocked": 0,
+        "dmaInst": 40,
+        "execTime": 3103,
+        "fence": 5,
+        "frontendEmpty": 0,
+        "mxActive": 2620,
+        "mxBubble": 440,
+        "mxInst": 56,
+        "mxSemWait": 74,
+        "rawInst": 333
+      },
+      "numerical_check": "final task only",
+      "completed_tasks": [
+        "1/3",
+        "2/3",
+        "3/3"
+      ]
+    }
+  ],
+  "implementation": {
+    "status": "running",
+    "log": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/implementation/vivado.log",
+    "board_tested": false,
+    "bit_exported": false
+  },
+  "caveats": [
+    "ELF preloading excludes instruction upload",
+    "Repeated system cases check every completion and only final output",
+    "No new board performance evidence"
+  ]
+}

@@ -54,7 +54,12 @@ class FetchFPGA(PersistentFPGA):
         if self.closed or self.failed:
             raise RuntimeError("Session closed/poisoned; no automatic reset")
         start = time.perf_counter()
-        payload = self._payload(kernel)  # All range checks before device writes.
+        self.last_record = dict(status="validating", timings={})
+        try:
+            payload = self._payload(kernel)  # All range checks before device writes.
+        except Exception as exc:
+            self.last_record.update(status="rejected_before_io", error=repr(exc))
+            raise
         timings = {"instruction_pack_validate_s": time.perf_counter()-start}
         deadline = start+self.timeout_s
         self.last_record = dict(status="started", timings=timings)

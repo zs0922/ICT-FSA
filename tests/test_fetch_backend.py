@@ -48,6 +48,7 @@ class FetchTests(unittest.TestCase):
         self.kernel.output.data_ptr=RESERVATION
         with self.assertRaises(ValueError):self.engine.execute(self.kernel)
         self.assertEqual(self.events,[]);self.assertFalse(self.engine.failed)
+        self.assertEqual(self.engine.last_record["status"],"rejected_before_io")
     def test_bad_payload_rejected_before_io(self):
         self.kernel.encoded_bytes=bytes(12)
         with self.assertRaises(ValueError):self.engine.execute(self.kernel)
