@@ -65,6 +65,41 @@ class FetchTests(unittest.TestCase):
         self.engine.MMIO.reg[0x50]=0
         with self.assertRaises(RuntimeError):self.engine.execute(self.kernel)
         self.assertEqual(self.events,[])
+    def test_mmio_pair_uses_same_image_and_selects_mode_first(self):
+        self.engine.submission='mmio'
+        def execute(engine,kernel):
+            self.assertEqual(self.engine.MMIO.reg[0x34],0)
+            self.assertIs(kernel,self.kernel)
+            return kernel.output,dict(timings={})
+        with patch('fsa.attention_backend.PersistentFPGA.execute',new=execute):
+            _,record=self.engine.execute(self.kernel)
+        self.assertEqual(self.events,[('reg',0x34,0)])
+        self.assertEqual(record['timings']['instruction_upload_s'],0)
+    def test_short_read_poisons(self):
+        with patch('fsa.fetch_backend.os.read',return_value=b'x'):
+            with self.assertRaises(IOError):self.engine.execute(self.kernel)
+        self.assertTrue(self.engine.failed)
+    def test_emission_mismatch_blocks_output_read(self):
+        original=self.engine.MMIO.dev_mmio_write
+        def write(a,v):
+            original(a,v)
+            if a==4:self.engine.MMIO.reg[0x48]-=1
+        self.engine.MMIO.dev_mmio_write=write
+        with patch('fsa.fetch_backend.os.read') as read:
+            with self.assertRaises(RuntimeError):self.engine.execute(self.kernel)
+            read.assert_not_called()
+        self.assertTrue(self.engine.failed)
+    def test_deadline_poisons(self):
+        self.engine.timeout_s=0
+        with self.assertRaises(TimeoutError):self.engine.execute(self.kernel)
+        self.assertTrue(self.engine.failed)
+    def test_old_export_rejected_before_device_open(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp)/'experiment.json').write_text(json.dumps(dict(profile='A150-APB100',clock_mhz=150,status='exported')))
+            with patch.object(FetchBackend,'_make_engine') as engine:
+                with self.assertRaises(ValueError):
+                    FetchBackend(export=tmp,device='mock',bdf='mock',loaded_confirmation='mock')
+                engine.assert_not_called()
     def test_safe_plan_is_separate_and_has_output_fences(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg=Path(tmp)/'config.json';cfg.write_text(json.dumps(CFG))

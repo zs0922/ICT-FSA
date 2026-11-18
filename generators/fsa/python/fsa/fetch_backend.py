@@ -14,12 +14,16 @@ CAPABILITY = 0x49463031
 RESERVATION = 4 * 1024 * 1024
 
 class FetchFPGA(PersistentFPGA):
-    def __init__(self, device, bdf, timeout_s, *, mem_base, mem_size):
+    def __init__(self, device, bdf, timeout_s, *, mem_base, mem_size,
+                 submission="fetch", native_queue=None):
         if mem_base < 0 or mem_size < RESERVATION or (mem_base + mem_size) % 32:
             raise ValueError("Invalid memory aperture for instruction reservation")
         self.mem_base, self.mem_end = mem_base, mem_base + mem_size
         self.instruction_address = self.mem_end - RESERVATION
-        super().__init__(device, bdf, timeout_s)
+        if submission not in ("fetch", "mmio"):
+            raise ValueError("submission must be fetch or mmio")
+        self.submission = submission
+        super().__init__(device, bdf, timeout_s, native_queue=native_queue)
         try:
             if self.MMIO.dev_mmio_read(0x50) != CAPABILITY:
                 raise RuntimeError("Loaded design lacks IF01; no MMIO fallback")
@@ -66,6 +70,16 @@ class FetchFPGA(PersistentFPGA):
         try:
             if rd(0x50) != CAPABILITY or rd(self.STATE_OFFSET) not in (0,2) or rd(0x44)&5:
                 raise RuntimeError("Device busy/faulted or missing IF01; no automatic reset")
+            if getattr(self, "submission", "fetch") == "mmio":
+                wr(0x34,0)
+                if rd(0x34)!=0:
+                    raise RuntimeError("MMIO mode readback mismatch")
+                output,record=super().execute(kernel)
+                record['timings']['instruction_upload_s']=0.0
+                record['timings']['engine_total_s']=time.perf_counter()-start
+                record.update(status="completed",submission_mode="mmio",clock_mhz_assumed=150)
+                self.last_record=record
+                return output,record
             t=time.perf_counter(); input_bytes=0
             for tensor in kernel.input:
                 if tensor.data is not None:
@@ -117,11 +131,14 @@ class FetchFPGA(PersistentFPGA):
 class FetchBackend(FsaBackend):
     serialize_output_store = True
 
-    def __init__(self, **kwargs):
-        if kwargs.get('native_library') is not None:
+    def __init__(self, *, submission="fetch", **kwargs):
+        if submission not in ("fetch","mmio"):
+            raise ValueError("submission must be fetch or mmio")
+        if submission=="fetch" and kwargs.get('native_library') is not None:
             raise ValueError("Native per-word MMIO is not used by fetch transport")
+        self._submission=submission
         super().__init__(**kwargs)
-        self.submission_mode="board-memory-fetch"
+        self.submission_mode="board-memory-fetch" if submission=="fetch" else "mmio-"+self.submission_mode
 
     def _verify_export(self, export):
         export=Path(export).resolve()
@@ -141,4 +158,5 @@ class FetchBackend(FsaBackend):
         cfg=json.loads(self.config_path.read_text())
         if (cfg['sa_rows'],cfg['sa_cols'],cfg['e_type'],cfg['a_type']) != (16,16,'fp16','fp32'):
             raise ValueError("Require 16x16 fp16/fp32 configuration")
-        return FetchFPGA(device,bdf,timeout_s,mem_base=cfg['mem_base'],mem_size=cfg['mem_size'])
+        return FetchFPGA(device,bdf,timeout_s,mem_base=cfg['mem_base'],mem_size=cfg['mem_size'],
+                         submission=self._submission,native_queue=native)
