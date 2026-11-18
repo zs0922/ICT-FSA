@@ -10,6 +10,7 @@ import time
 import sys
 import uuid
 import weakref
+import struct
 from pathlib import Path
 import numpy as np
 from .config import runtime_scope, runtime_lock_scope
@@ -55,7 +56,8 @@ def verify_export(export):
 
 class PersistentFPGA(FPGA):
     """Reuse legacy register definitions/MMIO with persistent DMA descriptors."""
-    def __init__(self, device, bdf, timeout_s):
+    def __init__(self, device, bdf, timeout_s, native_queue=None):
+        self.native_queue = native_queue
         if not math.isfinite(timeout_s) or timeout_s <= 0:
             raise ValueError("timeout_s must be positive and finite")
         if not re.fullmatch(r"xdma[0-9]+",device) or not re.fullmatch(r"[0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]",bdf):
@@ -114,7 +116,11 @@ class PersistentFPGA(FPGA):
             for i in range(0,len(words),1024):
                 if time.perf_counter()>deadline:
                     raise TimeoutError("Instruction submission deadline exceeded")
-                self.MMIO.dev_queue_mmio_write(self.INST_QUEUE_OFFSET,words[i:i+1024])
+                if getattr(self,"native_queue",None) is None:
+                    self.MMIO.dev_queue_mmio_write(self.INST_QUEUE_OFFSET,words[i:i+1024])
+                else:
+                    self.native_queue.write(self.MMIO,self.INST_QUEUE_OFFSET,
+                                            kernel.encoded_bytes,i,min(1024,len(words)-i))
             timings["instruction_submit_s"]=time.perf_counter()-t
             t=time.perf_counter()
             while self.MMIO.dev_mmio_read(self.STATE_OFFSET)!=2:
@@ -150,7 +156,7 @@ class PersistentFPGA(FPGA):
 
 class FsaBackend:
     def __init__(self, *, export, device, bdf, loaded_confirmation, timeout_s=60,
-                 cache_capacity=8, encoder="legacy", cache_max_bytes=32*1024*1024):
+                 cache_capacity=8, encoder="legacy", cache_max_bytes=32*1024*1024, native_library=None):
         if not loaded_confirmation or not loaded_confirmation.strip():
             raise ValueError("Explicit operator confirmation of loaded A150 required")
         if type(cache_capacity) is not int or cache_capacity < 0:
@@ -163,7 +169,12 @@ class FsaBackend:
         self.config_sha=sha(self.config_path)
         self._owner=uuid.uuid4().hex
         self._issued_plans=weakref.WeakValueDictionary()
-        self.engine=PersistentFPGA(device,bdf,timeout_s)
+        native=None
+        if native_library is not None:
+            from .native_queue import NativeQueue
+            native=NativeQueue(native_library)
+        self.submission_mode="native" if native else "python"
+        self.engine=PersistentFPGA(device,bdf,timeout_s,native_queue=native)
         self.records=[];self.fpga_calls=0;self.fallback_calls=0
         self.loaded_confirmation=loaded_confirmation
         self.cache_capacity=cache_capacity;self.encoder=encoder
@@ -219,9 +230,10 @@ class FsaBackend:
             words=tuple(encode_instructions(kernel.instructions))
         else:
             words=tuple(word for inst in kernel.instructions for word in inst.to_ui32_list())
+        packed=struct.pack("<"+str(len(words))+"I",*words)
         encode=time.perf_counter()-t
         plan=CompiledAttentionPlan(key,self._owner,words,tuple(TensorLayout.of(x) for x in kernel.input),
-                                   TensorLayout.of(kernel.output),build,encode)
+                                   TensorLayout.of(kernel.output),build,encode,packed)
         self._issued_plans[id(plan)]=plan
         self._stats["compiles"]+=1
         self._stats["build_s"]+=build;self._stats["encode_s"]+=encode
@@ -267,7 +279,8 @@ class FsaBackend:
         record["timings"]["plan_bind_s"]=bind
         record.update(path="fpga",instruction_build_s=build,backend_s=time.perf_counter()-start,
                       q_shape=list(q.shape),kv_shape=list(k.shape),fpga_call=self.fpga_calls,
-                      cache_hit=cache_hit,plan_reused=plan_reused,encoder=self.encoder,cache=self.cache_info())
+                      cache_hit=cache_hit,plan_reused=plan_reused,encoder=self.encoder,
+                      submission_mode=self.submission_mode,cache=self.cache_info())
         self.records.append(record)
         return actual
 

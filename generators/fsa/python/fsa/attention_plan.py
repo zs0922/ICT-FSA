@@ -30,6 +30,7 @@ class CompiledAttentionPlan:
     output: TensorLayout
     build_s: float
     encode_s: float
+    packed_words: bytes = b""
 
     def bind(self, q, k, v):
         # Fourth allocation is the output. No data from plan compilation survives.
@@ -37,4 +38,4 @@ class CompiledAttentionPlan:
         for tensor, array in zip(tensors[:3], (q, k, v.T)):
             tensor.data = array.tobytes(order="C")
         return SimpleNamespace(input=tensors, output=self.output.bind(),
-                               instructions=(), encoded_words=self.words)
+                               instructions=(), encoded_words=self.words, encoded_bytes=self.packed_words)
