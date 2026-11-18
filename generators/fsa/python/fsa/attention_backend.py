@@ -1,0 +1,190 @@
+"""Serial attention runtime for the unchanged A150 bitstream. No fallback."""
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import time
+from pathlib import Path
+import numpy as np
+from .config import runtime_scope
+from .engine import FPGA
+
+BASE = "1e07e6b09422435ce2914cbbb8a34bf793df708b"
+BIT_SHA = "773f587557a285933fd11440824e1dd30bdde7602db2bf4e5a0d91ee17020b11"
+CONFIG_SHA = "d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba"
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1024*1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def validate(q, k, v, causal=False, mask=None, scale=None):
+    if causal or mask is not None:
+        raise ValueError("A150 backend has no causal/padding mask; no fallback")
+    if scale is not None and scale != 0.25:
+        raise ValueError("Only fixed d=16 scale=1/sqrt(16)=0.25 is supported")
+    for name, a in zip(("q", "k", "v"), (q,k,v)):
+        if not isinstance(a, np.ndarray) or a.dtype != np.float16:
+            raise TypeError(f"{name} must be a float16 numpy array")
+        if a.ndim != 2 or a.shape[1] != 16 or not 16 <= a.shape[0] <= 1024 or a.shape[0] % 16:
+            raise ValueError(f"{name}: require [16..1024 multiple of 16, 16]")
+        if not a.flags.c_contiguous or not np.isfinite(a).all():
+            raise ValueError(f"{name}: require contiguous finite input")
+    if k.shape != v.shape:
+        raise ValueError("K and V shape must match")
+
+def verify_export(export):
+    export = Path(export).resolve()
+    m = json.loads((export/"experiment.json").read_text())
+    if (m["profile"], m["clock_mhz"], m["source"]["commit"], m["status"]) != ("A150-APB100",150,BASE,"exported"):
+        raise ValueError("Not the fixed A150 baseline export")
+    for kind, expected in (("bitstream",BIT_SHA),("config",CONFIG_SHA)):
+        p = (export/m[kind]["path"]).resolve()
+        if not p.is_relative_to(export) or m[kind]["sha256"] != expected or sha(p) != expected:
+            raise ValueError(f"{kind} identity mismatch")
+    return export/m["config"]["path"]
+
+class PersistentFPGA(FPGA):
+    """Reuse legacy register definitions/MMIO with persistent DMA descriptors."""
+    def __init__(self, device, bdf, timeout_s):
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("timeout_s must be positive and finite")
+        if not re.fullmatch(r"xdma[0-9]+",device) or not re.fullmatch(r"[0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]",bdf):
+            raise ValueError("Invalid device or PCI BDF")
+        for suffix in ("user","c2h_0","h2c_0"):
+            p=Path("/sys/class/xdma")/f"{device}_{suffix}"/"device"
+            if not p.exists() or bdf.lower() not in str(p.resolve()).lower().split("/"):
+                raise ValueError(f"Device mapping mismatch: {p}")
+        self.read_fd = self.write_fd = None
+        super().__init__(f"/dev/{device}_user",f"/dev/{device}_c2h_0",f"/dev/{device}_h2c_0")
+        try:
+            # Cooperative lock; legacy tools do not honor this lock.
+            fcntl.flock(self.MMIO.fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
+            self.read_fd=os.open(self.mem_read_dev,os.O_RDWR)
+            self.write_fd=os.open(self.mem_write_dev,os.O_RDWR)
+        except BaseException:
+            self.close()
+            raise
+        self.timeout_s=timeout_s
+        self.failed=False
+        self.closed=False
+
+    def execute(self,kernel):
+        if self.closed or self.failed:
+            raise RuntimeError("Session closed/poisoned; inspect device before reopening")
+        t=time.perf_counter(); timings={}
+        words=[word for inst in kernel.instructions for word in inst.to_ui32_list()]
+        timings["instruction_encode_s"]=time.perf_counter()-t
+        start=time.perf_counter()
+        deadline=start+self.timeout_s
+        try:
+            if self.MMIO.dev_mmio_read(self.STATE_OFFSET) not in (0,2):
+                raise RuntimeError("Device is not idle/done; no automatic reset")
+            t=time.perf_counter(); upload=0
+            for tensor in kernel.input:
+                if tensor.data is not None:
+                    data=bytes(tensor.data)
+                    os.lseek(self.write_fd,tensor.data_ptr,os.SEEK_SET)
+                    if os.write(self.write_fd,data)!=len(data):
+                        raise IOError("Short DMA write")
+                    upload+=len(data)
+            timings["input_dma_s"]=time.perf_counter()-t
+            t=time.perf_counter()
+            self.MMIO.dev_mmio_write(self.SET_ACTIVE_OFFSET,0xffffffff)
+            if self.MMIO.dev_mmio_read(self.STATE_OFFSET)!=1:
+                raise RuntimeError("Activation failed")
+            timings["activate_s"]=time.perf_counter()-t
+            t=time.perf_counter()
+            # Checks between chunks cannot interrupt a blocked PCIe MMIO store.
+            for i in range(0,len(words),1024):
+                if time.perf_counter()>deadline:
+                    raise TimeoutError("Instruction submission deadline exceeded")
+                self.MMIO.dev_queue_mmio_write(self.INST_QUEUE_OFFSET,words[i:i+1024])
+            timings["instruction_submit_s"]=time.perf_counter()-t
+            t=time.perf_counter()
+            while self.MMIO.dev_mmio_read(self.STATE_OFFSET)!=2:
+                if time.perf_counter()>deadline:
+                    raise TimeoutError("Completion deadline exceeded")
+            timings["completion_wait_s"]=time.perf_counter()-t
+            counters={n:int(self.MMIO.dev_mmio_read(a)) for n,a in
+                      (("execTime",12),("mxBubble",16),("mxActive",20),("dmaActive",24),
+                       ("rawInst",28),("mxInst",32),("dmaInst",36),("fence",40),("enq",44),("deq",48))}
+            t=time.perf_counter()
+            output=kernel.output
+            os.lseek(self.read_fd,output.data_ptr,os.SEEK_SET)
+            output.data=os.read(self.read_fd,output.size)
+            if len(output.data)!=output.size:
+                raise IOError("Short DMA read")
+            timings["output_dma_s"]=time.perf_counter()-t
+            return output,dict(timings=timings,counters=counters,input_bytes=upload,
+                               output_bytes=output.size,instruction_bytes=len(words)*4,
+                               hardware_ms=counters["execTime"]/150000)
+        except BaseException:
+            self.failed=True
+            raise
+
+    def close(self):
+        for name in ("read_fd","write_fd"):
+            fd=getattr(self,name,None)
+            if fd is not None:
+                os.close(fd);setattr(self,name,None)
+        if hasattr(self,"MMIO"):
+            self.MMIO.close()
+        self.closed=True
+
+class FsaBackend:
+    def __init__(self, *, export, device, bdf, loaded_confirmation, timeout_s=60):
+        if not loaded_confirmation or not loaded_confirmation.strip():
+            raise ValueError("Explicit operator confirmation of loaded A150 required")
+        self.config_path=verify_export(export)
+        self.engine=PersistentFPGA(device,bdf,timeout_s)
+        self.records=[];self.fpga_calls=0;self.fallback_calls=0
+        self.loaded_confirmation=loaded_confirmation
+
+    def attention(self,q,k,v,*,causal=False,mask=None,scale=None):
+        validate(q,k,v,causal,mask,scale)
+        if self.engine.closed or self.engine.failed:
+            raise RuntimeError("Session unavailable")
+        import fsa as F
+        from main import scaled_dot_product_attention
+        start=time.perf_counter()
+        with runtime_scope(self.config_path):
+            t=time.perf_counter()
+            kernel=scaled_dot_product_attention(F.from_numpy(q),F.from_numpy(k),F.from_numpy(v.T),16,16)
+            build=time.perf_counter()-t
+            result,record=self.engine.execute(kernel)
+            actual=np.array(F.to_numpy(result).T,dtype=np.float32,order="C",copy=True)
+        self.fpga_calls+=1
+        record.update(path="fpga",instruction_build_s=build,backend_s=time.perf_counter()-start,
+                      q_shape=list(q.shape),kv_shape=list(k.shape),fpga_call=self.fpga_calls)
+        self.records.append(record)
+        return actual
+
+    def close(self): self.engine.close()
+    def __enter__(self): return self
+    def __exit__(self,*args): self.close()
+
+class ReferenceBackend:
+    def __init__(self,kind="torch"):
+        if kind not in ("torch","easyfloat"):
+            raise ValueError(kind)
+        self.kind=kind;self.records=[];self.fpga_calls=0;self.fallback_calls=0
+    def attention(self,q,k,v,*,causal=False,mask=None,scale=None):
+        validate(q,k,v,causal,mask,scale)
+        t=time.perf_counter()
+        if self.kind=="torch":
+            import torch
+            # FP32 computation, explicit FP16 operand quantization by API contract.
+            with torch.inference_mode():
+                out=torch.nn.functional.scaled_dot_product_attention(
+                    *[torch.from_numpy(a).float() for a in (q,k,v)],scale=0.25).numpy()
+        else:
+            from main import ref_pyeasyfloat
+            out=ref_pyeasyfloat(q,k,v,16,16,False)
+        self.records.append(dict(path=self.kind,backend_s=time.perf_counter()-t))
+        return np.ascontiguousarray(out,dtype=np.float32)
+    def close(self): pass

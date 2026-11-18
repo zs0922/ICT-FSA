@@ -30,8 +30,8 @@ def init(config_file: str):
 
     with open(config_file, 'r') as f:
         cfg = json.load(f)
-    cfg["e_type"] = eval(cfg["e_type"])
-    cfg["a_type"] = eval(cfg["a_type"])
+    cfg["e_type"] = {"fp16": fp16, "fp32": fp32, "bf16": bf16}[cfg["e_type"]]
+    cfg["a_type"] = {"fp16": fp16, "fp32": fp32, "bf16": bf16}[cfg["a_type"]]
     config = FSAConfig(**cfg)
     mem_manger = CompoundMemoryManger(
         mem_base=config.mem_base,
@@ -63,3 +63,24 @@ def get_config() -> FSAConfig:
 def get_mem_manager() -> CompoundMemoryManger:
     require_initialized()
     return __global_vars.mem_manager
+
+
+# Legacy kernel construction uses process globals. Runtime calls are serial and
+# install a fresh allocator only for the duration of construction/execution.
+from contextlib import contextmanager
+from threading import Lock
+_runtime_lock = Lock()
+
+@contextmanager
+def runtime_scope(config_file):
+    global __global_vars
+    if not _runtime_lock.acquire(blocking=False):
+        raise RuntimeError("Concurrent FSA calls are unsupported")
+    previous = __global_vars
+    try:
+        __global_vars = None
+        init(config_file)
+        yield
+    finally:
+        __global_vars = previous
+        _runtime_lock.release()

@@ -41,16 +41,13 @@ def kernel(func):
         global __g_kernel_ctx
         assert __g_kernel_ctx is None, "Nested kernels are not supported yet!"
         __g_kernel_ctx = KernelContext()
-        ret = func(*args, **kwargs)
-        assert (ret is None) or (isinstance(ret, MTile)) or (isinstance(ret, list)), \
-            "the return type of FSA kernel function can only be one of MTile, list[MTile] or None"
-        kernel = Kernel(
-            __g_kernel_ctx.instructions,
-            get_mem_manager().mem_tensor_list,
-            ret
-        )
-        __g_kernel_ctx = None
-        return kernel
+        try:
+            ret = func(*args, **kwargs)
+            assert (ret is None) or isinstance(ret, (MTile, list)), "Invalid kernel output"
+            return Kernel(__g_kernel_ctx.instructions, get_mem_manager().mem_tensor_list, ret)
+        finally:
+            __g_kernel_ctx = None
+
     return wrapper
 
 def check_kernel_ctx(func):
