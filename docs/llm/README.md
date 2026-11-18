@@ -2,7 +2,7 @@
 
 本分支 codex/a150-llm-backend 基于固定 A150/APB100
 1e07e6b09422435ce2914cbbb8a34bf793df708b。没有RTL变动，不重新生成bitstream。
-[兼容性审计](compatibility.md) · [实现与计时](architecture.md) · [验证记录](results.md) · [主机优化与复跑](host-optimization.md)
+[兼容性审计](compatibility.md) · [实现与计时](architecture.md) · [验证记录](results.md) · [主机优化与复跑](host-optimization.md) · [CPU对照](cpu-comparison.md)
 
 **当前模型是随机权重、非因果Transformer编码器，不是自回归LLM，不生成文本。**
 它包括token embedding、位置编码、2层2头attention、投影、MLP和分类头，
