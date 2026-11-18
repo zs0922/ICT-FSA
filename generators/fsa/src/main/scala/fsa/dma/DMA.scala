@@ -29,6 +29,8 @@ class DMAImpl(outer: DMA) extends LazyModuleImp(outer) {
     val semaphoreRelease = Vec(2, Valid(new Semaphore))
     val spadWrite = Vec(nPorts, new SRAMNarrowWrite(sramAddrWidth, outer.spadElemWidth, outer.spadRowSize, beatBytes))
     val accRead = Vec(nPorts, new SRAMNarrowRead(sramAddrWidth, outer.accElemWidth, outer.accRowSize, beatBytes))
+    val fetchAr = if (outer.instructionFetch) Some(Flipped(Decoupled(new AXI4BundleAR(node.out.head._2.bundle)))) else None
+    val fetchR = if (outer.instructionFetch) Some(Decoupled(new AXI4BundleR(node.out.head._2.bundle))) else None
     val busy = Output(Bool())
     val active = Output(Bool())
   })
@@ -54,17 +56,32 @@ class DMAImpl(outer: DMA) extends LazyModuleImp(outer) {
 
   val outReq = partitioner.io.out.bits.head
 
-  val (loadQueues, storeQueues) = io.spadWrite.zip(io.accRead).zip(partitioner.io.out.bits).zip(node.out).map{
-    case (((spad, acc), req), (axi, edge)) =>
+  val (loadQueues, storeQueues) = io.spadWrite.zip(io.accRead).zip(partitioner.io.out.bits).zip(node.out).zipWithIndex.map{
+    case ((((spad, acc), req), (axi, edge)), port) =>
       val loadQueue = Module(new LoadQueue(edge, chiselTypeOf(dmaReq.bits), dmaLoadInflight, spad))
       val storeQueue = Module(new StoreQueue(edge, chiselTypeOf(dmaReq.bits), dmaStoreInflight, acc))
       loadQueue.io.req.valid := partitioner.io.out.valid && outReq.isLoad
       loadQueue.io.req.bits := req
       storeQueue.io.req.valid := partitioner.io.out.valid && !outReq.isLoad
       storeQueue.io.req.bits := req
-      axi.ar <> loadQueue.ar
+      if (outer.instructionFetch && port == 0) {
+        // Distinct IDs allow instruction reads and tensor DMA to overlap.
+        // Registered arbitration output preserves AXI AR stability under stalls.
+        val arb = Module(new RRArbiter(new AXI4BundleAR(edge.bundle), 2))
+        arb.io.in(0) <> loadQueue.ar
+        arb.io.in(1) <> io.fetchAr.get
+        axi.ar <> Queue(arb.io.out, entries = 2)
+        val isFetch = axi.r.bits.id === 1.U
+        io.fetchR.get.valid := axi.r.valid && isFetch
+        io.fetchR.get.bits := axi.r.bits
+        loadQueue.r.valid := axi.r.valid && !isFetch
+        loadQueue.r.bits := axi.r.bits
+        axi.r.ready := Mux(isFetch, io.fetchR.get.ready, loadQueue.r.ready)
+      } else {
+        axi.ar <> loadQueue.ar
+        loadQueue.r <> axi.r
+      }
       axi.aw <> storeQueue.aw
-      loadQueue.r <> axi.r
       axi.w <> storeQueue.w
       storeQueue.b <> axi.b
       spad <> loadQueue.spadWrite
@@ -115,14 +132,15 @@ class DMA
   val spadElemWidth: Int,
   val spadRowSize: Int,
   val accElemWidth: Int,
-  val accRowSize: Int
+  val accRowSize: Int,
+  val instructionFetch: Boolean = false
 )(implicit p: Parameters) extends LazyModule {
 
   require(isPow2(nPorts))
 
-  val node = AXI4MasterNode(Seq.fill(nPorts){AXI4MasterPortParameters(
+  val node = AXI4MasterNode(Seq.tabulate(nPorts){ port => AXI4MasterPortParameters(
     masters = Seq(AXI4MasterParameters(
-      name = "dma", id = IdRange(0, 1)
+      name = "dma", id = IdRange(0, if (instructionFetch && port == 0) 2 else 1)
     ))
   )})
 

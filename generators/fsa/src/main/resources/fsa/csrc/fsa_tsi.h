@@ -29,6 +29,8 @@ class fsa_tsi_t : public tsi_t
 
  private:
   context_t fsa_host;
+  bool fetch_mode = false;
+  uint32_t fetch_words = 0;
 
   static void fsa_host_thread(void *tsi);
 

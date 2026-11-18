@@ -5,6 +5,9 @@
 #include <sstream>
 #include <fstream>
 #include <iostream>
+#include <vector>
+#include <cstdlib>
+#include <cstring>
 #include "fsa_tsi.h"
 
 
@@ -19,12 +22,24 @@ fsa_tsi_t::fsa_tsi_t(int argc, char** argv) : tsi_t(argc, argv)
 }
 
 void fsa_tsi_t::run() {
-    reset();
+    fetch_mode = std::getenv("FSA_SIM_FETCH") && std::string(std::getenv("FSA_SIM_FETCH")) == "1";
+    if (!fetch_mode) reset();
     load_instructions(target_args()[0]);
     while(!should_exit()) {
         int state = fsa_tsi_t::STATE_IDLE;
         while (state != fsa_tsi_t::STATE_DONE) {
             read_chunk(0x8008, sizeof(int), &state);
+            if (fetch_mode) {
+                uint32_t status = 0;
+                read_chunk(0x8044, 4, &status);
+                if (status & 4) throw std::runtime_error("Instruction fetch reported AXI/descriptor error");
+            }
+        }
+        if (fetch_mode) {
+            uint32_t emitted = 0;
+            read_chunk(0x8048, 4, &emitted);
+            if (emitted != fetch_words) throw std::runtime_error("Instruction fetch word count mismatch");
+            std::cerr << "FSA FETCH: emitted " << emitted << " words" << std::endl;
         }
         htif_exit(0);
     }
@@ -63,9 +78,29 @@ void fsa_tsi_t::load_instructions(const std::string& path) {
     close(fd);
 
     uint32_t *data = static_cast<uint32_t *>(mapped);
-    for (size_t i = 0; i < filesize / sizeof(uint32_t); i++) {
-        write_chunk(0x8000, sizeof(uint32_t), data);
-        data++;
+    if (fetch_mode) {
+        uint32_t capability = 0;
+        read_chunk(0x8050, 4, &capability);
+        if (capability != 0x49463031) throw std::runtime_error("Simulator lacks IF01 capability");
+        if (!filesize || filesize > 4*1024*1024) throw std::runtime_error("Invalid fetch image length");
+        // Simulation-only reserved region; fixture tensors must stay below it.
+        const uint32_t base = 0x8f000000;
+        std::vector<uint32_t> image((filesize+31)/32*8, 0);
+        std::memcpy(image.data(), data, filesize);
+        for (size_t off=0; off<image.size()*4; off+=32)
+            write_chunk(base+off, 32, reinterpret_cast<const char*>(image.data())+off);
+        uint32_t zero=0, one=1;
+        fetch_words = filesize/4;
+        write_chunk(0x8038, 4, &base);
+        write_chunk(0x803c, 4, &zero);
+        write_chunk(0x8040, 4, &fetch_words);
+        write_chunk(0x8034, 4, &one);
+        reset();
+    } else {
+        for (size_t i = 0; i < filesize / sizeof(uint32_t); i++) {
+            write_chunk(0x8000, sizeof(uint32_t), data);
+            data++;
+        }
     }
     if (munmap(mapped, filesize) == -1) {
         throw std::runtime_error("Error unmapping file: " + path);

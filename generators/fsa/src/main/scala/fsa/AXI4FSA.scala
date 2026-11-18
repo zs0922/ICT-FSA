@@ -7,7 +7,7 @@ import org.chipsalliance.cde.config._
 import freechips.rocketchip.amba.axi4._
 import freechips.rocketchip.diplomacy.AddressSet
 import freechips.rocketchip.regmapper.RegField
-import fsa.frontend.{Decoder, Semaphores}
+import fsa.frontend.{Decoder, Semaphores, InstructionFetch}
 import fsa.arithmetic._
 import fsa.dma.DMA
 import fsa.utils.Ehr
@@ -20,6 +20,8 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
   val instBeatBits = instBeatBytes * 8
   val fsaParams = p(FSA).get
 
+  val instructionFetch = java.lang.Boolean.getBoolean("fsa.instructionFetch")
+
   val configNode = AXI4RegisterNode(
     address = AddressSet(0x8000, 0xff)
   )
@@ -31,7 +33,8 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
     spadElemWidth = ev.elemType.getWidth,
     spadRowSize = fsaParams.saRows,
     accElemWidth = ev.accType.getWidth,
-    accRowSize = fsaParams.saCols
+    accRowSize = fsaParams.saCols,
+    instructionFetch = instructionFetch
   ))
   val memNode = dma.node
 
@@ -77,8 +80,56 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
     val perfCntDMAInst = addPerfCounter("dmaInst")
     val perfCntFence = addPerfCounter("fence")
 
-    configNode.regmap(
-      0x00 -> Seq(RegField.w(instBeatBits, rawInstQueue.io.enq)),
+    val mmioInst = Wire(Decoupled(UInt(instBeatBits.W)))
+    val fetchMode = RegInit(0.U(32.W))
+    val fetchAddressLow = RegInit(0.U(32.W))
+    val fetchAddressHigh = RegInit(0.U(32.W))
+    val fetchWords = RegInit(0.U(32.W))
+    val activeFetch = RegInit(false.B)
+    val fetchComplete = WireInit(true.B)
+    val fetchRegisters = if (instructionFetch) {
+      val edge = memNode.out.head._2
+      val fetch = Module(new InstructionFetch(edge.bundle.addrBits, edge.bundle.dataBits))
+      when(set_active && state =/= s_active) { activeFetch := fetchMode(0) }
+      fetch.io.start.valid := set_active && state =/= s_active && fetchMode(0)
+      fetch.io.start.bits.address := Cat(fetchAddressHigh, fetchAddressLow)
+      fetch.io.start.bits.words := fetchWords
+      val ar = dma.module.io.fetchAr.get
+      ar.valid := fetch.io.ar.valid
+      ar.bits := 0.U.asTypeOf(ar.bits)
+      ar.bits.addr := fetch.io.ar.bits.address
+      ar.bits.len := fetch.io.ar.bits.len
+      ar.bits.size := log2Ceil(edge.slave.beatBytes).U
+      ar.bits.burst := AXI4Parameters.BURST_INCR
+      ar.bits.id := 1.U
+      fetch.io.ar.ready := ar.ready
+      val r = dma.module.io.fetchR.get
+      fetch.io.r.valid := r.valid
+      fetch.io.r.bits.data := r.bits.data
+      fetch.io.r.bits.resp := r.bits.resp
+      fetch.io.r.bits.last := r.bits.last
+      r.ready := fetch.io.r.ready
+      rawInstQueue.io.enq.valid := Mux(activeFetch, fetch.io.out.valid, mmioInst.valid)
+      rawInstQueue.io.enq.bits := Mux(activeFetch, fetch.io.out.bits, mmioInst.bits)
+      fetch.io.out.ready := activeFetch && rawInstQueue.io.enq.ready
+      mmioInst.ready := !activeFetch && rawInstQueue.io.enq.ready
+      fetchComplete := !activeFetch || (fetch.io.done && !rawInstQueue.io.deq.valid)
+      Seq(
+        0x34 -> Seq(RegField(32, fetchMode)),
+        0x38 -> Seq(RegField(32, fetchAddressLow)),
+        0x3c -> Seq(RegField(32, fetchAddressHigh)),
+        0x40 -> Seq(RegField(32, fetchWords)),
+        0x44 -> Seq(RegField.r(32, Cat(0.U(29.W), fetch.io.error, fetch.io.done, fetch.io.busy))),
+        0x48 -> Seq(RegField.r(32, fetch.io.emitted)),
+        0x4c -> Seq(RegField.r(32, fetch.io.emptyCycles)),
+        0x50 -> Seq(RegField.r(32, "h49463031".U)) // IF01 capability, not a build identity.
+      )
+    } else {
+      rawInstQueue.io.enq <> mmioInst
+      Seq.empty
+    }
+    configNode.regmap((Seq(
+      0x00 -> Seq(RegField.w(instBeatBits, mmioInst)),
       0x04 -> Seq(RegField.w(32, set_active)),
       0x08 -> Seq(RegField.r(32, state)),
       0x0C -> Seq(RegField.r(32, perfCntExecTime)),
@@ -90,8 +141,8 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
       0x24 -> Seq(RegField.r(32, perfCntDMAInst)),
       0x28 -> Seq(RegField.r(32, perfCntFence)),
       0x2c -> Seq(RegField.r(32, enqInstCnt)),
-      0x30 -> Seq(RegField.r(32, deqInstCnt)),
-    )
+      0x30 -> Seq(RegField.r(32, deqInstCnt))
+    ) ++ fetchRegisters): _*)
 
     switch(state) {
       is(s_idle) {
@@ -137,7 +188,7 @@ class AXI4FSA[E <: Data : Arithmetic, A <: Data : Arithmetic](val ev: Arithmetic
     val mxDone = RegNext(!(fsa.io.busy || mxInst.valid), init = false.B)
     val fenceReady = (!decoder.io.outFence.bits.dma || dmaDone) &&
       (!decoder.io.outFence.bits.dma || mxDone)
-    decoder.io.outFence.ready := fenceReady
+    decoder.io.outFence.ready := fenceReady && (!decoder.io.outFence.bits.stop || fetchComplete)
     set_done := decoder.io.outFence.fire && decoder.io.outFence.bits.stop
 
 
