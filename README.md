@@ -1,3 +1,10 @@
+# A150 attention 后端实验分支
+
+本分支的新增入口：[独立attention后端与非因果微型模型](docs/llm/README.md)。
+基于固定A150 commit；不修改RTL；本轮仅软件验证，未完成FPGA接入验收，不是自回归LLM。
+
+---
+
 # ICT-FSA：从源码到 FPGA 板测
 
 这是整理后的源码候选仓库。每个里程碑提交包含自己的硬件、主机软件、依赖锁和工具入口；旧 FSA 仓库和既有构建保持独立。**整理及脚本测试通过不表示这个新提交已经完成 Vivado 重建、CDC 验收或实板验收。** 查看本提交 `profiles/current.json`、`docs/history/` 和 `reports/` 了解实际验证范围。当前不需要另一个 integration-tools checkout。

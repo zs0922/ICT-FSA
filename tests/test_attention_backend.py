@@ -92,7 +92,6 @@ class Tests(unittest.TestCase):
         e.closed=False;e.failed=True
         with self.assertRaises(RuntimeError):e.execute(None)
 
-if __name__=="__main__":unittest.main()
 
 class TransportTests(unittest.TestCase):
     def engine(self, state=0):
@@ -136,3 +135,5 @@ class TransportTests(unittest.TestCase):
         with patch("os.lseek"),patch("os.write",return_value=3):
             with self.assertRaises(TimeoutError):e.execute(k)
         self.assertTrue(e.failed)
+
+if __name__=="__main__":unittest.main()

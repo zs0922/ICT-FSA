@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import platform
+import os
 import statistics
 import subprocess
 import sys
@@ -41,13 +42,22 @@ def main():
     a.out.mkdir(parents=True,exist_ok=False)
     manifest=dict(status="started",baseline=BASE,backend=a.backend,task=a.task,
                   semantics="noncausal_random_weight_encoder" if a.task=="model" else "noncausal_attention",
-                  python=platform.python_version(),numpy=np.__version__,torch=torch.__version__,
+                  python=platform.python_version(),interpreter=sys.executable,
+                  threads={n:os.environ.get(n) for n in ("OMP_NUM_THREADS","MKL_NUM_THREADS")},
+                  argv=sys.argv, numpy=np.__version__,torch=torch.__version__,
                   source_commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip(),
                   dirty=subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain","--untracked-files=no"],text=True),
                   loaded_confirmation=a.loaded_confirmation,device=a.device,bdf=a.bdf,
                   fpga_calls=0,fallback_calls=0,repeats=a.repeats)
     if a.export:
         manifest["export_manifest"]=json.loads((a.export/"experiment.json").read_text())
+    manifest["source_sha256"]={str(p.relative_to(ROOT)):sha(p) for p in
+        [Path(__file__),ROOT/"examples/llm/tiny_model.py",
+         ROOT/"generators/fsa/python/fsa/attention_backend.py",
+         ROOT/"generators/fsa/python/fsa/config.py",
+         ROOT/"generators/fsa/python/fsa/kernel.py",
+         ROOT/"generators/fsa/python/main.py",
+         ROOT/"generators/fsa/python/fa_ref.py"]}
     def save():
         (a.out/"manifest.json").write_text(json.dumps(manifest,indent=2,allow_nan=False))
     save(); backend=None
