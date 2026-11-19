@@ -334,10 +334,29 @@
     }
   ],
   "implementation": {
-    "status": "running",
+    "status": "routed_dcp_global_max_timing_failed",
     "log": "/home/zhangsi/tmp/FSA-m1/inst-fetch-completion03/implementation/vivado.log",
     "board_tested": false,
-    "bit_exported": false
+    "bit_exported": false,
+    "original_driver_status": "incomplete_no_exit_code",
+    "export_exit_code": 1,
+    "export_log": "/home/zhangsi/tmp/FSA-m1/inst-fetch-export01-driver/export.log",
+    "reaudit": "/home/zhangsi/tmp/FSA-m1/inst-fetch-reaudit01",
+    "dut_setup_ns": 0.015,
+    "dut_hold_ns": 0.01,
+    "route_log_global_wns_ns": -0.492,
+    "independent_timing": {
+      "wns_ns": -0.492,
+      "tns_ns": -2.887,
+      "failing_endpoints": 6,
+      "whs_ns": 0.009,
+      "ths_ns": 0.0,
+      "wpws_ns": 0.0,
+      "worst_type": "Recovery",
+      "source": "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "destination": "pcie/blackbox/inst/pcie4c_ip_i/inst/as_mac_in_detect_ff1_reg/PRE",
+      "report": "/home/zhangsi/tmp/FSA-m1/inst-fetch-reaudit01/global_max.rpt"
+    }
   },
   "caveats": [
     "ELF preloading excludes instruction upload",

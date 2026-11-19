@@ -1,5 +1,7 @@
 # DMA完成边界与批量上传后端：本阶段验收记录
 
+**2026-11-19 更新：routed DCP 已生成，但整板 max 时序失败，独立 bitstream 导出已停止，尚无新 `.bit`。下文“运行中”为上次阶段快照。**
+
 2026-11-19。分支 `codex/a150-inst-fetch`，RTL/生成器来源 `9fe362b1`。
 源码与原A150、旧bit、历史构建和板测结果保持独立；未push，未连接/烧录板卡。
 
@@ -65,3 +67,32 @@ LUT 364,525、FF 140,546、RAMB36 60、DSP 288；它是历史参考，不是新�
 板测必须同时报告输入DMA、指令校验/上传、descriptor提交、等待、输出DMA、
 整次backend耗时。旧A150上的native MMIO结果不能直接当作新bit上同频同调度的对照。
 TSI内存上传ACK问题仍未解决；仿真预装和真实XDMA上传是两条不同验证路径。
+
+
+## routed DCP复查与导出结果（2026-11-19）
+
+原实现日志停在`report_exceptions`，没有退出码，也没有最后的全板时序验收记录；
+未发现其Vivado仍在运行。不能将routed DCP存在当作完整实现验收通过。
+
+本次从原DCP独立打开复查，未重新综合/布局布线，也未修改旧DCP。
+DUT setup +0.015ns、hold +0.010ns；原route最终整板WNS -0.492ns、TNS -2.887ns。
+独立导出的`check_timing.tcl`确认`Global max timing failed`，退出码1，尚未执行
+`write_bitstream`，因此没有生成新bit或成功manifest。
+
+- 原DCP SHA256：`54563c94f34376a21980be5f7d8f23e1252b2f5cc74f301e19fae9b9439aa38e`
+- 导出失败日志：`/home/zhangsi/tmp/FSA-m1/inst-fetch-export01-driver/export.log`
+- 退出码：同目录`exit-code.txt`
+- 独立路径报告目录：`/home/zhangsi/tmp/FSA-m1/inst-fetch-reaudit01`
+
+下一步须根据整板违例路径处理时序，并重新检查全板setup/hold/pulse-width。
+现有仿真功能通过与DUT域通过仍成立，但不表示新设计整板150MHz通过。
+未绕过时序检查，未导出失败时序bit，未烧录、未push。
+
+独立报告确认整板WNS -0.492ns、TNS -2.887ns、6个失败端点；
+WHS +0.009ns、THS 0、WPWS 0。最差路径为Recovery（异步复位释放恢复时间检查）：
+`pcieResetControl/releaseSync/sync_reg[2]/C`（sys_clock，10ns）至
+`pcie/blackbox/inst/pcie4c_ip_i/inst/as_mac_in_detect_ff1_reg/PRE`
+（pipe_clk，4ns）。Requirement 2.000ns，数据路径2.339ns，
+其中逻辑0.204ns、布线2.135ns（91.278%），1级LUT4。
+详见独立目录`global_max.rpt`与`timing.txt`。这不是FSA算术路径违例；
+需要核对PCIe复位跨时钟释放结构及其约束语义，不能仅通过增加false path消除报告。
