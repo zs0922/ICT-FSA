@@ -362,5 +362,20 @@
     "ELF preloading excludes instruction upload",
     "Repeated system cases check every completion and only final output",
     "No new board performance evidence"
-  ]
+  ],
+  "reset_fix": {
+    "status": "functional_regression_running",
+    "build": "/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix01",
+    "rtl_commit": "d90ed6ab",
+    "generator_sha256": "217d1b78223a8ec99eeacf55bd0e911c2f9c1a06f3542f85824cbfc22bedf99b",
+    "startup_result": "/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix01/startup/results.json",
+    "startup_checks": 2734363,
+    "store": "passed",
+    "fetch_unit": "passed",
+    "short_system_cases": "passed; seq16/32/64, three tasks per mode, final output bitwise checked",
+    "seq1024": "running",
+    "implementation": "not_started",
+    "bit_exported": false,
+    "board_programmed": false
+  }
 }
