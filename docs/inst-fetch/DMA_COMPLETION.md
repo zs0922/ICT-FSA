@@ -96,3 +96,39 @@ WHS +0.009ns、THS 0、WPWS 0。最差路径为Recovery（异步复位释放恢�
 其中逻辑0.204ns、布线2.135ns（91.278%），1级LUT4。
 详见独立目录`global_max.rpt`与`timing.txt`。这不是FSA算术路径违例；
 需要核对PCIe复位跨时钟释放结构及其约束语义，不能仅通过增加false path消除报告。
+
+## PCIe复位旁路修复候选（2026-11-19，待重新验收）
+
+六个失败端点均从`pcieResetControl/releaseSync/sync_reg[2]`出发，最差为
+PCIe内部`as_mac_in_detect_ff1_reg/PRE`的recovery检查。原输出为
+`qualificationResetN && released`：qualificationResetN在三个同步边沿后
+升高，而released必须再等10000拍才升高。前者因此不是实际的正常释放事件，
+但组合AND将它直接带到了PCIe复位端点，形成短预算的跨域复位旁路。
+
+候选让`pcieResetN := released`。released仍由`!qualificationResetN`
+异步清零，故不依赖monitorClock即可断言复位；正常释放仍需原来的3+10000拍。
+这改变的是复位输出逻辑，不改变PE、算术流水、AXI取指或软件指令语义。
+没有增加false path、异步clock group或放宽时钟周期。物理审计同步改为要求
+XDMA复位的寄存器来源只有released（并保留外层POR），避免审计接受旧旁路。
+实际断言传播包含寄存器异步清零延迟，不能将数字仿真解释为模拟时序证明。
+
+新输出目录：`/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix01`。
+原失败目录`inst-fetch-completion03`保持不动。验证顺序为：
+
+1. 新编译生成器JAR；从该JAR发射生产HBM/PCIe启动测试模块。
+2. 执行8组独立时钟场景、停钟复位、掉锁、PERST和完整重新资格计数测试。
+3. 重跑store completion、AXI取指单元、16×16 MMIO/fetch系统仿真，
+   短序列各连续三次，seq1024各一次，并比较PyEasyFloat。
+4. 新发射板级RTL、综合及完整布局布线；同时检查整板与DUT时序及复位结构。
+5. 只有整板max/min/pulse-width通过才导出实验bit；不自动烧录或push。
+
+新增`verify_startup.py`示例（沿用README的环境变量）：
+
+```bash
+python3 scripts/inst-fetch/verify_startup.py \
+  --jar "$IFETCH_OUT/generator.jar" --scalac "$SCALAC_JAR" \
+  --plugin "$CHISEL_PLUGIN_JAR" --out "$IFETCH_OUT/startup"
+```
+
+`implement.py`现在要求该启动回归与当前JAR哈希相符。此节记录候选与验收流程，
+不代表功能或时序已通过；以该目录实际日志、结果JSON和实现退出码为准。

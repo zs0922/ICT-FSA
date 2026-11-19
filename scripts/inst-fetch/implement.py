@@ -23,6 +23,9 @@ for name in ('store','unit'):
     r=json.loads((out/name/'result.json').read_text())
     if r['status']!='passed' or r['jar_sha256']!=jsha:
         p.error(f'{name} result does not match generator')
+startup=json.loads((out/'startup/generator.json').read_text())
+if startup['status']!='passed' or startup['jar_sha256']!=jsha:
+    p.error('Reset/startup regression does not match generator')
 for mode in (0,1):
     for seq in (16,32,64,1024):
         r=json.loads((out/f'sim16/mode{mode}-seq{seq}/result.json').read_text())
