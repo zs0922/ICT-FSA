@@ -56,11 +56,44 @@ namespace eval reset_audit {
   }
   return $result
  }
+ # Only normalize the observed deglitch-register replicas, and only after
+ # checking exact primitive semantics and direct input-driver identities.
+ # Names alone, matching fanout or matching current values are not proof.
+ proc replica_signature {c} {
+  set ref [get_property REF_NAME $c]
+  if {$ref ni {FDRE FDSE FDCE FDPE}} {error "Reset audit: unsupported replica primitive $c ($ref)"}
+  set result [list REF_NAME $ref]
+  foreach prop {INIT IS_C_INVERTED IS_D_INVERTED IS_R_INVERTED IS_S_INVERTED IS_CLR_INVERTED IS_PRE_INVERTED} {
+   if {[lsearch -exact [list_property $c] $prop] >= 0} {
+    lappend result $prop [list present [get_property $prop $c]]
+   } else {lappend result $prop absent}
+  }
+  foreach p [lsort [get_pins -quiet -of_objects $c -filter {DIRECTION == IN}]] {
+   set role [get_property REF_PIN_NAME $p]
+   set d [drivers $p]
+   if {[llength $d] != 1} {error "Reset audit: replica input $p has ambiguous drivers: $d"}
+   lappend result $role $d
+  }
+  lappend result attributes [attributes $c]
+  return $result
+ }
+ proc canonical_clr_driver {driver} {
+  set base wrangler/deglitched_deglitch/reg_0_reg
+  if {![regexp {^wrangler/deglitched_deglitch/reg_0_reg_replica(_[0-9]+)?/Q$} $driver]} {return $driver}
+  set original [get_cells -quiet $base]
+  set replica [get_cells -quiet [file dirname $driver]]
+  if {[llength $original] != 1 || [llength $replica] != 1} {error "Reset audit: missing canonical/replica deglitch cell"}
+  if {[replica_signature $original] ne [replica_signature $replica]} {
+   error "Reset audit: deglitch replica is not structurally equivalent: $replica"
+  }
+  return [pin $original Q]
+ }
  proc signature {c} {
   set result [list [get_property REF_NAME $c] [get_property INIT $c]]
   foreach p {D C CE CLR} {
    set d [drivers [pin $c $p]]
    if {[llength $d] != 1} {error "Reset audit: $c/$p ambiguous drivers: $d"}
+   if {$p eq "CLR"} {set d [list [canonical_clr_driver [lindex $d 0]]]}
    lappend result $p $d
   }
   foreach prop {IS_C_INVERTED IS_CLR_INVERTED IS_D_INVERTED} {
@@ -73,11 +106,16 @@ namespace eval reset_audit {
   set finals [finals]
   if {![llength $finals]} {error "Reset audit: no final-stage FDCE"}
   set state [dict create]
+  # Preserve the raw evidence as well as the canonicalized comparison.
+  foreach c [get_cells -quiet -hier -filter {NAME =~ wrangler/deglitched_deglitch/reg_0_reg*}] {
+   dict set state deglitch_drivers $c [replica_signature $c]
+  }
   foreach name {sync_1_reg sync_2_reg} {
    set c [get_cells -quiet $stem/$name]
    if {[llength $c] != 1 || [get_property REF_NAME $c] ne "FDCE"} {error "Reset audit: upstream $name missing or changed primitive"}
    dict set state upstream $name [dict create signature [signature $c] attributes [attributes $c]]
   }
+  dict set state deglitch_reference [replica_signature [get_cells wrangler/deglitched_deglitch/reg_0_reg]]
   set all_loads {}
   set load_details {}
   set fabric_nets {}
@@ -107,7 +145,7 @@ namespace eval reset_audit {
    }
    if {$fabric > 1} {lappend fabric_nets {*}[get_nets -quiet -of_objects [pin $c Q]]}
    lappend all_loads {*}$loads
-   dict set state cells $c [dict create signature $signature attributes [attributes $c] output_ports $output_ports location [get_property LOC $c] slr [get_property SLR_INDEX $c] loads $loads fanout [llength $loads] load_slrs $slrs]
+   dict set state cells $c [dict create signature $signature raw_clr_driver [drivers [pin $c CLR]] attributes [attributes $c] output_ports $output_ports location [get_property LOC $c] slr [get_property SLR_INDEX $c] loads $loads fanout [llength $loads] load_slrs $slrs]
   }
   if {[llength $all_loads] != [llength [lsort -unique $all_loads]]} {error "Reset audit: duplicate sink ownership"}
   set canonical_details {}
@@ -121,7 +159,7 @@ namespace eval reset_audit {
  }
  proc compare {before after path} {
   set f [open $path w]
-  foreach key {signature upstream loads load_details} {
+  foreach key {signature upstream deglitch_reference loads load_details} {
    set a [dict get $before $key]; set b [dict get $after $key]
    puts $f "$key before=$a\n$key after=$b"
    if {$a ne $b} {puts $f "FAIL: $key changed"; close $f; error "Reset structural audit failed: $key changed; inspect $path"}
@@ -130,7 +168,7 @@ namespace eval reset_audit {
   dict for {c data} [dict get $after cells] {
    if {[dict get $data attributes] ne $baseline_attributes} {puts $f "FAIL: final attributes changed at $c"; close $f; error "Reset audit: final attributes changed at $c"}
   }
-  puts $f "PASS: identical FDCE signatures, exact direct driver-pin identities, and sink ownership union; no added sequential stage."
+  puts $f "PASS: identical FDCE signatures, exact direct driver-pin identities (except proven deglitch FF replicas), and sink ownership union; no added sequential stage."
   close $f
  }
  proc coverage {dir {strict 1}} {

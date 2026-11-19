@@ -132,3 +132,31 @@ python3 scripts/inst-fetch/verify_startup.py \
 
 `implement.py`现在要求该启动回归与当前JAR哈希相符。此节记录候选与验收流程，
 不代表功能或时序已通过；以该目录实际日志、结果JSON和实现退出码为准。
+
+## 布局阶段复位副本审计修正（2026-11-19）
+
+`inst-fetch-resetfix01` 在 post_place 后的 `reset_audit::snapshot` 停止，
+实现退出码1，尚未进入 route；没有导出 bit。原因是 Vivado 物理优化复制了
+`wrangler/deglitched_deglitch/reg_0_reg`，部分 reset catcher 的 CLR 来源成为
+`reg_0_reg_replica/Q`。旧审计按驱动引脚名字完全相同判断，拒绝该副本。
+
+打开实际 `post_place.dcp` 后确认两个源均为 FDPE、INIT=1，C/CE/D/PRE
+分别来自同一 `harnessSysPLL/inst/clkout2_buf/O`、deglitch VCC、
+`wrangler/debounced_debounce/reg_0_i_1__2/O` 和 `pcie/reg_0_i_2__2/O`。
+原始属性、连接和检查日志保存在 `reset-replica-review01`，旧 DCP 未改写。
+
+修正仅接受这个 deglitch 寄存器的已识别副本，并逐项比较 primitive、INIT、
+反相属性、全部输入的唯一驱动及 ASYNC_REG/DONT_TOUCH；不按名称直接放行。
+快照同时保存未经归一化的 CLR 来源与源寄存器签名；优化前后还比较规范源签名，
+避免两边共同变化被遗漏。其他未知来源仍严格比较原引脚身份。
+所有端点覆盖、recovery/removal、setup/hold 和脉宽检查保留；不新增时序例外。
+
+测试入口：`tclsh scripts/inst-fetch/tests/reset_replica_audit.tcl`。
+19项模拟网表 API 正反测试覆盖有效副本、INIT/primitive/属性改变、输入改变、
+多驱动和未识别来源；它不替代真实 DCP 验证。
+
+下一次完整实现输出为 `inst-fetch-resetfix02`。本次没有 RTL 改动，继续使用
+resetfix01 的 JAR 和已通过的功能结果；`reused-evidence.json` 记录来源与哈希，
+不得将其描述为再次执行功能仿真。板级 RTL 重新发射，IP/综合/布局布线重新执行。
+实现输入还记录实现脚本所在 Git commit，与生成器来源 commit 分开。
+整板物理验收与导出仍待实际结果，未 push、未烧录。

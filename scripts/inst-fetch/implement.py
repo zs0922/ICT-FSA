@@ -56,7 +56,7 @@ helpers=job/'scripts';helpers.mkdir()
 for src in (ROOT/'scripts/nm37-a150').glob('*.tcl'):shutil.copy2(src,helpers/src.name)
 inputs={str(f.relative_to(board)):sha(f) for f in board.rglob('*') if f.is_file()}
 rtl_inputs={str(Path(line).resolve(strict=True)):sha(Path(line)) for line in manifest.read_text().splitlines() if line.strip()}
-(job/'inputs.json').write_text(json.dumps(dict(generator_sha256=jsha,source_commit=(out/'source-commit.txt').read_text().strip(),board_inputs=inputs,rtl_inputs=rtl_inputs,implementation_helpers={f.name:sha(f) for f in helpers.glob('*.tcl')},driver_sha256=sha(Path(__file__))),indent=2)+'\n')
+(job/'inputs.json').write_text(json.dumps(dict(generator_sha256=jsha,source_commit=(out/'source-commit.txt').read_text().strip(),board_inputs=inputs,rtl_inputs=rtl_inputs,implementation_helpers={f.name:sha(f) for f in helpers.glob('*.tcl')},driver_sha256=sha(Path(__file__)),implementation_source_commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip(),implementation_source_status=subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain","--untracked-files=no"],text=True)),indent=2)+'\n')
 env=dict(os.environ,A150_OUT=str(out))
 cmd=[str(vivado),'-mode','batch','-source',str(helpers/'implement.tcl'),'-tclargs',
     '-top-module','NM37FPGATestHarness','-F',str(manifest),'-board','nm37',
