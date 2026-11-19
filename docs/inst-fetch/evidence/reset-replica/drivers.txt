@@ -1,0 +1,12 @@
+CELL wrangler/deglitched_deglitch/reg_0_reg
+wrangler/deglitched_deglitch/reg_0_reg/Q wrangler/deglitched_deglitch/reg_0_reg/Q
+wrangler/deglitched_deglitch/reg_0_reg/C harnessSysPLL/inst/clkout2_buf/O
+wrangler/deglitched_deglitch/reg_0_reg/CE wrangler/deglitched_deglitch/VCC/P
+wrangler/deglitched_deglitch/reg_0_reg/D wrangler/debounced_debounce/reg_0_i_1__2/O
+wrangler/deglitched_deglitch/reg_0_reg/PRE pcie/reg_0_i_2__2/O
+CELL wrangler/deglitched_deglitch/reg_0_reg_replica
+wrangler/deglitched_deglitch/reg_0_reg_replica/Q wrangler/deglitched_deglitch/reg_0_reg_replica/Q
+wrangler/deglitched_deglitch/reg_0_reg_replica/C harnessSysPLL/inst/clkout2_buf/O
+wrangler/deglitched_deglitch/reg_0_reg_replica/CE wrangler/deglitched_deglitch/VCC/P
+wrangler/deglitched_deglitch/reg_0_reg_replica/D wrangler/debounced_debounce/reg_0_i_1__2/O
+wrangler/deglitched_deglitch/reg_0_reg_replica/PRE pcie/reg_0_i_2__2/O

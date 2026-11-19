@@ -51,8 +51,9 @@ namespace eval reset_audit {
  }
  proc attributes {c} {
   set result {}
+  set properties [list_property $c]
   foreach prop {ASYNC_REG DONT_TOUCH} {
-   if {[lsearch -exact [list_property $c] $prop] >= 0} {dict set result $prop [list present [get_property $prop $c]]} else {dict set result $prop absent}
+   if {[lsearch -exact $properties $prop] >= 0} {dict set result $prop [list present [get_property $prop $c]]} else {dict set result $prop absent}
   }
   return $result
  }
@@ -63,8 +64,9 @@ namespace eval reset_audit {
   set ref [get_property REF_NAME $c]
   if {$ref ni {FDRE FDSE FDCE FDPE}} {error "Reset audit: unsupported replica primitive $c ($ref)"}
   set result [list REF_NAME $ref]
+  set properties [list_property $c]
   foreach prop {INIT IS_C_INVERTED IS_D_INVERTED IS_R_INVERTED IS_S_INVERTED IS_CLR_INVERTED IS_PRE_INVERTED} {
-   if {[lsearch -exact [list_property $c] $prop] >= 0} {
+   if {[lsearch -exact $properties $prop] >= 0} {
     lappend result $prop [list present [get_property $prop $c]]
    } else {lappend result $prop absent}
   }
@@ -90,6 +92,7 @@ namespace eval reset_audit {
  }
  proc signature {c} {
   set result [list [get_property REF_NAME $c] [get_property INIT $c]]
+  set properties [list_property $c]
   foreach p {D C CE CLR} {
    set d [drivers [pin $c $p]]
    if {[llength $d] != 1} {error "Reset audit: $c/$p ambiguous drivers: $d"}
@@ -97,7 +100,7 @@ namespace eval reset_audit {
    lappend result $p $d
   }
   foreach prop {IS_C_INVERTED IS_CLR_INVERTED IS_D_INVERTED} {
-   if {[lsearch -exact [list_property $c] $prop] >= 0} {lappend result $prop [list present [get_property $prop $c]]} else {lappend result $prop absent}
+   if {[lsearch -exact $properties $prop] >= 0} {lappend result $prop [list present [get_property $prop $c]]} else {lappend result $prop absent}
   }
   return $result
  }

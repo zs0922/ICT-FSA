@@ -1,0 +1,1 @@
+PASS: actual placed DCP replica input/INIT/inversion/attributes equivalence, full reset snapshot, and negative INIT test; no checkpoint mutated on disk.

@@ -160,3 +160,8 @@ resetfix01 的 JAR 和已通过的功能结果；`reused-evidence.json` 记录�
 不得将其描述为再次执行功能仿真。板级 RTL 重新发射，IP/综合/布局布线重新执行。
 实现输入还记录实现脚本所在 Git commit，与生成器来源 commit 分开。
 整板物理验收与导出仍待实际结果，未 push、未烧录。
+
+真实 DCP 回归已通过（`reset-replica-review01/validate.log`，退出码0）：
+完整 reset snapshot 接受合法副本；在内存中将副本 INIT 从1改为0后拒绝，恢复后通过。
+没有写回 DCP。精简证据见 `evidence/reset-replica/`。
+读取属性列表改为每次签名查询一次，避免同一单元重复获取属性集合；比较项目不变。
