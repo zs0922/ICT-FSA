@@ -160,7 +160,7 @@ proc transparent_connection {p expected fd label} {
    if {[clock [pin $c C]] ne $ref} {error "HBM audit: cold-reset counter is not in board reference domain"}
    if {[fanin [pin $c CLR]] ne [list $qualified]} {error "HBM audit: cold-reset counter must reset from qualified reset release"}
   }
-  set expected_output [lsort [list $qualified [pin $released Q]]]
+  set expected_output [list [pin $released Q]]
   # Audit the surviving FF and XDMA endpoints. Aliased module IO pins can
   # legitimately have no net after optimization and add no independent proof.
   set pcie [one [get_cells -quiet pcie/blackbox] "XDMA IP"]

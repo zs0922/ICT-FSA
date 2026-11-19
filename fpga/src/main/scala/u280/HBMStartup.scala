@@ -70,7 +70,11 @@ class HBMPLLResetControl(stableCycles: Int = 10000) extends RawModule {
         stableCount := stableCount + 1.U
       }
     }
-    io.pcieResetN := qualificationResetN && released
+    // released is asynchronously cleared by !qualificationResetN. Driving
+    // the output solely from this FF preserves cold-reset assertion and the
+    // full qualification delay, without a redundant reconvergent CDC branch
+    // from releaseSync into PCIe recovery endpoints.
+    io.pcieResetN := released
   }
 }
 

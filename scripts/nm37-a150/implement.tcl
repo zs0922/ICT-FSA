@@ -35,7 +35,9 @@ report_high_fanout_nets -timing -load_types -max_nets 200 -file [file join $wrkd
 report_clock_interaction -file [file join $wrkdir audit clock_interaction.txt]
 report_cdc -details -file [file join $wrkdir audit cdc.txt]
 check_timing -verbose -file [file join $wrkdir audit check_timing.txt]
-report_exceptions -file [file join $wrkdir audit exceptions.txt]
+report_timing_summary -file [file join $wrkdir audit full_timing.txt] -max_paths 10
+report_timing -delay_type max -max_paths 20 -input_pins -nets -file [file join $wrkdir audit global_max_early.rpt]
+# Report exception coverage after the primary timing reports below.
 set apb [get_clocks clk_out2_harnessSysPLL]
 foreach kind {max min} {
  report_timing -from $dut -to $apb -delay_type $kind -max_paths 100 -input_pins -nets -file [file join $wrkdir audit dut_to_apb_${kind}.rpt]
@@ -65,6 +67,7 @@ close $fd
 # Reports are kept even for a timing failure. Acceptance is strict WNS/WHS >= 0,
 # not the legacy report.tcl's -0.100ns exit threshold.
 source [file join $scriptdir report.tcl]
+report_exceptions -file [file join $wrkdir audit exceptions.txt]
 
 source [file join [file dirname [info script]] check_timing.tcl]
 if {[llength $audit_failures]} {error "Physical structural audit failed: $audit_failures"}
