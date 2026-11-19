@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "profile": "A150-APB100-IFETCH",
+  "clock_mhz": 150,
+  "apb_clock_mhz": 100,
+  "instruction_fetch": true,
+  "store_completion": "axi-b-v1",
+  "status": "exported",
+  "purpose": "EXPERIMENTAL_BOARD_TEST",
+  "release_approved": false,
+  "cdc_review": "not_closed_by_export",
+  "created_utc": "2026-11-19T14:43:45.107479+00:00",
+  "source": {
+    "commit": "d90ed6ab390e20171f2f9fe2333378ba667e33a0",
+    "profile": "A150-APB100-IFETCH"
+  },
+  "implementation_source_commit": "7ecd07cdda5c1f3c4e90304f9b1514b611c63cf5",
+  "dcp": "/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/board/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj/post_route.dcp",
+  "dcp_sha256": "6dc2688cede0e84a9f0e0db5978fef9546c956c6ce23f72cd3c7de8e2f8fe94a",
+  "bitstream": {
+    "path": "A150-APB100-IFETCH_EXPERIMENTAL.bit",
+    "sha256": "36a0f533f75204b6a7a82d5f9f081a0846e8d8c7700e25123464ccebee8c644f"
+  },
+  "config": {
+    "path": "FSAConfig.json",
+    "sha256": "d8c3330d60ee335601401365e6fa4de774b53bb099dccc0afd464048b262a6ba"
+  },
+  "global_timing": {
+    "WNS_ns": 0.015,
+    "WHS_ns": 0.01,
+    "WPWS_ns": 0.0
+  },
+  "implementation_note": "Fresh reset-fix implementation passed its functional/structural gates and timing guards; independent routed-DCP export passed timing guards and write_bitstream DRC. No board test/programming performed."
+}

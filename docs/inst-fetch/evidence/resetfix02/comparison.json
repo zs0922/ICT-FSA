@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "path": "/home/zhangsi/tmp/FSA-m1/nm37-apb100-20261101/A150/build01/A150/fpga/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj",
+    "report_sha256": {
+      "timing.txt": "b483e517cc9d3c3ce1f8fc1b537b98df260b8297ec8632147c7cf5a4a6e4f608",
+      "utilization.txt": "5072ff499c713a5a40e66702641140763c682f2e2c2052c7b0804fe4e6a57295"
+    },
+    "WNS": 0.047,
+    "WHS": 0.01,
+    "WPWS": 0.0,
+    "failing_endpoints": {
+      "setup": 0,
+      "hold": 0,
+      "pulse_width": 0
+    },
+    "resources": {
+      "LUT": 364525,
+      "LogicLUT": 359791,
+      "LUTRAM": 3774,
+      "SRL": 960,
+      "FF": 140546,
+      "RAMB36": 60,
+      "RAMB18": 0,
+      "URAM": 0,
+      "DSP": 288
+    }
+  },
+  "candidate": {
+    "path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/board/chipyard.fpga.nm37.NM37FPGATestHarness.EmptyNM37Config/obj",
+    "report_sha256": {
+      "timing.txt": "859edd5bce8d6c543d864bd11a2b3135686922c6d95fd0bfb22f478fd2a20e67",
+      "utilization.txt": "9732a3cb206414f7df92c51ac502a840edf19a6c14fa714bcd9df10780147fb7"
+    },
+    "WNS": 0.015,
+    "WHS": 0.01,
+    "WPWS": 0.0,
+    "failing_endpoints": {
+      "setup": 0,
+      "hold": 0,
+      "pulse_width": 0
+    },
+    "resources": {
+      "LUT": 364077,
+      "LogicLUT": 359155,
+      "LUTRAM": 3962,
+      "SRL": 960,
+      "FF": 141133,
+      "RAMB36": 60,
+      "RAMB18": 0,
+      "URAM": 0,
+      "DSP": 288
+    }
+  }
+}

@@ -165,3 +165,16 @@ resetfix01 的 JAR 和已通过的功能结果；`reused-evidence.json` 记录�
 完整 reset snapshot 接受合法副本；在内存中将副本 INIT 从1改为0后拒绝，恢复后通过。
 没有写回 DCP。精简证据见 `evidence/reset-replica/`。
 读取属性列表改为每次签名查询一次，避免同一单元重复获取属性集合；比较项目不变。
+
+## resetfix02 最终物理结果与导出
+
+完整实现与独立DCP导出退出码均为0，`write_bitstream`完成。
+整板WNS +0.015ns、WHS +0.010ns、WPWS 0，setup/hold/pulse-width失败端点均为0；
+复位复制及HBM结构门禁通过。此结论不等于所有CDC/例外已完成逐项人工审查。
+实际资源对照与带报告哈希的JSON见 `evidence/resetfix02/`。
+相对历史A150，总LUT 364525→364077，FF 140546→141133，DSP288、RAMB36 60不变。
+不能把总LUT减少448单独归因于取指单元；候选包含其他修复及重新综合优化。
+
+实验bit位于 `/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02-bits/`，
+SHA256 `36a0f533f75204b6a7a82d5f9f081a0846e8d8c7700e25123464ccebee8c644f`。
+生成器来源d90ed6ab，实现脚本来源7ecd07cd。板测进展见 `BOARD_TEST.md`。
