@@ -60,33 +60,46 @@ class RunnerTests(unittest.TestCase):
     def test_ownership_rejected_before_file_io(self):
         with self.assertRaises(ValueError):validate_inputs(Path('/nonexistent'),Path('/nonexistent'),'0'*64,False)
     def test_failed_run_preserves_records_and_closes_without_fallback(self):
-        import run_pretrained_fpga as runner
-        from transformers import Qwen3Config,Qwen3ForCausalLM
-        from test_backend import EmulatedTransport
-        model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,
-            num_hidden_layers=1,num_attention_heads=2,num_key_value_heads=1,head_dim=16,
-            _attn_implementation='eager')).eval()
-        transport=EmulatedTransport();transport.close=lambda:setattr(transport,'closed',True)
-        with tempfile.TemporaryDirectory() as tmp:
-            out=Path(tmp)/'result';mmio=Path(tmp)/'mmio.py';mmio.touch()
-            args=['runner','--snapshot',tmp,'--out',str(out),'--bitstream',tmp,
-                  '--confirm-loaded-bit-sha256','0'*64,'--exclusive-device-and-workspace',
-                  '--device','xdma0','--bdf','0000:18:00.0','--mmio-module',str(mmio),
-                  '--workspace-base','0','--new-tokens','1']
-            with patch.object(sys,'argv',args), patch.object(runner,'validate_inputs',return_value={}), \
-                 patch.object(runner.AutoModelForCausalLM,'from_pretrained',return_value=model), \
-                 patch.object(runner,'XDMATransport',return_value=transport):
-                # A callable tokenizer fixture; no model/network/device download.
-                class Tokenizer:
-                    def __call__(self,*a,**k):return {'input_ids':torch.tensor([[1,2]])}
-                    def decode(self,ids):return str(ids)
-                with patch.object(runner.AutoTokenizer,'from_pretrained',return_value=Tokenizer()):
-                    with self.assertRaisesRegex(RuntimeError,'non-XDMA'):
-                        runner.main()
-            self.assertTrue(transport.closed)
-            summary=json.loads((out/'summary.json').read_text())
-            self.assertEqual(summary['status'],'failed');self.assertFalse(summary['workspace_reusable'])
-            self.assertEqual(len(json.loads((out/'calls.json').read_text())['teacher_forced']),1)
+        for benchmark_pairs in (0,10):
+            with self.subTest(benchmark_pairs=benchmark_pairs):
+                import run_pretrained_fpga as runner
+                from transformers import Qwen3Config,Qwen3ForCausalLM
+                from test_backend import EmulatedTransport
+                model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,
+                    num_hidden_layers=1,num_attention_heads=2,num_key_value_heads=1,head_dim=16,
+                    _attn_implementation='eager')).eval()
+                transport=EmulatedTransport();transport.close=lambda:setattr(transport,'closed',True)
+                with tempfile.TemporaryDirectory() as tmp:
+                    out=Path(tmp)/'result';mmio=Path(tmp)/'mmio.py';mmio.touch()
+                    args=['runner','--snapshot',tmp,'--out',str(out),'--bitstream',tmp,
+                          '--confirm-loaded-bit-sha256','0'*64,'--exclusive-device-and-workspace',
+                          '--device','xdma0','--bdf','0000:18:00.0','--mmio-module',str(mmio),
+                          '--workspace-base','0','--new-tokens','1',
+                          '--benchmark-pairs',str(benchmark_pairs)]
+                    with patch.object(sys,'argv',args), patch.object(runner,'validate_inputs',return_value={}), \
+                         patch.object(runner.AutoModelForCausalLM,'from_pretrained',return_value=model), \
+                         patch.object(runner,'XDMATransport',return_value=transport):
+                        # A callable tokenizer fixture; no model/network/device download.
+                        class Tokenizer:
+                            def __call__(self,*a,**k):return {'input_ids':torch.tensor([[1,2]])}
+                            def decode(self,ids):return str(ids)
+                        with patch.object(runner.AutoTokenizer,'from_pretrained',return_value=Tokenizer()):
+                            with self.assertRaisesRegex(RuntimeError,'non-XDMA'):
+                                runner.main()
+                    self.assertTrue(transport.closed)
+                    summary=json.loads((out/'summary.json').read_text())
+                    self.assertEqual(summary['status'],'failed');self.assertFalse(summary['workspace_reusable'])
+                    if benchmark_pairs:
+                        partial=json.loads((out/'benchmark-failed-calls.json').read_text())
+                        self.assertEqual(len(partial),1)
+                        samples=[json.loads(x) for x in (out/'benchmark/samples.jsonl').read_text().splitlines()]
+                        self.assertEqual([x['status'] for x in samples],['completed','failed'])
+                        self.assertEqual([x['backend'] for x in samples],['native','fpga'])
+                        self.assertFalse((out/'benchmark/summary.json').exists())
+                        self.assertEqual(json.loads((out/'calls.json').read_text()),{})
+                    else:
+                        self.assertEqual(len(json.loads((out/'calls.json').read_text())['teacher_forced']),1)
+
     def test_request_timing_includes_host_gaps_and_prefill(self):
         from types import SimpleNamespace
         def model(*args,**kwargs):

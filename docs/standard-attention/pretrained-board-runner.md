@@ -158,3 +158,12 @@ Software validation: `test_benchmark_requests` covers exact request counts,
 alternating measured order, output preservation, failure persistence/no retry,
 and invalid counts. Combined with existing board-runner tests, 12 tests pass;
 this uses no FPGA and does not validate real device performance.
+
+The runner-level failure test exercises both normal and benchmark modes using
+a real small random Qwen model with a deliberately non-XDMA software transport.
+Both must reject it as board evidence. In benchmark mode the first CPU request
+is retained, the first FPGA-labelled request fails accounting, partial dispatch
+records survive, no warmup/measurement is attempted, no completed benchmark
+summary is written, and the transport closes. This extends the helper-level
+failure test through the actual command entry point; 12 tests still pass with
+both integration subcases. Evidence: `request-benchmark-protocol/integrated-failure-tests.log`.
