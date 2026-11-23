@@ -55,3 +55,12 @@ maximum errors and 25167690 fixture cycles; see `pv-staged-review.md` and
 `evidence/pv-internal-all-heads`. Later all-arithmetic and QK-staged runs remain
 separate pending evidence; none of these captured-input results proves a model
 running closed-loop on FPGA.
+
+The frozen all-arithmetic (before QK accumulation cuts and PV-result FTZ) package
+`/tmp/fsa-package-all-arithmetic-staged-01` also completes all 1792 cases at
+`/tmp/fsa-captured-attention.dRl2Hm`, exit 0 with source hashes verified. Maximum
+mixed error is 5.75202911e-5, absolute error 1.14830723e-4, fixture cycles 26377199.
+The first exported tile passes independent FP64 and Python layout/oracle checks.
+Evidence: `evidence/all-arithmetic-all-heads`. Pipeline latency increased compared
+with the older PV-only fixture; these are not board throughput measurements.
+The new PV-result FTZ repair still requires independent full replay acceptance.
