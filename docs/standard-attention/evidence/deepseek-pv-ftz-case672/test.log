@@ -1,0 +1,2 @@
+PASS: captured Qwen case=0 completed; cumulative mixed error=2.66367657e-12
+PASS: real Qwen captures through packaged RTL: tiles=1 jobs=1 mixed=2.66367657e-12 abs=4.44777548e-12 cycles=15117; no board/model-wide RTL claim

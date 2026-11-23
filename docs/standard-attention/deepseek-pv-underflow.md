@@ -59,3 +59,30 @@ words, 6184 stall checks, 25 rejected invalid transactions, 115 resets including
 85 arithmetic phase abort/restart cases, 372539 cycles. Source hashes verify.
 Evidence: `evidence/pv-result-ftz-unit`. Integrated real-case replay and fresh
 physical acceptance remain required; the unit pass does not close the failure.
+
+## Integrated real-case repair check
+
+New package `/tmp/fsa-package-pv-result-ftz-01` (57 modules, lint/source hashes
+pass), bundle SHA256
+`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`,
+passes original case 672 through the actual packaged AXI control/memory/core.
+Run `/tmp/fsa-deepseek-captured-attention.48NUh7` exits 0 with post-run source
+verification: 1 final task, 15117 cycles, true-exp mixed error 2.66367657e-12,
+absolute error 4.44777548e-12. Independent Python FP64 and layout/oracle checks
+also pass. Evidence: `evidence/deepseek-pv-ftz-case672`.
+
+Reproduce a selected original case without altering its capture manifest:
+
+```bash
+bash prototypes/standard_attention/run_deepseek_captured_attention.sh \
+  /path/to/verified-package /path/to/full-deepseek-captures --case 672
+```
+
+The runner validates all original files first and creates a recorded one-case
+view. `selection.json` maps the fixture's local case 0 back to original case 672
+and explicitly sets `complete_capture_replay=false`. Omitting `--case` runs the
+whole capture. Neither a selected-case pass nor the raw C++ family name "Qwen"
+changes the pinned DeepSeek model identity or constitutes full-model acceptance.
+Fresh complete DeepSeek replay and whole-core regression are now running for
+this package; previous physical runs retain the old nonzero-underflow rejection
+policy and cannot certify this repair.
