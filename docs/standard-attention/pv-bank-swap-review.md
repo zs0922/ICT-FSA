@@ -161,3 +161,29 @@ remain outstanding; no bitstream is exported.
 
 Evidence: `evidence/pv-bank-swap-postplace-diagnosis`, including complete reports,
 read-only Tcl, Vivado log and pre/post-verified checkpoint hash.
+
+## Completed routed timing pass (CDC/constraints pending)
+
+`PFSulk` and its frozen launcher terminate with exit0; all frozen input hashes
+pass independent post-run verification. Final WNS+0.012ns/TNS0, WHS+0.010ns/THS0,
+WPWS0/TPWS0: all setup, hold and pulse failure counts are zero. All541942
+routable nets are fully routed with zero routing errors. DUT/APB periods pass
+the explicit150MHz/100MHz checks.
+
+The global worst maximum-delay path is **recovery**, from
+`wrangler/deglitched_deglitch/reg_0_reg/C` to
+`wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep_replica_6/CLR`.
+Data3.670ns=logic0.078+route3.592ns (97.875%), no LUT levels, skew+0.617ns,
+requirement3.333ns. This is reset release, not FSA arithmetic Fmax.
+
+Final resources: totalLUT380924,logicLUT367202,LUTRAM13260,SRL462,
+FF133849,DSP514,RAMB36=60. DRC has1743 findings:818/385/514 DSP pipeline
+warnings, one BUFG cascade warning, one no-routable-load warning,24 advisories;
+no Error/Critical severity in that summary. CDC still reports7 CDC-7,2 CDC-10,
+16 CDC-11 Critical and172 CDC-15 Warning findings. These require review; they
+are not waived by positive timing or the absence of DRC errors.
+
+Evidence: `evidence/pv-bank-swap-routed-timing`. HBM endpoint and reset-netlist
+read-only checks are running on this exact final checkpoint. Full captured-model
+replays remain independently pending. No bitstream export or board/model
+execution is claimed at this checkpoint.
