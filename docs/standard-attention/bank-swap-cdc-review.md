@@ -46,3 +46,29 @@ review. Full CDC closure and experimental-image export remain pending.
 Evidence: `evidence/pv-bank-swap-hbm-reset-review` includes exact baseline diff,
 endpoint drivers, reset cells/connections, exceptions/check_timing, fresh CDC
 report, tool logs and checkpoint hash. Numerical/model acceptance remains separate.
+
+## PCIe release-controller source and digital check
+
+The generated `HBMPLLResetControl.sv` drives PCIe reset only from a registered
+`released` flag. Raw PLL/external reset first asserts the three-stage
+HBMAsyncLevelSynchronizer reset asynchronously. Its deassertion then permits
+a14-bit qualification counter:10000 monitor-clock edges after the three
+synchronizer edges. Any reassertion clears both qualification state and output.
+This is intentional qualification logic, not an equivalent register rename.
+At the configured100MHz monitor clock, the count corresponds to100us after
+synchronizer release; it is not an assertion of a complete PCIe startup duration.
+
+New directed test compiles the **exact generated RTL from this implementation**.
+`BP5fuC` exits0,55134 checks across4 completed qualification episodes, covering
+3+10000 release edges, clock-stopped asynchronous assertion, qualification
+interruption and overlapping reset causes. All frozen hashes independently pass.
+See `evidence/pv-bank-swap-pcie-reset` and reproduce with:
+
+```bash
+bash prototypes/standard_attention/run_generated_pcie_reset.sh /absolute/path/to/design/rtl
+```
+
+This closes the digital behavior question for the changed launch register.
+It does not certify recovery/removal at vendor destination flops, analog CDC,
+or live PCIe retraining. Those remain part of the endpoint review; no exception
+was added to hide the seven changed source rows.
