@@ -131,3 +131,18 @@ EXP2; it does not establish that every PV path meets routed timing. Hold WHS
 is -0.891ns and pulse-width slack -0.102ns at this stage. No timing pass is
 claimed. The later all-arithmetic candidate already adds internal softmax,
 normalization and score-finalization stages and is being implemented separately.
+
+## Frozen PV-internal all-head replay completion
+
+`/tmp/fsa-captured-attention.sWZ0CD` now completes with exit 0 and post-run source
+verification: 1792 cases/jobs (28 layers, 16 heads, short prefill plus three decode
+steps), mixed error 5.75202911e-5 and absolute error 1.14830723e-4. These agree
+with the earlier softmax-only replay; fixture cycles increase from 9567861 to
+25167690. Internal pipelining's increased scheduling latency is real and must
+not be reported as a throughput win merely because timing improves.
+
+The independent first-capture FP64 reference has mixed error 8.49088860e-7;
+Python readback agrees with that capture's arithmetic oracle exactly. Evidence:
+`evidence/pv-internal-all-heads` (large source/result logs compressed and hashed).
+This certifies the frozen `/tmp/fsa-package-softmax-pv-internal-01` replay only,
+not the later all-arithmetic/QK pipeline packages, closed-loop model or board.

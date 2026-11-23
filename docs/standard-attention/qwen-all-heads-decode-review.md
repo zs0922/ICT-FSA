@@ -49,3 +49,9 @@ Capture evidence, model/input hashes and local archive identity are stored in
 `evidence/qwen-all-heads-decode`. Raw captures and the archive are preserved under
 `/tmp/fsa-qwen3-all-heads-decode02` and its `.tar.gz`; the small capture manifest
 is versioned. The prior selected-head capture/results are unchanged.
+
+The frozen PV-internal successor also completes all 1792 cases, with unchanged
+maximum errors and 25167690 fixture cycles; see `pv-staged-review.md` and
+`evidence/pv-internal-all-heads`. Later all-arithmetic and QK-staged runs remain
+separate pending evidence; none of these captured-input results proves a model
+running closed-loop on FPGA.
