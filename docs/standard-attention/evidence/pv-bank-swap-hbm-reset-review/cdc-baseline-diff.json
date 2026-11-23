@@ -1,0 +1,196 @@
+{
+  "scope": "Exact row multiset comparison including clock pair, endpoints, depth and exception; NOT a waiver",
+  "current_warning_critical": 197,
+  "baseline_warning_critical": 196,
+  "added": [
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/as_mac_in_detect_user_reg/PRE",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-10",
+      "Critical",
+      "Combinational logic detected before a synchronizer",
+      "3",
+      "False Path",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_lnk_up_cdc/arststages_ff_reg[0]/CLR",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "False Path",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_lnk_up_reg/CLR",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-10",
+      "Critical",
+      "Combinational logic detected before a synchronizer",
+      "3",
+      "False Path",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_reset_cdc/arststages_ff_reg[0]/PRE",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-15",
+      "Warning",
+      "Clock enable controlled CDC structure detected",
+      "0",
+      "Asynch Clock Groups",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_reset_reg/C",
+      "wrangler/debounced_debounce/reg_0_reg[13]/CLR",
+      "_pcie_io_clocks_axi_aclk",
+      "clk_out2_harnessSysPLL"
+    ],
+    [
+      "CDC-15",
+      "Warning",
+      "Clock enable controlled CDC structure detected",
+      "0",
+      "False Path",
+      "powerOnReset_fpga_power_on/power_on_reset_reg/C",
+      "wrangler/debounced_debounce/reg_0_reg[13]/CLR",
+      "sys_clock",
+      "clk_out2_harnessSysPLL"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/pipe_tx_rate_ff_reg[0]/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/pipe_tx_rate_ff_reg[1]/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/released_reg/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/speed_change_in_progress_reg/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ]
+  ],
+  "removed": [
+    [
+      "CDC-8",
+      "Warning",
+      "Asynchronous reset synchronized with missing ASYNC_REG property",
+      "3",
+      "Asynch Clock Groups",
+      "wrangler/deglitched_deglitch/reg_0_reg/C",
+      "wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR",
+      "clk_out2_harnessSysPLL",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/as_mac_in_detect_user_reg/PRE",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-10",
+      "Critical",
+      "Combinational logic detected before a synchronizer",
+      "3",
+      "False Path",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_lnk_up_cdc/arststages_ff_reg[0]/CLR",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "False Path",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_lnk_up_reg/CLR",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-10",
+      "Critical",
+      "Combinational logic detected before a synchronizer",
+      "3",
+      "False Path",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/user_reset_cdc/arststages_ff_reg[0]/PRE",
+      "sys_clock",
+      "_pcie_io_clocks_axi_aclk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/pipe_tx_rate_ff_reg[0]/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/pipe_tx_rate_ff_reg[1]/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ],
+    [
+      "CDC-7",
+      "Critical",
+      "Asynchronous reset unknown CDC circuitry",
+      "0",
+      "None",
+      "pcieResetControl/releaseSync/sync_reg[2]/C",
+      "pcie/blackbox/inst/pcie4c_ip_i/inst/speed_change_in_progress_reg/CLR",
+      "sys_clock",
+      "pipe_clk"
+    ]
+  ]
+}
