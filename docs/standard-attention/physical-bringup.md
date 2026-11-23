@@ -120,3 +120,7 @@ The diagnostic now queries leaf output drivers of each endpoint's net and
 avoids enumerating all constant-net segments. Validation attempt02 is running
 at `/tmp/fsa-hbm-constraints-review02`; implementation/model jobs were not
 stopped or changed. No endpoint waiver follows from the partial first run.
+
+Attempt02 completes with exit 0 and unchanged checkpoint hash. See
+[HBM and external reset review](hbm-constraint-review.md) for individual
+endpoint findings and their checkpoint-specific limits.
