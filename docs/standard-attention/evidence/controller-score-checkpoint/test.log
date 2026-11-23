@@ -1,0 +1,8 @@
+tile d=16 passed cycle=300
+tile d=64 passed cycle=1062
+tile d=128 passed cycle=2443
+tile d=64 passed cycle=3191
+tile d=64 passed cycle=3937
+tile d=128 passed cycle=5317
+tile d=16 passed cycle=5511
+PASS: production controller + BankedSRAM + InputDelayer + 16x16 mesh + FP32 capture; 60 commands, 960 writes, 960 reads, 15360 SRAM data checks, 15360 PE wavefront checks, 7680 raw, 7680 aligned, 1792 final scores, 5888 adds, 400 blocked final-response cycles, 7 no-credit rejections, 5511 cycles; d16/d64/d128 A/B/A, precise cycle/data checks and no early task retirement

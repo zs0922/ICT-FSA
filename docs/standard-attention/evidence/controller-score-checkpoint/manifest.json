@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "runner_exit": 0,
+  "root_acceptance": true,
+  "baseline_commit": "189a64c6",
+  "runner": "prototypes/standard_attention/run_controller_score.sh",
+  "result_directory": "/tmp/fsa-controller-score.OwiNUU",
+  "verilator_assertions_enabled": true,
+  "completed_tiles": 7,
+  "dimensions": [
+    16,
+    64,
+    128
+  ],
+  "commands": 60,
+  "scratchpad_writes": 960,
+  "scratchpad_reads": 960,
+  "sram_data_checks": 15360,
+  "pe_wavefront_checks": 15360,
+  "raw_score_checks": 7680,
+  "aligned_score_checks": 7680,
+  "final_score_checks": 1792,
+  "real_fp32_additions": 5888,
+  "controller_idle_pending_response_block_cycles": 400,
+  "no_credit_dot_rejections": 7,
+  "simulation_cycles_including_preload_and_stalls": 5511,
+  "production_controller_instantiated": true,
+  "banked_sram_instantiated": true,
+  "full_fsa_tested": false,
+  "dma_narrow_write_tested": false,
+  "semaphore_tested": false,
+  "runtime_reset_tested": false,
+  "full_attention_tested": false,
+  "production_bitstream_generated": false,
+  "generated_rtl": [
+    {
+      "file": "/tmp/fsa-controller-score.OwiNUU/rtl/ControllerScoreParts.sv",
+      "sha256": "f5582fdcac71bc6a9ebaffc75d074ee7d5405eda53444bf19bfd24da2cb80dd4"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "test.log",
+      "sha256": "acb341ab0ea66ae1f6914cf438e782385b2280afe000ffc8a68db0ab2416cce1",
+      "source": "/tmp/fsa-controller-score.OwiNUU/test.log"
+    },
+    {
+      "file": "generate.log",
+      "sha256": "1fc7df0cba8562df2d5eca25fa994377b25e37eb04e6547e1d05720a0f0a5b9e",
+      "source": "/tmp/fsa-controller-score.OwiNUU/generate.log"
+    },
+    {
+      "file": "compile.log",
+      "sha256": "d247352a9e50c11a46f37587ea1370f2be579de4eada8161f6b187a6cc50fc60",
+      "source": "/tmp/fsa-controller-score.OwiNUU/compile.log"
+    },
+    {
+      "file": "source-sha256.txt",
+      "sha256": "9f2c70666abf3fd9baa6e1f4eacc53769eca3f4f19b29c35e8ee1bcefdc99b28",
+      "source": "/tmp/fsa-controller-score.OwiNUU/source-sha256.txt"
+    },
+    {
+      "file": "source-verification.log",
+      "sha256": "511df6124cf6611060f9eacdb78a3fabdf608a24717bd3e248c5e1e17026c63e",
+      "source": "/tmp/fsa-controller-score.OwiNUU/source-verification.log"
+    },
+    {
+      "file": "compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-controller-score.OwiNUU/compiler-sha256.txt"
+    },
+    {
+      "file": "versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-controller-score.OwiNUU/versions.txt"
+    },
+    {
+      "file": "constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-controller-score.OwiNUU/constant-python.log"
+    }
+  ]
+}

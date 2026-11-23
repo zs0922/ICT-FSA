@@ -103,8 +103,9 @@ These validate building blocks; no production RTL path or real model is enabled.
 Integrator independently ran both `run_tests.sh` and `run_real_adder.sh` successfully.
 Selected logs and hashes are retained in [acceptance evidence](evidence/parallel-acceptance/manifest.json).
 The connected mesh/capture checkpoint below establishes the direct-drive dot
-chain. Next production gate is dot-only issue/completion through the real
-controller and scratchpad path, followed by masked finalization.
+chain. The controller/scratchpad checkpoint below verifies dot-only issue and completion
+in a connected harness. Production frontend integration and masked finalization
+remain outstanding.
 
 
 ## Real mesh checkpoint
@@ -132,3 +133,23 @@ This is sliced QK dot-product verification, not full attention: production
 controller/SRAM integration, scale/mask/softmax/PV, timing closure, new bitstream
 and standard-model execution remain outstanding. In particular, fixed timer
 completion must not retire a new score task before its FP32 responses complete.
+
+## Controller/scratchpad checkpoint
+
+[Controller score path](../../prototypes/standard_attention/CONTROLLER_SCORE.md)
+connects actual MatrixEngineController, synchronous BankedSRAM, InputDelayer,
+post-delayer register, mesh and FP32 score accumulation. The frozen integrator run
+passes 60 commands, 960 reads, 15,360 SRAM-data and 15,360 PE-wavefront checks,
+7,680 raw/aligned scores at each boundary, and 1,792 final score words.
+It also proves admission is blocked without capture credit and task ownership
+survives controller-idle periods while final arithmetic is pending.
+
+The prototype-only dot function does not modify production ISA/default plans.
+Full-row preload, stride=1 and startup reset are tested; production narrow DMA,
+semaphore dependencies, frontend decoding and runtime reset are not. See
+[review](controller-score-review.md) and
+[acceptance evidence](evidence/controller-score-checkpoint/manifest.json).
+Next work is masked score finalization (including d-dependent scale and empty-row
+semantics), followed by probability/value accumulation and production frontend
+integration. No full attention, real model, new timing closure or bitstream is
+claimed by this checkpoint.
