@@ -1,0 +1,1 @@
+PASS: 6400 banked words, 20480 adds, 14868 cycles; continuous wavefronts and real EasyFloat FMA(a,1,b), independent request/response stalls
