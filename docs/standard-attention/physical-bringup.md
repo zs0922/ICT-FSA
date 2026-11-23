@@ -8,7 +8,7 @@ export FSA_VIVADO=/opt/Xilinx_2020.2/Vivado/2020.2/bin/vivado
 bash prototypes/standard_attention/run_nm37_implementation.sh "$ELAB_RESULT"
 ```
 
-Use an accepted elaboration result from `NM37_INTEGRATION.md`. The runner first
+Use an accepted elaboration result from [the integration instructions](../../prototypes/standard_attention/NM37_INTEGRATION.md). The runner first
 rechecks original elaboration source hashes and structural checks. It creates a
 new `/tmp/fsa-nm37-standard-implementation.*` directory, copies generated RTL,
 constraints, IP scripts and the board shell, and records SHA256 hashes. Sources

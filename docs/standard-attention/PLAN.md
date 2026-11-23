@@ -127,3 +127,10 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
   `bash prototypes/standard_attention/run_long_attention.sh <verified-package>`.
   Its diagnostic first-tile metadata does not describe final 64-tile output and
   must not be used with single-tile Python reference scripts.
+
+* The combined arithmetic package now passes the two 1024-KV-token causal RTL
+  tasks: 128 tiles, two final writebacks, max mixed error 4.90143848e-7.
+  See `long-context-review.md` for exact scope; this does not close full-model or
+  complete-prefill acceptance. Selected real-Qwen 28-input replay and generated
+  startup/concurrent-memory regression also pass; full all-head replay and
+  complete physical implementation are still running.

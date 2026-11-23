@@ -1,0 +1,5 @@
+012fcdcf5f7e8febc20c19ba35a52250f59e1e87b49c654a8481cf9efe616c5b  /tmp/fsa-package-all-arithmetic-staged-01/manifest.json
+69f22db7cc836022675a2ea7b1234e100a95ce1af09cbb941701472781e21ae5  /tmp/fsa-package-all-arithmetic-staged-01/standard_attention_core.sv
+ccb41ac89593b8160c3ec4910ffc059019f9703d6dd81dc8e773ec6948be1058  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_long_attention.cpp
+d14784a785a78a54abd433c97da5cfc8e14a59a6ac1337ac55edd409f791fd41  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_axi_control_attention.cpp
+6eb79e8cc649c9e9fa234f0fe7bde88526d8fb980b570292ade050b32f020886  prototypes/standard_attention/run_long_attention.sh
