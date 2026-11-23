@@ -1,0 +1,1 @@
+PASS: attention output writer bits=256 jobs=20 words=23680 bursts=199 stalls=2396 rejects=12 cycles=9155; feature-major/query-lane packing, fulltile-before-write, descriptor latching, independent AW/W stalls, delayed/error B, 4KB split, reset only quiescent

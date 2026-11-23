@@ -1,0 +1,1 @@
+PASS: actual AXI W capture -> Python [query,feature], 256 exact FP32 values

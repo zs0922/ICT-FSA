@@ -283,3 +283,20 @@ This is a simulated memory path, not board HBM validation. Production command
 frontend, Q/K memory loading, shared-crossbar integration, output DMA and full
 accelerator regression remain pending. No new bitstream or real-model result is
 claimed, and the PE pipeline and existing board designs remain unchanged.
+
+
+## AXI output writeback checkpoint (latest)
+
+The isolated output writer adds full-tile buffering and 256-bit AW/W/B transport.
+AW and W progress independently, bursts split at 4KiB, and completion waits for
+the final successful B response. Errors invalidate the whole output allocation;
+earlier writes cannot be rolled back. The PE and legacy production path are unchanged.
+
+See [reproduction](../../prototypes/standard_attention/OUTPUT_WRITEBACK.md),
+[stream/layout/completion contract](output-writeback-contract.md) and
+[acceptance review](output-writeback-review.md). CPU decoding preserves the full
+16-query layout and requires explicit successful job completion from its caller.
+
+This writer is independently tested, not yet connected to the memory-fed attention
+stream. Combined numerical readback, job frontend, production crossbar and physical
+implementation remain pending. There is no new board result or bitstream.

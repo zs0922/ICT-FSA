@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "d3cb46ce",
+  "root_acceptance": true,
+  "result_directory": "/tmp/fsa-attention-output-write.Zx6RJE",
+  "runner_exit": 0,
+  "source_verification": "passed",
+  "summary": "PASS: attention output writer bits=256 jobs=20 words=23680 bursts=199 stalls=2396 rejects=12 cycles=9155; feature-major/query-lane packing, fulltile-before-write, descriptor latching, independent AW/W stalls, delayed/error B, 4KB split, reset only quiescent",
+  "counts": {
+    "successful_jobs": 20,
+    "fp32_words_including_failed_jobs": 23680,
+    "bursts_including_failed_jobs": 199,
+    "rejected_cases": 12,
+    "stall_observations": 2396,
+    "fixture_cycles_not_performance": 9155
+  },
+  "scope": {
+    "isolated_writer": true,
+    "axi_data_bits": 256,
+    "python_checks_actual_w_capture": true,
+    "attention_stream_connected": false,
+    "production_crossbar": false,
+    "board_test": false,
+    "new_bitstream": false
+  },
+  "generated_rtl_sha256": {
+    "AttentionOutputWrite.sv": "314db2f19a27a9121755b083dbdaeeba6322d89a24db3ac00c1d4c865e065a37"
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8",
+    "examples/standard_attention/test_output_layout.py": "fc44971d2d5c8f7bedb954d38c782f4b93e535e3d4013b5fa9ed991eeed021ab",
+    "examples/standard_attention/verify_output_capture.py": "de7fb97ae9c9ed2d3ac0e9b7254fd1fda41da942d46b366be14685919251e0a0"
+  },
+  "artifact_sha256": {
+    "cpu-test.log": "cc4ce8d54ec0f6a2d972abf34157488e5e132e9d71efaebb422979f2bf3356f8",
+    "capture-test.log": "4bcd5e0b902784d651151619b943379d546a927477eae57876b3fb62460ab535",
+    "writer/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "writer/test.log": "a5ae00033c50d9d5418ef1e92be1a4afcebca05790b3ae1033b006c5d6f463d8",
+    "writer/source-verification.log": "877823cebb54dc56708950f6a0b7b1e2b1447e89de57c3b7d0cc54180ec4f656",
+    "writer/source-sha256.txt": "57ce2d94d04b495dcca07a3529bf18ceb4cf6520260cf78b5318150b9c7b262f",
+    "writer/generate.log": "6b881a96cd52389f3aa0282ef698531abc7d87e5cea7c95e36b916e7a830d176",
+    "writer/data-bits.txt": "f16c302d5d30e1d3fbe955cf4f637f58a871adeba597922e3baad0aeeb13f656",
+    "writer/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "writer/writer-output.bin": "1f8bf744cac509fe093d2375bb3b09514946ec1b665383ebcde4ac2e5e39b0b6",
+    "writer/compile.log": "791bc580992b4769ab7111a17e08fde8d9e45596ad6553479289086f7537ca7c"
+  }
+}
