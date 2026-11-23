@@ -1,0 +1,5 @@
+/tmp/fsa-normalize-control-timing.YLGziZ/NormalizeArithmetic.sv: OK
+/tmp/fsa-normalize-control-timing.YLGziZ/normalize.sv: OK
+/tmp/fsa-normalize-control-timing.YLGziZ/wrapper.sv: OK
+/tmp/fsa-normalize-control-timing.YLGziZ/measure.tcl: OK
+prototypes/standard_attention/measure_normalize_control.sh: FAILED open or read

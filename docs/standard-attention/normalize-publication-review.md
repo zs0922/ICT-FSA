@@ -112,3 +112,37 @@ memory data/address/local-ID widths 256/34/2. Evidence is archived under
 `evidence/normalize-publication-elaboration`. The actual generated startup-path
 simulation and the 1024-KV long-context regression are running; neither is
 claimed complete here. This is not routed timing or board acceptance.
+
+## Routed isolated control comparison
+
+Both frozen Vivado runs completed routing and checkpoint writing. At 6.667 ns:
+
+| Metric | Before | Publication register |
+|---|---:|---:|
+| Setup WNS / TNS (ns) | +0.055 / 0 | +0.235 / 0 |
+| Hold WHS / THS (ns) | +0.041 / 0 | +0.042 / 0 |
+| Pulse slack (ns) | +3.058 | +3.058 |
+| LUT | 15835 | 15041 |
+| Registers | 6324 | 6869 |
+| DSP | 34 | 34 |
+| Routing errors | 0 | 0 |
+
+The original worst path runs from multiply lane 8 rawFMA alignShiftAmt2 to
+out_bits[333]/CE (23 levels, 6.509 ns: logic 1.826 / route 4.683). The new worst
+path is reciprocal FMA alignShiftAmt2 to factors[9][12]/CE (25 levels, 6.327 ns:
+logic 2.186 / route 4.141). Thus the publication path is no longer the worst in
+this isolated placement. This supports further full-board evaluation, not a
+frequency or model throughput claim. OOC clock-source/partition-pin warnings
+mean the wrapper cannot reproduce board clock skew or global congestion; both
+use identical external-pad false paths and time internal register paths.
+
+Both shell launchers exited 1 **after** Vivado completion because the runner
+hashed its relative `$0`, then checked hashes from the result directory. Original
+failed logs are preserved. Before changing the runner, all frozen file hashes
+(including the exact original runner) were independently verified from the
+repository directory; the separate `verified-from-repository.log` records that
+recovery. No success seal was manufactured. The runner now hashes its absolute
+path, preventing this directory-dependent failure on subsequent runs. Evidence:
+`evidence/normalize-publication-physical`. Full-board implementation of the
+publication package has been launched from accepted elaboration `pt4wnU`;
+physical acceptance remains pending.

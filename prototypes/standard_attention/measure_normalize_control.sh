@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [ "$#" = 2 ] || { echo 'Usage: measure_normalize_control.sh <NormalizeArithmetic.sv> <normalize.sv>'; exit 2; }
-P=$(cd "$(dirname "$0")" && pwd)
+SELF=$(realpath "$0")
+P=$(dirname "$SELF")
 OUT=$(mktemp -d /tmp/fsa-normalize-control-timing.XXXXXX)
 echo "Results: $OUT"
 cp -- "$1" "$OUT/NormalizeArithmetic.sv"
@@ -34,7 +35,7 @@ for direction,width,name in ports:
 lines+=['normalize dut('+','.join(connect)+');','always @(posedge clk) begin',*updates,'end','endmodule']
 (out/'wrapper.sv').write_text('\n'.join(lines)+'\n')
 PY
-sha256sum "$OUT/NormalizeArithmetic.sv" "$OUT/normalize.sv" "$OUT/wrapper.sv" "$OUT/measure.tcl" "$0" > "$OUT/inputs.sha256"
+sha256sum "$OUT/NormalizeArithmetic.sv" "$OUT/normalize.sv" "$OUT/wrapper.sv" "$OUT/measure.tcl" "$SELF" > "$OUT/inputs.sha256"
 cd "$OUT"
 "${FSA_VIVADO:-/opt/Xilinx_2020.2/Vivado/2020.2/bin/vivado}" -mode batch -source measure.tcl -tclargs "$OUT" > run.log 2>&1
 sha256sum -c inputs.sha256 > verified.log

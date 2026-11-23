@@ -1,0 +1,21 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2020.2_AR75986 (lin64) Build 3064766 Wed Nov 18 09:12:47 MST 2020
+| Date              : Mon Nov 23 14:12:36 2026
+| Host              : server48 running 64-bit Ubuntu 24.04.3 LTS
+| Command           : report_exceptions -file /tmp/fsa-normalize-control-timing.uHMVN6/exceptions.txt
+| Design            : registered_normalize_control
+| Device            : xcvu37p_CIV-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.28 05-08-2020
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------
+
+Exceptions Report
+
+Position  From                                                                              Through         To                                                                                Setup           Hold            Status           
+--------  --------------------------------------------------------------------------------  --------------  --------------------------------------------------------------------------------  --------------  --------------  -----------------
+2         [get_ports {reset begin_valid {value_dim[*]} {denominator[*]} {row_valid[*]} in_  *               *                                                                                 false           false           
+          valid {numerator[*]} {in_index[*]} out_ready}]                                                                                                                                                                      
+3         *                                                                                 *               [get_ports {begin_ready in_ready out_valid {out_bits[*]} {out_index[*]} done pro  false           false           
+                                                                                                            tocol_error busy}]                                                                                                
+
