@@ -14,7 +14,9 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 Latest candidate adds [QK partial-score accumulation staging](qk-accumulate-staged-review.md)
 after the preceding candidate still showed synthesis WNS -2.496ns. Unit reset,
-whole-core numerical and board structural checks pass; full implementation is
+whole-core numerical and board structural checks pass. New synthesis setup WNS
+is +0.303ns with zero setup failures, but hold/pulse checks and routed acceptance
+remain open; full implementation is
 running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`. Its frozen package is
 `/tmp/fsa-package-qk-accumulate-staged-01`. Selected real-Qwen replay, generated startup and 1024-token KV recurrence pass;
 the full 1792-case replay and routed acceptance for this revision remain pending. No accepted

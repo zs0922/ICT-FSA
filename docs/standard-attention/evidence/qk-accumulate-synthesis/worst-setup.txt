@@ -1,0 +1,19 @@
+Slack (MET) :             0.303ns  (required time - arrival time)
+  Source:                 pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_pcie_4_0_pipe_inst/pcie_4_c_e4_inst/CORECLK
+                            (rising edge-triggered cell PCIE4CE4 clocked by pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/nm37_xdma_pcie4c_ip_gt_i/inst/gen_gtwizard_gtye4_top.nm37_xdma_pcie4c_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[27].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[3].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Destination:            pcie/blackbox/inst/udma_wrapper/dma_top/dma_pcie_req/dma_pcie_rq/pcie_rq_seq_ret_wr_ff_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by _pcie_io_clocks_axi_aclk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             _pcie_io_clocks_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (_pcie_io_clocks_axi_aclk rise@4.000ns - pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/nm37_xdma_pcie4c_ip_gt_i/inst/gen_gtwizard_gtye4_top.nm37_xdma_pcie4c_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[27].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[3].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK rise@2.000ns)
+  Data Path Delay:        1.311ns  (logic 0.880ns (67.124%)  route 0.431ns (32.876%))
+  Logic Levels:           2  (LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.365ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.631ns = ( 6.631 - 4.000 ) 
+    Source Clock Delay      (SCD):    4.649ns = ( 6.649 - 2.000 ) 
+    Clock Pessimism Removal (CPR):    1.653ns
+  Clock Uncertainty:      0.046ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.060ns
+    Phase Error              (PE):    0.000ns
+

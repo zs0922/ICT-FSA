@@ -76,3 +76,24 @@ The [1024-token KV recurrence](long-context-review.md) also independently passes
 for this package: 128 tiles, two final tasks without an intervening reset,
 mixed error 4.90143848e-7, 1798110 simulated cycles. This covers a prefill tail
 and single-query decode, not complete 1024-query prefill or model inference.
+
+## Whole-board synthesis after QK staging
+
+The frozen `aQe8OO` run completes synthesis with setup WNS **+0.303ns**, TNS 0
+and zero failing setup endpoints (597649 checked). The preceding candidate had
+WNS -2.496ns and 672 setup failures. This is the first nonnegative global setup
+summary in this sequence, but it is **pre-placement**, not a routed 150MHz pass.
+Hold WHS remains -0.891ns (288256 failing endpoints), pulse-width slack -0.102ns
+(eight failures). The combined summary checker correctly reports failure.
+
+| Synthesis resource | Before QK staging | After QK staging |
+|---|---:|---:|
+| Total LUT | 425616 | 422466 |
+| FF | 272069 | 277455 |
+| DSP | 482 | 514 |
+| RAMB36 | 60 | 60 |
+
+Complete reports, worst setup header, global parsed status and hashes are in
+`evidence/qk-accumulate-synthesis`. Full implementation continues independently;
+placement, routing, hold/pulse checks, constraints and CDC still require actual
+acceptance. No bitstream is approved by this synthesis result.
