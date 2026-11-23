@@ -40,6 +40,33 @@ Use the Python environment from `pretrained-comparison.md` (Transformers 4.51.3,
 CPU float32 model, explicit QK FP16/V FP32/flush-subnormal policy). Snapshot
 weights, full model/generation configuration and tokenizer files are SHA256 pinned; no model is downloaded by this runner.
 
+Before loading a pretrained model, run the dedicated attention bring-up entry
+using the same variables above. It reuses one transport/backend across eight
+cases: d16/d64/d128 causal17-token prefill with tails; single-query decode with
+33 KV tokens; unequal noncausal Q/KV lengths; and empty KV. It uses exact binary
+fraction inputs and an independent FP64 true-softmax reference. Maximum
+`abs(output-reference)/(1+abs(reference))` must be at most0.002 (the existing
+independent RTL checker limit). This bounded smoke is not general model quality
+or performance acceptance.
+
+```bash
+"$PYTHON" "$SRC/examples/standard_attention/run_board_attention.py" \
+  --bitstream "$BIT" --confirm-loaded-bit-sha256 "$BIT_SHA256" \
+  --exclusive-device-and-workspace --device "$DEVICE" --bdf "$BDF" \
+  --mmio-module "$SRC/generators/fsa/python/fsa/xdma_mmio.py" \
+  --workspace-base 0 --out "${OUT}-attention-dry" --dry-run
+```
+
+The dry run opens no device and cannot verify its mapping or programmed image.
+Only after the manual-image/ownership prerequisites hold, repeat with output
+`${OUT}-attention` and without `--dry-run`. Preserve `provenance.json`,
+`inputs.pt`, `outputs.pt`, `cases.json` and `summary.json`. Every case must have
+matching expected/submitted/completed tile counts and XDMA execution labeling.
+Failure stops the suite without reset/retry; the workspace remains reserved
+until quiescence is established. Do not immediately run the model after a failed
+attention case. The software runner tests exercise this failure behavior and
+reject emulated records as board evidence; they make zero actual device accesses.
+
 First validate the files and load the model without opening hardware:
 
 ```bash
