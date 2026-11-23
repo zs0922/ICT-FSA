@@ -1,0 +1,40 @@
+# Exception and reset acceptance boundary
+
+This is a coverage map, not a new test result or permission to reset live hardware.
+The current PV bank-swap package is
+`f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
+Full-board timing/CDC and actual standard-attention board recovery remain pending.
+
+| Condition | Verified behavior and evidence | Limit / next acceptance |
+|---|---|---|
+| Invalid dimension or physical aperture | Current whole-core run rejects before memory admission; sticky ERROR, no DONE. `test_axi_control_attention.cpp`, `evidence/pv-bank-swap-core` | This covers the tested descriptors, not arbitrary physical bus corruption |
+| BRESP failure | Current core suppresses successful completion and retains sticky fault; failed-job memory side effects are excluded from successful output counts | Writes are not rolled back; output is invalid even when data was already written |
+| Wrong final BID | Current core rejects success; standalone write-ID guard covers AW-before-W, W-before-AW, same-edge AW/WLAST/B and later legitimate response drain | End-to-end wrong-BID fixture deliberately leaves the true response outstanding; it does not prove recovery by resetting the core alone |
+| Unexpected generated-fabric RID/BID | Exact UserYanker assertion-enabled tests detect unowned response IDs; normal traffic covers all20 negotiated IDs | Assertion is not synthesized recovery. An incorrect ID belonging to another live owner may escape this check. See `nm37-response-ownership-review.md` |
+| PV reset during arithmetic/output prefetch | Current PV unit passes121 resets, including85 arithmetic-phase and3 prefetch restarts; fresh work overwrites needed bank contents and does not expose invalid history | Local PV unit reset does not establish bus or whole-board reset safety. See `evidence/pv-bank-swap-unit` |
+| Generated independent-clock startup | Current generated fixture gates traffic until startup completes;119 blocked checks and concurrent synthetic XDMA traffic pass | Digital phase simulation does not establish metastability/analog CDC. See `evidence/pv-bank-swap-startup` |
+| Repeated calls without reset | Current whole core and128-tile,1024-KV prefill-tail/decode test retain correct recurrence across consecutive jobs | Not full1024-query prefill or a real-board model trajectory. See `evidence/pv-bank-swap-long-context` |
+| Host timeout or transport failure | `test_mmio.py` verifies poison, retained in-flight task, no ACK/retry and no later submit; `test_xdma_transport.py` covers short I/O; cache/backend tests retain poisoned state | File-backed/emulated tests cannot validate real PCIe ordering, SIGBUS handling or device quiescence |
+| Coordinated reset with outstanding work | Generated UserYanker fixture resets both master metadata and behavioral slave responses, then accepts new transactions | This is a component test with coordinated reset, not proof of an NM37/HBM runtime-reset sequence |
+
+## Recovery contract for the first board acceptance
+
+1. Before a task, verify the actual operator-programmed image, device/BDF mapping,
+   exclusive workspace and clean SA01 capability/version/idle state. File SHA256
+   and ABI registers alone do not authenticate the loaded image.
+2. On timeout, short DMA transfer, protocol fault or numerical failure, preserve
+   the result directory and phase/accounting records. Do not retry, ACK away an
+   error, reuse the allocated workspace or silently run attention on CPU.
+3. Closing a process/file descriptor does not cancel AXI traffic. Do not issue a
+   local core reset while HBM/fabric transactions may remain outstanding.
+4. Recovery needs a separately validated coordinated board/fabric/HBM sequence.
+   Until that exists, stop hardware submission and report the failed session;
+   operator reinitialization/programming remains outside automatic runners.
+5. A fresh session after recovery must repeat capability/idle checks and a small
+   reference-checked attention task before model execution. This procedure is
+   still awaiting a timing-accepted image and actual board evidence.
+
+The software entry is documented in [pretrained-board-runner.md](pretrained-board-runner.md).
+No new reset path, RTL exception or automatic programming is introduced here.
+Historical reviews describe their checkpoint; the current candidate's numerical
+passes do not retroactively upgrade those reviews to physical recovery acceptance.

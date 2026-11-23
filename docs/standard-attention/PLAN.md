@@ -76,6 +76,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 
 ## Validation policy
 
+See [exception/reset coverage](exception-reset-coverage.md) for current candidate
+evidence, host poisoning behavior and the unaccepted physical recovery boundary.
+
 Legacy d16 mode must remain selectable and its prior results remain intact.
 For new arithmetic, distinguish bitwise agreement with its arithmetic oracle
 from bounded error against FP32 SDPA. Establish numeric thresholds from test
