@@ -1,0 +1,27 @@
+{
+  "old": {
+    "CLB LUTs*": 53854,
+    "LUT as Logic": 53542,
+    "LUT as Memory": 312,
+    "CLB Registers": 139703,
+    "Block RAM Tile": 0,
+    "DSPs": 32
+  },
+  "new": {
+    "CLB LUTs*": 24288,
+    "LUT as Logic": 19880,
+    "LUT as Memory": 4408,
+    "CLB Registers": 8889,
+    "Block RAM Tile": 0,
+    "DSPs": 32
+  },
+  "delta": {
+    "CLB LUTs*": -29566,
+    "LUT as Logic": -33662,
+    "LUT as Memory": 4096,
+    "CLB Registers": -130814,
+    "Block RAM Tile": 0,
+    "DSPs": 0
+  },
+  "scope": "Matched standalone PV synthesis; not whole-board resource or timing acceptance"
+}

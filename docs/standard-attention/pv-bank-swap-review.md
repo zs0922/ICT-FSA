@@ -59,3 +59,26 @@ Full implementation is newly launched at
 pass. Startup and long-context regressions are running. Complete Qwen/DeepSeek
 replays have separate launches `/tmp/fsa-pv-bank-swap-{qwen,deepseek}01-launch.log`;
 no earlier package's model replay is substituted. No bitstream is exported.
+
+## Matched isolated synthesis comparison
+
+Both old/new measurements exit0; their frozen input hashes pass after completion.
+Same generated PVArithmetic, part, Vivado version and standalone PV boundary:
+
+| Synthesis resource | Copy-based PV | Bank-swap PV | Change |
+|---|---:|---:|---:|
+| Total LUT | 53854 | 24288 | -29566 |
+| Logic LUT | 53542 | 19880 | -33662 |
+| LUT as memory | 312 | 4408 | +4096 |
+| FF | 139703 | 8889 | -130814 |
+| DSP | 32 | 32 | 0 |
+| BRAM tile | 0 | 0 | 0 |
+
+Removing the all-entry copy lets both payload banks use distributed memory,
+instead of large register arrays. It does **not** infer BRAM in this experiment.
+This is direct synthesis evidence, not a predicted whole-board subtraction:
+physical optimization, packing and cross-boundary optimization can change the
+final numbers. No Fmax conclusion follows from this resource-only OOC run.
+Evidence: `evidence/pv-bank-swap-synthesis` includes both source variants, tool
+logs, primitive counts, utilization and frozen-input hashes. Whole-board
+`PFSulk` and all integration/model gates remain independently required.
