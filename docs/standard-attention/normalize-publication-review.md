@@ -146,3 +146,15 @@ path, preventing this directory-dependent failure on subsequent runs. Evidence:
 `evidence/normalize-publication-physical`. Full-board implementation of the
 publication package has been launched from accepted elaboration `pt4wnU`;
 physical acceptance remains pending.
+
+## Generated startup-path regression
+
+`/tmp/fsa-nm37-startup-path.hdgGcc` exits 0 and verifies all input hashes.
+The generated NM37 control/memory/startup fixture passes 29 tiles, 17 final jobs,
+5 rejects, and 119 blocked-before-startup-completion checks with independently
+phased 150:100 clocks. Mixed error remains 2.57985208e-5, absolute error
+2.59773347e-5, at 226971 fixture cycles. Synthetic XDMA reads/writes and
+simultaneous AXI demand are exercised. Evidence:
+`evidence/normalize-publication-startup`. This digital simulation does not
+validate the HBM PHY, routed CDC, or actual board startup. The new full-board
+run is `/tmp/fsa-nm37-standard-implementation.NBJ5Ux`; it remains pending.
