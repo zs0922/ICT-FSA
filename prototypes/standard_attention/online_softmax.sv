@@ -55,7 +55,10 @@ module online_softmax (
    assign a[lane]=state==INIT ? old_den[lane] : den[lane];
    assign b[lane]=state==INIT ? (old_valid[lane] ? exp_value[lane] : 32'b0) : 32'h3f800000;
    assign c[lane]=state==INIT ? 32'b0 : (keeps[index][lane] ? exp_value[lane] : 32'b0);
-   OnlineSoftmaxArithmetic operators(.clock(clk),.reset(reset),
+   OnlineSoftmaxArithmetic operators(
+`ifndef FSA_INTEGRATED_ONLINE
+     .clock(clk),.reset(reset),
+`endif
      .io_x(x[lane]),.io_y(next_max[lane]),.io_a(a[lane]),.io_b(b[lane]),.io_c(c[lane]),
      .io_delta(delta[lane]),.io_base2(base2[lane]),.io_exp_result(raw_exp[lane]),.io_fma_result(sum[lane]));
    // Explicit policy: exp(+-0)=1, base-2 exponent <= -126 flushes to zero.

@@ -15,7 +15,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 |---|---|---|---|
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
-| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/tile-max and standalone online max/EXP2/denominator pass; online integration, frontend, PV and normalization pending |
+| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online max/EXP2/denominator prototype passes; frontend, PV and normalization pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Not started |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
@@ -28,12 +28,12 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 
 ## Parallel ownership for this iteration
 
-* RTL agent: standalone cross-tile online max/EXP2/denominator, output alpha
-  for future PV, history commit on retirement; leave PE pipeline unchanged.
-* Test agent: independent PWL arithmetic and true-exp recurrence oracles,
-  64-tile rescaling drift, empty history, invalid inputs, backpressure/reset.
-* Review agent: audit scale conversion, empty-state recurrence, EXP2 approximation
-  bounds, paired 8/64-piece configuration and untested production boundaries.
+* RTL agent: integrate controller/finalized scores into online state, latch
+  context descriptors and keep ownership through final weight retirement.
+* Test agent: retain actual SRAM/PE/score oracles, fixed-Q multi-key-tile streams,
+  online arithmetic, context rejection and output ownership.
+* Review agent: audit complete-max handoff, context identity/continuation,
+  unified arithmetic generation and next PV history-commit boundary.
 * Integrator: freeze sources, rerun from current source, archive evidence and
   make local commits. No push or board programming.
 

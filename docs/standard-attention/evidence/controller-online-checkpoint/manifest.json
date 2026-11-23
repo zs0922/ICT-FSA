@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "root_acceptance": true,
+  "baseline_commit": "f0c256aa",
+  "runner": "prototypes/standard_attention/run_controller_online.sh",
+  "runner_exit": 0,
+  "result_directory": "/tmp/fsa-controller-online.0P6CaG",
+  "exp_pieces": 64,
+  "source_verification": "passed",
+  "tiles": 114,
+  "dimension_slices": 267,
+  "commands": 534,
+  "full_row_writes": 8544,
+  "sram_reads": 8544,
+  "sram_data_checks": 136704,
+  "pe_wavefront_checks": 136704,
+  "raw_score_checks": 68352,
+  "aligned_score_checks": 68352,
+  "scaled_score_checks": 29184,
+  "output_weight_checks": 29184,
+  "fp32_slice_additions": 39168,
+  "online_state_checks_including_stalls": 80512,
+  "mask_checks_including_stalls": 5032,
+  "poisoned_descriptors": 114,
+  "blocked_final_response_cycles": 2480,
+  "blocked_online_output_cycles": 5032,
+  "no_credit_rejections": 114,
+  "invalid_descriptor_or_context_rejections": 12,
+  "done_pulses": 114,
+  "fixture_cycles": 56729,
+  "history_continuations": 78,
+  "longest_key_tile_stream": 64,
+  "fixed_q_within_context": true,
+  "dimensions": [
+    16,
+    64,
+    128
+  ],
+  "max_true_exp_relative_error": 1.47956669e-05,
+  "max_ideal_denominator_relative_error": 1.84637737e-05,
+  "exp_limit": 5e-05,
+  "denominator_limit": 0.002,
+  "production_dma": false,
+  "production_frontend": false,
+  "runtime_reset_tested": false,
+  "integrated_numeric_fault_injection": false,
+  "pv": false,
+  "normalization": false,
+  "full_attention": false,
+  "model_inference": false,
+  "physical_timing": false,
+  "bitstream_generated": false,
+  "standalone_regression": {
+    "result_directory": "/tmp/fsa-online-softmax.yXgRez",
+    "runner_exit": 0,
+    "tiles": 138,
+    "rejected_transactions": 11,
+    "source_verification": "passed"
+  },
+  "preliminary_run": {
+    "directory": "/tmp/fsa-controller-online.cANyef",
+    "runner_exit": 0,
+    "note": "Same integrated fixtures passed before runner was restricted to 64-piece configuration; final runner rerun from frozen sources above."
+  },
+  "invalid_runner_config": {
+    "pieces": 8,
+    "exit_code": 2,
+    "build_started": false,
+    "reason": "Use standalone runner for 8/64 comparison"
+  },
+  "generated_rtl": {
+    "integrated": [
+      {
+        "file": "ControllerOnlineParts.sv",
+        "sha256": "d5e61ef18c96add7dfbf91a02a3cfb363ea556b44db135d617252dae1cf0a929"
+      }
+    ],
+    "standalone": [
+      {
+        "file": "OnlineSoftmaxArithmetic.sv",
+        "sha256": "34e919ce764f20ca3bf3a2202d3ed2298edc5c8942b5ddac497d29b3b30f95e2"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "integrated/compile.log",
+      "sha256": "1aec7b5fd7bef31fd88b837fd74bb49d89ae29e3ee41fdaa312e01496ce3d1c4",
+      "source": "/tmp/fsa-controller-online.0P6CaG/compile.log"
+    },
+    {
+      "file": "integrated/generate.log",
+      "sha256": "6a13028176742cb53f96d52527b07b613152e625e2d9956cb150ec0b978ee3b9",
+      "source": "/tmp/fsa-controller-online.0P6CaG/generate.log"
+    },
+    {
+      "file": "integrated/test.log",
+      "sha256": "40c24dcca77e4799745a885039b93e124a57f892ededa9c71e3943a53cdad48a",
+      "source": "/tmp/fsa-controller-online.0P6CaG/test.log"
+    },
+    {
+      "file": "integrated/source-sha256.txt",
+      "sha256": "691157635e0063a2a9d05aba731bf9f0992cd509a75ef7b6cef60be8d100dfd8",
+      "source": "/tmp/fsa-controller-online.0P6CaG/source-sha256.txt"
+    },
+    {
+      "file": "integrated/source-verification.log",
+      "sha256": "ef1120c39cd8ac338bc4c759f9b53bd4f38e1e56b951a6dd568ab585db7109d4",
+      "source": "/tmp/fsa-controller-online.0P6CaG/source-verification.log"
+    },
+    {
+      "file": "integrated/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-controller-online.0P6CaG/compiler-sha256.txt"
+    },
+    {
+      "file": "integrated/versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-controller-online.0P6CaG/versions.txt"
+    },
+    {
+      "file": "integrated/exp-pieces.txt",
+      "sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+      "source": "/tmp/fsa-controller-online.0P6CaG/exp-pieces.txt"
+    },
+    {
+      "file": "integrated/constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-controller-online.0P6CaG/constant-python.log"
+    },
+    {
+      "file": "standalone/compile.log",
+      "sha256": "ee2d7d22208cdb8a4c64d44f3d5d3ce714e54917ac8ae79f8bea64ab48e70e44",
+      "source": "/tmp/fsa-online-softmax.yXgRez/compile.log"
+    },
+    {
+      "file": "standalone/generate.log",
+      "sha256": "a3dfeef44cb4ca9b234e6615c34b71af14c8fa7e45889cc9e6e1a3790d4c9fbd",
+      "source": "/tmp/fsa-online-softmax.yXgRez/generate.log"
+    },
+    {
+      "file": "standalone/test.log",
+      "sha256": "8e0234e453a3823a32b707d33f404292795d98eff0e2bff1c6d7d163fd8e3537",
+      "source": "/tmp/fsa-online-softmax.yXgRez/test.log"
+    },
+    {
+      "file": "standalone/source-sha256.txt",
+      "sha256": "d3083f3996b571d4c9879724cc0137f1884e4ff8e5d47fd91ec9106c6199b13e",
+      "source": "/tmp/fsa-online-softmax.yXgRez/source-sha256.txt"
+    },
+    {
+      "file": "standalone/source-verification.log",
+      "sha256": "877a91b849419b21101ae771a8b2a2e8408da41663534b88b5997487dc95a588",
+      "source": "/tmp/fsa-online-softmax.yXgRez/source-verification.log"
+    },
+    {
+      "file": "standalone/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-online-softmax.yXgRez/compiler-sha256.txt"
+    },
+    {
+      "file": "standalone/versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-online-softmax.yXgRez/versions.txt"
+    },
+    {
+      "file": "standalone/exp-pieces.txt",
+      "sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+      "source": "/tmp/fsa-online-softmax.yXgRez/exp-pieces.txt"
+    },
+    {
+      "file": "standalone/constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-online-softmax.yXgRez/constant-python.log"
+    }
+  ]
+}

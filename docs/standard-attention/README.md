@@ -196,7 +196,7 @@ not a completed standard attention accelerator or model/board validation.
 maintains query-row maximum and denominator across key tiles and outputs
 unnormalized weights plus the alpha factor needed to rescale a future PV
 numerator. It explicitly handles empty rows and commits history only after all
-outputs are consumed. This stage is not yet connected to the controller chain.
+outputs are consumed. The following checkpoint connects this stage to the controller chain.
 
 Same-source 8/64-piece EasyFloat EXP2 comparisons pass 138 tiles, 35,328 weights
 and 11 rejected transactions each. A continuous 64-key-tile fixture exposed
@@ -208,3 +208,24 @@ See [review and limits](online-softmax-review.md) and
 
 Next connect this stage to score finalization, then implement PV and final
 normalization. No complete attention/model, timing or new bitstream is claimed.
+
+
+## Connected controller → online statistics checkpoint
+
+[Reproduction and interfaces](../../prototypes/standard_attention/CONTROLLER_ONLINE.md)
+now connect real SRAM/PE scores through dimension slices, scale/mask and online
+64-piece EXP2/denominator. Fixed-Q consecutive K tiles exercise retained state;
+head dimensions 16/64/128, padding, causal empty tiles, decode offsets and fresh
+context reuse are covered. The integrated test checks 114 tiles and 29,184 output
+weights with independently computed arithmetic. This runner deliberately accepts
+only 64 pieces; the standalone runner retains the 8/64 accuracy comparison.
+
+Fresh/continuation descriptors prevent accidental query-range or dimension changes
+and skipped/replayed key bases. Hardware does not compare actual Q contents or
+layer/head IDs, so callers must start fresh when those change. The outer job stays
+busy until final weight consumption, not merely score transfer.
+
+See [review and evidence](controller-online-review.md). Next implement FP32 PV
+numerator accumulation and final normalization, coordinating numerator and
+softmax-state commits. No V is consumed yet: this is not a complete attention
+output, real-model execution or a new timing-closed bitstream.

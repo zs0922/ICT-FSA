@@ -1,0 +1,23 @@
+tile d=16 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=344
+tile d=16 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=596
+tile d=16 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=845
+tile d=16 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=1095
+tile d=16 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=1344
+tile d=16 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=1587
+tile d=16 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=1835
+tile d=64 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=2631
+tile d=64 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=3436
+tile d=64 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=4256
+tile d=64 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=5066
+tile d=64 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=5863
+tile d=64 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=6675
+tile d=64 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=7488
+tile d=128 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=8897
+tile d=128 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=10311
+tile d=128 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=11732
+tile d=128 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=13155
+tile d=128 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=14592
+tile d=128 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=16025
+tile d=128 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=17443
+ONLINE: 78 continuation tiles, 29184 scaled score checks, 80512 online state checks; max true-exp relative error 1.47956669e-05, ideal denominator relative error 1.84637737e-05
+PASS: 114 tiles; production controller + BankedSRAM + InputDelayer + 16x16 mesh + FP32 capture + scale/mask/max + online64; 534 commands, 8544 writes, 8544 reads, 136704 SRAM data checks, 136704 PE wavefront checks, 68352 raw, 68352 aligned, 29184 final scores, 39168 adds, 80512 max checks, 5032 mask checks, 114 poisoned descriptors, 2480 blocked final-response cycles, 5032 blocked finalizer-output cycles, 114 no-credit rejections, 12 invalid descriptors, 114 done pulses, 56729 cycles; d16/d64/d128, absolute causal/padding/decode and empty rows, backpressure and no early task retirement; no PV/normalization
