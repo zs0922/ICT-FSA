@@ -183,3 +183,15 @@ last Qwen replay is pending; its artifact must retain that pending qualification
 and must not be presented as a release-approved or board-tested image. No board
 programming is performed by export. Model/board acceptance still requires the
 new ABI image to be manually loaded and the device/workspace identified.
+
+## Bus-skew reporting follow-up
+
+Experimental export repeats Vivado's reminder that explicit bus-skew constraints
+exist. The standard implementation template omitted `report_bus_skew`, although
+the legacy ICT implementation includes it. This is a report-coverage gap: the
+existing setup/hold/pulse pass does not prove those separate skew constraints.
+The template now emits `audit/bus_skew.txt` on future implementations. A read-only
+`inspect_bus_skew.tcl` run is pending on the current routed DCP, with output
+`/tmp/fsa-standard-bank-swap-bus-skew01`. No RTL, checkpoint or constraint changed.
+Experimental image generation may continue, but do not mark skew acceptance or
+full physical acceptance passed until that report is inspected.

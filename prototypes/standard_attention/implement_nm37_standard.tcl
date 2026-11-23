@@ -21,6 +21,7 @@ report_timing_summary -max_paths 20 -file [file join $wrkdir audit timing.txt]
 report_clocks -file [file join $wrkdir audit clocks.txt]
 report_clock_interaction -file [file join $wrkdir audit clock_interaction.txt]
 report_cdc -details -file [file join $wrkdir audit cdc.txt]
+report_bus_skew -file [file join $wrkdir audit bus_skew.txt]
 check_timing -verbose -file [file join $wrkdir audit check_timing.txt]
 report_exceptions -file [file join $wrkdir audit exceptions.txt]
 foreach kind {max min} {

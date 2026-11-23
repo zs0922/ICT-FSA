@@ -203,3 +203,18 @@ and all 28 raw records. This uses a deliberately synthetic transport identity
 and a small random model solely to test runner control flow; it is **not**
 XDMA, pretrained-model, RTL or board evidence. Combined runner/protocol tests
 now total 13 passing tests; log: `request-benchmark-protocol/integrated-session-tests.log`.
+
+## 151 software staging checkpoint
+
+Committed runtime `e1516238` is staged independently at
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238` on151.
+Its transferred archive SHA256 was checked before extraction. Four attention
+runner tests pass with the old environment used read-only (Python3.13.17,
+Torch2.6.0+cu124). The suite mocks hardware construction; it performs no actual
+MMIO/DMA or programming. Evidence: `evidence/board-runtime-151-software`.
+
+Sysfs currently maps xdma0 to0000:18:00.0; this is a point-in-time mapping, not
+loaded-image verification. Transformers is absent from the inspected environment,
+so a separate pinned model environment remains to be prepared before pretrained
+execution. The runtime directory is a source subset for execution, not a full
+RTL/source reproduction checkout. Old source/build/test directories were unchanged.
