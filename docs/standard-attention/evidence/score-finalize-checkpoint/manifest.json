@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "runner_exit": 0,
+  "root_acceptance": true,
+  "baseline_commit": "3a24f9f4",
+  "runner": "prototypes/standard_attention/run_score_finalize.sh",
+  "result_directory": "/tmp/fsa-score-finalize.Mno7H7",
+  "verilator_assertions_enabled": true,
+  "completed_tiles": 92,
+  "dimensions": [
+    16,
+    64,
+    128
+  ],
+  "output_words_including_masked_zero": 23552,
+  "max_word_comparisons_including_stalled_cycles": 94048,
+  "rejected_transactions": 15,
+  "simulation_cycles": 8189,
+  "scale_domain": "natural softmax: FP32(1/sqrt(d))",
+  "controller_chain_connected": false,
+  "exponentiation_tested": false,
+  "online_kv_state_tested": false,
+  "full_attention_tested": false,
+  "production_bitstream_generated": false,
+  "prior_diagnostic": {
+    "directory": "/tmp/fsa-score-finalize.1rA7VR",
+    "runner_exit": 1,
+    "accepted": false,
+    "reason": "86-tile numerical check passed, but test source changed during run; final source checksum failed. Superseded by frozen-source final run."
+  },
+  "generated_rtl": [
+    {
+      "file": "/tmp/fsa-score-finalize.Mno7H7/rtl/FMA.sv",
+      "sha256": "4a54f1bdb2cd71153117c7d6bf0c1cde984ce19e9b60a96ca1ec136699f088a6"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "test.log",
+      "sha256": "b781bc4a3268fdc71fa793d74bd1fbc031349bfd72e68053c553b055118421d9",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/test.log"
+    },
+    {
+      "file": "generate.log",
+      "sha256": "f70e58f2898cd36959884c35bfa160f771e5d763af566dcd8a3b242653bb5cb9",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/generate.log"
+    },
+    {
+      "file": "compile.log",
+      "sha256": "68f077a6993b3707e31e517cd10d54e64a046da3ebcfbf64690dbd0f7a3b949f",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/compile.log"
+    },
+    {
+      "file": "source-sha256.txt",
+      "sha256": "3c7e5450321acda4295bde6fb012838e8cf8d2ff1cbbbf10fad8cbf6cbd0b544",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/source-sha256.txt"
+    },
+    {
+      "file": "source-verification.log",
+      "sha256": "f86c09754b2e7bbb81e33a9173acc0047b00d4c6ff44d6a39bb23588528cde34",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/source-verification.log"
+    },
+    {
+      "file": "compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/compiler-sha256.txt"
+    },
+    {
+      "file": "versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-score-finalize.Mno7H7/versions.txt"
+    }
+  ]
+}

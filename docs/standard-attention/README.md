@@ -153,3 +153,23 @@ Next work is masked score finalization (including d-dependent scale and empty-ro
 semantics), followed by probability/value accumulation and production frontend
 integration. No full attention, real model, new timing closure or bitstream is
 claimed by this checkpoint.
+
+## Score scaling, mask and tile maximum checkpoint
+
+[Score finalization contract](../../prototypes/standard_attention/SCORE_FINALIZE_CONTRACT.md)
+defines a separately verified RTL stage using real FP32 EasyFloat FMA for
+`score / sqrt(head_dim)`, descriptor-latched absolute causal/padding masks, and
+per-query tile maxima. Masked elements never enter the maximum; empty rows carry
+an explicit invalid maximum and safe zero payload. Supported dimensions are
+16/64/128. Invalid descriptors/numeric inputs fault explicitly; no software
+fallback occurs. The numerical domain and conservative tiny-value guard are
+explicitly documented.
+
+The frozen source run passed 92 tiles, 23,552 output words and 15 invalid-transaction
+checks. See [review](score-finalize-review.md) and
+[evidence](evidence/score-finalize-checkpoint/manifest.json). This new stage is not
+yet wired to the controller/dot chain. Next connect it, then implement online
+max/exp/denominator and PV. The earlier EXP2 path expects `log2(e)/sqrt(d)`;
+this stage outputs natural-softmax scores, so conversion must be explicit and
+must not apply attention scaling a second time. No complete softmax, full
+attention, model run, timing closure or new bitstream is claimed here.
