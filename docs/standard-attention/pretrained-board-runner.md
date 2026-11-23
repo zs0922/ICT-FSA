@@ -253,3 +253,24 @@ DeepSeek snapshot staging and CPU initialization also pass on151: five pinned
 files,28layers,1777088000parameters, zero device access. The emitted Transformers
 sliding-window/eager warning is preserved in `deepseek-cpu-load01.log.gz`; CPU
 loading does not establish model generation or FPGA numerical acceptance.
+
+### Actual-model software trajectories on151
+
+The staged runtime also completes both real-model four-token tests, using native
+CPU, teacher-forced protocol emulation and independent free protocol emulation.
+Every model has112 attention dispatches in each emulated trajectory. Qwen uses
+1792 completed teacher tiles and DeepSeek1344; all submitted/completed counts
+match and every execution record is explicitly software-protocol-emulation.
+The four native/free token IDs match for both models. Maximum same-context logit
+absolute differences are0.00891733169555664 (Qwen) and0.01793217658996582 (DeepSeek).
+Saved logits were independently checked against the summaries, and runtime
+source file hashes match committed `e1516238`.
+
+These concurrent runs establish deployment functionality, not fair CPU timing,
+FPGA/PWL behavior, model quality or speedup. Both report zero FPGA calls.
+Full logs/data remain under the staged151 runtime and the local evidence paths;
+summaries, calls, hashes and scope are archived in
+`evidence/board-runtime-151-trajectories`. The remaining immediate prerequisite
+for board attention and model validation is manual loading/confirmation of the
+new SA01 image and exclusive device/workspace ownership. Do not infer that from
+successful software tests or from the staged file hashes.

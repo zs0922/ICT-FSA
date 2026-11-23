@@ -1,0 +1,33 @@
+{
+  "models": {
+    "qwen": {
+      "exit_code": 0,
+      "teacher_attention_calls": 112,
+      "free_attention_calls": 112,
+      "teacher_tiles": 1792,
+      "max_same_context_logit_abs": 0.00891733169555664,
+      "four_token_trajectory_match": true,
+      "fpga_calls": 0,
+      "logits_sha256": "431ba2a50a9f16560144434a3b96ed284e0022cbec3a41921ba29bb3b72d022b",
+      "raw_local_directory": "/tmp/fsa-standard-151-trajectories01/qwen-software-trajectory01",
+      "raw_151_directory": "/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238/qwen-software-trajectory01"
+    },
+    "deepseek": {
+      "exit_code": 0,
+      "teacher_attention_calls": 112,
+      "free_attention_calls": 112,
+      "teacher_tiles": 1344,
+      "max_same_context_logit_abs": 0.01793217658996582,
+      "four_token_trajectory_match": true,
+      "fpga_calls": 0,
+      "logits_sha256": "d627a4a1d79abf19b133edc36cb3f5f48415395376fb66a0c3cc731c85c013ca",
+      "raw_local_directory": "/tmp/fsa-standard-151-trajectories01/deepseek-software-trajectory01",
+      "raw_151_directory": "/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238/deepseek-software-trajectory01"
+    }
+  },
+  "runtime_source_commit": "e1516238",
+  "runtime_source_hashes_independently_verified": true,
+  "saved_logits_metrics_independently_verified": true,
+  "fair_performance_measurement": false,
+  "note": "Concurrent CPU/software-protocol runs; no FPGA or general model-quality acceptance"
+}
