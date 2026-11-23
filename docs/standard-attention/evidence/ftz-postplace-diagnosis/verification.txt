@@ -1,0 +1,2 @@
+PASS: read-only diagnosis exits 0; checkpoint SHA256 unchanged
+9bbe2d411903f412283b7664f5f811d314ae41bf79342b39dd3e0ae23a46a6f6

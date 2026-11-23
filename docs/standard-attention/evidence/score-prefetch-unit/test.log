@@ -1,0 +1,3 @@
+PASS: 3 output-prefetch reset/restarts
+PASS: 80 score arithmetic-boundary reset/restarts
+PASS: 175 tiles, 44800 scaled words, 64976 max checks, 15 rejected transactions, 26982 cycles; real EasyFloat scale + absolute causal/padding mask + masked max; no softmax/PV

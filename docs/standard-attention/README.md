@@ -14,6 +14,11 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 ## Current evidence and remaining acceptance
 
+Source now also contains a [score output-register experiment](score-prefetch-review.md)
+with unit acceptance only; its full integration/physical validation is pending.
+The frozen normalization-publication candidate described below remains the
+current full-board run. Rebuilding current source includes the newer experiment.
+
 The current integration candidate includes [normalization result publication
 staging](normalize-publication-review.md) and [explicit PV-result FTZ](deepseek-pv-underflow.md).
 Its bundle SHA256 is

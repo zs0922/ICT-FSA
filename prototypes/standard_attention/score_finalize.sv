@@ -15,7 +15,7 @@ module score_finalize (
  output logic [511:0] max_bits, output logic [15:0] max_valid,
  output logic tile_done, output logic protocol_error
 );
- typedef enum logic [2:0] {IDLE, CAPTURE, MULTIPLY, COMMIT, EMIT, FAULT} state_t;
+ typedef enum logic [2:0] {IDLE, CAPTURE, MULTIPLY, COMMIT, PREFETCH, EMIT, FAULT} state_t;
  state_t state;
  logic causal_reg;
  logic [31:0] qb,kb,qe,kl,scale;
@@ -23,6 +23,8 @@ module score_finalize (
  logic [3:0] capture_index,emit_index;
  logic [511:0] scores[0:15];
  logic [15:0] keeps[0:15];
+ logic [511:0] output_bits;
+ logic [15:0] output_keep;
  logic [31:0] maxima[0:15];
  logic [15:0] seen;
  logic [31:0] scaled[0:15], scaled_hold[0:15];
@@ -36,8 +38,8 @@ module score_finalize (
  assign in_ready=!reset && state==CAPTURE;
  assign out_valid=!reset && state==EMIT;
  assign out_index=emit_index;
- assign out_bits=scores[emit_index];
- assign out_keep=keeps[emit_index];
+ assign out_bits=output_bits;
+ assign out_keep=output_keep;
  assign max_valid=seen;
  // Finite IEEE FP32 numerical comparison. Treat either signed zero as equal.
  function automatic logic greater(input logic [31:0] a,b);
@@ -122,13 +124,20 @@ module score_finalize (
              seen[lane]<=1;
            end
          end
-         if(capture_index==15) state<=EMIT;
+         if(capture_index==15) state<=PREFETCH;
          else begin capture_index<=capture_index+1'b1;state<=CAPTURE;end
        end
      end
+     // Cut asynchronous score-memory selection from downstream validation.
+     // Payload is owned only in EMIT; reset need not clear these data registers.
+     // Each beat spends one cycle here, then stays stable through backpressure.
+     if(state==PREFETCH) begin
+       output_bits<=scores[emit_index];output_keep<=keeps[emit_index];
+       state<=EMIT;
+     end
      if(out_valid && out_ready) begin
        if(emit_index==15) begin state<=IDLE;tile_done<=1;end
-       else emit_index<=emit_index+1'b1;
+       else begin emit_index<=emit_index+1'b1;state<=PREFETCH;end
      end
    end
  end

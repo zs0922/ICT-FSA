@@ -134,6 +134,20 @@ int main() {
  // score payload and maxima, allowing a new complete transaction without leaks.
  begin({128,0,16,0,16,true});d.in_valid=1;for(unsigned b=0;b<7;b++){wait_input();d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}reset();run({64,64,65,64,65,true},tiles);
  begin({16,0,16,0,16,false});d.in_valid=1;for(unsigned b=0;b<16;b++){wait_input();d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}d.in_valid=0;d.out_ready=0;for(unsigned c=0;c<100&&!d.out_valid;c++)tick();check(d.out_valid,"reset fixture no output");reset();run({128,0,16,16,32,true},tiles);
+ // Reset after accepted output beats, while the next memory beat is loading.
+ for(unsigned cut: {0u,7u,14u}) {
+  begin({16,0,16,0,16,false});d.in_valid=1;
+  for(unsigned b=0;b<16;++b){wait_input();d.in_index=b;for(unsigned l=0;l<16;++l)d.in_bits[l]=bits(2.f);tick();}
+  d.in_valid=0;d.out_ready=1;
+  for(unsigned b=0;b<=cut;++b){
+   for(unsigned c=0;c<100&&!d.out_valid;++c)tick();
+   check(d.out_valid&&d.out_index==b,"prefetch reset fixture missing output beat");tick();
+  }
+  eval();check(!d.out_valid,"prefetch interval must hide unregistered payload");
+  reset();for(unsigned c=0;c<10;++c){tick();check(!d.out_valid&&!d.tile_done,"prefetch reset leaked output");}
+  run({64,64,65,64,65,true},tiles);
+ }
+ std::printf("PASS: 3 output-prefetch reset/restarts\n");
  // Sweep capture/FMA/result/commit boundaries in all sixteen input beats.
  for(unsigned age=0;age<80;++age){
   begin({128,0,16,0,16,true});unsigned sent=0;
