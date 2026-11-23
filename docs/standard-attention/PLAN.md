@@ -64,7 +64,8 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   runtime (nm37-full-path-review.md). Generated HBM startup now passes
   standalone and combined digital tests (nm37-startup-path-review.md);
   vendor/physical acceptance remains pending.
-* Next: bound unexpected-ID/live-reset recovery, finish physical host
+* Generated UserYanker ownership tests confirm unowned R/B responses trigger simulation assertions, not synthesized recovery (nm37-response-ownership-review.md). Coordinated reset passes at this component boundary; live-board recovery remains unaccepted.
+* Next: finish physical host
   transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.

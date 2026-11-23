@@ -1,0 +1,12 @@
+{
+  "parent_commit": "4f695f4e",
+  "scope": "generated UserYanker only; assertions enabled; no synthesized recovery claim",
+  "files": {
+    "bad-b.log": "d34b6f49f970d2f0edfc6b3c04ccb5e284c9be1df61ec8147779f617098c32f7",
+    "bad-r.log": "37982db640ff9a35162e150cb62bb840bb9d91cec98f3f023fc7e64fd4669544",
+    "build.log": "fd627973a932138e8b56baa92f8b09450febb48d576048b0dafd4a9151124386",
+    "normal.log": "b687d0e679df62aa98f86c183e123e7f3188b7db32223c97e2e04263729376d7",
+    "source-sha256.txt": "478e38d602372f580ac9093b7c392657d5103b063b7d9f6eaec4140c092ecb29",
+    "source-verification.log": "56da97f8f29fb3380c1fa325cb9eb50d4b112f605ef90e8d1ebe13be2678462d"
+  }
+}

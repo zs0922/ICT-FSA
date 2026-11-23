@@ -37,6 +37,7 @@ export ELAB_RESULT=/tmp/fsa-nm37-attention-elaboration.REPLACE
 python3 prototypes/standard_attention/audit_nm37_elaboration.py "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_control_path.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_xbar.sh "$ELAB_RESULT"
+bash prototypes/standard_attention/run_nm37_response_ownership.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_memory_path.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_read_contention.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_rw_contention.sh "$ELAB_RESULT"
@@ -70,8 +71,8 @@ records the resulting interface and must not be replaced by legacy FSAConfig.jso
 The elaboration runner requests a 150MHz DUT and APB100 clock topology, but does
 not run Vivado synthesis/place-and-route. It does not export or program a bitstream.
 The standard master connects to the existing HBM xbar alongside XDMA; actual
-contention/reordering/startup simulations across that production interconnect,
-complete vendor-IP integration and CDC/timing review remain required. The old
+bounded contention/reordering/startup simulations now pass with generated components.
+Complete vendor-IP integration and CDC/timing review remain required. The old
 150MHz bitstream cannot run this standard interface.
 
 Control-bridge requests/responses must be included in reset quiescence; the

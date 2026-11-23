@@ -1,0 +1,5 @@
+[0] %Error: AXI4UserYanker.sv:384: Assertion failed in TOP.AXI4UserYanker.unnamedblk1: Assertion failed
+    at UserYanker.scala:98 assert (!out.b.valid || b_valid) // Q must be ready faster than the response
+
+%Error: /tmp/fsa-nm37-attention-elaboration.XPGN3c/standard/rtl/AXI4UserYanker.sv:384: Verilog $stop
+Aborting...
