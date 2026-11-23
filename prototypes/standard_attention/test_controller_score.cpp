@@ -190,4 +190,17 @@ int main(){
  b.check(b.readChecks==32*slices&&b.dataChecks==512*slices&&b.peChecks==512*slices,"SRAM/delayer counts");
  b.check(b.noCreditChecks==7&&b.outputChecks==1792&&b.precisionChecks>0&&b.blockedChecks>=400&&b.outputStalls>=140,"coverage");
  std::printf("PASS: production controller + BankedSRAM + InputDelayer + 16x16 mesh + FP32 capture; %u commands, %u writes, %u reads, %u SRAM data checks, %u PE wavefront checks, %u raw, %u aligned, %u final scores, %u adds, %u blocked final-response cycles, %u no-credit rejections, %u cycles; d16/d64/d128 A/B/A, precise cycle/data checks and no early task retirement\n",b.commands,b.writes,b.readChecks,b.dataChecks,b.peChecks,b.rawChecks,b.alignedChecks,b.outputChecks,b.adds,b.blockedChecks,b.noCreditChecks,b.cycle);
+ // Abort at operand capture, either FMA stage, publication, and the response
+ // boundary. Restart without relying on arithmetic registers being reset.
+ unsigned aborted=0;
+ for(unsigned age=0;age<5;age++){
+  b.reset();b.preload(a);b.begin(a);b.launch(0);b.launch(1);
+  unsigned before=b.adds,guard=0;
+  while(b.adds==before){b.step();b.check(++guard<100000,"abort fixture add timeout");}
+  for(unsigned n=0;n<age;n++)b.step();
+  b.reset();aborted++;
+  b.preload(a);b.begin(a);for(unsigned s=0;s<a.count;s++)b.launch(s);b.finish();
+ }
+ std::printf("PASS: pipelined QK accumulation reset/restart boundaries=%u; cycles=%u\n",aborted,b.cycle);
+
 }

@@ -125,7 +125,7 @@ class ControllerScoreParts extends Module {
     io.score_bits(c) := raw(c).bits.asUInt
     io.aligned_bits(c) := ShiftRegister(raw(c).bits.asUInt, n - 1 - c)
     alignedValid(c) := ShiftRegister(raw(c).valid, n - 1 - c, false.B, true.B)
-    val adder = Module(new easyfloat.FMA(8, 23, 8, 23))
+    val adder = Module(new easyfloat.FMA(8, 23, 8, 23, nStages=2))
     adder.io.a := io.add_a(c)
     adder.io.b := "h3f800000".U
     adder.io.c := io.add_b(c)
