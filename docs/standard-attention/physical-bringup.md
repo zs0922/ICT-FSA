@@ -63,3 +63,28 @@ need review. The running frozen Vivado candidate is not modified by this helper.
 Four parser tests (including independent pulse-width failure) and a historical
 A120 routed report pass their expected checks; archived under
 `evidence/physical-timing-check/`. This is no evidence for current SA01 timing.
+
+## Retain route and DRC evidence for already-running builds
+
+New implementation runs emit `audit/route_status.txt` and `audit/drc.txt` before
+the final timing guard. Already-running builds use frozen Tcl, which is not
+modified. Once their `post_route.dcp` exists **and the implementation process is
+terminal**, collect the missing evidence into a new directory:
+
+```bash
+AUDIT_ROOT=$(mktemp -d /tmp/fsa-standard-route-review.XXXXXX)
+sha256sum "$IMPL_RESULT/design/obj/post_route.dcp" > "$AUDIT_ROOT/dcp-before.sha256"
+"$FSA_VIVADO" -mode batch -source prototypes/standard_attention/report_routed_checkpoint.tcl \
+  -log "$AUDIT_ROOT/vivado.log" -journal "$AUDIT_ROOT/vivado.jou" -tclargs \
+  "$IMPL_RESULT/design/obj/post_route.dcp" "$AUDIT_ROOT/reports"
+sha256sum -c "$AUDIT_ROOT/dcp-before.sha256"
+python3 prototypes/standard_attention/check_physical_timing.py "$AUDIT_ROOT/reports/timing.txt"
+```
+
+This entry only opens the existing checkpoint and creates reports. It refuses an
+existing output directory and never adjusts constraints, reruns optimization or
+writes a checkpoint/bitstream. Missing expected clocks are an error, not a pass;
+retain reports and diagnose the original constraint loading. Report generation
+success does not waive DRC, unrouted nets, exceptions, CDC or timing violations.
+The helper is pending execution against the new completed routed checkpoint;
+syntax checks alone are not physical validation.

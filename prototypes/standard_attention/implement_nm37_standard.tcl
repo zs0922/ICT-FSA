@@ -10,6 +10,8 @@ report_timing_summary -max_paths 20 -file [file join $wrkdir audit post_synth_ti
 source [file join $scriptdir opt.tcl]
 source [file join $scriptdir place.tcl]
 source [file join $scriptdir route.tcl]
+report_route_status -file [file join $wrkdir audit route_status.txt]
+report_drc -file [file join $wrkdir audit drc.txt]
 report_utilization -hierarchical -file [file join $wrkdir audit utilization.txt]
 report_utilization -slr -file [file join $wrkdir audit utilization_slr.txt]
 report_timing_summary -max_paths 20 -file [file join $wrkdir audit timing.txt]
