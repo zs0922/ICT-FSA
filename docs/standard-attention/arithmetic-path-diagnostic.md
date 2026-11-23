@@ -32,3 +32,9 @@ so an internally pipelined FMA is possible, but its scheduling and reset tests
 must be rerun. EXP2 also contains a FMA and requires matching delays for exponent,
 sign and exception paths if pipelined. No arithmetic or controller change is
 accepted solely on this diagnostic.
+
+A separate follow-up at `/tmp/fsa-arithmetic-paths-softmax03` explicitly reloads
+the frozen build's original `design.shell.sdc` after opening the same checkpoint.
+The helper accepts this optional third argument and records `clocks.txt`. This
+run is pending: restoring shell clocks must be verified, not assumed to restore
+all vendor IP constraints. Original unclocked diagnostic reports remain intact.

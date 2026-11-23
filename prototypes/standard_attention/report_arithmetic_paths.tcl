@@ -1,10 +1,14 @@
 # Read-only component timing diagnosis from an existing checkpoint.
-if {$argc != 2} {error "expected DCP NEW_REPORT_DIRECTORY"}
-lassign $argv dcp out
+if {$argc < 2 || $argc > 3} {error "expected DCP NEW_REPORT_DIRECTORY ?ORIGINAL_SHELL_SDC?"}
+lassign $argv dcp out sdc
 if {[file exists $out]} {error "refusing existing report directory"}
 file mkdir $out
 set_param general.maxThreads 4
 open_checkpoint $dcp
+if {$sdc ne ""} {
+ if {![file isfile $sdc]} {error "missing original shell constraints"}
+ read_xdc $sdc
+}
 report_clocks -file [file join $out clocks.txt]
 puts "DIAGNOSTIC ONLY: restored DCP clocks must be checked; infinite slack is not a timing pass"
 foreach block {online pv norm finalize} {
