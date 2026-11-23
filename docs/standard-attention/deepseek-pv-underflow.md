@@ -142,3 +142,18 @@ are not fed into subsequent model layers and no FPGA is used. This result
 does not accept the later normalization-publication package, whose own full
 replay remains running. Physical implementation and real-board/model acceptance
 remain required.
+
+## Same-package Qwen full replay acceptance
+
+The PV-FTZ package's Qwen replay `/tmp/fsa-captured-attention.aUOubY` exits 0.
+All 1792 case indices are present exactly once, in original order; every recorded
+source hash verifies. It completes 1792 tiles/jobs in 26949778 simulated cycles,
+with mixed error 5.75202911e-5 and absolute error 1.14830723e-4. Independent
+Python FP64 verification of the exported first tile gives mixed error
+8.4908885963908e-7 (2048 values); that Python check is not a second full-replay
+oracle. Evidence: `evidence/pv-ftz-qwen-all-heads`.
+
+Together with the 1344-case DeepSeek pass this closes captured-input replay
+for this frozen FTZ package. It does not accept newer normalization-publication
+or score-prefetch packages, full model feedback/closed-loop inference, board
+numerics, physical timing or end-to-end performance.

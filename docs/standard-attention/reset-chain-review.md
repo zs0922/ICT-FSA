@@ -37,3 +37,8 @@ post_synth_reset_attributes checkpoint. The original post_synth is retained.
 A fresh score-prefetch build is launched using the accepted oQj1lV elaboration;
 see `/tmp/fsa-score-prefetch-resetattrs-impl-launch01.log` for its independent
 output. Older live builds retain their original scripts and attributes.
+
+The new physical output is `/tmp/fsa-nm37-standard-implementation.9r4ob4`.
+Its inputs.json hashes include both implement.tcl and annotate_reset_chain.tcl
+and have been checked against the frozen files. Synthesis and downstream
+acceptance remain pending; no old implementation is relabeled as repaired.
