@@ -84,8 +84,8 @@ for(unsigned last:{0u,15u})for(unsigned age=0;age<reciprocalCycles;++age){
  req(d.done&&!d.busy,"restart completes");++aborts;
 }
 #ifdef FSA_NORMALIZE_PRODUCT_PIPELINE
-// Reset at operand capture, either internal FMA stage, and publication.
-for(unsigned age=0;age<4;++age){
+// Reset at operand capture, either internal FMA stage, held result, and publication.
+for(unsigned age=0;age<5;++age){
  reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);ready();
  d.in_valid=1;d.in_index=0;for(unsigned l=0;l<16;++l)d.numerator[l]=bits(3.f);
  tick();d.in_valid=0;for(unsigned t=0;t<age;++t)tick();reset();
@@ -103,7 +103,7 @@ for(unsigned age=0;age<4;++age){
  }
  req(d.done&&!d.busy,"product restart completion");
 }
-std::cout<<"PASS: 4 product boundary reset/restarts and input mutation\n";
+std::cout<<"PASS: 5 product boundary reset/restarts and input mutation\n";
 #endif
 std::cout<<"PASS: reciprocal reset/restarts="<<aborts<<" fma_stages="<<FSA_RECIPROCAL_FMA_STAGES<<"\n";
 std::cout<<"PASS: 120 normalization transactions words="<<words<<" rejected="<<rejects<<" max_scaled_error="<<maxerr<<" division_tolerance_failures="<<failures<<" cycles="<<cycles<<"\n";

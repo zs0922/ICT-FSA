@@ -11,12 +11,14 @@ module normalize(
  output logic [511:0] out_bits,output logic [6:0] out_index,
  output logic done,protocol_error,busy
 );
- localparam IDLE=0,RECIP=1,STREAM=2,FAULT=3,PRODUCT=4;
+ localparam IDLE=0,RECIP=1,STREAM=2,FAULT=3,PRODUCT=4,PUBLISH=5;
  logic [2:0] state;
  logic [1:0] product_age;
  logic [511:0] product_input;
  logic [6:0] product_index;
 `ifdef FSA_NORMALIZE_PRODUCT_PIPELINE
+ logic [511:0] held_products;
+ logic [15:0] held_product_fault;
  wire [511:0] mul_input=product_input;
 `else
  wire [511:0] mul_input=numerator;
@@ -29,21 +31,23 @@ module normalize(
  wire [31:0] selected_den=den[32*lane+:32];
  wire reciprocal_enable=state==RECIP && rows[lane];
  logic begin_bad,input_bad,product_bad;
+ logic [15:0] product_fault;
  function automatic logic bad_float(input logic [31:0] x);
    bad_float=(x[30:23]==255)||((x[30:23]==0)&&(x[22:0]!=0));
  endfunction
  always_comb begin
   begin_bad=!(value_dim==16||value_dim==64||value_dim==128);
-  input_bad=in_index!=expected_index;product_bad=0;
+  input_bad=in_index!=expected_index;product_fault=0;
   for(integer i=0;i<16;i=i+1) begin
    if(row_valid[i]) begin
     if(denominator[32*i+31] || denominator[32*i+:31]<31'h3f800000 || bad_float(denominator[32*i+:32])) begin_bad=1;
    end else if(denominator[32*i+:32]!=0) begin_bad=1;
    if(bad_float(numerator[32*i+:32])) input_bad=1;
-   if(rows[i] && bad_float(products[i])) product_bad=1;
+   if(rows[i] && bad_float(products[i])) product_fault[i]=1;
    // EasyFloat flushes subnormal results: reject nonzero underflow conservatively.
-   if(rows[i] && mul_input[32*i+:31]!=0 && products[i][30:23]==0) product_bad=1;
+   if(rows[i] && mul_input[32*i+:31]!=0 && products[i][30:23]==0) product_fault[i]=1;
   end
+  product_bad=|product_fault;
  end
  assign begin_ready=state==IDLE;
  assign in_ready=state==STREAM && !received_all && (!out_valid||out_ready);
@@ -96,12 +100,19 @@ module normalize(
      else begin product_input<=numerator;product_index<=in_index;product_age<=0;state<=PRODUCT;end
     end
     PRODUCT: begin
-     // Registered operands -> two FMA stages -> validate and publish.
+     // Registered operands -> two FMA stages -> local capture -> publish.
      if(product_age<2) product_age<=product_age+1'b1;
-     else if(product_bad) begin state<=FAULT;protocol_error<=1;out_valid<=0;end
+     else begin
+      // No global validity reduction controls the arithmetic-result registers.
+      for(integer i=0;i<16;i=i+1) held_products[32*i+:32]<=rows[i]?products[i]:32'd0;
+      held_product_fault<=product_fault;state<=PUBLISH;
+     end
+    end
+    PUBLISH: begin
+     if(|held_product_fault) begin state<=FAULT;protocol_error<=1;out_valid<=0;end
      else begin
       out_valid<=1;out_index<=product_index;state<=STREAM;
-      for(integer i=0;i<16;i=i+1) out_bits[32*i+:32]<=rows[i]?products[i]:32'd0;
+      out_bits<=held_products;
       expected_index<=expected_index+1'b1;
       if({1'b0,product_index}+8'd1==dim) received_all<=1;
      end

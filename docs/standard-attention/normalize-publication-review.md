@@ -31,3 +31,20 @@ full-board timing must evaluate it before claiming benefit.
 Evidence: `evidence/qk-postplace-diagnosis` contains the report command,
 checkpoint hash and compressed clocks/timing/top30 paths. Existing full-route
 jobs remain unchanged and their eventual results must still be reviewed.
+
+## Candidate unit acceptance
+
+Pipeline mode now captures each product and its local fault bit at the previous
+publication edge; a new PUBLISH state checks the held flags and publishes held
+data one cycle later. Arithmetic stages, rounding, normalization underflow
+rejection, input validation and the non-pipelined reference path are unchanged.
+The state owns the payload, so reset discards it without needing to clear every
+new data register; no stale result can publish after restart.
+
+Current-source unit run `/tmp/fsa-normalize.QYsVb1` exits 0 with source hashes
+verified: 120 normalization transactions, 133120 checked output words, 14 invalid
+cases rejected, maximum scaled division error 1.89689e-7, zero tolerance failures,
+437358 cycles; 114 reciprocal reset/restarts and 5 product-boundary reset/restarts
+including the new held-result boundary. Evidence:
+`evidence/normalize-publication-unit`. Integrated model and physical acceptance
+remain pending; no 150MHz improvement is claimed from this functional test.
