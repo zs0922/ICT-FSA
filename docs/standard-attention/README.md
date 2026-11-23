@@ -302,7 +302,7 @@ stream. Combined numerical readback, job frontend, production crossbar and physi
 implementation remain pending. There is no new board result or bitstream.
 
 
-## Attention memory writeback integration checkpoint (latest)
+## Attention memory writeback integration checkpoint
 
 The new wrapper connects the real memory-fed attention output to the AXI writer.
 Intermediate KV tiles update history without writes. Final-tile completion waits
@@ -322,3 +322,21 @@ Q/K preload and commands remain testbench-driven. The memory slaves are behavior
 production descriptors, Q/K DMA, shared AXI routing, full accelerator regression
 and physical implementation remain pending. This is not a new board image or a
 real-model run. Existing PE depth, board builds and results are unchanged.
+
+
+## Q/K memory loader checkpoint (latest)
+
+The standalone Q/K loader now reads packed FP16 slices over AXI256 and emits
+full scratchpad rows after validating the complete tile. Independent acceptance
+passes **20 loads / 42,496 FP16 values and 10 rejection cases**. Actual write-sink
+bytes match the host packer exactly; CPU tests cover all dimensions and empty,
+partial and noncontiguous tiles. No implicit FP16 conversion is performed.
+
+See [acceptance](qk-fetch-review.md),
+[packing/reproduction](../../prototypes/standard_attention/QK_FETCH.md) and
+[descriptor/dispatch contract](descriptor-dispatch-contract.md).
+Q/K preload must finish before compute begin. Autonomous LOAD/reserve/DOT issue,
+complete descriptor/context checks and actual BankedSRAM integration are next;
+this component does not yet replace the complete-attention testbench loader.
+Production MMIO/shared AXI, physical implementation and real-model execution
+remain pending. No board results or existing builds were modified.

@@ -1,0 +1,52 @@
+{
+  "baseline_commit": "37663d73",
+  "root_acceptance": true,
+  "result_directory": "/tmp/fsa-attention-qk-fetch.Radzf0",
+  "runner_exit": 0,
+  "source_verification": "passed",
+  "test_summary": "PASS: attention QK reader bits=256 jobs=20 words=42496 bursts=187 stalls=1385 rejects=10 cycles=8058; slice-major reversed-Q/key-row packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset",
+  "counts": {
+    "successful_loads": 20,
+    "accepted_fp16_values": 42496,
+    "bursts_including_faults_and_reset_fixture": 187,
+    "rejected_cases": 10,
+    "stall_observations": 1385,
+    "fixture_cycles_not_performance": 8058,
+    "python_test_methods": 3,
+    "python_shape_combinations": 15,
+    "cross_language_fp16_values": 512
+  },
+  "generated_rtl_sha256": {
+    "AttentionQKFetch.sv": "2cfc81815f274a6b7b83b29e26534fd0632020395a46359a292ed885c6bc8744"
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/qk_layout.py": "ed98c822b3f1d32cd759a2b6c45ce84e9e657df0b68416ad9a3ab3985e2c98dc",
+    "examples/standard_attention/test_qk_layout.py": "b8c84a795b12a241fbe441f09fb034e0f7ff762d17d78bb2e8c1fb5dddc38a26",
+    "examples/standard_attention/verify_qk_capture.py": "012781d7d56e4d089b4b1abf45947e4f880e790c9f288e2d389b17d4afe28766"
+  },
+  "scope": {
+    "axi_read_data_bits": 256,
+    "fulltile_validation_before_spad_output": true,
+    "spad_sink_is_testbench": true,
+    "actual_attention_connected": false,
+    "production_descriptor_frontend": false,
+    "physical_implementation": false,
+    "bitstream": false,
+    "board_test": false,
+    "real_model": false
+  },
+  "artifact_sha256": {
+    "python-capture.log": "b897a4981a0280f0d2007c98d05e45d1084a907adc4f7a56d99d2a80e3f766ee",
+    "python-layout.log": "4d781620bc10541738c207349d827f2b375d4f72493bce92c5f0ea15cb151f4e",
+    "reader/actual-qk.bin": "8536e3f9742b55564d5bab4c12cafdfad785465881a45f40ce03f07cc2a2f004",
+    "reader/capture-sha256.txt": "1c54642e9716b480fcacd105583278fb742a13a463f41cf9ec6e0df68287e8c4",
+    "reader/compile.log": "1e03cf3d6a35f9e230e08a949c0a3f4dde304c6fc63713aa11ce5a2ae785a1c7",
+    "reader/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "reader/data-bits.txt": "f16c302d5d30e1d3fbe955cf4f637f58a871adeba597922e3baad0aeeb13f656",
+    "reader/generate.log": "730cd248af820ccfeea363484df7cc9a1f3627ff7e25b23607ea6f5cf7a100a1",
+    "reader/source-sha256.txt": "321c7bc936ddf86e51958c7a5e4e8a2a534bd0d45200a5bbea86a30179593e52",
+    "reader/source-verification.log": "cacc318b43a22ab9f652d9fb9cb05047781ee3afbe53376d1ea099b061a8a000",
+    "reader/test.log": "c561c7feb1b5c3865416f044e5ec984ae8a2d547b7359358c477712bd24c754e",
+    "reader/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0"
+  }
+}

@@ -1,0 +1,1 @@
+PASS: attention QK reader bits=256 jobs=20 words=42496 bursts=187 stalls=1385 rejects=10 cycles=8058; slice-major reversed-Q/key-row packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset

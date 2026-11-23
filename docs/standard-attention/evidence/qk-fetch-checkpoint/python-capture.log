@@ -1,0 +1,1 @@
+PASS: actual QK scratchpad writes match host packing, 32 rows / 512 FP16 values
