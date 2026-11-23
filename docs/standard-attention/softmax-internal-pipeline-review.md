@@ -55,3 +55,11 @@ elaboration at `/tmp/fsa-nm37-attention-elaboration.wUuOMJ`; neither is accepted
 yet. Older full-board and all-head capture jobs retain their frozen inputs.
 No further full-board implementation is started while known normalization and
 score-finalize timing candidates remain under investigation.
+
+The integrated candidate now passes whole-core regression: 29 tiles, 17 final
+jobs, six rejected transactions, unchanged true-exp mixed error 2.57985208e-5.
+The same fixture uses 209648 cycles versus 204713 with PV-only internal staging.
+Board elaboration and structural review pass: unchanged default legacy structure
+apart from ordering, one standard 16x16 array, original control/memory widths.
+Evidence: `evidence/softmax-internal-integrated`. This is not timing or board
+execution acceptance; normalization/score-finalize work remains.

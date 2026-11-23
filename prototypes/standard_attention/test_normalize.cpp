@@ -63,9 +63,9 @@ begin(dim,rows,den);for(int t=0;t<400&&!d.protocol_error;++t)tick();req(d.protoc
 for(int n=0;n<5;++n){reset();float den[16];for(auto&v:den)v=1;begin(16,0xffff,den);ready();d.in_valid=1;d.in_index=n==0?1:0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);if(n==1)d.numerator[0]=0x7f800000;if(n==2)d.numerator[0]=0x7fc00000;if(n==3)d.numerator[0]=1;if(n==4){d.numerator[0]=0x00800000;} // exact minimum normal allowed at denom1
  tick();if(n<4){req(d.protocol_error&&!d.out_valid,"invalid numerator/index");++rejects;}else req(!d.protocol_error,"minimum normal exact");}
 // Reject multiplication underflow rather than silently accepting EasyFloat FTZ.
-reset();{float den[16];for(auto&v:den)v=2;begin(16,0xffff,den);ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);d.numerator[0]=0x00800000;tick();req(d.protocol_error&&!d.out_valid,"underflow must fail closed");++rejects;}
+reset();{float den[16];for(auto&v:den)v=2;begin(16,0xffff,den);ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);d.numerator[0]=0x00800000;tick();for(unsigned t=0;t<10&&!d.protocol_error;++t)tick();req(d.protocol_error&&!d.out_valid,"underflow must fail closed");++rejects;}
 // Reset reciprocal midway and output stall; next transaction must have no stale valid.
-for(int phase=0;phase<2;++phase){reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);if(phase){ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);tick();req(d.out_valid,"output pending reset");}else for(int i=0;i<7;++i)tick();reset();for(int i=0;i<400;++i){tick();req(!d.out_valid&&!d.done&&!d.protocol_error,"stale after reset");}}
+for(int phase=0;phase<2;++phase){reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);if(phase){ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);tick();d.in_valid=0;for(unsigned t=0;t<10&&!d.out_valid;++t)tick();req(d.out_valid,"output pending reset");}else for(int i=0;i<7;++i)tick();reset();for(int i=0;i<400;++i){tick();req(!d.out_valid&&!d.done&&!d.protocol_error,"stale after reset");}}
 // Abort every arithmetic age in both the first and final reciprocal lane.
 // Restart with a different denominator and verify all outputs, including stalls.
 unsigned aborts=0;
@@ -77,12 +77,34 @@ for(unsigned last:{0u,15u})for(unsigned age=0;age<reciprocalCycles;++age){
  d.out_ready=0;
  for(unsigned f=0;f<16;++f){
   d.in_valid=1;d.in_index=f;for(unsigned l=0;l<16;++l)d.numerator[l]=bits(1.f);
-  d.eval();req(d.in_ready,"restart ready");tick();d.in_valid=0;
+  d.eval();req(d.in_ready,"restart ready");tick();d.in_valid=0;for(unsigned t=0;t<10&&!d.out_valid;++t)tick();
   for(unsigned stall=0;stall<3;++stall){req(d.out_valid&&d.out_index==f,"restart stalled result");for(unsigned l=0;l<16;++l)req(d.out_bits[l]==bits(.5f),"restart stale arithmetic");tick();}
   d.out_ready=1;tick();d.out_ready=0;
  }
  req(d.done&&!d.busy,"restart completes");++aborts;
 }
+#ifdef FSA_NORMALIZE_PRODUCT_PIPELINE
+// Reset at operand capture, either internal FMA stage, and publication.
+for(unsigned age=0;age<4;++age){
+ reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);ready();
+ d.in_valid=1;d.in_index=0;for(unsigned l=0;l<16;++l)d.numerator[l]=bits(3.f);
+ tick();d.in_valid=0;for(unsigned t=0;t<age;++t)tick();reset();
+ for(unsigned t=0;t<10;++t){tick();req(!d.out_valid&&!d.done,"aborted product leaked");}
+ for(auto&v:den)v=2.f;begin(16,0xffff,den);ready();
+ for(unsigned f=0;f<16;++f){
+  d.in_valid=1;d.in_index=f;for(unsigned l=0;l<16;++l)d.numerator[l]=bits(1.f);
+  d.eval();req(d.in_ready,"product restart ready");tick();d.in_valid=0;
+  // Inputs may change immediately after acceptance.
+  for(unsigned l=0;l<16;++l)d.numerator[l]=bits(99.f);
+  for(unsigned t=0;t<10&&!d.out_valid;++t)tick();
+  req(d.out_valid&&d.out_index==f,"product restart output");
+  for(unsigned l=0;l<16;++l)req(d.out_bits[l]==bits(.5f),"product restart stale result");
+  d.out_ready=1;tick();d.out_ready=0;
+ }
+ req(d.done&&!d.busy,"product restart completion");
+}
+std::cout<<"PASS: 4 product boundary reset/restarts and input mutation\n";
+#endif
 std::cout<<"PASS: reciprocal reset/restarts="<<aborts<<" fma_stages="<<FSA_RECIPROCAL_FMA_STAGES<<"\n";
 std::cout<<"PASS: 120 normalization transactions words="<<words<<" rejected="<<rejects<<" max_scaled_error="<<maxerr<<" division_tolerance_failures="<<failures<<" cycles="<<cycles<<"\n";
 return 0;}catch(const std::exception&e){std::cerr<<"FAIL cycle "<<cycles<<": "<<e.what()<<"\n";return 1;}}

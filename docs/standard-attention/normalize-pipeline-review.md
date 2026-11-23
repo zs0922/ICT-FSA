@@ -46,3 +46,39 @@ are pending at `/tmp/fsa-normalize-timing.6n9vwC` (zero stages) and
 `/tmp/fsa-normalize-timing.f1uGIn` (two stages). Their results do not establish
 whole-board timing. Integration is deliberately unchanged until these results
 and the constrained board diagnosis are inspected.
+
+## Routed measurements: reciprocal-only cuts are insufficient
+
+Both isolated measurements completed routing with zero routing errors:
+
+| Reciprocal stages / product stages | WNS | WHS | LUT | FF | Worst path |
+|---|---:|---:|---:|---:|---|
+| 0 / 0 | -2.431ns | +0.075ns | 14213 | 1681 | reciprocal counter -> reg_p exponent, 9.078ns / 42 levels |
+| 2 / 0 | -1.286ns | +0.045ns | 15944 | 1915 | factor input -> final product, 7.933ns / 36 levels |
+
+Pulse-width slack is +3.058ns in both. Neither passes 150MHz. Archive:
+`evidence/normalize-timing-0stage` and `evidence/normalize-timing-reciprocal2`.
+
+A new optional `FSA_NORMALIZE_PRODUCT_STAGES=2` also pipelines the final
+multipliers. The controller captures accepted numerator/index, deasserts ready,
+waits two arithmetic stages and validates before publishing. Pending outputs
+still obey backpressure; completion remains tied to the final output handshake.
+The accepted input is retained for underflow checks, so changing live input
+cannot corrupt validation. All defaults remain zero until integration acceptance.
+
+Initial 2/2 regression at `/tmp/fsa-normalize.WTzBNY` passes 120 transactions,
+133120 words, 14 rejects and 114 reciprocal aborts; max scaled error 1.81628e-7.
+The random stimulus depends on timing, so its maximum need not be numerically
+identical to the shorter fixture. The oracle and tolerances are unchanged.
+A fresh run adds four product-boundary reset/restarts and explicit post-handshake
+input mutation. That run and a zero-stage control rerun are pending, as is routed
+measurement `/tmp/fsa-normalize-timing.fsfm9d`. No integrated 2/2 timing claim.
+
+The expanded 2/2 run now passes all checks at `/tmp/fsa-normalize.mC27io`,
+including four product-boundary abort/restarts and changing numerator to 99
+immediately after acceptance while expecting the captured 1/2 result. All
+114 reciprocal abort/restarts also pass. The zero-stage control at
+`/tmp/fsa-normalize.4AhJaP` passes unchanged numerical checks and 38 reciprocal
+aborts. Both finish with exit 0 and verified source hashes. Evidence:
+`evidence/normalize-full-pipeline` and `evidence/normalize-full-control`.
+The new isolated physical measurement remains pending.

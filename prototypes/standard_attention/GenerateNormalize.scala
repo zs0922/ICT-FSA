@@ -1,7 +1,8 @@
 import chisel3._
 import _root_.circt.stage.ChiselStage
-class NormalizeArithmetic(seed: String, reciprocalFmaStages: Int = 0) extends Module {
+class NormalizeArithmetic(seed: String, reciprocalFmaStages: Int = 0, productFmaStages: Int = 0) extends Module {
   require(reciprocalFmaStages == 0 || reciprocalFmaStages == 2)
+  require(productFmaStages == 0 || productFmaStages == 2)
   val io=IO(new Bundle {
     val denominator=Input(UInt(32.W)); val reciprocal_enable=Input(Bool())
     val reciprocal_valid=Output(Bool()); val reciprocal=Output(UInt(32.W))
@@ -16,7 +17,7 @@ class NormalizeArithmetic(seed: String, reciprocalFmaStages: Int = 0) extends Mo
   r.io.fma_rounded_result:=easyfloat.Rounding.round(f.io.out,easyfloat.RoundingMode.RNE,8,23)
   io.reciprocal_valid:=r.io.out.valid; io.reciprocal:=r.io.out.bits
   for(i<-0 until 16) {
-    val m=Module(new easyfloat.FMA(8,23,8,23))
+    val m=Module(new easyfloat.FMA(8,23,8,23,nStages=productFmaStages))
     m.io.a:=io.numerator(i);m.io.b:=io.factors(i);m.io.c:=0.U
     io.result(i):=m.io.out
   }
@@ -27,5 +28,6 @@ object GenerateNormalize extends App {
  require(!origin.endsWith(".jar"),s"${c.getName} must come from current sources")
  println(s"Current source class: ${c.getName}: $origin") }
  ChiselStage.emitSystemVerilogFile(new NormalizeArithmetic(sys.props.getOrElse("fsa.normalizeSeed", "true"),
-   sys.props.getOrElse("fsa.normalizeFmaStages", "0").toInt),Array("--target-dir",args(0)))
+   sys.props.getOrElse("fsa.normalizeFmaStages", "0").toInt,
+   sys.props.getOrElse("fsa.normalizeProductStages", "0").toInt),Array("--target-dir",args(0)))
 }

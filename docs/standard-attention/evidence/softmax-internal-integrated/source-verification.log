@@ -1,0 +1,4 @@
+/tmp/fsa-package-softmax-internal-pv-01/manifest.json: OK
+/tmp/fsa-package-softmax-internal-pv-01/standard_attention_core.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_axi_control_attention.cpp: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_packaged_attention.sh: OK
