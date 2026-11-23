@@ -1,0 +1,72 @@
+{
+  "baseline_commit": "76c55726",
+  "root_acceptance": true,
+  "runs": {
+    "control-bridge": {
+      "result_directory": "/tmp/fsa-control-bridge.CiGJ4X",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": "PASS: full AXI32 to Lite32 control bridge writes=63 reads=62 Lite_writes=34 Lite_reads=34 Bstall=441 Rstall=2652 cycles=6601; full address decode, IDs, independent AW/W, WSTRB, rejected bursts exact-count drain, error read LEN+1, malformed WLAST, no arithmetic claim",
+      "evidence_sha256": {
+        "build.log": "055776f1e24f1422b70d3dd4fef0c4e6982f5e688ec9e24b7fbfe50e50196901",
+        "source-sha256.txt": "8abc8f089bc0d230b08910a74ac46ca7c78f473279b9b5d8c8a24c92b4e5c9f2",
+        "source-verification.log": "f22e680c92f9f64c387ccdab52cde6a1e1531497c53d58b81405a8dc88e900ee",
+        "test.log": "8acb8f010403153f13bab0756c8ed54a832c6b45fa55b6003138b66820aca27b",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed"
+    },
+    "real-attention": {
+      "result_directory": "/tmp/fsa-axi-control-attention.6sIuMJ",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": "PASS: full-address AXI control attention tiles=29 final_jobs=17 rejects=6 AXIL_writes=982 AXIL_reads=10067 AR=512 Rbeats=7200 AW=137 Wbeats=1888 B=137 WbeforeAW=266 cycles=81884 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR",
+      "evidence_sha256": {
+        "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "build.log": "db17ac91840c76059357ec46b9468db9d2121a99f5a391f5daa21ac29728e730",
+        "compile.log": "760dae1e434d529bf63de4208f9e0e9a674c4494fb802362fc03857a5eeb7bba",
+        "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+        "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+        "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+        "generate.log": "fa3305e06e72a730998bd3dfc5afc9578162ae36cb57bda1091ec6f9f5d0ce44",
+        "k-fp32.bin": "a23afa16b19fdf532956165666f05c8f9e12c4bbe255522f52298d0868bd65a8",
+        "metadata.json": "393a8fd3171b0c7dcbcb81867f1fd3c9d7a1d9f552039afe561241cc99c86d75",
+        "python-fp64.log": "81ccc46c53a8f2e434b11aa421d620231d345492ef393a25189bc301d9636119",
+        "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291",
+        "q-fp32.bin": "bdaa934cb6194a058146a4498c0c9453cb876232605402990555395976f203f1",
+        "source-sha256.txt": "695aa227ce7045805fc48ff80d00447eda587d430fe9df44685f4d378caed3a0",
+        "source-verification.log": "d8efea511763c82b4f61f72af5d3e97d5d7f909661d1466b571d8aacf4fd3c6f",
+        "test.log": "7143c2c3890b7db314e2d4b00238a8baf1c76153dfc47012a71abf2c17ff6833",
+        "v-fp32.bin": "ba829312e9d3f895608ca3a9e4413d074bbf89872eb91bdedaa049784c01d437",
+        "versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0"
+      },
+      "raw_versions_sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "archive_normalization": "versions.txt trailing empty lines trimmed",
+      "generated_rtl_sha256": {
+        "AutonomousAttentionParts.sv": "e11f0d30db83ecff53097f0def4f1b8391d6f510bbf84a64dd59847cc8cc26a4"
+      }
+    }
+  },
+  "scope": {
+    "control_address_bits": 64,
+    "control_data_bits": 32,
+    "control_id_bits": 4,
+    "prototype_page_base": "0x9000",
+    "production_address_assignment": false,
+    "full_core_simulation": true,
+    "board_wiring": false,
+    "physical_implementation": false,
+    "bitstream": false
+  },
+  "successful_tiles": 29,
+  "successful_final_jobs": 17,
+  "successful_fp32_values": 14592,
+  "failed_job_written_fp32_values": 512,
+  "python_source_sha256": {
+    "examples/standard_attention/verify_mmio_attention.py": "3a3fdf2a0adf52f2497be3db7a8f4735df52480169d8d6ed723ac42c4b9af05d",
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032",
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  }
+}

@@ -121,3 +121,9 @@ See [acceptance](board-guard-review.md). This addresses the prototype protection
 logic described above, but does not implement the proposed diplomacy nodes,
 full-page AXI decode, physical-width adaptation, board startup/CDC connection or
 experimental NM37 profile. The plan's production and physical gates remain open.
+
+The following control-bridge checkpoint implements the fixed-width isolated
+AXI32-subset page adapter and tests it around real arithmetic; see
+[control-bridge-review.md](control-bridge-review.md). Its 64-bit address and
+4-bit ID are explicit prototype port widths, not evidence of negotiated production
+widths. The production diplomacy binding and full-system regression remain open.

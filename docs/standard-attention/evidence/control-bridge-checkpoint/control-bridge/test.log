@@ -1,0 +1,1 @@
+PASS: full AXI32 to Lite32 control bridge writes=63 reads=62 Lite_writes=34 Lite_reads=34 Bstall=441 Rstall=2652 cycles=6601; full address decode, IDs, independent AW/W, WSTRB, rejected bursts exact-count drain, error read LEN+1, malformed WLAST, no arithmetic claim

@@ -406,7 +406,7 @@ See [commands](../../prototypes/standard_attention/MMIO_RUNTIME.md),
 [next board integration plan](board-embedding-plan.md). No production board
 integration, full-model execution, physical result or new bitstream is claimed.
 
-## Guarded board-facing prototype (latest)
+## Guarded board-facing prototype
 
 A separate real-core wrapper adds fixed physical-memory range checks before
 dispatch, automatic 96-cycle startup flush, and local AXI write-response ID
@@ -418,3 +418,17 @@ See [commands](../../prototypes/standard_attention/GUARDED_MMIO.md),
 [contract](board-guard-contract.md) and [acceptance](board-guard-review.md).
 Full-page control decoding, diplomacy/ID mapping, NM37 clock/reset integration,
 implementation and actual board/model validation remain pending.
+
+## Full-address control bridge (latest)
+
+A new isolated AXI32-subset bridge decodes the entire 64-bit address before
+converting to the local SA01 page offset. It preserves response IDs, validates
+single-word writes before committing them, returns correctly sized error reads
+and drains rejected writes by their declared lengths. WLAST framing errors lock
+new writes until coordinated reset rather than allowing late data to become START.
+
+The connected wrapper runs real attention through this full-address interface.
+See [commands](../../prototypes/standard_attention/CONTROL_BRIDGE.md),
+[contract](control-bridge-contract.md), and [acceptance](control-bridge-review.md).
+This remains isolated simulation; production diplomacy wiring, clock/reset/CDC
+and physical implementation are still required.

@@ -49,6 +49,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 * A guarded real-core wrapper now adds fixed physical admission, automatic
   startup flush and write-response ID protection; see board-guard-review.md.
   This is still isolated simulation, not a production NM37 configuration.
+* Full-address AXI32-subset control adaptation now has isolated and real-core
+  simulation coverage (control-bridge-review.md). Production ID-width negotiation
+  and actual NM37 wiring are not yet implemented.
 * Next: integrate board master/
   address decoding, reset/ownership and physical host transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
