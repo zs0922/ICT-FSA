@@ -14,6 +14,11 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 ## Current evidence and remaining acceptance
 
+Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
+motivated by the normalization-publication post-place worst path. Unit numerical,
+stall and reset tests pass; package/integrated/physical validation is pending.
+Rebuilding current source includes it; preceding frozen runs do not.
+
 Source now also contains a [score output-register experiment](score-prefetch-review.md)
 with unit, whole-core, selected real-input, elaboration and generated startup
 acceptance. Its 128-tile / two-task 1024-KV long-context regression passes;

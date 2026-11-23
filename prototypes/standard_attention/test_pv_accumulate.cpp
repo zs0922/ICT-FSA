@@ -110,6 +110,22 @@ int main(){
   for(unsigned c=0;c<abort_after;c++)tick();
   reset();run(fixture(16,5,true));
  }
+ // Reset in the newly inserted output load cycle after a non-final handshake.
+ for(unsigned stop:{0u,7u,14u}) {
+  reset();Tile t=fixture(16,0,true);begin(t);sendw(t,16);
+  unsigned sent=0,got=0;d.out_ready=1;
+  for(unsigned c=0;c<4000&&got<=stop;c++) {
+   d.value_valid=sent<t.dim;d.value_index=sent;
+   for(unsigned k=0;k<16;k++)d.value_bits[k]=sent<t.dim?t.v[sent][k]:0;
+   eval();bool vf=d.value_valid&&d.value_ready,of=d.out_valid&&d.out_ready;
+   if(of)ck(d.out_index==got,"prefetch reset index");
+   tick();if(vf)sent++;if(of)got++;
+  }
+  ck(got==stop+1,"prefetch reset setup timeout");
+  eval();ck(!d.out_valid&&!d.tile_done&&!d.begin_ready,"prefetch leaked publication");
+  reset();run(fixture(16,6,true));
+ }
+ std::printf("PASS: 3 PV output-prefetch reset/restart cases\n");
  std::printf("PASS: 85 PV arithmetic phase reset/restart cases\n");
  std::printf("PASS: PV accumulator tiles=%u output_words=%u stalled_checks=%u rejected=%u resets=%u cycles=%u; FP32 FMA then signed result FTZ recurrence, normal/zero inputs\n",tiles,words,stalls,rejects,resets,cycles);d.final();
 }

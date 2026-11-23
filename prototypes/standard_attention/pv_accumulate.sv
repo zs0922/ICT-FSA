@@ -16,12 +16,14 @@ module pv_accumulate (
  output logic [511:0] out_bits, output logic [7:0] out_index,
  output logic tile_done,protocol_error
 );
- typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT} state_t;
+ typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT,PREFETCH} state_t;
  state_t state;
  logic [2:0] phase;
  logic [511:0] history[0:127],shadow[0:127],weights[0:15];
  logic [15:0] keeps[0:15];
  logic [511:0] alpha,v,acc;
+ // Unreset payload; PREFETCH must load it before EMIT asserts validity.
+ logic [511:0] output_bits;
  logic [15:0] rows,history_rows;
  logic fresh_reg,history_present;
  logic [7:0] dim,history_dim,feature,emit_index;
@@ -40,7 +42,7 @@ module pv_accumulate (
  assign weight_ready=!reset && state==WEIGHTS;
  assign value_ready=!reset && state==VALUES;
  assign out_valid=!reset && state==EMIT;
- assign out_bits=shadow[emit_index[6:0]];
+ assign out_bits=output_bits;
  assign out_index=emit_index;
  for(genvar lane=0;lane<16;lane++) begin: arithmetic
    always_comb begin
@@ -151,16 +153,20 @@ module pv_accumulate (
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
            if(key_index==15) begin
              for(integer lane=0;lane<16;lane++) shadow[feature[6:0]][lane*32+:32]<=result[lane];
-             if(feature==dim-1'b1) begin state<=EMIT;emit_index<=0;end
+             if(feature==dim-1'b1) begin state<=PREFETCH;emit_index<=0;end
              else begin feature<=feature+1'b1;state<=VALUES;end
            end else key_index<=key_index+1'b1;
          end
+       end
+       PREFETCH: begin
+         output_bits<=shadow[emit_index[6:0]];
+         state<=EMIT;
        end
        EMIT: if(out_valid && out_ready) begin
          if(emit_index==dim-1'b1) begin
            history_present<=1;history_dim<=dim;history_rows<=rows;
            state<=IDLE;tile_done<=1;
-         end else emit_index<=emit_index+1'b1;
+         end else begin emit_index<=emit_index+1'b1;state<=PREFETCH;end
        end
        default: state<=FAULT;
      endcase
