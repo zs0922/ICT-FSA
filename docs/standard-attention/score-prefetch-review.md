@@ -108,3 +108,17 @@ tasks. Mixed and absolute error are both 4.90143848e-7. The fixture takes
 this includes register-loading and polling effects, not an end-to-end speedup.
 Evidence: `evidence/score-prefetch-long-context`. Complete real-model input
 replays and physical acceptance remain pending; this is simulated RTL.
+
+## Synthesis result (not routed acceptance)
+
+Frozen yODsPs score-prefetch implementation has completed synthesis and entered
+optimization. Whole-board LUT=413902 (logic403111, LUTRAM10106, SRL685),
+FF=265569, DSP=514, RAMB36=60. Relative to normalization-publication NBJ5Ux
+synthesis, this is +35 LUT and +553 FF with unchanged memory/DSP counts.
+The current PV-prefetch RTL is not included in this frozen result.
+
+Setup WNS=+0.303 ns, TNS=0, zero failures; hold WHS=-0.891 ns,
+THS=-12888.260 ns, 290450 failures; pulse worst=-0.102 ns, total=-0.620 ns,
+eight failures. The summary therefore fails overall; synthesis setup alone
+is not acceptance. Evidence: `evidence/score-prefetch-synthesis`. Full route,
+constraints, CDC and DRC remain required.
