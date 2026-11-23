@@ -28,6 +28,8 @@ Latest framework check: [Transformers 4.51.3 Llama/Qwen3 dispatch](transformers-
 
 Pretrained measurement entry: [fixed Qwen3 comparison](pretrained-comparison.md). Fixed-weight four-token software run complete with matching native/emulated greedy tokens; hardware/PWL and broader quality acceptance remain pending.
 
+Latest real-input/physical evidence: [28 Qwen heads replayed through RTL](qwen3-captured-rtl-review.md); numerical replay passes, but synthesized softmax critical path misses 150MHz substantially. Physical acceptance is not achieved.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

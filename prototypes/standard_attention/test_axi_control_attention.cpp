@@ -18,6 +18,9 @@ using Vaxi_control_attention = Vnm37_memory_attention;
 // Independent oracle: FP16 inputs -> reverse-row FP32 FMA per physical slice,
 // then ordered FP32 additions across slices. This is NOT a single fused d-dot.
 constexpr unsigned N=16;
+#ifdef FSA_CAPTURED_QKV
+std::vector<float> capturedV;
+#endif
 #ifdef FSA_NM37_FULL_PATH
 constexpr uint64_t high_control_offset=0x10000000ULL; // Representable by Lite32.
 #else
@@ -205,7 +208,13 @@ histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen=
  std::array<uint32_t,26> prepare(Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){
   check(!d.busy,"prepare while busy");oracle(t,p);online_oracle(fresh);lastTile=last;valueDim=vd;doneW=burstW=jobBs=bdelay=0;valueData.assign(vd,{});nextNum.assign(vd,{});nextIdealNum.assign(vd,{});expectedOut.assign(vd,{});
   for(unsigned s=0;s<t.count;s++)for(unsigned kind=0;kind<2;kind++)for(unsigned j=0;j<N;j++)for(unsigned r=0;r<N;r+=2){auto&slice=t.slices[s];uint16_t lo=half(kind?slice.k[j][r]:slice.q[15-j][r]),hi=half(kind?slice.k[j][r+1]:slice.q[15-j][r+1]);mem[qkAddress+(s*32+kind*16+j)*32+r*2]=uint32_t(lo)|(uint32_t(hi)<<16);}
-  for(unsigned f=0;f<vd;f++)for(unsigned k=0;k<N;k++){valueData[f][k]=bits(float(int((f*3+k*7+seed*5)%17)-8));mem[valueAddress+(f*16+k)*4]=valueData[f][k];}
+  for(unsigned f=0;f<vd;f++)for(unsigned k=0;k<N;k++){
+#ifdef FSA_CAPTURED_QKV
+valueData[f][k]=bits(capturedV[k*vd+f]);
+#else
+valueData[f][k]=bits(float(int((f*3+k*7+seed*5)%17)-8));
+#endif
+mem[valueAddress+(f*16+k)*4]=valueData[f][k];}
   for(unsigned f=0;f<vd;f++)for(unsigned l=0;l<N;l++){bool old=!fresh&&(histValid&(1u<<l));float num=std::fma(old?val(histNum[f][l]):0.f,val(alpha[l]),0.f);double exact=old?histIdealNum[f][l]*std::exp(double(val(histMax[l]))-val(nextMax[l])):0;for(unsigned k=0;k<N;k++){bool keep=expectedKeep[k]&(1u<<l);num=std::fma(keep?val(weights[k][l]):0.f,keep?val(valueData[f][k]):0.f,num);if(keep)exact+=std::exp(double(val(expectedScores[k][l]))-val(nextMax[l]))*val(valueData[f][k]);}nextNum[f][l]=bits(num);nextIdealNum[f][l]=exact;expectedOut[f][l]=(nextValid&(1u<<l))?bits(std::fma(num,nr(val(nextDen[l])),0.f)):0;}
   if(job==0){
    auto dump=[&](const char*name,const std::vector<uint32_t>&data){FILE*f=std::fopen(name,"wb");check(f,"input dump");for(auto x:data){unsigned char b[4]={uint8_t(x),uint8_t(x>>8),uint8_t(x>>16),uint8_t(x>>24)};check(std::fwrite(b,1,4,f)==4,"input dump write");}std::fclose(f);};
@@ -220,6 +229,28 @@ histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen=
  }
 };
 int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO capability");auto run=[&](Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){b.submit(b.prepare(t,p,fresh,last,vd,seed));b.finish();};
+#ifdef FSA_CAPTURED_QKV
+ const char*root=std::getenv("FSA_CAPTURE_ROOT");b.check(root,"missing capture root");
+ auto load=[&](unsigned index,const char*kind){char path[4096];std::snprintf(path,sizeof(path),"%s/case%02u/%s_input.bin",root,index,kind);FILE*f=std::fopen(path,"rb");b.check(f,"capture open");std::vector<float>a(16*128);for(auto&v:a){unsigned char x[4];b.check(std::fread(x,1,4,f)==4,"capture short");v=val(uint32_t(x[0])|(uint32_t(x[1])<<8)|(uint32_t(x[2])<<16)|(uint32_t(x[3])<<24));b.check(std::isfinite(v),"capture finite");}b.check(std::fgetc(f)==EOF,"capture oversized");std::fclose(f);return a;};
+ for(unsigned index=0;index<28;index++){
+  auto q=load(index,"q"),k=load(index,"k");capturedV=load(index,"v");Tile t{};t.count=8;
+  for(unsigned sl=0;sl<8;sl++){
+   auto&a=t.slices[sl];
+   for(unsigned row=0;row<16;row++)for(unsigned f=0;f<16;f++){
+    a.q[row][f]=q[row*128+sl*16+f];a.k[row][f]=k[row*128+sl*16+f];
+    b.check(a.q[row][f]==from_half(half(a.q[row][f]))&&a.k[row][f]==from_half(half(a.k[row][f])),"capture not exact normal FP16");
+   }
+   for(unsigned row=0;row<16;row++)for(unsigned col=0;col<16;col++){
+    float v=0;for(int f=15;f>=0;f--)v=std::fma(a.q[row][f],a.k[col][f],v);
+    a.partial[row][col]=bits(v);t.sums[row][col]=sl==0?v:std::fma(t.sums[row][col],1.f,v);
+   }
+  }
+  run(t,{0,5,0,5,true},true,true,128,0);
+  std::printf("PASS: captured Qwen layer=%u completed; cumulative mixed error=%.9g\n",index,b.worstOutputScaled);
+ }
+ std::printf("PASS: real Qwen captures through packaged RTL: tiles=%u jobs=%u mixed=%.9g abs=%.9g cycles=%u; no board/model-wide RTL claim\n",b.tiles,b.jobs,b.worstOutputScaled,b.worstOutputAbs,b.cycle);
+ return 0;
+#endif
  // Full addresses with matching low bytes must never alias control registers.
  {unsigned ar=b.arCount,w=b.wCount;
   b.check(b.write(high_control_offset+12,1)==2,"high address aliased START");

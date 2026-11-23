@@ -1,0 +1,1 @@
+{"query_rows":16,"key_rows":16,"head_dim":128,"value_dim":128,"causal":true,"query_base":0,"key_base":0,"query_end":5,"kv_length":5}

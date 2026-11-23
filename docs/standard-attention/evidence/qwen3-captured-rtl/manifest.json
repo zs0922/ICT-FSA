@@ -1,0 +1,30 @@
+{
+  "parent_commit": "58b04c60",
+  "rtl_result": "/tmp/fsa-captured-attention.xuw6Ff",
+  "physical_candidate": "/tmp/fsa-nm37-standard-implementation.9gSApf",
+  "scope": "28 selected model heads in packaged RTL simulation, physical synthesis only",
+  "sources": {
+    "examples/standard_attention/capture_pretrained_qkv.py": "81b848eb7dec77d14a71631c5314076130bac74c9059cf16d9a9a14a7c5796ac",
+    "prototypes/standard_attention/test_axi_control_attention.cpp": "0f07a56f54fc018ca611dfe8bc5a5f00a470a07cf47c66f43a111cd0881467f8",
+    "prototypes/standard_attention/run_captured_attention.sh": "282ef95acf8f6561ab8ed4c31d894535a8a2da463dabeca965f52bace96d80c2"
+  },
+  "artifacts": {
+    "attention-expected.bin": "53bc6947ae898d7d110e753b452fea249a03ffc7ab00410af22c5249be6072c8",
+    "attention-output.bin": "53bc6947ae898d7d110e753b452fea249a03ffc7ab00410af22c5249be6072c8",
+    "build.log": "444e83da3734135b5de3526a1d01d2bf29e29c7301d7f4ad48ca7c9570453abd",
+    "captured-inputs.tar.gz": "ab1e99c459f2a0ab32c6691e6d9bdf7dad0e4b1396e4e23fa6f2c9419837b860",
+    "k-fp32.bin": "471c01f5f7efdb9977e8644ee1f14fe843f4c19d0841f31fcd7b56198e5c90e4",
+    "metadata.json": "f03b3547b7fba425257401e9b87ae73f323d2c1120e118861da867ee1306d06a",
+    "package-verification.log": "432906a361506569246653907e214a99accb0bfcc77d9c3019cb22ef9d30383f",
+    "post_synth_timing.txt.gz": "8dc479d4f5d4a63aedc76d14f2dfe73d8d285143d061a8d1731ddb1551b80e99",
+    "post_synth_utilization.txt.gz": "ce537e0d0ace4949a4eb932a1acf65518baa00efd0a0fe2e547eee05d791eff4",
+    "python-fp64.log": "a533030fc89274c552c3c38e8dc8ec0b3327fff4440687af728c0c264fb81bf5",
+    "python-readback-d128.log": "94f1a09745fafaf83bf7d9af29c6cdafb28a98c017b453063c586891b4189774",
+    "python-readback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "q-fp32.bin": "2ee6b1c33af0dca055792504629573386037d371bad9aa27879435da06b42be6",
+    "source-sha256.txt": "744083e574a6e29e05be67c086521ffa841db62fdde0055a2aa8f96012907fdc",
+    "source-verification.log": "e33447730e31de67ff3b1a98d6b674309014716a3cfdbf6e41610206574037db",
+    "test.log": "c987111264de6bb394fe9b0f84a0a475e78e2d234a602c2a626f3db642ef59b8",
+    "v-fp32.bin": "8013a3ae0a3e97b765ce2eb76215a5ae9893bc22b1fb2267f022221cd75e65f6"
+  }
+}
