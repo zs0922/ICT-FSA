@@ -18,7 +18,9 @@ module online_softmax (
  state_t state;
  logic [3:0] index;
  // Optional isolated experiment: FMA latency 2, EXP2 latency 3.
-`ifdef FSA_ONLINE_INTERNAL_PIPELINE
+`ifdef FSA_INTEGRATED_ONLINE
+ localparam DELTA_PHASE=2, BASE2_PHASE=5, EXP_PHASE=9, SUM_PHASE=12, COMMIT_PHASE=13;
+`elsif FSA_ONLINE_INTERNAL_PIPELINE
  localparam DELTA_PHASE=2, BASE2_PHASE=5, EXP_PHASE=9, SUM_PHASE=12, COMMIT_PHASE=13;
 `else
  localparam DELTA_PHASE=0, BASE2_PHASE=1, EXP_PHASE=2, SUM_PHASE=3, COMMIT_PHASE=4;
@@ -64,8 +66,9 @@ module online_softmax (
    assign b[lane]=state==INIT ? (old_valid[lane] ? exp_value[lane] : 32'b0) : 32'h3f800000;
    assign c[lane]=state==INIT ? 32'b0 : (keeps[index][lane] ? exp_value[lane] : 32'b0);
    OnlineSoftmaxArithmetic operators(
+     .clock(clk),
 `ifndef FSA_INTEGRATED_ONLINE
-     .clock(clk),.reset(reset),
+     .reset(reset),
 `endif
      .io_x(x[lane]),.io_y(next_max[lane]),.io_a(a[lane]),.io_b(b[lane]),.io_c(c[lane]),
      .io_delta_input(delta[lane]),.io_base2_input(base2[lane]),

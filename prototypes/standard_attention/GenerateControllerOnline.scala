@@ -6,7 +6,7 @@ import _root_.circt.stage.ChiselStage
 class ControllerOnlineParts(constants: Seq[(BigInt, BigInt)]) extends Module {
   val controller = Module(new ControllerScoreParts)
   val scale = Module(new ScoreScaleFMA)
-  val online = Module(new OnlineSoftmaxArithmetic(constants))
+  val online = Module(new OnlineSoftmaxArithmetic(constants,pipeline=true))
   val controllerIO = IO(chiselTypeOf(controller.io))
   val scaleIO = IO(chiselTypeOf(scale.io))
   val onlineIO = IO(chiselTypeOf(online.io))

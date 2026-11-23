@@ -37,3 +37,21 @@ This option is currently standalone-only. Integration must enable matching
 arithmetic/controller settings and retain the arithmetic clock connection (the
 old integrated combinational operator prunes it). Whole-core, real-capture and
 physical tests are required before adoption. No new bit or board timing claim.
+
+## Integrated candidate
+
+ControllerAttentionParts and ControllerOnlineParts now explicitly select the
+pipelined operator. `FSA_INTEGRATED_ONLINE` selects the matching 14-phase schedule
+and preserves the arithmetic clock; only its unused reset port is omitted in
+the integrated elaboration. Standalone default/optional selection is unchanged.
+
+Fresh package `/tmp/fsa-package-softmax-internal-pv-01` passes source verification
+and lint, 59 modules, bundle SHA256
+`9095bb9069b4cfadf041851d812f9b60b4690f392a2e15c70426f8397a93458b`.
+It combines the accepted standalone online pipeline with the existing PV
+internal pipeline; reciprocal normalization is still at zero stages.
+Whole-core regression is running at `/tmp/fsa-packaged-attention.4KaW4g` and board
+elaboration at `/tmp/fsa-nm37-attention-elaboration.wUuOMJ`; neither is accepted
+yet. Older full-board and all-head capture jobs retain their frozen inputs.
+No further full-board implementation is started while known normalization and
+score-finalize timing candidates remain under investigation.
