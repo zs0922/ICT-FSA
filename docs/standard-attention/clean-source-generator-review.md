@@ -83,3 +83,29 @@ Regeneration using `FSA_TOOL_JAR` set to this new JAR is running from the
 isolated checkout, targeting `/tmp/fsa-package-clean-source01`. Its generated
 RTL must still be compared with the PV-prefetch candidate and board elaborated.
 No live implementation input has been replaced.
+
+## Clean-source package accepted
+
+Package generation exits 0, including 57-module packaging/lint and source hash
+verification. `standard_attention_core.sv` is byte-identical to the previous
+PV-prefetch package, bundle SHA256
+`f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
+Evidence: `evidence/clean-source-package`. New JAR generation therefore preserves
+this attention RTL; it does not yet prove the entire board shell identical.
+Board elaboration with this JAR is running; launch log
+`/tmp/fsa-clean-source-elaboration01-launch.log`.
+
+## Board regeneration accepted
+
+`Xq2Rdk` exits 0; post-run source hashes and structural audit pass. Against
+PV-prefetch's original `ZQUzWT`, all98 legacy RTL directory files and all43
+standard RTL directory files are byte-identical. Two baseline files differ
+only in temporary source-comment directory names (exact substitution checked).
+Generated board IP Tcl, SDC and configuration JSON are also byte-identical.
+Evidence: `evidence/clean-source-elaboration`.
+
+Thus the rebuilt JAR can regenerate this candidate's core and board hardware
+without changing the implementation inputs. This permits retaining its existing
+RTL-based numerical and physical experiments with explicit provenance; it does
+not turn pending physical runs into passes. A portable entry and end-user
+environment instructions still need consolidation before a release claim.

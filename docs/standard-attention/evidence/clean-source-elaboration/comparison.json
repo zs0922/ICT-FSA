@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "old_count": 98,
+    "new_count": 98,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "ClockSinkDomain.sv",
+      "NM37FPGATestHarness.sv"
+    ],
+    "differences_only_temporary_source_comment_paths": true
+  },
+  "legacy": {
+    "old_count": 98,
+    "new_count": 98,
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "standard": {
+    "old_count": 43,
+    "new_count": 43,
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "board_collateral": {
+    "legacy": [
+      "design.FSAConfig.json",
+      "design.harnessSysPLL.vivado.tcl",
+      "design.nm37_xdma.vivado.tcl",
+      "design.shell.sdc",
+      "design.shell.vivado.tcl",
+      "design.testxilinx_hbm.vivado.tcl",
+      "design.xdma_master_axi_clock_converter_0.vivado.tcl",
+      "design.xdma_master_lite_axi_clock_converter_0.vivado.tcl"
+    ],
+    "standard": [
+      "design.StandardAttentionConfig.json",
+      "design.harnessSysPLL.vivado.tcl",
+      "design.nm37_xdma.vivado.tcl",
+      "design.shell.sdc",
+      "design.shell.vivado.tcl",
+      "design.testxilinx_hbm.vivado.tcl",
+      "design.xdma_master_axi_clock_converter_0.vivado.tcl",
+      "design.xdma_master_lite_axi_clock_converter_0.vivado.tcl"
+    ]
+  }
+}

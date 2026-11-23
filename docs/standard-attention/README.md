@@ -13,7 +13,11 @@ this does not establish complete DeepSeek RTL or board acceptance.
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
 The [clean-source generator audit](clean-source-generator-review.md) tracks removal
-of the historical bootstrap JAR dependency; this is not yet a portable release.
+of the historical bootstrap JAR dependency: full assembly and byte-identical
+core/board RTL regeneration now pass. This is not yet a portable release.
+
+For future physical launches use the [frozen driver entry](pv-ftz-routed-review.md#prevent-live-driver-edits-from-corrupting-completion-status)
+to prevent edits to a long-running Bash source from corrupting its completion status.
 
 ## Current evidence and remaining acceptance
 
