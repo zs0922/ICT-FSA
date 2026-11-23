@@ -1,0 +1,68 @@
+{
+  "baseline_commit": "0b16bad5",
+  "root_acceptance": true,
+  "result_directory": "/tmp/fsa-writeback-controller-attention.DE1iKP",
+  "runner_exit": 0,
+  "source_verification": "passed",
+  "test_summary": "WRITEBACK: bursts=245 words=26816 B=245 W-before-AW=447 successful_jobs=32 successful_words=26112\nMEMORY: AXI256 bursts=560 words=57120\nPASS: memory-writeback integrated attention tiles=106 jobs=32 values=56576 finalwords=27376 weights=28672 raw=57856 SRAM=115712 rejects=17 stalls=1568 cycles=131684 true_exp_mixed_error=2.59933216e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows",
+  "generated_rtl_sha256": {
+    "WritebackControllerAttentionParts.sv": "0898748fd876005687ea9e5091ed48f74a350c56062391ae5b108794b0aea3ef"
+  },
+  "counts": {
+    "completed_kv_tiles": 106,
+    "successful_attention_jobs": 32,
+    "successful_output_words": 26112,
+    "aborted_or_discarded_tiles": 8,
+    "observed_stream_words_including_aborted": 27376,
+    "discarded_stream_words": 1264,
+    "axi_write_words_including_failed_or_reset_jobs": 26816,
+    "axi_write_bursts": 245,
+    "axi_b_responses_including_errors": 245,
+    "axi_read_fp32_words": 57120,
+    "axi_read_bursts": 560,
+    "rejected_cases": 17,
+    "fixture_cycles_not_performance": 131684
+  },
+  "accuracy": {
+    "reference": "true exp over same FP32 sliced/scaled scores and FP32 V",
+    "mixed_error_formula": "abs(actual-reference)/max(1,abs(reference))",
+    "true_exp_limit": 0.002,
+    "maximum_true_exp_mixed_error": 2.59933216e-05,
+    "maximum_true_exp_absolute_error": 3.31233497e-05,
+    "write_data_arithmetic_oracle": "independent PWL64, ordered FP32 FMA PV and nine-step reciprocal",
+    "arithmetic_mixed_error_limit": 5e-07,
+    "python_first_task_mixed_error": 0
+  },
+  "scope": {
+    "real_controller_sram_pe": true,
+    "axi_v_read": true,
+    "axi_result_write": true,
+    "combined_completion": true,
+    "qk_preload_and_commands_testbench_driven": true,
+    "production_mmio_descriptors": false,
+    "shared_board_crossbar": false,
+    "full_accelerator_regression": false,
+    "physical_implementation": false,
+    "new_bitstream": false,
+    "board_test": false,
+    "real_model": false
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8",
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032"
+  },
+  "artifact_sha256": {
+    "integrated/attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "integrated/attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "integrated/compile.log": "ec70f4b18d9afcbcb91879a421f82add0c9f0de4cdc465aec854e00ee375fc31",
+    "integrated/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "integrated/constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+    "integrated/exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "integrated/generate.log": "893fd67d9d1dc67dd709b18c6c42e48d657e93d11ab914a2e4d4270c9e18267b",
+    "integrated/source-sha256.txt": "0fe521cd07fefe7232e5e47be2f570e4a992b58694adf68309a32fbbe61ac0f4",
+    "integrated/source-verification.log": "776cf8395f8d537e9541e6139b9875a61c940f94a643232a918366a2e3a6da74",
+    "integrated/test.log": "3eaa208a13e1b573c6f27e6eddbbd7c4e7b9c381b50997da3be9f1ce052cfb12",
+    "integrated/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291"
+  }
+}

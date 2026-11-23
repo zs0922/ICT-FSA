@@ -1,0 +1,3 @@
+WRITEBACK: bursts=245 words=26816 B=245 W-before-AW=447 successful_jobs=32 successful_words=26112
+MEMORY: AXI256 bursts=560 words=57120
+PASS: memory-writeback integrated attention tiles=106 jobs=32 values=56576 finalwords=27376 weights=28672 raw=57856 SRAM=115712 rejects=17 stalls=1568 cycles=131684 true_exp_mixed_error=2.59933216e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows

@@ -263,7 +263,7 @@ physical/board validation remain pending. G2 production integration and G3–G7 
 not marked complete by this prototype.
 
 
-## AXI memory-fed attention checkpoint (latest)
+## AXI memory-fed attention checkpoint
 
 The [memory-fed prototype](memory-attention-review.md) replaces the external V
 stream with a validated AXI reader. Independent frozen-source acceptance passes
@@ -285,7 +285,7 @@ accelerator regression remain pending. No new bitstream or real-model result is
 claimed, and the PE pipeline and existing board designs remain unchanged.
 
 
-## AXI output writeback checkpoint (latest)
+## AXI output writeback checkpoint
 
 The isolated output writer adds full-tile buffering and 256-bit AW/W/B transport.
 AW and W progress independently, bursts split at 4KiB, and completion waits for
@@ -300,3 +300,25 @@ See [reproduction](../../prototypes/standard_attention/OUTPUT_WRITEBACK.md),
 This writer is independently tested, not yet connected to the memory-fed attention
 stream. Combined numerical readback, job frontend, production crossbar and physical
 implementation remain pending. There is no new board result or bitstream.
+
+
+## Attention memory writeback integration checkpoint (latest)
+
+The new wrapper connects the real memory-fed attention output to the AXI writer.
+Intermediate KV tiles update history without writes. Final-tile completion waits
+for both computation and the last successful write acknowledgement; a failed B
+response invalidates the entire output even if every data beat was transmitted.
+
+See [independent acceptance](writeback-integration-review.md),
+[completion/error contract](writeback-integration-contract.md) and
+[reproduction](../../prototypes/standard_attention/WRITEBACK_CONTROLLER_ATTENTION.md).
+Independent frozen-source acceptance passes **106 KV tiles, 32 successful jobs
+and 26,112 successful output words**, plus 17 rejection cases. The test compares
+actual W traffic and reconstructed memory against an independent arithmetic oracle,
+with a separate Python readback-layout check. Maximum true-exp mixed error is
+**2.59933216e-5** on these fixtures.
+
+Q/K preload and commands remain testbench-driven. The memory slaves are behavioral;
+production descriptors, Q/K DMA, shared AXI routing, full accelerator regression
+and physical implementation remain pending. This is not a new board image or a
+real-model run. Existing PE depth, board builds and results are unchanged.
