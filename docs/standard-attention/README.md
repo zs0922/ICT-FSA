@@ -511,3 +511,14 @@ See [experimental commands](../../prototypes/standard_attention/NM37_INTEGRATION
 [contract](nm37-integration-contract.md), and [acceptance](nm37-integration-review.md).
 This is source/elaboration integration, not completed production-interconnect
 simulation, place-and-route, a new bitstream or model execution.
+
+### Current functional repair: PV intermediate FTZ
+
+The full DeepSeek replay exposed a legitimate tiny-product underflow on original
+case 672, rejected by the earlier PV guard. The repair explicitly permits signed
+FTZ for PV FMA intermediate results while retaining overflow and invalid-input
+checks. Unit/reset tests, the real failing case, and full-core regression pass.
+See [diagnosis and acceptance](deepseek-pv-underflow.md). Current package SHA256:
+`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`.
+Full Qwen/DeepSeek replay and fresh physical acceptance remain pending. Older
+physical runs use the pre-repair guard and do not certify this candidate.

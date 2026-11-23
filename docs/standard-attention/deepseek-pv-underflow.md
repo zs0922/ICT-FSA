@@ -86,3 +86,11 @@ changes the pinned DeepSeek model identity or constitutes full-model acceptance.
 Fresh complete DeepSeek replay and whole-core regression are now running for
 this package; previous physical runs retain the old nonzero-underflow rejection
 policy and cannot certify this repair.
+
+The same FTZ bundle also passes whole-core regression at
+`/tmp/fsa-packaged-attention.MUgT6D`: 29 tiles, 17 final jobs, 6 rejected/fault
+fixtures, 223641 cycles, true-exp mixed error 2.57985208e-5. AXI traffic counts
+remain AR512/R7200/AW137/W1888/B137; source verification and independent Python
+first-tile checks pass. Cycles and maximum error match the preceding QK-staged
+fixture. Evidence: `evidence/pv-ftz-integrated`. New complete Qwen/DeepSeek replays
+and NM37 elaboration are running; no physical or board acceptance is implied.

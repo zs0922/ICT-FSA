@@ -1,0 +1,4 @@
+4826279519739ac38c187599422e4b190f5fc7d0ef91be69fb9d2a70f4218725  /tmp/fsa-package-pv-result-ftz-01/manifest.json
+43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b  /tmp/fsa-package-pv-result-ftz-01/standard_attention_core.sv
+d14784a785a78a54abd433c97da5cfc8e14a59a6ac1337ac55edd409f791fd41  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_axi_control_attention.cpp
+c32efcfe1a0a93147459c52516ab08b4e8a4164937f530654d0d73075ec91568  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_packaged_attention.sh
