@@ -97,3 +97,17 @@ Complete reports, worst setup header, global parsed status and hashes are in
 `evidence/qk-accumulate-synthesis`. Full implementation continues independently;
 placement, routing, hold/pulse checks, constraints and CDC still require actual
 acceptance. No bitstream is approved by this synthesis result.
+
+## Completed historical Qwen full-head replay
+
+The frozen QK-accumulation package (before PV FTZ/publication changes), SHA256
+`7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`,
+completes `/tmp/fsa-captured-attention.8wgoqU` with exit 0 and verified source
+hashes. All 1792 case indices appear exactly once in order; 1792 tiles/jobs,
+26949778 cycles, mixed error 5.75202911e-5 and absolute error 1.14830723e-4.
+An independent FP64 checker also accepts the exported first tile (mixed
+8.4908885963908e-7); this additional check is not all-case coverage.
+Evidence: `evidence/qk-accumulate-all-heads`. Inputs cover the recorded four-step
+Qwen trajectory's 28 layers and 16 query heads, but are replayed captures: RTL
+outputs do not drive subsequent model layers. No FPGA or closed-loop model
+claim follows, nor does this accept later FTZ/publication packages.
