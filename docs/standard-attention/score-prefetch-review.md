@@ -180,3 +180,17 @@ channels; the latter needs response storage and backpressure accounting. Neither
 is implemented or claimed equivalent yet. Required directed coverage includes
 AW-before-W, W-before-AW, AW/WLAST/B coincidence, stray/wrong-ID B simultaneous
 with descriptor offer, response stalls, and reset with documented bus quiescence.
+
+## Completed Qwen full replay
+
+The score-prefetch run `GbYy1U` terminated with exit 0. All 1792 original
+case indices completed exactly once in order, totaling 27209324 cycles.
+Maximum mixed error is 5.75202911e-5; maximum absolute error is
+1.14830723e-4. Frozen source/capture hashes were independently rechecked.
+An independent first-tile FP64 check passed for 2048 values with maximum
+absolute/mixed error 8.4908885963908e-7.
+
+Both full model capture sets are now accepted for this score-only candidate.
+This does not accept the newer PV bank-swap candidate, whose full replays
+remain running, or demonstrate closed-loop FPGA model execution.
+Evidence: `evidence/score-prefetch-qwen-all`.

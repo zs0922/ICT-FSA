@@ -1,0 +1,10 @@
+{
+  "process_exit": 0,
+  "cases": 1792,
+  "ordered_case_indices": true,
+  "cycles": 27209324,
+  "max_mixed_error": 5.75202911e-05,
+  "max_absolute_error": 0.000114830723,
+  "package_sha256": "2ada09125a53a183a9ddd976d5e56ce4054b6faf586092fb80a24bcd276514bb",
+  "scope": "Captured input RTL replay, not FPGA closed-loop model execution"
+}
