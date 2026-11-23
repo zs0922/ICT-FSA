@@ -23,6 +23,8 @@ The [source-to-RTL reproduction guide](source-reproduction.md) gives explicit
 checkout, dependencies, tool environments, assembly, generation, simulation and
 frozen implementation commands. It stops short of claiming an accepted image.
 
+Concrete staged-server commands: [151 board handoff](board-handoff-151.md).
+
 ## Current evidence and remaining acceptance
 
 The current [PV bank-swap candidate](pv-bank-swap-review.md) removes the
