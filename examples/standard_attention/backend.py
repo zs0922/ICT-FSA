@@ -1,0 +1,106 @@
+"""Single-head SA01 scheduler, explicit transport and exclusive workspace ownership.
+
+Transport supplies ordered control read32/write32 plus upload(address, bytes) and
+ download(address, size)->bytes. No implicit quantization, device probing, global
+allocation, reset, disk dumps or CPU fallback. This module does not authenticate
+a loaded image; DescriptorPort checks SA01 capability. Caller owns device access.
+"""
+import threading
+import time
+import torch
+from descriptor import TileDescriptor
+from mmio import DescriptorPort
+from qk_layout import pack_qk
+from value_layout import pack_values
+from output_layout import unpack_output
+
+
+class AttentionBackend:
+    def __init__(self, transport, *, workspace_base, workspace_limit,
+                 control_base=0x9000, clock=time.monotonic):
+        if (type(workspace_base) is not int or type(workspace_limit) is not int
+                or workspace_base < 0 or workspace_base % 32
+                or workspace_limit > 256*1024*1024
+                or workspace_limit-workspace_base < 3*8192):
+            raise ValueError('need exclusive aligned 24KiB workspace within physical 256MiB')
+        self.transport, self.clock = transport, clock
+        self.base, self.limit = workspace_base, workspace_limit
+        self.port = DescriptorPort(transport, base=control_base)
+        self.poisoned = False
+        self.next_id = 1
+        self.lock = threading.Lock()
+
+    def attention(self, q, k, v, *, query_start=0, causal=True, timeout_seconds=10):
+        """CPU Q/K FP16, V FP32 [sequence,feature]; output FP32.
+
+        Positions are absolute and KV starts at zero. Callers crop invalid KV
+        padding before calling. Empty KV produces zero output through hardware.
+        This serial scheduler is a correctness baseline, not a performance claim.
+        """
+        if not self.lock.acquire(blocking=False):
+            raise RuntimeError('backend already in use')
+        try:
+            return self._attention(q,k,v,query_start,causal,timeout_seconds)
+        finally:
+            self.lock.release()
+
+    def _attention(self,q,k,v,start,causal,timeout):
+        import math
+        if self.poisoned or self.port.poisoned:
+            raise RuntimeError('session poisoned; retain workspace until coordinated recovery')
+        begin=self.clock()
+        if (type(start) is not int or start<0 or type(causal) is not bool
+                or isinstance(timeout,bool) or not isinstance(timeout,(int,float))
+                or not math.isfinite(timeout) or timeout<=0):
+            raise ValueError('invalid positions/causal/timeout')
+        if any(not isinstance(x,torch.Tensor) or x.ndim!=2 for x in (q,k,v)):
+            raise ValueError('expected rank-two tensors')
+        if q.shape[0]<=0 or k.shape[0]!=v.shape[0] or start+q.shape[0]>0xfffffff0:
+            raise ValueError('invalid sequence lengths')
+        # Pack every tile before any I/O so a late invalid value cannot leave
+        # a partially submitted context. Explicit packing helpers check dtype,
+        # finiteness, dimensions and unsupported subnormals.
+        values=pack_values(v)
+        packed=[]
+        for qi in range(0,len(q),16):
+            for ki in range(0,max(1,len(k)),16):
+                packed.append((qi,ki,pack_qk(q[qi:qi+16],k[ki:ki+16]).payload))
+        if self.next_id+len(packed)>=2**32:
+            raise ValueError('job identity space exhausted; no writes issued')
+        times={'prepare_seconds':self.clock()-begin,'upload_seconds':0.,
+               'control_submit_seconds':0.,'control_wait_seconds':0.,'download_seconds':0.}
+        trace={'execution':getattr(self.transport,'execution_backend','unverified-transport'),
+               'submitted_tiles':0,'completed_tiles':0,'output_tiles':0,
+               'uploaded_bytes':0,'downloaded_bytes':0}
+        out=[]; context=0
+        try:
+            for qi,ki,payload in packed:
+                job=self.next_id;self.next_id+=1
+                if ki==0:context=job
+                last=ki+16>=len(k)
+                desc=TileDescriptor(job,context,context,q.shape[1],v.shape[1],
+                    start+qi,start+len(q),ki,len(k),ki==0,last,causal,
+                    self.base,self.base+8192,self.base+16384,self.base,self.limit)
+                # Both validation and prepacking precede each DMA operation.
+                desc.validate(self.port.previous)
+                vp=values.tile(ki//16)
+                t=self.clock();self.transport.upload(self.base,payload)
+                self.transport.upload(self.base+8192,vp)
+                times['upload_seconds']+=self.clock()-t
+                trace['uploaded_bytes']+=len(payload)+len(vp)
+                times['control_submit_seconds']+=self.port.submit(desc)['control_submit_seconds']
+                trace['submitted_tiles']+=1
+                times['control_wait_seconds']+=self.port.wait(timeout_seconds=timeout)['control_wait_seconds']
+                trace['completed_tiles']+=1
+                if last:
+                    t=self.clock();data=self.transport.download(self.base+16384,v.shape[1]*64)
+                    result=unpack_output(data,v.shape[1],completed=True)
+                    times['download_seconds']+=self.clock()-t
+                    out.append(result[:min(16,len(q)-qi)])
+                    trace['output_tiles']+=1;trace['downloaded_bytes']+=len(data)
+        except Exception:
+            self.poisoned=True
+            raise
+        result=torch.cat(out)
+        times['total_seconds']=self.clock()-begin
+        return result, {'timing':times, **trace}

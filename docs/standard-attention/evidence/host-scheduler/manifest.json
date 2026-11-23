@@ -1,0 +1,13 @@
+{
+  "parent_commit": "a7a2f290",
+  "execution": "software-protocol-emulation",
+  "fpga_calls": 0,
+  "sources": {
+    "examples/standard_attention/backend.py": "408f1dbb7936bd15dc393cc33ac1e58c157a41934e7250012de66b9d438485a6",
+    "examples/standard_attention/test_backend.py": "8f882d1b7e78ba7adddffa5f0403352dbb0e4922f042d85dcac88d2771252ccd"
+  },
+  "logs": {
+    "regression.log": "d1020401da6f115b73fd23f691eaca58f02e4b84bb05e374491664b4cf08ffca",
+    "test.log": "c12abb957788e842f87142f815213f78a6f57b24be35c4a42b175e42410f4eb8"
+  }
+}
