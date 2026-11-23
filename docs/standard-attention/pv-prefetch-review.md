@@ -82,3 +82,16 @@ The same package now has complete Qwen 1792-case replay running at
 `/tmp/fsa-deepseek-captured-attention.2jQnX3`. Long-context remains Sip6q8 and
 full implementation is `/tmp/fsa-nm37-standard-implementation.1Itlur`.
 These are pending, not passes; no actual FPGA/model invocation has occurred.
+
+## Long-context acceptance
+
+Sip6q8 exits 0 with all source hashes verified, exactly 64 ordered KV blocks
+for prefill-tail and 64 for one-token decode, no reset between the tasks.
+It completes 128 tiles/two final writes at d128 and KV length1024; mixed and
+absolute error remain 4.90143848e-7. Cycles increase from score-prefetch's
+1799496 to 1815701 (+16205, approximately 0.90%). This is the expected tradeoff
+of an output loading stage and fixture scheduling, not measured hardware
+speedup. Physical Fmax and total request latency remain unaccepted.
+Evidence: `evidence/pv-prefetch-long-context`. Complete captured-model replays
+and physical implementation are still running. This is simulated RTL, not
+FPGA model closed-loop inference.
