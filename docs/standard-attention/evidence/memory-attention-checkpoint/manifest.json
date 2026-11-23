@@ -1,0 +1,122 @@
+{
+  "baseline_commit": "db992186",
+  "status": "memory-fed prototype independently passed",
+  "runs": {
+    "reader64": {
+      "result_directory": "/tmp/fsa-attention-value-fetch.BQDEZb",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "PASS: attention V reader bits=64 jobs=19 words=20992 bursts=689 stalls=1032 rejects=10 cycles=17566; feature-major/key-lane packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset",
+      "generated_rtl_sha256": {
+        "AttentionValueFetch.sv": "e7bdcacb3914c708edfcb6dd6dde786ca685efd9e20192a32c7e8ac8426da528"
+      }
+    },
+    "reader256": {
+      "result_directory": "/tmp/fsa-attention-value-fetch.ISC3jz",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "PASS: attention V reader bits=256 jobs=19 words=20992 bursts=185 stalls=704 rejects=10 cycles=5962; feature-major/key-lane packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset",
+      "generated_rtl_sha256": {
+        "AttentionValueFetch.sv": "ddf4a8b3250e3ffdb4ec4a89cbc79df9c7e38ff3e41f07adbc018045f159b0ad"
+      }
+    },
+    "reader512": {
+      "result_directory": "/tmp/fsa-attention-value-fetch.PHdRcw",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "PASS: attention V reader bits=512 jobs=19 words=20992 bursts=101 stalls=799 rejects=10 cycles=4146; feature-major/key-lane packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset",
+      "generated_rtl_sha256": {
+        "AttentionValueFetch.sv": "90ac26b89ce6e2fa5ad23b350152f249689553f81bf49b7b41d457a61357363f"
+      }
+    },
+    "integrated": {
+      "result_directory": "/tmp/fsa-memory-controller-attention.2sfI7n",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "MEMORY: AXI256 bursts=536 words=55072\nPASS: memory-fed integrated attention tiles=102 jobs=28 values=54528 finalwords=25328 weights=26624 raw=55808 SRAM=111616 rejects=10 stalls=1306 cycles=116165 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows",
+      "generated_rtl_sha256": {
+        "MemoryControllerAttentionParts.sv": "0394dfc4e84240fab3883940937df3aba54d8a2abdb9e851e65fab2f4555cfe6"
+      }
+    }
+  },
+  "counts": {
+    "completed_key_tiles": 102,
+    "completed_attention_jobs": 28,
+    "aborted_key_tiles": 4,
+    "final_words_observed_including_aborted": 25328,
+    "final_words_from_completed_jobs": 25088,
+    "final_words_discarded_on_reset": 240,
+    "numerator_words_observed_including_aborted": 54528,
+    "weight_words_observed": 26624,
+    "raw_pe_score_checks": 55808,
+    "sram_data_checks": 111616,
+    "rejected_cases": 10,
+    "axi_bursts_including_aborted": 536,
+    "axi_fp32_words_including_aborted": 55072,
+    "fixture_cycles_not_performance": 116165
+  },
+  "accuracy": {
+    "reference": "true exp over same FP32 sliced/scaled scores; FP32 V",
+    "mixed_error_formula": "abs(actual-reference)/max(1,abs(reference))",
+    "mixed_error_limit": 0.002,
+    "max_mixed_error": 2.57985208e-05,
+    "max_absolute_error": 3.31233497e-05
+  },
+  "scope": {
+    "real_controller_sram_pe": true,
+    "axi_memory_model_supplies_all_v": true,
+    "axi_width": 256,
+    "production_frontend": false,
+    "board_crossbar": false,
+    "output_dma": false,
+    "full_accelerator": false,
+    "real_model": false,
+    "physical_implementation": false,
+    "bitstream": false,
+    "board_test": false
+  },
+  "cpu_layout_source_sha256": {
+    "examples/standard_attention/value_layout.py": "f4540f5387c47baf7e49d87910569b23e1ab27cfe9214d296961539267c7df86",
+    "examples/standard_attention/test_value_layout.py": "9ac2fc7ef55fb68600a1632f068d0156698a025e23fabc86e1adb9d7dccf4b63"
+  },
+  "artifact_sha256": {
+    "integrated/compile.log": "2f9be647820af3df154189ce1ace49316eb34516ffb5574750f8b45881522923",
+    "integrated/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "integrated/constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+    "integrated/exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "integrated/generate.log": "a4008c5759cb4d0a56e251a46d6f4c1e2d095c252f651fdd4fd74b836a82a36f",
+    "integrated/source-sha256.txt": "e71890d4e2299e71a38f22fe13d5dae9264ae3dcfa2f4ec08a441af2b84296c2",
+    "integrated/source-verification.log": "3e2b8584bd55286cb43a765b9082105ac70839b6e9b7f6f3be4654233503b79d",
+    "integrated/test.log": "8c480a14813556897506d43c2b1371cb101227adacda4252893530612077ad85",
+    "integrated/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "reader256/compile.log": "0861cd320d7660ed4fae0ce546b6db16a4abbbe906545c762eebf078e9b6a7f0",
+    "reader256/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "reader256/data-bits.txt": "f16c302d5d30e1d3fbe955cf4f637f58a871adeba597922e3baad0aeeb13f656",
+    "reader256/generate.log": "e62603ec8046e24d7b644815053fd317dd880ab8430eeaf42d46a5aa133f4531",
+    "reader256/source-sha256.txt": "296faa6775355e36509232d4a24fbad65c2ce0b032840cff31ee6c525417cfe6",
+    "reader256/source-verification.log": "953e8f1e7eb2c350c17cc90e055ec1911846ff47f96e6a2e9ffca0c2764e99d1",
+    "reader256/test.log": "40a82495217b973b94439391b38eb3ce73e006905a65da46067de3a381bbdc88",
+    "reader256/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "reader512/compile.log": "1e03cf3d6a35f9e230e08a949c0a3f4dde304c6fc63713aa11ce5a2ae785a1c7",
+    "reader512/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "reader512/data-bits.txt": "240269e94afb4bbc4c643851e366bf4f0d870ff0753d250b854f748cf3516285",
+    "reader512/generate.log": "98408688dcf4ae4c36a99ff8b6e92f932ab8e5a129238d7fbe3a2c50b245c295",
+    "reader512/source-sha256.txt": "296faa6775355e36509232d4a24fbad65c2ce0b032840cff31ee6c525417cfe6",
+    "reader512/source-verification.log": "953e8f1e7eb2c350c17cc90e055ec1911846ff47f96e6a2e9ffca0c2764e99d1",
+    "reader512/test.log": "90ca1fcb7add1a37e86545bf40f98661f22872a1ab603a0daedefb54f519f68f",
+    "reader512/versions.txt": "230adac0ff9acfc6d769b5a45901a9531a4765cd3a1f9499f5e4c80df17ef744",
+    "reader64/compile.log": "540398a6c8ccc8e45c3177bebc1073f1d9f64d55bc7e5b6e497ff27bf5b7362e",
+    "reader64/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "reader64/data-bits.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "reader64/generate.log": "dc003cb92323202856dd1c840b28cfc26b35c01ed04b3b7a921d21ad484be8d5",
+    "reader64/source-sha256.txt": "296faa6775355e36509232d4a24fbad65c2ce0b032840cff31ee6c525417cfe6",
+    "reader64/source-verification.log": "953e8f1e7eb2c350c17cc90e055ec1911846ff47f96e6a2e9ffca0c2764e99d1",
+    "reader64/test.log": "b6bd30cf5b7e00a0999c250c490ee123ca46e35450ae2a0c9e94eedc63cf5b59",
+    "reader64/versions.txt": "62e8bc0372469cf17ea96bbba99ece99ece2a7e8be845a6b9ef07c0ce3767860",
+    "value-layout-test.log": "13a823618cc4a6deec0bbb2d479343cc5e1ec39c1a8a1ccf15ee56a9e6aae25c"
+  }
+}

@@ -1,0 +1,2 @@
+3260acf1b41b399974d21ba7ef970124ff35df6e5b0a164e65d5038e3b803bfb  /home/zhangsi/.cache/coursier/v1/https/repo1.maven.org/maven2/org/chipsalliance/chisel-plugin_2.13.16/6.7.0/chisel-plugin_2.13.16-6.7.0.jar
+f59982714591e321ba9c087af2c8666e2f5fb92b11a0cef72c2c5e9b342152d3  /home/zhangsi/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.13.16/scala-compiler-2.13.16.jar

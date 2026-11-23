@@ -1,0 +1,1 @@
+PASS: attention V reader bits=512 jobs=19 words=20992 bursts=101 stalls=799 rejects=10 cycles=4146; feature-major/key-lane packing, fullfetch-before-output, descriptor latching, randomized AXI/output backpressure, 4KB split, quiescent reset

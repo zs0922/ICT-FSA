@@ -257,7 +257,29 @@ stream, fault containment and reset recovery. Discarded partial outputs are
 counted separately from successful tasks.
 
 [Reproduction and interface](../../prototypes/standard_attention/CONTROLLER_ATTENTION.md).
-V still enters through an external simulation stream. Production V memory access,
+In that checkpoint V entered through an external simulation stream. Production V memory access,
 command frontend, host integration, full accelerator simulation, real models and
 physical/board validation remain pending. G2 production integration and G3–G7 are
 not marked complete by this prototype.
+
+
+## AXI memory-fed attention checkpoint (latest)
+
+The [memory-fed prototype](memory-attention-review.md) replaces the external V
+stream with a validated AXI reader. Independent frozen-source acceptance passes
+**102 completed key tiles / 28 final attention tasks**, including **25,088 final
+values from successful jobs**. All V bytes come from a 256-bit behavioral memory
+interface. Maximum mixed error against true-exp over the same FP32 scores remains
+**2.57985208e-5**. Separate 64/256/512-bit reader tests each pass 19 jobs and ten
+rejection cases; CPU packing tests cover 21 shape combinations.
+
+Invalid compute descriptors now issue no memory reads. Faults retain ownership;
+outstanding AXI transactions drain before local reset. See
+[reproduction](../../prototypes/standard_attention/MEMORY_CONTROLLER_ATTENTION.md),
+[production wiring audit](production-integration-audit.md) and
+[frozen evidence](evidence/memory-attention-checkpoint/manifest.json).
+
+This is a simulated memory path, not board HBM validation. Production command
+frontend, Q/K memory loading, shared-crossbar integration, output DMA and full
+accelerator regression remain pending. No new bitstream or real-model result is
+claimed, and the PE pipeline and existing board designs remain unchanged.

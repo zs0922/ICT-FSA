@@ -1,0 +1,2 @@
+MEMORY: AXI256 bursts=536 words=55072
+PASS: memory-fed integrated attention tiles=102 jobs=28 values=54528 finalwords=25328 weights=26624 raw=55808 SRAM=111616 rejects=10 stalls=1306 cycles=116165 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows

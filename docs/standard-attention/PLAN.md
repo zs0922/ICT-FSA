@@ -15,7 +15,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 |---|---|---|---|
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
-| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; production frontend and V memory integration pending |
+| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; isolated AXI V reader added; production frontend, board memory wiring and output writeback pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Not started |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
@@ -33,7 +33,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 * Outer task ownership coordinates the differing internal commit points; any
   child fault blocks continuation until reset. Final output is accepted as a
   whole task only after successful final-tile completion.
-* Next: integrate V memory addressing/fetch and the production command frontend,
+* Isolated AXI V fetch now supplies the complete prototype from a behavioral
+  256-bit memory model; 28 final tasks pass frozen-source acceptance.
+* Next: integrate the reader into the board memory fabric and production command frontend,
   define host descriptors and completion/error reporting, then run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.

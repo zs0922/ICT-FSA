@@ -1,0 +1,14 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_zhangsi/10 because it is locked by another process (errno = 11)
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+LLVM (http://llvm.org/):
+  LLVM version 19.0.0git
+  Optimized build.
+CIRCT firtool-1.75.0

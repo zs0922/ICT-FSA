@@ -1,0 +1,5 @@
+/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/generator.jar: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/fsa/src/main/scala/fsa/frontend/AttentionValueFetch.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/GenerateAttentionValueFetch.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_attention_value_fetch.cpp: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_attention_value_fetch.sh: OK
