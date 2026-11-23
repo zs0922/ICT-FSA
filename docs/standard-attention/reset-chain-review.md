@@ -42,3 +42,14 @@ The new physical output is `/tmp/fsa-nm37-standard-implementation.9r4ob4`.
 Its inputs.json hashes include both implement.tcl and annotate_reset_chain.tcl
 and have been checked against the frozen files. Synthesis and downstream
 acceptance remain pending; no old implementation is relabeled as repaired.
+
+## Fresh synthesis integration
+
+9r4ob4's actual synthesized netlist passes all helper structure guards; all
+three FDCE ASYNC_REG assignments verify and post_synth_reset_attributes.dcp
+is written separately from vendor post_synth. The build proceeds to optimization.
+Evidence: `evidence/reset-attributes-synthesis` (bounded log excerpt, not a
+claim the whole build is terminal). Synthesis resource counts match unannotated
+score-prefetch yODsPs: LUT413902, FF265569, DSP514, RAMB36=60. Setup WNS+0.303
+but hold-0.891 and pulse-0.102 remain synthesis failures. Final placement,
+routed timing and CDC must be checked; attributes do not prove physical closure.

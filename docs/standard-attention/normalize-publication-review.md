@@ -217,3 +217,15 @@ second check covers only that tile, not all 1344. Evidence:
 `evidence/normalize-publication-deepseek-all`. Qwen full replay and physical
 acceptance remain pending; neither score-prefetch acceptance nor FPGA model
 closed-loop inference follows from this result.
+
+## Complete Qwen capture replay
+
+voCXGB exits 0: all 1792 cases in exact order, all recorded input hashes
+verified. It completes 1792 tiles/jobs in 27178839 simulated cycles, mixed
+error5.75202911e-5 and absolute1.14830723e-4, unchanged error from PV-FTZ
+predecessor (26949778 cycles). Both Qwen and DeepSeek full captured-input
+schedules now pass for this frozen normalization-publication bundle.
+Independent first-tile Python FP64 checking also passes; its scope is one
+tile, not the full replay. Evidence: `evidence/normalize-publication-qwen-all`.
+This does not establish score/PV-prefetch acceptance, actual FPGA model
+feedback, model quality, physical closure or performance speedup.
