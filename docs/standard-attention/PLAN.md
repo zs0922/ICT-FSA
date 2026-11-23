@@ -15,7 +15,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 |---|---|---|---|
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
-| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online max/EXP2/denominator prototype passes; standalone FP32 PV and normalization pass; joint integration and frontend pending |
+| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; production frontend and V memory integration pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Not started |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
@@ -28,15 +28,17 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 
 ## Current checkpoint and next integration gate
 
-* PV RTL and independent tests: standalone 16/64/128-feature numerator state,
-  mask/alpha semantics, complete-tile shadow output, 64-key-tile continuation.
-* Normalization: real reciprocal/multiply, bounded numerical checks and optional
-  improved initial value; legacy default preserved.
-* Integrator: independent frozen-source reruns and archived evidence in
-  [PV/normalization review](pv-normalize-review.md), local commits only.
-* Next: connect both to controller/online statistics, coordinate history lifetime,
-  reset and fault invalidation, then validate complete attention outputs before
-  production memory/host integration. No push or board programming.
+* Connected prototype: real controller/SRAM/PE → FP32 sliced scores → scale/mask
+  → online PWL64 softmax → FP32 PV → final normalization.
+* Outer task ownership coordinates the differing internal commit points; any
+  child fault blocks continuation until reset. Final output is accepted as a
+  whole task only after successful final-tile completion.
+* Next: integrate V memory addressing/fetch and the production command frontend,
+  define host descriptors and completion/error reporting, then run full-system
+  legacy and standard-attention regression. One-query-block prototype tests
+  cannot establish complete accelerator or real-model support.
+* Integrator archives frozen-source evidence and makes local commits only.
+  No push or board programming.
 
 ## Validation policy
 

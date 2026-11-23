@@ -206,8 +206,8 @@ oracle. The prototype defaults to 64 pieces; production PE is unchanged.
 See [review and limits](online-softmax-review.md) and
 [evidence](evidence/online-softmax-checkpoint/manifest.json).
 
-Next connect this stage to score finalization, then implement PV and final
-normalization. No complete attention/model, timing or new bitstream is claimed.
+At this checkpoint, connection to score finalization, PV and final
+normalization remained pending (see later checkpoints below). No complete attention/model, timing or new bitstream is claimed.
 
 
 ## Connected controller → online statistics checkpoint
@@ -225,10 +225,9 @@ and skipped/replayed key bases. Hardware does not compare actual Q contents or
 layer/head IDs, so callers must start fresh when those change. The outer job stays
 busy until final weight consumption, not merely score transfer.
 
-See [review and evidence](controller-online-review.md). Next implement FP32 PV
-numerator accumulation and final normalization, coordinating numerator and
-softmax-state commits. No V is consumed yet: this is not a complete attention
-output, real-model execution or a new timing-closed bitstream.
+See [review and evidence](controller-online-review.md). This earlier checkpoint
+did not consume V or produce complete attention outputs. Subsequent checkpoints
+below add those stages; it did not establish model or board support.
 
 
 ## Standalone PV and final normalization checkpoint
@@ -240,7 +239,25 @@ supports value dimensions 16/64/128. Normalization has maximum measured scaled
 error 1.47887e-7 against CPU division. An optional reciprocal initial value fixes
 the near-two mantissa convergence corner while preserving the legacy default.
 
-These modules are not yet connected to the controller/online-statistics path.
-The next gate is joint history commit/fault handling and complete attention
-simulation; no real-model, board timing, or new bitstream result is claimed.
+At that standalone checkpoint, connection to the controller/online-statistics
+path remained pending. See the connected checkpoint below. No real-model, board
+timing, or new bitstream result is claimed.
 See [commands and interface contract](../../prototypes/standard_attention/PV_NORMALIZE.md).
+
+
+## Connected complete query-block attention checkpoint
+
+The [connected prototype](controller-attention-review.md) now produces final
+attention outputs through actual controller/SRAM/PE scores, online softmax, FP32
+PV and normalization. Independent frozen-source acceptance passes **101 key tiles
+and 27 complete attention tasks**, with **24,832 accepted output values**. The
+maximum true-exp mixed output error is **2.57985208e-5** on the documented fixtures.
+Tests include causal/padding/empty KV, head dimensions 16/64/128, a 64-key-tile
+stream, fault containment and reset recovery. Discarded partial outputs are
+counted separately from successful tasks.
+
+[Reproduction and interface](../../prototypes/standard_attention/CONTROLLER_ATTENTION.md).
+V still enters through an external simulation stream. Production V memory access,
+command frontend, host integration, full accelerator simulation, real models and
+physical/board validation remain pending. G2 production integration and G3–G7 are
+not marked complete by this prototype.

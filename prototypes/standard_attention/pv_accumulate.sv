@@ -59,7 +59,11 @@ module pv_accumulate (
        end
      end
    end
-   PVArithmetic fma(.clock(clk),.reset(reset),.io_a(operand_a[lane]),
+   PVArithmetic fma(
+`ifndef FSA_INTEGRATED_PV
+     .clock(clk),.reset(reset),
+`endif
+     .io_a(operand_a[lane]),
      .io_b(operand_b[lane]),.io_c(operand_c[lane]),.io_out(result[lane]),
      .underflow(underflow[lane]));
  end

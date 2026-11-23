@@ -1,0 +1,11 @@
+/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/generator.jar: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/Exp2.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/FMA.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/RawFloat.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/Reciprocal.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/Rounding.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/generators/easyfloat/src/main/scala/easyfloat/Utils.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/GeneratePVArithmetic.scala: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/pv_accumulate.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_pv_accumulate.cpp: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_pv_accumulate.sh: OK

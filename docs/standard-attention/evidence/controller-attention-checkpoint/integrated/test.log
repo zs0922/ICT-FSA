@@ -1,0 +1,1 @@
+PASS: integrated attention tiles=101 jobs=27 values=54272 finalwords=25072 weights=26368 raw=55552 SRAM=111104 rejects=9 stalls=1365 cycles=116229 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows

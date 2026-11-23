@@ -1,0 +1,80 @@
+{
+  "baseline_commit": "376f5422",
+  "status": "connected prototype passed",
+  "runs": {
+    "integrated": {
+      "result_directory": "/tmp/fsa-controller-attention.HIv19a",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "PASS: integrated attention tiles=101 jobs=27 values=54272 finalwords=25072 weights=26368 raw=55552 SRAM=111104 rejects=9 stalls=1365 cycles=116229 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05; actual controller/SRAM/PE, FP32 sliced dots/PWL64/PV/NR, d16/64/128, fixed-Q64keytiles, causal/unequal/padding/emptyrows",
+      "generated_rtl_sha256": {
+        "ControllerAttentionParts.sv": "b288244a7bf8557a3b10e0c01ae123e935d83c6c8d70f3ceabd647396705f65b"
+      }
+    },
+    "pv-regression": {
+      "result_directory": "/tmp/fsa-pv-accumulate.fTz8YE",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "root_acceptance": true,
+      "test_summary": "PASS: PV accumulator tiles=97 output_words=41984 stalled_checks=3517 rejected=26 resets=31 cycles=57195; strict FP32 std::fma recurrence, normal/zero bounded fixtures",
+      "generated_rtl_sha256": {
+        "PVArithmetic.sv": "a9019b4e9190912d2a0ff66b44e286f32f9557b7fbb5c52696f99df811a66360"
+      }
+    }
+  },
+  "counts": {
+    "completed_key_tiles": 101,
+    "completed_attention_jobs": 27,
+    "aborted_key_tiles": 3,
+    "numerator_words_observed_including_aborted": 54272,
+    "final_words_observed_including_aborted": 25072,
+    "final_words_from_completed_jobs": 24832,
+    "final_words_discarded_on_reset": 240,
+    "weight_words_observed": 26368,
+    "raw_pe_score_checks": 55552,
+    "sram_data_checks": 111104,
+    "rejected_cases": 9,
+    "output_stall_checks": 1365,
+    "fixture_cycles_not_performance": 116229
+  },
+  "accuracy": {
+    "reference": "true exp over same FP32 sliced/scaled scores; FP32 V",
+    "mixed_error_formula": "abs(actual-reference)/max(1,abs(reference))",
+    "mixed_error_limit": 0.002,
+    "max_mixed_error": 2.57985208e-05,
+    "max_absolute_error": 3.31233497e-05,
+    "pv_reference": "bitwise std::fma ordered recurrence",
+    "final_arithmetic_oracle": "PWL64 plus FP32 PV plus independent 9-step Newton-Raphson reciprocal"
+  },
+  "scope": {
+    "real_controller_sram_pe": true,
+    "connected_complete_query_block_attention": true,
+    "external_v_stream": true,
+    "production_frontend": false,
+    "v_dma": false,
+    "full_accelerator": false,
+    "real_model": false,
+    "physical_implementation": false,
+    "bitstream": false,
+    "board_test": false
+  },
+  "artifact_sha256": {
+    "integrated/compile.log": "ccaba62cee438181e36a47d75d88a2828347629b4041b3f5a0b6436ef6a37412",
+    "integrated/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "integrated/constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+    "integrated/exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "integrated/generate.log": "e6d9c923c0cb94b5e8c08655d5c195bc01d3884295efae94df876e0c2759c2d7",
+    "integrated/source-sha256.txt": "cb9a37ff1baf167f31c780d85dded9b2a91b51f7a89cfb762aecdafd28eda816",
+    "integrated/source-verification.log": "c9b7352fb04e4375e0dddb9924b7fe7b48f12c649a5c30f60df758c3654087db",
+    "integrated/test.log": "9b5fe00a0a769063125238c34dee419625748d4b7e2e30b911a94390d31fd77c",
+    "integrated/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "pv-regression/compile.log": "43f7bf9621ef758658b2a65e9ff1452aa93d9daa94e2fc14c726edd4e9759c7d",
+    "pv-regression/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "pv-regression/generate.log": "d129ffe9cb448f9553df597aa626b606423b1e8a70e49a637d8eb41fb15b5210",
+    "pv-regression/source-sha256.txt": "4c739feb5b904447ea6d00b78af779e31613ef68d789c5d4dd453cdea7a99fe8",
+    "pv-regression/source-verification.log": "d33f1e908a25d05a4c70b93717dee68ec57a20c9e841fd594606eeb2562c3d7b",
+    "pv-regression/test.log": "1609ab91c3d5231a0958415ee52a112b1a3c291ac8dfc0852672e4e8cacee0d5",
+    "pv-regression/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0"
+  }
+}
