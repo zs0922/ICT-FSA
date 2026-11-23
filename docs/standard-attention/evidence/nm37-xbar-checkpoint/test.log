@@ -1,0 +1,1 @@
+PASS: generated NM37 AXI4Xbar: 128 reads, 128 writes, Rbeats=320 Wbeats=320 Rstall=192 Bstall=192 contention_cycles=128 cycles=1600; local IDs XDMA0..15 attention0..3, merged IDs0..19, reordered-owner responses, burst1..4, error/echo propagation, initial reset and coordinated queued-AW reset

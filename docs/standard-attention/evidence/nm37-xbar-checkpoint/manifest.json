@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "7b8c124d",
+  "result": "/tmp/fsa-nm37-xbar.QcIoyN",
+  "elaboration": "/tmp/fsa-nm37-attention-elaboration.XPGN3c",
+  "completed_reads": 128,
+  "completed_writes": 128,
+  "read_beats": 320,
+  "write_beats": 320,
+  "additional_reset_aborted_aw": 1,
+  "scope": "actual generated crossbar, synthetic sources/slave; no real attention/HBM/CDC/physical claim",
+  "files": {
+    "build.log": "1d74412c36deddf910c2afdc0fe36b8d15d2affd37ed3bcfa6e567921c5d5f00",
+    "source-sha256.txt": "45ea833c74fb9f7a5c780a744adf15d18562333239a19f32415c162587278812",
+    "source-verification.log": "e255e7b4faf0cd3f76db6b986888397708bcc9cd5a3f104ea83487239aeb390a",
+    "structural-review.log": "e6593f72211f6c88f0435a1431420b69c7b4e4025cfa8fd506a7f33ccd7f2926",
+    "test.log": "dca97d62d74cf8112a2009dd986eaaebc8f7c774d1477d7619d78fa3dbe2c51e",
+    "versions.txt": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a"
+  }
+}

@@ -8,6 +8,8 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 Latest integration correction: [generated NM37 control path](nm37-control-path-review.md). The initial elaboration-only checkpoint lost write acknowledgements through Fragmenter echo metadata; use the corrected standard configuration, not that intermediate checkpoint. No new board image is accepted yet.
 
+Latest shared-memory component check: [generated NM37 crossbar regression](nm37-xbar-review.md). Synthetic dual-master traffic is distinct from real attention running through the complete HBM path.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,
