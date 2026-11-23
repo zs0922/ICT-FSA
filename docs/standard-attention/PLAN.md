@@ -114,7 +114,8 @@ staging. Legacy PE defaults remain unchanged. See
   prefill-tail query block plus one-query decode across 1024 KV tokens.
   Its full captured-input replays are Qwen 1792 cases at
   `/tmp/fsa-captured-attention.voCXGB` and DeepSeek 1344 cases at
-  `/tmp/fsa-deepseek-captured-attention.DhAmWq`; these are pending, not passes.
+  `/tmp/fsa-deepseek-captured-attention.DhAmWq`; DeepSeek passes all 1344
+  cases with verified hashes (mixed error 1.97532387e-5). Qwen remains pending.
 * Its frozen whole-board implementation is
   `/tmp/fsa-nm37-standard-implementation.NBJ5Ux`. Isolated routed control timing
   is +0.235 ns versus +0.055 ns before the publication register; this does not

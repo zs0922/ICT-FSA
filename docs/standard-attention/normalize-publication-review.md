@@ -200,3 +200,20 @@ retiming/optimization and hierarchy accounting affect comparisons. Routed
 resource and timing results are pending. Original reports, tool version and
 frozen input manifests are archived under
 `evidence/normalize-publication-synthesis`; original runs remain untouched.
+
+## Complete DeepSeek capture replay
+
+`/tmp/fsa-deepseek-captured-attention.DhAmWq` exits 0 with 1344 original case
+indices in exact order and full input-hash verification. The complete selection
+manifest confirms DeepSeek provenance despite the shared C++ fixture's generic
+Qwen log label. This frozen normalization-publication package completes
+1344 tiles/jobs in 20403196 simulated cycles, mixed error 1.97532387e-5 and
+absolute error 2.83503328e-5. Error is unchanged from its PV-FTZ predecessor;
+cycle count increases from 20230975. This is not an end-to-end speedup.
+
+Independent Python FP64 checking of the first exported tile (2048 values) gives
+mixed error 4.888710746914215e-7 and absolute error 6.148860318688776e-7. This
+second check covers only that tile, not all 1344. Evidence:
+`evidence/normalize-publication-deepseek-all`. Qwen full replay and physical
+acceptance remain pending; neither score-prefetch acceptance nor FPGA model
+closed-loop inference follows from this result.
