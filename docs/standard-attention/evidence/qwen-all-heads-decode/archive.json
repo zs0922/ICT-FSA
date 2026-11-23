@@ -1,0 +1,6 @@
+{
+  "path": "/tmp/fsa-qwen3-all-heads-decode02.tar.gz",
+  "sha256": "faf2b09d253982c21561958946d08ce1ddedfba2cc2a6d8441f0cd714dc79edb",
+  "size": 11718680,
+  "note": "local capture archive, not model weights; regenerate with documented command"
+}

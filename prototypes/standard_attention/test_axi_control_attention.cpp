@@ -232,7 +232,14 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
 #ifdef FSA_CAPTURED_QKV
  const char*root=std::getenv("FSA_CAPTURE_ROOT");b.check(root,"missing capture root");
  auto load=[&](unsigned index,const char*kind){char path[4096];std::snprintf(path,sizeof(path),"%s/case%02u/%s_input.bin",root,index,kind);FILE*f=std::fopen(path,"rb");b.check(f,"capture open");std::vector<float>a(16*128);for(auto&v:a){unsigned char x[4];b.check(std::fread(x,1,4,f)==4,"capture short");v=val(uint32_t(x[0])|(uint32_t(x[1])<<8)|(uint32_t(x[2])<<16)|(uint32_t(x[3])<<24));b.check(std::isfinite(v),"capture finite");}b.check(std::fgetc(f)==EOF,"capture oversized");std::fclose(f);return a;};
- for(unsigned index=0;index<28;index++){
+ const char*descriptors=std::getenv("FSA_CAPTURE_DESCRIPTORS");
+ FILE*desc=descriptors?std::fopen(descriptors,"r"):nullptr;
+ b.check(!descriptors || desc,"capture descriptors open");
+ unsigned index=0,qb=0,qe=5,kv=5;
+ while(true){
+  if(desc){int n=std::fscanf(desc,"%u %u %u",&qb,&qe,&kv);if(n==EOF)break;b.check(n==3,"descriptor row");}
+  else if(index>=28)break;
+  b.check(qe>qb && qe-qb<=16 && kv<=16 && qe==kv,"capture descriptor bounds");
   auto q=load(index,"q"),k=load(index,"k");capturedV=load(index,"v");Tile t{};t.count=8;
   for(unsigned sl=0;sl<8;sl++){
    auto&a=t.slices[sl];
@@ -245,9 +252,11 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
     a.partial[row][col]=bits(v);t.sums[row][col]=sl==0?v:std::fma(t.sums[row][col],1.f,v);
    }
   }
-  run(t,{0,5,0,5,true},true,true,128,0);
-  std::printf("PASS: captured Qwen layer=%u completed; cumulative mixed error=%.9g\n",index,b.worstOutputScaled);
+  run(t,{qb,qe,0,kv,true},true,true,128,0);
+  std::printf("PASS: captured Qwen case=%u completed; cumulative mixed error=%.9g\n",index,b.worstOutputScaled);
+  index++;
  }
+ if(desc)std::fclose(desc);b.check(index>0,"no captured jobs");
  std::printf("PASS: real Qwen captures through packaged RTL: tiles=%u jobs=%u mixed=%.9g abs=%.9g cycles=%u; no board/model-wide RTL claim\n",b.tiles,b.jobs,b.worstOutputScaled,b.worstOutputAbs,b.cycle);
  return 0;
 #endif

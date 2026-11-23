@@ -100,3 +100,7 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
   passes random-weight GQA prefill/decode plus window/padding rejection tests.
   Actual DeepSeek pretrained/board acceptance is still pending; see
   `qwen2-adapter-review.md`.
+
+* Real-input RTL coverage expansion is running for all 16 heads of 28 Qwen3
+  layers, prefill plus three decode calls (1,792 cases). Captures are complete;
+  full replay acceptance is pending (`qwen-all-heads-decode-review.md`).

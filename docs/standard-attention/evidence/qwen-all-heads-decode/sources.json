@@ -1,0 +1,6 @@
+{
+  "examples/standard_attention/capture_pretrained_qkv.py": "0b15e3e5217f17a8c436589c92aa100c854fe1e4448f97ed9538503747f2a5bd",
+  "examples/standard_attention/qwen3_snapshot.json": "ff4128de49afb02e650c4d2a46c306ee383375924977e5867a6a4e2555e4a201",
+  "prototypes/standard_attention/test_axi_control_attention.cpp": "d14784a785a78a54abd433c97da5cfc8e14a59a6ac1337ac55edd409f791fd41",
+  "prototypes/standard_attention/run_captured_attention.sh": "754bff4bb00bb8c152d23ea4640656af11e7a3ec9282585be7319c5ac1830652"
+}
