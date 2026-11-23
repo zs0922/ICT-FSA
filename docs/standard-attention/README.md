@@ -15,9 +15,11 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 ## Current evidence and remaining acceptance
 
 Source now also contains a [score output-register experiment](score-prefetch-review.md)
-with unit acceptance only; its full integration/physical validation is pending.
+with unit, whole-core, selected real-input and elaboration acceptance;
+startup/model-schedule/physical validation is pending.
 The frozen normalization-publication candidate described below remains the
-current full-board run. Rebuilding current source includes the newer experiment.
+preceding full-board run. The score-register package now has its own physical
+run (`yODsPs`). Rebuilding current source includes the newer experiment.
 
 The current integration candidate includes [normalization result publication
 staging](normalize-publication-review.md) and [explicit PV-result FTZ](deepseek-pv-underflow.md).

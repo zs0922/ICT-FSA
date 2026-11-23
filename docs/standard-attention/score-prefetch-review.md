@@ -44,3 +44,26 @@ Unit, integrated numerical and physical acceptance of this candidate are pending
 All 80 arithmetic-boundary resets and three new output-loading reset/restarts
 pass, along with existing stall stability checks. Evidence: `evidence/score-prefetch-unit`.
 Integrated/model/physical acceptance remains pending; no PE stages changed.
+
+## Integrated acceptance and physical run
+
+Package `/tmp/fsa-package-score-prefetch-01` passes generation/lint with 57 modules;
+bundle SHA256 `2ada09125a53a183a9ddd976d5e56ce4054b6faf586092fb80a24bcd276514bb`.
+Whole-core `/tmp/fsa-packaged-attention.KveS80` exits 0: 29 tiles, 17 final jobs,
+6 rejects, 225272 cycles (previous publication fixture 224474), unchanged mixed
+error 2.57985208e-5 and absolute error 2.59773347e-5. Memory counts remain
+AR512/R7200/AW137/W1888/B137; AXI-Lite reads become 30551. The fixture cycle
+change includes polling/backpressure effects; it is not an end-to-end benchmark.
+
+Original DeepSeek case 672 at `/tmp/fsa-deepseek-captured-attention.8MSqZS` exits
+0 with mixed error 2.66367657e-12 and 15271 cycles (previous publication candidate
+15264). Both runs verify source hashes and independent first-tile Python FP64
+references. Evidence: `score-prefetch-integrated` and `score-prefetch-case672`.
+
+Elaboration `/tmp/fsa-nm37-attention-elaboration.oQj1lV` exits 0 with verified
+hashes and structural audit: legacy RTL unchanged apart from ordering, one
+16x16 standard array, control address32/memory256/address34/localID2. Evidence:
+`score-prefetch-elaboration`. Generated startup regression is running; full
+physical implementation is `/tmp/fsa-nm37-standard-implementation.yODsPs`.
+No new image or timing improvement is accepted yet. Full model schedules and
+long-context coverage for this exact package remain required.
