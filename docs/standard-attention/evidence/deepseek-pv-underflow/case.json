@@ -1,0 +1,19 @@
+{
+  "step": 2,
+  "layer": 0,
+  "query_head": 0,
+  "kv_head": 0,
+  "head_dim": 128,
+  "query_base": 7,
+  "query_end": 8,
+  "kv_length": 8,
+  "max_visible_score_range": 86.81640625,
+  "q_abs_max": 88.6875,
+  "k_abs_max": 408.5,
+  "v_abs_max": 3.0524911880493164,
+  "hashes": {
+    "q": "6aeec3dea4f5aedb4e71840fa74774a0d48b36ca982f7ac6475063060d2ef7e7",
+    "k": "24837244e38e0e42cca0408b2bd30100f0abf58333b2d48c8c96c66bbf301e15",
+    "v": "4443826b45dd97ac53f2740242bf3e9122f573fa49384a1496732ca9fbea1f32"
+  }
+}

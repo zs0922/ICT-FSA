@@ -99,8 +99,9 @@ accumulation staging. Legacy PE defaults are unchanged.
 * The latest package passes two 1024-KV-token causal RTL tasks: 128 tiles, two
   final writebacks, mixed error 4.90143848e-7. This covers a prefill-tail query
   block and one-token decode, not all 1024 prefill queries (`long-context-review.md`).
-* Latest Qwen all-head replay (1792 cases) and DeepSeek all-head replay (1344
-  cases) are running. Their completion cannot be inherited from the accepted
+* Latest Qwen all-head replay (1792 cases) is running. DeepSeek full-head replay
+  failed on case 672 due to legitimate PV arithmetic underflow being rejected;
+  see `deepseek-pv-underflow.md`. A functional repair and fresh replay are required. Their completion cannot be inherited from the accepted
   older PV-only package's 1792-case replay.
 * Latest DeepSeek selected-head replay passes 28 real inputs, including score
   range 161.15, with mixed error 1.1282081e-5 (`deepseek-pretrained-review.md`).

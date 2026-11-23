@@ -1,0 +1,45 @@
+# DeepSeek full-head replay: legitimate PV underflow rejected
+
+The latest QK-staged package's DeepSeek replay terminated with exit 1 after
+cases 0–671 passed. Task 673 (case 672) fails at cycle 10165619. This is a failed
+1344-case run, not a partial acceptance. Original source hashes still verify.
+Package SHA256: `7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`.
+
+Case 672 is step 2, layer 0, Q head 0 / KV head 0, d128, query position 7,
+KV length 8. A copy of the compiled model plus diagnostic-only C++ changes
+reproduces it alone after reset at cycle 3005 / job 1. Therefore the failure does
+not require history from 672 prior jobs. Shared test sources and live runs were
+not modified. Original run: `/tmp/fsa-deepseek-captured-attention.0l73SX`;
+diagnostic copy: `/tmp/fsa-deepseek-case672-debug01`.
+
+The error chain terminates in PV, not QK, softmax, memory, or address logic.
+PV is in FAULT, feature 0, key 0; underflow lane mask is 1. Captured operands:
+
+| Field | FP32 bits | Meaning |
+|---|---|---|
+| weight | 00d78a6e | 1.97942909e-38, normal |
+| V | be29f18c | -0.165960491, normal |
+| accumulator | 00000000 | zero |
+| result | 80000000 | negative zero after EasyFloat FTZ |
+
+The real product is about -3.28507023e-39, below the minimum normal FP32 value
+1.17549435e-38. `pv_accumulate` deliberately rejected every detected nonzero
+underflow in the earlier bounded-domain prototype. This policy is too restrictive
+for these real-model values. The post-fault `bad_value` signal is irrelevant when
+the VALUES handshake is inactive; the latched arithmetic result and underflow
+flag establish the active error condition.
+
+Required repair: explicitly define PV-result FTZ semantics, permit normal-input
+FMA results flushed to signed zero, retain overflow/NaN/Inf/invalid-input guards,
+and verify each-FMA FTZ recurrence including subsequent additions and history
+rescaling. Do not increase the existing true-exp tolerance or claim all-head
+support from the selected 28-case pass. Rebuild and replay the failing real case,
+then the complete latest model schedules and physical implementation for any
+changed RTL. Current physical builds remain useful measurements of their frozen
+sources but cannot certify a subsequent functional repair.
+
+Evidence in `evidence/deepseek-pv-underflow`: full failed stdout, exact case
+metadata, isolated diagnostic output, C++ diagnostic patch, original source hashes
+and successful post-failure hash verification. The full-run failure message was
+on stderr: `FAIL MMIO attention unexpected hardware error STATUS cycle=10165619
+job=673`; the isolated log captures both streams. No board was accessed.
