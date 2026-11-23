@@ -122,3 +122,36 @@ THS=-12888.260 ns, 290450 failures; pulse worst=-0.102 ns, total=-0.620 ns,
 eight failures. The summary therefore fails overall; synthesis setup alone
 is not acceptance. Evidence: `evidence/score-prefetch-synthesis`. Full route,
 constraints, CDC and DRC remain required.
+
+## Complete DeepSeek replay accepted
+
+`/tmp/fsa-deepseek-captured-attention.1hzCLm` exits0. Selection and ordered
+completion indices are exactly0..1343 from the original pinned DeepSeek capture;
+all source/tensor hashes pass independently after termination. The reused C++
+log label says Qwen, but selection provenance identifies DeepSeek (not a second
+Qwen claim). Results:1344 tiles/jobs,20423986 cycles, mixed1.97532387e-5,
+absolute2.83503328e-5. Independent first-tile FP64 check passes (2048 values).
+This is captured-input replay, not model-wide closed-loop FPGA inference.
+Evidence: `evidence/score-prefetch-deepseek-all`. Qwen and physical runs remain
+pending; current source's newer PV-prefetch needs its own completed replay.
+
+## Score-only post-place diagnosis
+
+Read-only diagnostic of `yODsPs/post_place.dcp` exits0, with checkpoint SHA256
+unchanged. WNS−1.144/TNS−15058.289ns,46653 setup failures; WHS−1.140ns,
+6305 hold failures. Pulse checks have no failures. These are placement estimates,
+not final routed acceptance, and this run precedes the reset annotation fix.
+
+Worst path is HBM interface0 `AWREADY_PIPE` → crossbar AW arbitration → writer
+`aw_fire` / `last_seen` logic → descriptor-valid/control →
+`saved_query_end_reg[5]/CE`. Delay7.535ns=logic0.902+route6.633ns (88.029%),
+eight LUT levels; final enable net fanout468. The reported source pin ACLK
+identifies the HBM clock-to-output arc, **not a clock mistakenly used as data**.
+
+This is a cross-interface ready/control chain distinct from the PV history
+publication path in the predecessor's final routed report. It suggests reviewing
+registered task acceptance or AXI-channel buffering if the current final routed
+candidate confirms the same issue. Do not insert an arbitrary delay into AXI
+ready/valid: preserve independent AW/W ordering, backpressure, fault isolation,
+reset and response completion. No RTL change is justified solely by this
+placement estimate. Evidence: `evidence/score-postplace-diagnosis`.

@@ -35,7 +35,7 @@ Rebuilding current source includes it; preceding frozen runs do not.
 Source now also contains a [score output-register experiment](score-prefetch-review.md)
 with unit, whole-core, selected real-input, elaboration and generated startup
 acceptance. Its 128-tile / two-task 1024-KV long-context regression passes;
-complete Qwen/DeepSeek replays are running;
+all1344 DeepSeek cases now pass; complete Qwen replay is running;
 physical validation is pending. Startup evidence does not establish hardware CDC
 acceptance.
 The frozen normalization-publication candidate described below remains the
