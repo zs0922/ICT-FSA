@@ -1,0 +1,102 @@
+fpga/src/main/scala/u280/CustomXDMA.scala:155:9: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+  class Impl extends LazyRawModuleImp(this) {
+        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:109:15: note: example printf here, will just be a printf in the future
+        assert(!axi4.r.valid || axi4.r.bits.last)
+              ^
+fpga/src/main/scala/u280/CustomXDMA.scala:155:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+  class Impl extends LazyRawModuleImp(this) {
+        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:406:25: warning: module contains 8 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+  lazy val module = new LazyRawModuleImp(this) {
+                        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:159:15: note: example printf here, will just be a printf in the future
+        assert(!axi4.aw.valid || axi4.aw.bits.len === 0.U)
+              ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:406:25: note: For more information, see https://github.com/llvm/circt/issues/6970
+  lazy val module = new LazyRawModuleImp(this) {
+                        ^
+generators/rocket-chip/src/main/scala/amba/axi4/Xbar.scala:60:9: warning: module contains 14 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Xbar.scala:60:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:199:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class LoadQueue[E <: Data]
+      ^
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:244:11: note: example printf here, will just be a printf in the future
+    assert(r.bits.id === 0.U, "Currently only one ID is supported")
+          ^
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:199:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class LoadQueue[E <: Data]
+      ^
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:76:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class StoreQueue
+      ^
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:148:16: note: example printf here, will just be a printf in the future
+  DelayedAssert(!writeQueue.io.enq.valid || writeQueue.io.enq.ready)
+               ^
+generators/fsa/src/main/scala/fsa/dma/LSQ.scala:76:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class StoreQueue
+      ^
+generators/fsa/src/main/scala/fsa/frontend/Decoder.scala:35:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class Decoder(memAddrWidth: Int)(implicit p: Parameters) extends FSAModule {
+      ^
+generators/fsa/src/main/scala/fsa/frontend/Decoder.scala:44:9: note: example printf here, will just be a printf in the future
+  assert(!(mx.io.inflight && dma.io.inflight))
+        ^
+generators/fsa/src/main/scala/fsa/frontend/Decoder.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class Decoder(memAddrWidth: Int)(implicit p: Parameters) extends FSAModule {
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:74:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class MatrixControlFSM
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:250:16: note: example printf here, will just be a printf in the future
+  DelayedAssert(PopCount(computeFlags) <= 1.U)
+               ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:74:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class MatrixControlFSM
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:74:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class MatrixControlFSM
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:250:16: note: example printf here, will just be a printf in the future
+  DelayedAssert(PopCount(computeFlags) <= 1.U)
+               ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:74:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class MatrixControlFSM
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:257:7: warning: module contains 36 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class MatrixEngineController[E <: Data : Arithmetic, A <: Data : Arithmetic](
+      ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:273:18: note: example printf here, will just be a printf in the future
+    DelayedAssert(PopCount(in.map(_.valid)) <= 1.U)
+                 ^
+generators/fsa/src/main/scala/fsa/MatrixEngineController.scala:257:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class MatrixEngineController[E <: Data : Arithmetic, A <: Data : Arithmetic](
+      ^
+generators/fsa/src/main/scala/fsa/sa/PE.scala:31:2: warning: module contains 5 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+@instantiable
+ ^
+generators/fsa/src/main/scala/fsa/sa/PE.scala:107:13: note: example printf here, will just be a printf in the future
+      assert(!(ctrl.load_reg_li || ctrl.load_reg_ui), "PE load collides with pending writeback")
+            ^
+generators/fsa/src/main/scala/fsa/sa/PE.scala:31:2: note: For more information, see https://github.com/llvm/circt/issues/6970
+@instantiable
+ ^
+generators/fsa/src/main/scala/fsa/FSA.scala:64:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+class FSA[E <: Data : Arithmetic, A <: Data : Arithmetic]
+      ^
+generators/fsa/src/main/scala/fsa/FSA.scala:115:18: note: example printf here, will just be a printf in the future
+    DelayedAssert(!x.valid || x.ready)
+                 ^
+generators/fsa/src/main/scala/fsa/FSA.scala:64:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+class FSA[E <: Data : Arithmetic, A <: Data : Arithmetic]
+      ^
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:69:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:181:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:181:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: note: For more information, see https://github.com/llvm/circt/issues/6970

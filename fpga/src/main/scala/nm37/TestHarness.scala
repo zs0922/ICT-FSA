@@ -8,7 +8,7 @@ import org.chipsalliance.cde.config.Parameters
 import freechips.rocketchip.amba.axi4._
 import freechips.rocketchip.diplomacy.AddressSet
 import freechips.rocketchip.prci._
-import fsa.{AXI4FSA, Configs, FpFSAImplKey}
+import fsa.{AXI4FSA, AXI4StandardAttention, StandardAttentionModeKey, Configs, FpFSAImplKey}
 import sifive.fpgashells.ip.xilinx._
 import sifive.fpgashells.clocks.PLLFactoryKey
 import sifive.fpgashells.shell._
@@ -72,7 +72,6 @@ class NM37FPGATestHarness(implicit p: Parameters) extends NM37ShellBasicOverlays
 
     val xbar = LazyModule(new AXI4Xbar())
 
-    val fsa = LazyModule(new AXI4FSA(p(FpFSAImplKey).get))
 
     ram.node(0) :=
       AXI4UserYanker(capMaxFlight = Some(8)) :=
@@ -86,12 +85,25 @@ class NM37FPGATestHarness(implicit p: Parameters) extends NM37ShellBasicOverlays
     // HBM PHY reference clock: 100MHz from the board oscillator (IBUFDS path)
     ram.HBMRefClockNode := sysClkBroadcast
 
-    xbar.node := fsa.memNode
-
-    fsa.configNode :=
-      AXI4Fragmenter() :=
-      AXI4Buffer() :=
-      placedXDMA.overlayOutput.masterLite
+    // Compile-time replacement: never instantiate a second PE array alongside
+    // the legacy core. Only this branch loads the packaged standard RTL.
+    val fsa = if (p(StandardAttentionModeKey)) {
+      val standard = LazyModule(new AXI4StandardAttention)
+      xbar.node := standard.memNode
+      standard.configNode :=
+        AXI4Fragmenter() :=
+        AXI4Buffer() :=
+        placedXDMA.overlayOutput.masterLite
+      standard
+    } else {
+      val fsa = LazyModule(new AXI4FSA(p(FpFSAImplKey).get))
+      xbar.node := fsa.memNode
+      fsa.configNode :=
+        AXI4Fragmenter() :=
+        AXI4Buffer() :=
+        placedXDMA.overlayOutput.masterLite
+      fsa
+    }
 
     (ram, fsa)
   }

@@ -1,6 +1,10 @@
 # NM37 standard-attention board embedding plan
 
-Source inspection checkpoint: `66768447`. This is a proposed integration, not an implemented NM37 configuration, synthesized design, timing result or bitstream. Current full-core and MMIO evidence is simulation evidence. Keep existing production sources, profile behavior and old build directories intact.
+Historical proposal (superseded where noted below). Source inspection checkpoint: `66768447`. This is a proposed integration, not an implemented NM37 configuration, synthesized design, timing result or bitstream. Current full-core and MMIO evidence is simulation evidence. Keep existing production sources, profile behavior and old build directories intact.
+
+## Implemented source-integration update
+
+The [NM37 integration review](nm37-integration-review.md) records the implemented `StandardAttentionNM37Config`, packaged `axi_control_attention` BlackBox, and elaborated single-array wiring. The proposal below is retained as design rationale, not current implementation status. In particular, the control node now advertises the full 32-bit address range to preserve XDMA address width; the bridge rejects addresses outside 0x9000–0x90ff. Physical implementation and full interconnect runtime acceptance remain pending.
 
 ## Recommended first board configuration: compile-time replacement
 

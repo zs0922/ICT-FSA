@@ -32,3 +32,12 @@ class EmptyNM37Config extends Config (
   new chipyard.EmptyChipTopConfig ++
   new WithFpFSA(params = Configs.fsa16x16.copy(nMemPorts = 1))
 )
+
+// Experimental standard-attention replacement. Legacy remains the default.
+class WithNM37StandardAttention extends Config((site, here, up) => {
+  case fsa.StandardAttentionModeKey => true
+})
+
+class StandardAttentionNM37Config extends Config(
+  new WithNM37StandardAttention ++ new EmptyNM37Config
+)

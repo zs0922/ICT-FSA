@@ -1,0 +1,12 @@
+{
+  "missing-package": {
+    "exit_code": 1,
+    "expected_message": "Standard attention requires -Dfsa.standardAttentionRTL",
+    "passed": true
+  },
+  "tampered-package-check": {
+    "exit_code": 1,
+    "expected_message": "Packaged RTL hash mismatch",
+    "passed": true
+  }
+}

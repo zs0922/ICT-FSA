@@ -1,0 +1,8 @@
+{
+      "interface": "SA01", "version": 1, "control_base": 36864,
+      "physical_base": 0, "physical_limit": 268435456,
+      "sa_rows": 16, "sa_cols": 16, "head_dimensions": [16,64,128],
+      "memory_data_bits": 256, "memory_address_bits": 34,
+      "local_memory_id_bits": 2, "control_id_bits": 1,
+      "startup_flush_cycles": 96, "legacy_instruction_interface": false
+    }

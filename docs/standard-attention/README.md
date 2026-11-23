@@ -419,7 +419,7 @@ See [commands](../../prototypes/standard_attention/GUARDED_MMIO.md),
 Full-page control decoding, diplomacy/ID mapping, NM37 clock/reset integration,
 implementation and actual board/model validation remain pending.
 
-## Full-address control bridge (latest)
+## Full-address control bridge
 
 A new isolated AXI32-subset bridge decodes the entire 64-bit address before
 converting to the local SA01 page offset. It preserves response IDs, validates
@@ -432,3 +432,16 @@ See [commands](../../prototypes/standard_attention/CONTROL_BRIDGE.md),
 [contract](control-bridge-contract.md), and [acceptance](control-bridge-review.md).
 This remains isolated simulation; production diplomacy wiring, clock/reset/CDC
 and physical implementation are still required.
+
+## NM37 source integration (latest)
+
+`StandardAttentionNM37Config` now selects the standard core instead of legacy
+FSA, attaches its independent memory master to the existing HBM xbar, and keeps
+all 32 control-address bits from XDMA to the page decoder. Default legacy remains
+selectable without packaged RTL. Generated structure contains exactly one 16×16
+standard PE array; packaged real-attention numerical regression passes.
+
+See [experimental commands](../../prototypes/standard_attention/NM37_INTEGRATION.md),
+[contract](nm37-integration-contract.md), and [acceptance](nm37-integration-review.md).
+This is source/elaboration integration, not completed production-interconnect
+simulation, place-and-route, a new bitstream or model execution.

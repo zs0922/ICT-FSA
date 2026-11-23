@@ -1,0 +1,39 @@
+fpga/src/main/scala/u280/CustomXDMA.scala:155:9: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+  class Impl extends LazyRawModuleImp(this) {
+        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:109:15: note: example printf here, will just be a printf in the future
+        assert(!axi4.r.valid || axi4.r.bits.last)
+              ^
+fpga/src/main/scala/u280/CustomXDMA.scala:155:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+  class Impl extends LazyRawModuleImp(this) {
+        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:406:25: warning: module contains 8 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+  lazy val module = new LazyRawModuleImp(this) {
+                        ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:159:15: note: example printf here, will just be a printf in the future
+        assert(!axi4.aw.valid || axi4.aw.bits.len === 0.U)
+              ^
+fpga/src/main/scala/u280/AXIClockConverter.scala:406:25: note: For more information, see https://github.com/llvm/circt/issues/6970
+  lazy val module = new LazyRawModuleImp(this) {
+                        ^
+generators/rocket-chip/src/main/scala/amba/axi4/Xbar.scala:60:9: warning: module contains 14 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Xbar.scala:60:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:69:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:181:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/fsa/src/main/scala/fsa/AXI4StandardAttention.scala:31:25: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+  lazy val module = new LazyModuleImp(this) {
+                        ^
+generators/fsa/src/main/scala/fsa/AXI4StandardAttention.scala:80:39: note: example printf here, will just be a printf in the future
+      when(core.io.s_b_valid) { assert(core.io.s_b_id(3, cp.idBits) === 0.U) }
+                                      ^
+generators/fsa/src/main/scala/fsa/AXI4StandardAttention.scala:31:25: note: For more information, see https://github.com/llvm/circt/issues/6970
+  lazy val module = new LazyModuleImp(this) {
+                        ^
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:181:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/Fragmenter.scala:37:9: note: For more information, see https://github.com/llvm/circt/issues/6970

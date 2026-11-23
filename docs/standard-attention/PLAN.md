@@ -15,7 +15,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 |---|---|---|---|
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
-| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; production frontend and board wiring pending |
+| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Not started |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
@@ -52,8 +52,11 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 * Full-address AXI32-subset control adaptation now has isolated and real-core
   simulation coverage (control-bridge-review.md). Production ID-width negotiation
   and actual NM37 wiring are not yet implemented.
-* Next: integrate board master/
-  address decoding, reset/ownership and physical host transport, and run full-system
+* NM37 standard mode now connects separate control/memory nodes and packages
+  a single namespaced real core; default legacy structure is checked against
+  its parent. See nm37-integration-review.md for elaboration-only limits.
+* Next: exercise production interconnect contention/startup, finish physical host
+  transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.
 * Integrator archives frozen-source evidence and makes local commits only.
