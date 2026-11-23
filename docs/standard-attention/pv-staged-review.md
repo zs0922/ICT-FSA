@@ -34,3 +34,22 @@ bash prototypes/standard_attention/run_pv_accumulate.sh
 bash prototypes/standard_attention/package_attention.sh /tmp/new-pv-staged-package
 bash prototypes/standard_attention/run_packaged_attention.sh /tmp/new-pv-staged-package
 ```
+
+## Integrated follow-up
+
+Combined package generation/lint passes. Whole-core AXI-Lite/AXI regression
+passes 29 tiles, 17 final jobs and six rejected transactions with unchanged
+maximum true-exp mixed error 2.57985208e-5. Fixture runtime is 144373 cycles,
+compared with 83977 for softmax-only staging; do not interpret this as improved
+throughput. Board elaboration and structural audit pass: default legacy remains
+unchanged apart from structural ordering, standard mode has one 16x16 array.
+Evidence: `evidence/pv-staged-integrated`.
+
+Before scheduling another full-board implementation, an isolated registered
+FP32 FMA is being placed/routed to determine whether the remaining arithmetic
+operator itself needs internal stages. `measure_pv_fma.sh` consumes the actual
+current-source generated `PVArithmetic.sv`, registers all operands/results,
+constrains the internal clock to 6.667ns and excludes external I/O. It uses the
+same device but has neither board congestion nor board clock/I/O constraints;
+its report cannot establish whole-board frequency or acceptance. Existing full
+implementation runs remain active and untouched.
