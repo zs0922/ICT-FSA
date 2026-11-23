@@ -167,3 +167,12 @@ records survive, no warmup/measurement is attempted, no completed benchmark
 summary is written, and the transport closes. This extends the helper-level
 failure test through the actual command entry point; 12 tests still pass with
 both integration subcases. Evidence: `request-benchmark-protocol/integrated-failure-tests.log`.
+
+The successful entry-point integration fixture now covers 31 complete requests
+(28 paired-protocol requests plus three correctness trajectories), two generated
+tokens each. It verifies exactly one transport construction, closure, fresh
+model KV on every request, decode KV growth 2→3, native dispatch restoration,
+and all 28 raw records. This uses a deliberately synthetic transport identity
+and a small random model solely to test runner control flow; it is **not**
+XDMA, pretrained-model, RTL or board evidence. Combined runner/protocol tests
+now total 13 passing tests; log: `request-benchmark-protocol/integrated-session-tests.log`.

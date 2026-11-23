@@ -100,6 +100,58 @@ class RunnerTests(unittest.TestCase):
                     else:
                         self.assertEqual(len(json.loads((out/'calls.json').read_text())['teacher_forced']),1)
 
+    def test_benchmark_reuses_session_and_starts_fresh_model_cache(self):
+        # Synthetic transport identity only for runner control-flow coverage.
+        # This fixture never accesses XDMA and is not board acceptance evidence.
+        import contextlib,io
+        import run_pretrained_fpga as runner
+        from transformers import Qwen3Config,Qwen3ForCausalLM
+        from test_backend import EmulatedTransport
+        torch.set_num_threads(2);torch.manual_seed(42)
+        model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,
+            num_hidden_layers=1,num_attention_heads=2,num_key_value_heads=1,head_dim=16,
+            _attn_implementation='eager')).eval()
+        transport=EmulatedTransport()
+        transport.execution_backend='xdma-sa01-unverified-image'
+        transport.close=lambda:setattr(transport,'closed',True)
+        cache_entries=[]
+        original=model.forward
+        def observed(*args,**kwargs):
+            cache_entries.append(kwargs.get('past_key_values') is None)
+            return original(*args,**kwargs)
+        class Tokenizer:
+            def __call__(self,*a,**k):return {'input_ids':torch.tensor([[1,2]])}
+            def decode(self,ids):return str(ids)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'result';mmio=Path(tmp)/'mmio.py';mmio.touch()
+            args=['runner','--snapshot',tmp,'--out',str(out),'--bitstream',tmp,
+                  '--confirm-loaded-bit-sha256','0'*64,'--exclusive-device-and-workspace',
+                  '--device','xdma0','--bdf','0000:18:00.0','--mmio-module',str(mmio),
+                  '--workspace-base','0','--new-tokens','2','--benchmark-pairs','10']
+            with patch.object(sys,'argv',args), patch.object(runner,'validate_inputs',return_value={}), \
+                 patch.object(runner.AutoModelForCausalLM,'from_pretrained',return_value=model), \
+                 patch.object(runner.AutoTokenizer,'from_pretrained',return_value=Tokenizer()), \
+                 patch.object(runner,'XDMATransport',return_value=transport) as opened, \
+                 patch.object(model,'forward',side_effect=observed), contextlib.redirect_stdout(io.StringIO()):
+                runner.main()
+            opened.assert_called_once()
+            self.assertTrue(transport.closed)
+            self.assertEqual(cache_entries,[True,False]*31)
+            rows=[json.loads(x) for x in (out/'benchmark/samples.jsonl').read_text().splitlines()]
+            self.assertEqual(len(rows),28)
+            for row in rows:
+                result=row['result']
+                self.assertEqual(result['request']['generated_tokens'],2)
+                self.assertEqual(len(result['token_ids']),2)
+                self.assertEqual(len(result['calls']),2 if row['backend']=='fpga' else 0)
+                if row['backend']=='fpga':
+                    self.assertEqual([r['query_start'] for r in result['calls']],[0,2])
+                    self.assertEqual([r['kv_length'] for r in result['calls']],[2,3])
+            summary=json.loads((out/'summary.json').read_text())
+            self.assertEqual(summary['status'],'completed_measurement')
+            self.assertFalse(summary['benchmark']['fair_benchmark_accepted'])
+            self.assertEqual(model.config._attn_implementation,'eager')
+
     def test_request_timing_includes_host_gaps_and_prefill(self):
         from types import SimpleNamespace
         def model(*args,**kwargs):
