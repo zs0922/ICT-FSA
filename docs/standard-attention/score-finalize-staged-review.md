@@ -61,3 +61,11 @@ this exact package is now active at `/tmp/fsa-captured-attention.dRl2Hm`.
 Generated full-path/startup/concurrent-traffic regression is running separately
 at `/tmp/fsa-nm37-startup-path.iq0tJO`, and two synthetic 1024-KV-token long-stream
 tasks at `/tmp/fsa-long-attention.vqRwY8`. These are pending, not accepted results.
+
+Generated startup/full-path regression now passes for this candidate, exit 0
+with verified sources: 29 tiles, 17 final jobs, five rejects, 82913 competing
+synthetic reads, 54328 competing synthetic writes, 119 blocked-before-startup
+checks using independently phased 150:100 clocks. Mixed error remains
+2.57985208e-5; fixture cycles 222345. Evidence: `evidence/all-arithmetic-startup`.
+This covers generated digital control/memory/startup components and synthetic
+traffic, not vendor PCIe/HBM PHY, analog CDC behavior or physical board acceptance.
