@@ -95,3 +95,17 @@ speedup. Physical Fmax and total request latency remain unaccepted.
 Evidence: `evidence/pv-prefetch-long-context`. Complete captured-model replays
 and physical implementation are still running. This is simulated RTL, not
 FPGA model closed-loop inference.
+
+## Whole-board synthesis (not routed acceptance)
+
+1Itlur completes synthesis with zero errors/critical warnings and 1226 ordinary
+warnings. Reset-chain guards and all three ASYNC_REG assignments pass on its
+actual synthesized netlist; separate annotated checkpoint is saved.
+LUT413962 (logic403171, LUTRAM10106, SRL685), FF266120, DSP514, RAMB36=60.
+Compared with score-prefetch synthesis this is +60 LUT/+551 FF, no DSP/memory
+change. This does not yet quantify post-route timing or resource benefit.
+
+Setup WNS+0.303 ns/TNS0/zero failures; hold WHS-0.891 ns/THS-12895.108 ns/
+291104 failures; pulse worst-0.102 ns/total-0.620 ns/eight failures. The complete
+summary fails and is not an image acceptance. Evidence: `pv-prefetch-synthesis`.
+Optimization/placement/routing remain running; no bitstream exported.
