@@ -109,3 +109,25 @@ Setup WNS+0.303 ns/TNS0/zero failures; hold WHS-0.891 ns/THS-12895.108 ns/
 291104 failures; pulse worst-0.102 ns/total-0.620 ns/eight failures. The complete
 summary fails and is not an image acceptance. Evidence: `pv-prefetch-synthesis`.
 Optimization/placement/routing remain running; no bitstream exported.
+
+## Post-place timing and congestion diagnosis
+
+Read-only `1Itlur/post_place.dcp` diagnosis exits0 and leaves its checkpoint
+SHA256 unchanged. Setup WNS−0.770ns/TNS−6271.880ns,22602 failures; hold
+WHS−1.537ns/5529 failures; pulse no failures. These are placement estimates,
+not final routed acceptance. Evidence:`evidence/pv-prefetch-postplace-diagnosis`.
+
+Worst path: online softmax lane7 difference FMA `adderOutAbs_reg[3]/C` to
+`delta_reg[7][7]/D`,6.850ns=logic1.362+route5.488ns (80.117%),19levels including
+four CARRY8. This is a different endpoint from the prior HBM-ready and history
+copy paths; their relative ranking can change through placement/routing.
+
+SLR0 uses95.92% of CLB sites but47.90% of CLB LUT capacity and24.43% of registers.
+The placer congestion report identifies a West/global level5 window
+`CLEL_R_X40Y123`–`CLEM_X55Y154`: PV accounts for49% of the listed window's cells,
+online arithmetic lane12 for24%, lane14 for8%. These percentages describe that
+reported window, not shares of total design area or proof of a unique cause.
+The hierarchical SLR crossing rows overlap and must not be summed as independent
+crossings. This evidence supports testing PV storage compaction before further
+arithmetic cuts; only the newer bank-swap physical run can establish its actual
+packing/routing benefit. The prefetch candidate's final routing remains pending.

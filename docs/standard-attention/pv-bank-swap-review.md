@@ -104,3 +104,10 @@ bank-swap change. Evidence:`evidence/pv-bank-swap-long-context`. The per-tile C+
 oracle checks each step; exported first-tile metadata must not be paired with
 final-task output in the single-tile Python checker. This does not represent
 full1024-query prefill or model inference on a board.
+
+The subsequent read-only PV-prefetch placement diagnosis further localizes
+packing pressure: SLR0 CLB95.92% vs LUT47.90%, and PV accounts for49% of cells
+listed in the reported global level5 congestion window. See
+[prefetch diagnosis](pv-prefetch-review.md#post-place-timing-and-congestion-diagnosis).
+This supports the storage-compaction experiment; it does not replace the new
+candidate's physical acceptance or prove all remaining critical paths disappear.
