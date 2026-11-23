@@ -380,7 +380,7 @@ integration, followed by legacy regression and implementation. This prototype
 adds no board measurement, real-model result or bitstream.
 
 
-## SA01 control mailbox checkpoint (latest)
+## SA01 control mailbox checkpoint
 
 An AXI-Lite32 mailbox now snapshots a 26-word descriptor on START and records
 completion identity/errors. It rejects modification while pending/active or before
@@ -390,6 +390,18 @@ Python packing/client tests pass, including actual RTL snapshot byte comparison.
 See [reproduction](../../prototypes/standard_attention/MMIO_CONTROL.md),
 [register/ownership contract](mmio-contract.md) and [acceptance](mmio-review.md).
 A wrapper connects control to the real shared-read attention core and passes
-structural lint; execution of attention through AXI-Lite remains to be tested.
+structural lint; subsequent execution through AXI-Lite is recorded below.
 No production BAR address or XDMA transport is assumed. Board diplomacy/reset
 integration, complete runtime regression and physical implementation remain pending.
+
+## Real MMIO attention runtime (latest)
+
+Frozen-source integration acceptance now passes 29 KV tiles / 17 final jobs
+through actual AXI-Lite submission, real Q/K/V memory reads and output writes.
+Supported-dimension fixtures include masks, padding, continuation and error recovery.
+The first captured tile independently passes direct FP64 true-exp attention.
+
+See [commands](../../prototypes/standard_attention/MMIO_RUNTIME.md),
+[acceptance and limits](mmio-runtime-review.md), and
+[next board integration plan](board-embedding-plan.md). No production board
+integration, full-model execution, physical result or new bitstream is claimed.

@@ -45,8 +45,8 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 * Shared-read prototype routes Q/K and V on one AXI256 interface; independent
   concurrent-owner and complete attention checks are recorded in shared-read-review.md.
 * SA01 AXI-Lite descriptor mailbox and host protocol pass independent tests;
-  its real-core wrapper passes structural lint only (see mmio-review.md).
-* Next: run actual attention submitted through AXI-Lite, integrate board master/
+  its real-core wrapper now passes actual AXI-Lite runtime simulation (see mmio-runtime-review.md).
+* Next: integrate board master/
   address decoding, reset/ownership and physical host transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.

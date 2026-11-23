@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "66768447",
+  "root_acceptance": true,
+  "result_directory": "/tmp/fsa-mmio-attention.08depf",
+  "exit_code": 0,
+  "source_verification": "passed",
+  "success_tiles": 29,
+  "success_final_jobs": 17,
+  "success_fp32_values": 14592,
+  "failed_jobs": 2,
+  "failed_job_written_values": 256,
+  "summary": "PASS: full MMIO attention tiles=29 final_jobs=17 rejects=2 AXIL_writes=868 AXIL_reads=13855 AR=506 Rbeats=7136 AW=134 Wbeats=1856 B=134 WbeforeAW=244 cycles=76464 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR",
+  "raw_versions_sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+  "archive_normalization": "versions.txt trailing empty lines trimmed",
+  "scope": {
+    "actual_core_via_axi_lite": true,
+    "fp64_reference_captured_values": 256,
+    "full_sequence_model": false,
+    "production_board_integration": false,
+    "bitstream": false
+  },
+  "evidence_sha256": {
+    "test.log": "84570e184e1c49a350c640e1a7142886d465e3dc31f861dd0db1bc359797e94e",
+    "compile.log": "760dae1e434d529bf63de4208f9e0e9a674c4494fb802362fc03857a5eeb7bba",
+    "generate.log": "6ba9e2d13e16c0de1e4b1cbba42ad31c7a082eb216a3d51994c3635901c3fa24",
+    "build.log": "2a84e9884cb269fd97caea84abd9dfb8a516750dad438c60e7562278e7dc1d0c",
+    "versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+    "source-sha256.txt": "69c702cfec71fd19cc71579bb2183927b725d7207173f34f68dcfc965ab7cbf1",
+    "source-verification.log": "39eb048f3ff21588aa15ed25ff35f139ed6c550e490f2a5d754961746db88409",
+    "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "metadata.json": "393a8fd3171b0c7dcbcb81867f1fd3c9d7a1d9f552039afe561241cc99c86d75",
+    "q-fp32.bin": "bdaa934cb6194a058146a4498c0c9453cb876232605402990555395976f203f1",
+    "k-fp32.bin": "a23afa16b19fdf532956165666f05c8f9e12c4bbe255522f52298d0868bd65a8",
+    "v-fp32.bin": "ba829312e9d3f895608ca3a9e4413d074bbf89872eb91bdedaa049784c01d437",
+    "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "python-fp64.log": "81ccc46c53a8f2e434b11aa421d620231d345492ef393a25189bc301d9636119",
+    "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291"
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/verify_mmio_attention.py": "3a3fdf2a0adf52f2497be3db7a8f4735df52480169d8d6ed723ac42c4b9af05d",
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8",
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032"
+  }
+}
