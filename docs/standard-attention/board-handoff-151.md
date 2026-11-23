@@ -101,3 +101,7 @@ The warmed CPU/FPGA comparison is required before any speedup claim.
 Full source-to-bitstream reproduction is described separately in
 [source-reproduction.md](source-reproduction.md); this staged directory is a
 runtime subset, not a full hardware build checkout.
+
+## Executed handoff
+
+The operator has now programmed the candidate and confirmed exclusive xdma0/18:00.0 use. Attention and both model smoke runs completed; see [actual results](board-results-151.md). Preserve the attempt01 directories; use fresh names for future runs.

@@ -9,6 +9,15 @@ configuration and dtype conversions must be pinned before claiming model support
 Keep projection, RoPE/model-specific QK processing, MLP and sampling on host first.
 No claim of full-model acceleration follows from an isolated attention benchmark.
 
+## Actual FPGA update
+
+Operator-confirmed programming and exclusive151 `xdma0` access now allowed
+real tests: eight attention cases/24 tiles pass; both Qwen3 and DeepSeek completed
+four-token teacher-forced/free FPGA generation with matching native CPU tokens.
+See [actual board evidence](board-results-151.md). This supersedes historical
+“board pending/no FPGA run” checkpoint notes below. Production recovery,
+broader context/quality and Llama access remain outstanding.
+
 ## Milestones
 
 | Gate | Deliverable | Evidence required | Current state |
@@ -18,8 +27,8 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring passes generated interconnect simulation and experimental routed/export checks; actual board runtime pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Current bank-swap candidate passes whole-core, generated startup/concurrent traffic and consecutive prefill-tail/decode across 1024 KV tokens; DeepSeek1344 and Qwen1792 captured cases both pass. Vendor/board runtime remains pending |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Clean-source assembly and byte-identical PV-prefetch core/board regeneration pass. Current bank-swap candidate shows whole-board synthesis LUT384711/FF134995 versus predecessor413962/266120; PFSulk now exits0 with routed setup/hold/pulse passing; Experimental CDC/constraint review, all14 bus-skew checks and bitgen pass; production reset/retrain and board acceptance remain pending. Earlier QK/PV-FTZ routed setups fail at -1.781/-2.425 ns; current image is experimental, not release-approved |
-| G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
-| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap DeepSeek1344/Qwen1792 replays pass; predecessor results do not certify it. Llama access HTTP401; no FPGA model run |
+| G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Eight real FPGA cases pass, d16/d64/d128, causal prefill/decode/tails/empty KV; 24 completed tiles |
+| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap DeepSeek1344/Qwen1792 replays pass; predecessor results do not certify it. Llama access HTTP401; Qwen and DeepSeek now each pass a four-token actual FPGA smoke trajectory with CPU-matching tokens |
 | G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Repeated-request runner implemented and software-tested; fair measurements pending board acceptance |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be

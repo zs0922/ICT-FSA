@@ -1,0 +1,41 @@
+{
+  "scope": "actual FPGA eight-case attention and four-token pretrained trajectories; not general model quality or performance acceptance",
+  "bit_sha256": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "device": "xdma0",
+  "bdf": "0000:18:00.0",
+  "source_commit": "e1516238",
+  "models": {
+    "board-qwen-attempt01": {
+      "calls_per_trajectory": 112,
+      "tiles_per_trajectory": 1792,
+      "token_ids": [
+        12095,
+        13,
+        576,
+        6722
+      ],
+      "max_logit_abs": 0.008901119232177734,
+      "saved_logits_recomputed": true,
+      "fpga_fallback": false
+    },
+    "board-deepseek-attempt01": {
+      "calls_per_trajectory": 112,
+      "tiles_per_trajectory": 1344,
+      "token_ids": [
+        12095,
+        11,
+        279,
+        6722
+      ],
+      "max_logit_abs": 0.01860523223876953,
+      "saved_logits_recomputed": true,
+      "fpga_fallback": false
+    }
+  },
+  "attention": {
+    "cases": 8,
+    "tiles": 24,
+    "max_mixed_error": 5.529699268329374e-06,
+    "fp64_recomputed": true
+  }
+}

@@ -1,6 +1,6 @@
 # Current acceptance audit: goal remains incomplete
 
-Source checkpoint before this audit: `a0ef9c3e`. Candidate package:
+Historical source checkpoint before the pre-board audit: `a0ef9c3e`. Candidate package:
 `f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
 This audit checks the full objective, not only the passing simulation subset.
 The11 evidence groups listed below have74 archived files whose SHA256 values
@@ -26,25 +26,26 @@ Rechecked evidence groups: `pv-bank-swap-unit`, `pv-bank-swap-core`,
 See [exception coverage](exception-reset-coverage.md),
 [CDC scope](bank-swap-cdc-review.md) and [151 handoff](board-handoff-151.md).
 
-## External dependency before the next physical step
+## Actual board update: operator confirmation received
 
-The same immediate missing prerequisite has now been identified across the
-image/full-replay handoff, deployed-software trajectory acceptance, and this
-audit: manual loading of the new SA01 image and confirmation of exclusive device
-and workspace ownership. Independent software/model preparation has now finished.
-No experiment in this audit authenticates the currently loaded board image.
-The explicit instruction forbids automatic programming, so the agent must not
-invent a confirmation, submit DMA, reset the board or count emulation as FPGA work.
+The operator confirmed that the image below was programmed on151 and that
+`xdma0 → 0000:18:00.0` and its workspace are exclusively available. File hashes
+and all three device mappings were checked. The operator granted group access
+on the three device nodes; no programming/reset was performed by the agent.
 
-The image on151 is:
-`/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238/bits-experimental01/STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit`.
-SHA256: `91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43`.
-After actual programming and ownership confirmation, recheck device/BDF mapping,
-then run the eight-case attention gate, model teacher/free trajectories and only
-then paired performance tests. Do not assert that a general request to continue
-is evidence of programming or exclusivity. If a board test fails, preserve the
-session and diagnose it without automatic reset/retry or software fallback.
+Eight actual FPGA attention cases now pass (24 tiles). Qwen3-0.6B and
+DeepSeek-R1-Distill-Qwen-1.5B each completed native CPU, FPGA teacher-forced and
+FPGA free-generation trajectories. Each FPGA trajectory has112 layer attention
+calls, with1792/1344 completed tiles respectively; all four generated tokens
+match the native CPU trajectory. Saved tensors/logits and exact source hashes
+were independently rechecked. See [board results](board-results-151.md).
+These results supersede the pre-board “not started/absent” entries above.
 
-The complete objective is therefore **not achieved**. Waiting for manual loading
-is an external dependency, not evidence of a defect in the successfully exported
-image, and not permission to discard remaining physical acceptance requirements.
+The image SHA256 remains
+`91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43`.
+The file/operator assertion and SA01 capability are recorded, not a cryptographic
+readback of the loaded design. Actual model outputs now consume FPGA results;
+there is no hidden software fallback. The current scope is a short prompt and
+four generated tokens, not comprehensive language-model quality or long-context
+acceptance. Paired measurements, broader contexts and real recovery coverage
+remain separate gates. Llama weight access is still outstanding.
