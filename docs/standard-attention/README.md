@@ -19,6 +19,10 @@ core/board RTL regeneration now pass. This is not yet a portable release.
 For future physical launches use the [frozen driver entry](pv-ftz-routed-review.md#prevent-live-driver-edits-from-corrupting-completion-status)
 to prevent edits to a long-running Bash source from corrupting its completion status.
 
+The [source-to-RTL reproduction guide](source-reproduction.md) gives explicit
+checkout, dependencies, tool environments, assembly, generation, simulation and
+frozen implementation commands. It stops short of claiming an accepted image.
+
 ## Current evidence and remaining acceptance
 
 Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
