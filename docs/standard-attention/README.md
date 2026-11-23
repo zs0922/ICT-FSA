@@ -5,6 +5,9 @@ Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
 Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.
 
+A [pinned DeepSeek software smoke](deepseek-pretrained-review.md) now also completes;
+this does not establish DeepSeek RTL or board acceptance.
+
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
 ## Current evidence and remaining acceptance

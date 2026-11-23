@@ -44,7 +44,31 @@ No latency here is a board speedup measurement. Short greedy tokens without a
 chat template are a plumbing smoke, not reasoning/model-quality evaluation.
 
 Nine focused snapshot/board-runner tests pass, including missing/corrupt tokenizer,
-wrong revision, enabled sliding window, accounting and no-device checks. Actual
-DeepSeek fixed-weight inference is pending the complete weight download/hash
-check; it is not established by these tests. Qwen RTL replay and physical builds
-continue independently.
+wrong revision, enabled sliding window, accounting and no-device checks. The complete weight download/hash check and fixed-weight inference have now
+completed as described below. Qwen RTL replay and physical builds continue
+independently.
+
+## Fixed-weight software smoke measurement
+
+`/tmp/fsa-deepseek-pretrained-attempt01` completes with exit 0 after full official
+weight SHA256 verification. Prompt: `The capital of France is`, four greedy
+steps, float32 CPU model, four CPU threads, Transformers 4.51.3. Native,
+teacher-forced and independently free-generated tokens all equal
+`[12095, 11, 279, 6722]` (` Paris, the capital`). Each emulated trajectory has
+112 attention dispatches and 1344 completed tiles, all explicitly labeled
+`software-protocol-emulation`; FPGA calls are zero. Teacher trajectory flushes
+36 Q and 28 K subnormal values under the declared policy.
+
+Same-context maximum absolute logit differences by step are 0.0179322,
+0.0121908, 0.0142384 and 0.0113773; all four argmaxes match. These differences
+exceed the random-weight adapter fixture's 0.01 test threshold, which was never
+a pretrained-model acceptance limit. No tolerance is relaxed or newly invented
+to turn this measurement into a model-quality pass. Multiple prompts, longer
+contexts, quality criteria, actual RTL arithmetic and board closed-loop inference
+remain necessary. Matching four greedy tokens alone does not prove those.
+
+Raw per-call timings are preserved in summary.json; they are single-run software
+measurements under concurrent synthesis/simulation load, without warmup/repeats.
+They are not a fair CPU/FPGA benchmark or acceleration claim. The complete 60-test
+software suite also passes, and the existing locked Qwen snapshot still validates.
+Evidence: `evidence/deepseek-pretrained-smoke` (calls/logits compressed, hashes).

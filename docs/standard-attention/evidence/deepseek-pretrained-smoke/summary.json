@@ -1,0 +1,102 @@
+{
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "files": {
+    "config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "threads": 4,
+  "model_dtype": "float32",
+  "fpga_calls": 0,
+  "mode": "software-SA01-protocol-emulation",
+  "prompt": "The capital of France is",
+  "prompt_token_ids": [
+    [
+      151646,
+      785,
+      6722,
+      315,
+      9625,
+      374
+    ]
+  ],
+  "new_tokens": 4,
+  "native_token_ids": [
+    12095,
+    11,
+    279,
+    6722
+  ],
+  "emulated_teacher_forced_argmax": [
+    12095,
+    11,
+    279,
+    6722
+  ],
+  "emulated_free_token_ids": [
+    12095,
+    11,
+    279,
+    6722
+  ],
+  "native_text": " Paris, the capital",
+  "emulated_free_text": " Paris, the capital",
+  "native_call_seconds": [
+    0.18939722899813205,
+    0.08699000801425427,
+    0.08650818897876889,
+    0.08683363505406305
+  ],
+  "emulated_teacher_forced_seconds": [
+    0.30827422795118764,
+    0.20352049596840516,
+    0.20673350302968174,
+    0.2082948359893635
+  ],
+  "emulated_free_seconds": [
+    0.30632194300414994,
+    0.20901561400387436,
+    0.20342727698152885,
+    0.20333254802972078
+  ],
+  "logit_metrics_same_context": [
+    {
+      "max_abs": 0.01793217658996582,
+      "mean_abs": 0.002243424067273736,
+      "rms": 0.0029593943618237972,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.012190818786621094,
+      "mean_abs": 0.001817334908992052,
+      "rms": 0.0022882495541125536,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.014238357543945312,
+      "mean_abs": 0.0019522225484251976,
+      "rms": 0.002498316578567028,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.011377334594726562,
+      "mean_abs": 0.0014571782667189837,
+      "rms": 0.0018885618774220347,
+      "argmax_match": true
+    }
+  ],
+  "teacher_forced_attention_calls": 112,
+  "free_attention_calls": 112,
+  "teacher_forced_completed_tiles": 1344,
+  "flushed_qkv_teacher_forced": [
+    36,
+    28,
+    0
+  ],
+  "acceptance": "measurement only; no hardware/PWL or general model-quality acceptance"
+}
