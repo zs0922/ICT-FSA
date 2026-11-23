@@ -43,3 +43,19 @@ metadata, isolated diagnostic output, C++ diagnostic patch, original source hash
 and successful post-failure hash verification. The full-run failure message was
 on stderr: `FAIL MMIO attention unexpected hardware error STATUS cycle=10165619
 job=673`; the isolated log captures both streams. No board was accessed.
+
+## Candidate repair and unit acceptance
+
+PV now accepts valid zero FMA results with an underflow indication. It still
+rejects nonfinite and subnormal outputs, nonfinite/subnormal inputs, overflow,
+invalid order/context and indices. No pipeline stages or true-exp tolerances
+changed. The independent unit oracle applies IEEE FP32 FMA then signed FTZ after
+each operation; it does not simply ignore errors. Added cases cover positive and
+negative tiny products, the exact failed operands, continued nonzero accumulation,
+and retained-history rescaling below minimum normal.
+
+Fresh unit run `/tmp/fsa-pv-accumulate.CagRlQ` exits 0: 187 tiles, 65024 output
+words, 6184 stall checks, 25 rejected invalid transactions, 115 resets including
+85 arithmetic phase abort/restart cases, 372539 cycles. Source hashes verify.
+Evidence: `evidence/pv-result-ftz-unit`. Integrated real-case replay and fresh
+physical acceptance remain required; the unit pass does not close the failure.

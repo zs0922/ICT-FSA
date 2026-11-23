@@ -1,0 +1,2 @@
+PASS: 85 PV arithmetic phase reset/restart cases
+PASS: PV accumulator tiles=187 output_words=65024 stalled_checks=6184 rejected=25 resets=115 cycles=372539; FP32 FMA then signed result FTZ recurrence, normal/zero inputs

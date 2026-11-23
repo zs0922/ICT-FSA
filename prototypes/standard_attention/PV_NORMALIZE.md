@@ -39,7 +39,7 @@ bypass old storage. The module buffers weights and calculates the entire tile
 in shadow storage before exposing outputs. History commits only on the last
 output handshake. There is one job in flight and no V/compute overlap.
 
-The prototype uses 16 combinational FP32 FMAs, reusing them for the scale and
+The prototype uses 16 internally pipelined FP32 FMAs, reusing them for the scale and
 16 accumulation steps per feature. History and shadow each contain 128 x 512
 bits; these are RTL storage sizes, not measured FPGA RAM utilization.
 
@@ -47,9 +47,12 @@ Inputs must be finite normal values or signed zero; alpha/weights must be in
 [0,1], even on masked lanes. Values may be negative. Masked weights are ignored
 arithmetically. Continuations must preserve the value dimension and cannot lose
 previously valid rows; newly valid rows require alpha zero. Invalid indices,
-unsupported numbers, arithmetic overflow or nonzero underflow cause a sticky
-fault. Exact cancellation to zero is allowed: a wrapper exposes the actual FMA
-raw-zero flag to distinguish cancellation from flush-to-zero. Reset clears the
+unsupported input numbers and arithmetic overflow cause a sticky fault. PV FMA
+results explicitly use signed flush-to-zero (FTZ) for underflow, including history
+scaling and each key accumulation; this permits tiny real-model softmax weights.
+Exact cancellation remains legal. The wrapper exposes underflow for diagnostics;
+it no longer makes an otherwise valid zero result an error. This result FTZ policy
+is separate from input subnormal rejection and from normalization guards. Reset clears the
 history-valid state rather than physically clearing all storage.
 
 ## Final normalization interface and arithmetic

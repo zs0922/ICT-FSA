@@ -88,7 +88,10 @@ module pv_accumulate (
         ((fresh || !history_rows[lane] || !row_valid[lane]) && alpha_bits[lane*32+:31]!=0)) bad_begin=1;
      if(!unit_number(weight_bits[lane*32+:32])) bad_weight=1;
      if(!valid_number(value_bits[lane*32+:32])) bad_value=1;
-     if(!valid_number(result[lane]) || underflow[lane]) bad_result=1;
+     // Explicit intermediate-result FTZ: EasyFloat has already flushed a
+     // tiny nonzero FMA result to signed zero. This is legal for PV; reject
+     // nonfinite/subnormal outputs, not a valid zero with underflow indication.
+     if(!valid_number(result[lane])) bad_result=1;
    end
  end
  always_ff @(posedge clk) begin

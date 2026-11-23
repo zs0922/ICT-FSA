@@ -12,6 +12,8 @@
 static uint32_t bits(float x){uint32_t b;std::memcpy(&b,&x,4);return b;}
 static float val(uint32_t b){float x;std::memcpy(&x,&b,4);return x;}
 static void ck(bool x,const char*m){if(!x){std::fprintf(stderr,"FAIL: %s\n",m);std::exit(1);}}
+// Independent IEEE FMA followed by explicit result-only signed FTZ.
+static float ftz_fma(float a,float b,float c){float x=std::fma(a,b,c);return std::fpclassify(x)==FP_SUBNORMAL?std::copysign(0.0f,x):x;}
 using Row=std::array<uint32_t,16>;
 struct Tile{unsigned dim=16;bool fresh=false;Row alpha{};uint16_t valid=0xffff;std::array<Row,16>w{};std::array<uint16_t,16>keep{};std::vector<Row>v;};
 int main(){
@@ -25,7 +27,7 @@ int main(){
   for(unsigned k=0;k<16;k++)for(unsigned l=0;l<16;l++){bool keep=l!=15&&(k+l+n)%5!=0;if(keep)t.keep[k]|=1u<<l;t.w[k][l]=bits(keep?float(1+(k*7+l*3+n)%8)/8.0f:0.0f);}
   for(unsigned f=0;f<dim;f++)for(unsigned k=0;k<16;k++)t.v[f][k]=bits(float(int((f*3+k*5+n)%29)-14)/4.0f);
   return t;};
- auto run=[&](const Tile&t){std::vector<Row>expected(t.dim);ck(t.fresh||histdim==t.dim,"oracle history dimension");for(unsigned f=0;f<t.dim;f++)for(unsigned l=0;l<16;l++){bool active=t.valid&(1u<<l);float acc=0.0f;if(active&&!t.fresh&&(t.alpha[l]&0x7fffffffu))acc=std::fma(val(hist[f][l]),val(t.alpha[l]),0.0f);for(unsigned k=0;k<16;k++){bool keep=active&&(t.keep[k]&(1u<<l));acc=std::fma(keep?val(t.w[k][l]):0.0f,keep?val(t.v[f][k]):0.0f,acc);}expected[f][l]=bits(acc);}
+ auto run=[&](const Tile&t){std::vector<Row>expected(t.dim);ck(t.fresh||histdim==t.dim,"oracle history dimension");for(unsigned f=0;f<t.dim;f++)for(unsigned l=0;l<16;l++){bool active=t.valid&(1u<<l);float acc=0.0f;if(active&&!t.fresh&&(t.alpha[l]&0x7fffffffu))acc=ftz_fma(val(hist[f][l]),val(t.alpha[l]),0.0f);for(unsigned k=0;k<16;k++){bool keep=active&&(t.keep[k]&(1u<<l));acc=ftz_fma(keep?val(t.w[k][l]):0.0f,keep?val(t.v[f][k]):0.0f,acc);}expected[f][l]=bits(acc);}
   begin(t);unsigned sentw=0,sentv=0,got=0;bool done=false,held=false;Row heldbits{};unsigned heldindex=0,first_stall=0,last_stall=0;
   for(unsigned c=0;c<200000&&!done;c++){
    d.value_dim=3;d.fresh=!t.fresh;d.row_valid=0;for(unsigned l=0;l<16;l++)d.alpha_bits[l]=0x7fc00001;
@@ -74,8 +76,26 @@ int main(){
  run(fixture(16,0,true));{Tile t=fixture(16,1,false);t.valid=0x3fff;begin(t);fault();}
  for(uint32_t b:{0xbf000000u,0x3fc00000u}){Tile t=fixture(16,0,true);t.w[0][0]=b;begin(t);sendw(t,1);fault();}
  {Tile t=fixture(16,0,true);t.keep[0]|=0x8000;begin(t);sendw(t,1);fault();}
- // Finite inputs may still underflow/overflow; errors precede all output.
- for(bool under:{true,false}){Tile t=fixture(16,0,true);for(unsigned k=0;k<16;k++){t.keep[k]=1;t.w[k].fill(0);t.w[k][0]=bits(under?0.5f:1.0f);}begin(t);sendw(t,16);d.value_valid=1;d.value_index=0;for(unsigned k=0;k<16;k++)d.value_bits[k]=under?(k==0?0x00800000u:0):(k<2?0x7f7fffffu:0);eval();ck(d.value_ready,"fault feature ready");tick();d.value_valid=0;for(unsigned c=0;c<24&&!d.protocol_error;c++){ck(!d.out_valid,"numeric fault leaked output");tick();}fault();}
+ // Legal result FTZ, both signs, exact failing real-model operands,
+ // subsequent nonzero additions, and history scaling through minimum normal.
+ for(uint32_t value:{0x00800000u,0x80800000u,0xbe29f18cu}){
+  Tile t=fixture(16,0,true);t.valid=1;t.alpha.fill(0);
+  for(unsigned k=0;k<16;k++){t.keep[k]=1;t.w[k].fill(0);}
+  for(auto&r:t.v)r.fill(0);
+  t.w[0][0]=value==0xbe29f18cu?0x00d78a6eu:bits(0.5f);
+  for(unsigned f=0;f<16;f++)t.v[f][0]=value;
+  // Feature 0 remains zero; feature 1 proves computation continues.
+  t.w[1][0]=bits(1.0f);t.v[1][1]=bits(0.25f);
+  run(t);
+ }
+ {Tile t=fixture(16,0,true);t.valid=1;t.alpha.fill(0);
+  for(unsigned k=0;k<16;k++){t.keep[k]=1;t.w[k].fill(0);}
+  for(auto&r:t.v)r.fill(0);
+  t.w[0][0]=bits(1.0f);for(auto&r:t.v)r[0]=0x00800000u;run(t);
+  t.fresh=false;t.alpha[0]=bits(0.5f);for(auto&r:t.v)r.fill(0);run(t);
+ }
+ // Overflow still fails before any output, despite permitting result FTZ.
+ {Tile t=fixture(16,0,true);for(unsigned k=0;k<16;k++){t.keep[k]=1;t.w[k].fill(0);t.w[k][0]=bits(1.0f);}begin(t);sendw(t,16);d.value_valid=1;d.value_index=0;for(unsigned k=0;k<16;k++)d.value_bits[k]=k<2?0x7f7fffffu:0;eval();ck(d.value_ready,"fault feature ready");tick();d.value_valid=0;for(unsigned c=0;c<24&&!d.protocol_error;c++){ck(!d.out_valid,"numeric fault leaked output");tick();}fault();}
  // Reset while incomplete weights and while computing a feature must discard context.
  {Tile t=fixture(16,0,true);begin(t);sendw(t,7);reset();run(fixture(16,4,true));}
  {Tile t=fixture(16,0,true);begin(t);sendw(t,16);d.value_valid=1;d.value_index=0;for(unsigned k=0;k<16;k++)d.value_bits[k]=t.v[0][k];eval();ck(d.value_ready,"initial feature ready");tick();d.value_valid=0;for(unsigned c=0;c<4;c++)tick();reset();run(fixture(16,5,true));}
@@ -91,5 +111,5 @@ int main(){
   reset();run(fixture(16,5,true));
  }
  std::printf("PASS: 85 PV arithmetic phase reset/restart cases\n");
- std::printf("PASS: PV accumulator tiles=%u output_words=%u stalled_checks=%u rejected=%u resets=%u cycles=%u; strict FP32 std::fma recurrence, normal/zero bounded fixtures\n",tiles,words,stalls,rejects,resets,cycles);d.final();
+ std::printf("PASS: PV accumulator tiles=%u output_words=%u stalled_checks=%u rejected=%u resets=%u cycles=%u; FP32 FMA then signed result FTZ recurrence, normal/zero inputs\n",tiles,words,stalls,rejects,resets,cycles);d.final();
 }
