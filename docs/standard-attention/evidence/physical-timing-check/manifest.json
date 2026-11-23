@@ -1,0 +1,13 @@
+{
+  "parent_commit": "c8938331",
+  "scope": "parser regression and historical A120 report, not current standard design acceptance",
+  "sources": {
+    "prototypes/standard_attention/check_physical_timing.py": "f5c606b142973a30dcb9391d0e69efd5628654999d8734848f68ff00bd750340",
+    "prototypes/standard_attention/test_physical_timing.py": "0a5dd8f070204fa24c4490759010ccd26a4da62ab0d368a0d09aa6c064724cf8",
+    "optimization-reports/evidence/nm37-a120-apb60/reaudit/obj/report/timing.txt.gz": "a37c9dae5f6da2c0592d571f1b2756ac86a205a7aca2aa79992f87faa3e83cc2"
+  },
+  "artifacts": {
+    "historical-report.json": "bc8cc14c013f3fc805c536ddd895f45ed1c23f940bdcb868f1a941e49446a7c8",
+    "test.log": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+  }
+}

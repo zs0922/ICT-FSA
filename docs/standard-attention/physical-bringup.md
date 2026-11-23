@@ -44,3 +44,22 @@ approved image. No release marker or bitstream is produced by this runner.
 Hardware testing remains blocked until a new image passes physical acceptance
 and is explicitly programmed by the operator. Software/model work can continue
 independently. No pretrained model or hardware result is claimed here.
+
+## Independent summary check
+
+After the current routed report exists, run:
+
+```bash
+python3 prototypes/standard_attention/check_physical_timing.py "$IMPL_RESULT/design/obj/audit/timing.txt"
+```
+
+This checks all twelve global summary fields: setup, hold and pulse-width worst
+slack, total negative slack and failing/total endpoints. Missing, nonfinite or
+malformed metrics are rejected, and empty endpoint sets do not pass. It reports
+`full_physical_acceptance=false` even when the summary passes: route completion,
+DRC, expected clocks, exceptions, unconstrained endpoints and CDC/reset still
+need review. The running frozen Vivado candidate is not modified by this helper.
+
+Four parser tests (including independent pulse-width failure) and a historical
+A120 routed report pass their expected checks; archived under
+`evidence/physical-timing-check/`. This is no evidence for current SA01 timing.
