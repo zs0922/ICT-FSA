@@ -1,0 +1,22 @@
+tile d=16 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=316
+tile d=16 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=526
+tile d=16 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=738
+tile d=16 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=951
+tile d=16 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=1167
+tile d=16 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=1380
+tile d=16 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=1589
+tile d=64 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=2353
+tile d=64 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=3117
+tile d=64 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=3879
+tile d=64 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=4644
+tile d=64 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=5406
+tile d=64 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=6174
+tile d=64 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=6954
+tile d=128 causal=0 q=[0,16) key_base=0 kv=16 passed cycle=8337
+tile d=128 causal=1 q=[0,16) key_base=0 kv=16 passed cycle=9731
+tile d=128 causal=1 q=[7,12) key_base=0 kv=9 passed cycle=11121
+tile d=128 causal=1 q=[64,65) key_base=64 kv=65 passed cycle=12499
+tile d=128 causal=1 q=[0,16) key_base=16 kv=32 passed cycle=13901
+tile d=128 causal=0 q=[0,0) key_base=0 kv=16 passed cycle=15277
+tile d=128 causal=0 q=[48,64) key_base=64 kv=69 passed cycle=16663
+PASS: 23 tiles; production controller + BankedSRAM + InputDelayer + 16x16 mesh + FP32 capture + scale/mask/max; 192 commands, 3072 writes, 3072 reads, 49152 SRAM data checks, 49152 PE wavefront checks, 24576 raw, 24576 aligned, 5888 final scores, 18688 adds, 15968 max checks, 998 mask checks, 23 poisoned descriptors, 1200 blocked final-response cycles, 998 blocked finalizer-output cycles, 23 no-credit rejections, 4 invalid descriptors, 23 done pulses, 18470 cycles; d16/d64/d128, absolute causal/padding/decode and empty rows, backpressure and no early task retirement; no softmax/PV

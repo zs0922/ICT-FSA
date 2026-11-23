@@ -1,0 +1,9 @@
+%Error-PINNOTFOUND: /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/score_finalize.sv:59:7: Pin not found: 'clock'
+   59 |      .clock(clk),.reset(reset),.io_a(in_bits[lane*32+:32]),
+      |       ^~~~~
+                    ... For error description see https://verilator.org/warn/PINNOTFOUND?v=5.020
+%Error-PINNOTFOUND: /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/score_finalize.sv:59:19: Pin not found: 'reset'
+   59 |      .clock(clk),.reset(reset),.io_a(in_bits[lane*32+:32]),
+      |                   ^~~~~
+%Error: Exiting due to 2 error(s)
+        ... See the manual at https://verilator.org/verilator_doc.html for more assistance.

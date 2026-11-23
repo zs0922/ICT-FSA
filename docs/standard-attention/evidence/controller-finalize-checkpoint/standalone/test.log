@@ -1,0 +1,1 @@
+PASS: 92 tiles, 23552 scaled words, 94048 max checks, 15 rejected transactions, 8189 cycles; real EasyFloat scale + absolute causal/padding mask + masked max; no softmax/PV

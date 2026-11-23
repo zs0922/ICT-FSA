@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "root_acceptance": true,
+  "baseline_commit": "40fe76c6",
+  "runner": "prototypes/standard_attention/run_controller_finalize.sh",
+  "runner_exit": 0,
+  "result_directory": "/tmp/fsa-controller-finalize.6hd2X4",
+  "standalone_regression": {
+    "result_directory": "/tmp/fsa-score-finalize.uI2dDq",
+    "runner_exit": 0,
+    "tiles": 92,
+    "output_words": 23552,
+    "rejected_transactions": 15
+  },
+  "dimensions": [
+    16,
+    64,
+    128
+  ],
+  "tiles": 23,
+  "commands": 192,
+  "full_row_writes": 3072,
+  "sram_reads": 3072,
+  "sram_data_checks": 49152,
+  "pe_wavefront_checks": 49152,
+  "raw_score_checks": 24576,
+  "aligned_score_checks": 24576,
+  "final_score_checks": 5888,
+  "fp32_slice_additions": 18688,
+  "max_word_checks_including_stalls": 15968,
+  "mask_checks_including_stalls": 998,
+  "poisoned_descriptors": 23,
+  "blocked_final_response_cycles": 1200,
+  "blocked_finalizer_output_cycles": 998,
+  "no_credit_rejections": 23,
+  "invalid_descriptors": 4,
+  "done_pulses": 23,
+  "fixture_cycles": 18470,
+  "source_hash_verification": "passed",
+  "verilator_assertions": true,
+  "production_frontend": false,
+  "production_dma": false,
+  "runtime_reset_tested": false,
+  "integrated_numeric_fault_injection": false,
+  "softmax": false,
+  "pv": false,
+  "full_attention": false,
+  "board_test": false,
+  "bitstream_generated": false,
+  "prior_diagnostic": {
+    "directory": "/tmp/fsa-controller-finalize.uDruaG",
+    "runner_exit": 1,
+    "accepted": false,
+    "reason": "Compile rejected clock/reset ports pruned from combinational scale wrapper; fixed before accepted fresh run."
+  },
+  "artifacts": [
+    {
+      "file": "integrated/compile.log",
+      "sha256": "459a7c5b2a9971ff99efeaf0ce7f5cf76f2d2ad0cedfd1b3fed7a8cbb9529b7d",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/compile.log"
+    },
+    {
+      "file": "integrated/generate.log",
+      "sha256": "c0279fc77c135a8ee5cbfc9b5c07eba1444f7066bad792ff223b6856a07b008e",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/generate.log"
+    },
+    {
+      "file": "integrated/test.log",
+      "sha256": "4681c1d6b065c27d37e19f37a370ac3799a449f727ea6aed1ed6e1018eb54864",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/test.log"
+    },
+    {
+      "file": "integrated/source-sha256.txt",
+      "sha256": "e044995081abb11123f94950fb7a5e857be1e289e380d7364d9c1a2d5adddd5b",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/source-sha256.txt"
+    },
+    {
+      "file": "integrated/source-verification.log",
+      "sha256": "e59e851c039d92b5c9a8e8c5c4978e1c3635aef7139e6e3a09da021bd163e9ed",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/source-verification.log"
+    },
+    {
+      "file": "integrated/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/compiler-sha256.txt"
+    },
+    {
+      "file": "integrated/versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-controller-finalize.6hd2X4/versions.txt"
+    },
+    {
+      "file": "standalone/compile.log",
+      "sha256": "68f077a6993b3707e31e517cd10d54e64a046da3ebcfbf64690dbd0f7a3b949f",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/compile.log"
+    },
+    {
+      "file": "standalone/generate.log",
+      "sha256": "cef3a64f5d6aef7b5d24dcf3c4c785b9a4fb18fac76992d4c4b34af60188f8f6",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/generate.log"
+    },
+    {
+      "file": "standalone/test.log",
+      "sha256": "b781bc4a3268fdc71fa793d74bd1fbc031349bfd72e68053c553b055118421d9",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/test.log"
+    },
+    {
+      "file": "standalone/source-sha256.txt",
+      "sha256": "8c2d52dd4de03fab190a868e0534aff7d9660aba5f856a96a6eae976fc0e1530",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/source-sha256.txt"
+    },
+    {
+      "file": "standalone/source-verification.log",
+      "sha256": "f86c09754b2e7bbb81e33a9173acc0047b00d4c6ff44d6a39bb23588528cde34",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/source-verification.log"
+    },
+    {
+      "file": "standalone/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/compiler-sha256.txt"
+    },
+    {
+      "file": "standalone/versions.txt",
+      "sha256": "447a00ceb4132f49f1e5dfdb00e3c73fa2f96cd4e0a9c2c89ebd15040643ff8d",
+      "source": "/tmp/fsa-score-finalize.uI2dDq/versions.txt"
+    }
+  ]
+}

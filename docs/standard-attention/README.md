@@ -149,9 +149,8 @@ Full-row preload, stride=1 and startup reset are tested; production narrow DMA,
 semaphore dependencies, frontend decoding and runtime reset are not. See
 [review](controller-score-review.md) and
 [acceptance evidence](evidence/controller-score-checkpoint/manifest.json).
-Next work is masked score finalization (including d-dependent scale and empty-row
-semantics), followed by probability/value accumulation and production frontend
-integration. No full attention, real model, new timing closure or bitstream is
+Masked score finalization is now connected in the checkpoint below.
+Probability/value accumulation and production frontend integration remain pending. No full attention, real model, new timing closure or bitstream is
 claimed by this checkpoint.
 
 ## Score scaling, mask and tile maximum checkpoint
@@ -167,9 +166,25 @@ explicitly documented.
 
 The frozen source run passed 92 tiles, 23,552 output words and 15 invalid-transaction
 checks. See [review](score-finalize-review.md) and
-[evidence](evidence/score-finalize-checkpoint/manifest.json). This new stage is not
-yet wired to the controller/dot chain. Next connect it, then implement online
-max/exp/denominator and PV. The earlier EXP2 path expects `log2(e)/sqrt(d)`;
+[evidence](evidence/score-finalize-checkpoint/manifest.json). The subsequent checkpoint below connects this stage to the controller/dot chain.
+Online max/exp/denominator and PV remain pending. The earlier EXP2 path expects `log2(e)/sqrt(d)`;
 this stage outputs natural-softmax scores, so conversion must be explicit and
 must not apply attention scaling a second time. No complete softmax, full
 attention, model run, timing closure or new bitstream is claimed here.
+
+
+## Integrated controller → scale/mask/tile maximum checkpoint
+
+[Reproduction and interface](../../prototypes/standard_attention/CONTROLLER_FINALIZE.md)
+now connects real SRAM/controller/PE scores, FP32 dimension-slice accumulation,
+scale-once, absolute causal/padding mask and per-query tile maxima. The frozen
+root run passes 23 tiles across d16/d64/d128, 5,888 final score words, descriptor
+mutation, consumer backpressure and four invalid descriptor cases. Task ownership
+survives the handoff from dot capture until final output acceptance. PE depth is
+unchanged; no existing image is modified.
+
+See [review](controller-finalize-review.md) and
+[evidence](evidence/controller-finalize-checkpoint/manifest.json). Next implement
+online softmax state across key tiles, exponentiation/denominator and PV, then
+production frontend/full-attention regression. This remains a prototype simulation,
+not a completed standard attention accelerator or model/board validation.

@@ -49,7 +49,14 @@ module score_finalize (
    assign query_position={1'b0,qb}+33'(lane);
    assign keep[lane]=query_position<{1'b0,qe} && key_position<{1'b0,kl}
                      && (!causal_reg || key_position<=query_position);
-   FMA multiplier(.clock(clk),.reset(reset),.io_a(in_bits[lane*32+:32]),
+   // Unified controller elaboration supplies this uniquely named wrapper;
+   // standalone tests retain their original generated FMA module.
+`ifdef FSA_INTEGRATED_FINALIZE
+   ScoreScaleFMA multiplier(
+`else
+   FMA multiplier(.clock(clk),.reset(reset),
+`endif
+     .io_a(in_bits[lane*32+:32]),
      .io_b(scale),.io_c(32'b0),.io_out(scaled[lane]));
    assign max_bits[lane*32+:32]=maxima[lane];
  end
