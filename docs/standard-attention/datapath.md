@@ -1,0 +1,83 @@
+# Dimension-sliced score datapath proposal
+
+Status: block-level CPU specification and standalone mask RTL validated;
+production Chisel integration is NOT implemented. Do not run a standard model
+against the old image or claim this prototype is a new FPGA backend.
+
+## Additional source findings
+
+`sa/SystolicArray.scala` sets bottom_in.bits to accType.zero. Upward MACs thus
+cannot currently seed a new dimension slice with an old score partial sum.
+`sa/CMP.scala` uses `ev.viewEasA(ev.cvtAtoE(io.d_input.bits))` for its bypass.
+Reusing that bypass to preserve partial dot products would round to element
+precision between dimension slices. PE resident state is also element type.
+A new score storage/readback path is required; merely extending cycle counts
+or loading d64 tiles into the d16 stationary instruction is not sufficient.
+
+## Proposed transaction boundaries (not assigned ISA opcodes yet)
+
+* SCORE_BEGIN: clear one logical 16-query x 16-key FP32 partial-sum tile.
+* SCORE_ACCUM: load a 16-dimensional Q slice and matching K slice; accumulate
+  its dot-product contribution without updating CMP maxima or evaluating EXP2.
+  Repeat four times for d64, eight for d128.
+* SCORE_FINALIZE: apply dimension-correct scale and position validity, update
+  online maximum/normalizer once for this KV tile. Must preserve original d16
+  rounding/scale behavior in legacy mode; new arithmetic requires its own
+  PyEasyFloat reference rather than assuming algebraic equivalence is bitwise.
+* VALUE_ACCUM: reuse the finalized probability tile across d/16 V output slices,
+  rescaling each output slice with the same online alpha exactly once.
+* OUTPUT_NORMALIZE: divide all output slices by the final normalizer after all
+  visible KV tiles, then use the existing safe store/fence completion boundary.
+
+The score tile requires 16*16*4=1024 bytes. For d64, the FP32 running numerator
+requires 16*64*4=4096 bytes; row maxima and denominators add 128 bytes. These are
+logical payloads, NOT predicted BRAM counts. Ports, lane order, double buffering
+and routing must be designed and measured. Existing accRAM is shared with other
+operations: do not reserve space without compiler allocation and hazard rules.
+A conservative candidate is dedicated banked score storage and a phased schedule;
+PE arithmetic pipeline depth stays unchanged. Comparator input mux/return path,
+read-modify-write latency and probability residency remain integration tasks.
+
+## Executable block specification
+
+`examples/standard_attention/tiled.py` computes dimension slices before softmax,
+keeps score tiles <=256 elements, and uses online maximum/denominator/numerator
+updates across KV blocks. Invalid entries have zero probability. Empty rows avoid
+inf-inf and return zero. GQA maps contiguous Q-head groups to shared KV heads.
+This is CPU FP32, not cycle accurate and not EasyFloat bit accurate.
+
+24 cases cover d16/64/128, prefill, chunked prefill, single-row decode, odd tails,
+GQA and empty KV rows; compare to the dense semantic oracle. Additional cases
+exercise dimension cancellation and a large online maximum change.
+
+```bash
+python examples/standard_attention/test_reference.py
+python examples/standard_attention/test_tiled.py
+```
+
+## Mask RTL prototype
+
+`prototypes/standard_attention/position_mask.sv` emits 16 key-valid bits for one
+absolute query position. Supports causal/noncausal, invalid query rows, KV prefix
+length and nonaligned key base. Extended addition prevents position overflow.
+It does not substitute score values or implement softmax, and is not yet wired
+into the production array. The eventual mask must travel with the score token;
+using live descriptor values after the descriptor advances is incorrect.
+
+Reproduce outside the source tree:
+
+```bash
+MASK_BUILD=$(mktemp -d /tmp/fsa-position-mask.XXXXXX)
+verilator --cc --exe --build -Wno-fatal --top-module position_mask \
+  --Mdir "$MASK_BUILD" prototypes/standard_attention/position_mask.sv \
+  "$PWD/prototypes/standard_attention/test_mask.cpp"
+"$MASK_BUILD/Vposition_mask"
+```
+
+Verification enumerates small position/length boundaries, both mask modes and
+query-valid values, plus deterministic random and UINT32_MAX overflow cases.
+No device access, image programming or production timing change is involved.
+
+Observed result: `PASS: 1160016 position-mask vectors` with local Verilator.
+CPU validation: 5 dense-reference tests (27 SDPA cases) and 3 tiled-reference
+methods (24 parameterized cases plus cancellation/rescale) passed.

@@ -79,3 +79,9 @@ No timing or hardware correctness claim follows from these software tests.
 
 No automatic board programming. A new image requires full regression and routed
 implementation; do not reuse the old IFETCH timing/bitstream as new RTL evidence.
+
+## Second checkpoint
+
+See [datapath proposal and standalone tests](datapath.md). Added tiled online
+attention specification and a separately simulated position-mask RTL prototype.
+These validate building blocks; no production RTL path or real model is enabled.
