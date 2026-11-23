@@ -68,3 +68,18 @@ checkout. The complete report and compressed log are in
 `evidence/clean-source-dependencies`, together with the exact assembly
 experiment script. The root remains at `33ae5412`; no old source or result
 was changed. Full assembly and hardware comparison remain pending.
+
+## Full source assembly accepted (JDK17 experiment)
+
+Assembly exits 0, with no tracked/untracked source changes before or after.
+sbt reports 224 seconds for its task. New JAR:
+`/tmp/fsa-standard-clean-assembly01/generator.jar`, SHA256
+`4257a860737bc69aff04380a095ea955a2c81371670f12b97bed9ee612a3e811`.
+All sources compile under recorded OpenJDK17.0.21.1; compiler deprecation
+warnings are retained in `evidence/clean-source-assembly/assembly.log.gz`.
+This does not certify a JDK20 build.
+
+Regeneration using `FSA_TOOL_JAR` set to this new JAR is running from the
+isolated checkout, targeting `/tmp/fsa-package-clean-source01`. Its generated
+RTL must still be compared with the PV-prefetch candidate and board elaborated.
+No live implementation input has been replaced.
