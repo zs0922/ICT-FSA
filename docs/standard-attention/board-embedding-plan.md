@@ -112,3 +112,12 @@ Storage differs from old FSA: the prototype scratchpad has 512 rows, and V/PV/no
 7. Add the real device-memory and MMIO transport to the tested Python runtime, with explicit upload completion before START, readback after verified completion, allocation retention, timeout poisoning and no hidden software fallback. Then restore the small-model experiment and progress to supported real-model attention calls.
 
 For performance, retain host packing/upload/MMIO/wait/readback/reference times separately and add new hardware counters whose counting windows are documented. Legacy `mxBubble` described the old instruction path; it is not automatically the new descriptor engine's bubble metric. A numerical simulation pass or an unchanged PE pipeline is not a throughput result or a 150MHz timing pass.
+
+## Guarded prototype progress
+
+The follow-on guarded-MMIO checkpoint implements physical descriptor admission,
+automatic 96-cycle flush and local BID checking in an isolated real-core wrapper.
+See [acceptance](board-guard-review.md). This addresses the prototype protection
+logic described above, but does not implement the proposed diplomacy nodes,
+full-page AXI decode, physical-width adaptation, board startup/CDC connection or
+experimental NM37 profile. The plan's production and physical gates remain open.

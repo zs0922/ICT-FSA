@@ -394,7 +394,7 @@ structural lint; subsequent execution through AXI-Lite is recorded below.
 No production BAR address or XDMA transport is assumed. Board diplomacy/reset
 integration, complete runtime regression and physical implementation remain pending.
 
-## Real MMIO attention runtime (latest)
+## Real MMIO attention runtime
 
 Frozen-source integration acceptance now passes 29 KV tiles / 17 final jobs
 through actual AXI-Lite submission, real Q/K/V memory reads and output writes.
@@ -405,3 +405,16 @@ See [commands](../../prototypes/standard_attention/MMIO_RUNTIME.md),
 [acceptance and limits](mmio-runtime-review.md), and
 [next board integration plan](board-embedding-plan.md). No production board
 integration, full-model execution, physical result or new bitstream is claimed.
+
+## Guarded board-facing prototype (latest)
+
+A separate real-core wrapper adds fixed physical-memory range checks before
+dispatch, automatic 96-cycle startup flush, and local AXI write-response ID
+ownership. Existing production configurations and the earlier top are unchanged.
+Faults prevent new tasks and successful completion, without cancelling offered
+AXI requests or pretending partial writes can be undone.
+
+See [commands](../../prototypes/standard_attention/GUARDED_MMIO.md),
+[contract](board-guard-contract.md) and [acceptance](board-guard-review.md).
+Full-page control decoding, diplomacy/ID mapping, NM37 clock/reset integration,
+implementation and actual board/model validation remain pending.

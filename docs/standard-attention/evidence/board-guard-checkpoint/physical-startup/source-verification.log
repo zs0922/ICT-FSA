@@ -1,0 +1,5 @@
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/attention_board_guard.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/attention_startup_guard.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/board_guard_test_shell.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_board_guard.cpp: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_board_guard.sh: OK

@@ -1,0 +1,92 @@
+{
+  "baseline_commit": "9124880b",
+  "root_acceptance": true,
+  "runs": {
+    "physical-startup": {
+      "result_directory": "/tmp/fsa-board-guard.5JiBSm",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": "PASS: physical guards 6561 descriptors, zero/nonzero/invalid windows; startup 2 resets, exact 96-edge flush and stable readiness, 326 total edges",
+      "evidence_sha256": {
+        "build.log": "c4592e313c6e5b5b26171e8078c6d16ca3422b086f91ed3411aa9a6faeea1367",
+        "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source-sha256.txt": "621587948c61f7cd76916e03ff89b299859f1c8b41405ca8732dcd12f01b6c1b",
+        "source-verification.log": "30b98aa217d48a7a921cc15e699dac1396cf2a57dea0e5673dbbbb81e9324014",
+        "test.log": "2a5a7bbe689fab21450f55b6e71dfcaa9ac4d5bdb5f240b8c5df85b89e3e1272",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed"
+    },
+    "write-id": {
+      "result_directory": "/tmp/fsa-write-id-guard.3y4uMg",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": "PASS: write ID guard checks=3690 cycles=222 legitimate_B=23 quarantined_B=7; W-before-AW, same-cycle AW/WLAST/B, response backpressure, BID ownership, fault drain; no arithmetic or production interconnect claim",
+      "evidence_sha256": {
+        "build.log": "29b6c33b95ccd01946f5c52177f48cb693ca020fe25ea235635d8b862dc9abef",
+        "source-sha256.txt": "c92619ec27db9feee3c16aa4133580f2dee19268b3d66a422dd3a94290d1e872",
+        "source-verification.log": "d7b5160a6a2282ee73b310f77c235918b566293c2e97cd8297211fa4c0918d27",
+        "test.log": "bdc799861f0f55e8ed7f1e6289fc5d28b0bccd5d930bab7e8125abc1d3a0be98",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed"
+    },
+    "guarded-runtime": {
+      "result_directory": "/tmp/fsa-guarded-mmio-attention.0o6vAG",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": "PASS: guarded MMIO attention tiles=29 final_jobs=17 rejects=6 AXIL_writes=980 AXIL_reads=14063 AR=512 Rbeats=7200 AW=137 Wbeats=1888 B=137 WbeforeAW=247 cycles=78780 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR",
+      "evidence_sha256": {
+        "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "build.log": "2dbf5cb8fa92dc025f14510daabf33860028f7296f287771bf14c86a48411887",
+        "compile.log": "760dae1e434d529bf63de4208f9e0e9a674c4494fb802362fc03857a5eeb7bba",
+        "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+        "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+        "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+        "generate.log": "617ea81caea1089b2aee45adad174bf74113befba9515e209b020542c0071f16",
+        "k-fp32.bin": "a23afa16b19fdf532956165666f05c8f9e12c4bbe255522f52298d0868bd65a8",
+        "metadata.json": "393a8fd3171b0c7dcbcb81867f1fd3c9d7a1d9f552039afe561241cc99c86d75",
+        "python-fp64.log": "81ccc46c53a8f2e434b11aa421d620231d345492ef393a25189bc301d9636119",
+        "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291",
+        "q-fp32.bin": "bdaa934cb6194a058146a4498c0c9453cb876232605402990555395976f203f1",
+        "source-sha256.txt": "00f63d6710dc4663f864c5045a71b1ef89bb19defe1e0b6eb33f4c42db3aa609",
+        "source-verification.log": "7de159b3e9b7f0e85e9adeb64a565642316f3fc66c4b2d22e51bdd2033b2906d",
+        "test.log": "43e2c1ee08fe26c4ac56367d551975ab219869ea11c50c6e3b674dc675403937",
+        "v-fp32.bin": "ba829312e9d3f895608ca3a9e4413d074bbf89872eb91bdedaa049784c01d437",
+        "versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0"
+      },
+      "raw_versions_sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "archive_normalization": "versions.txt trailing empty lines trimmed",
+      "generated_rtl_sha256": {
+        "AutonomousAttentionParts.sv": "e11f0d30db83ecff53097f0def4f1b8391d6f510bbf84a64dd59847cc8cc26a4"
+      }
+    }
+  },
+  "successful_tiles": 29,
+  "successful_final_jobs": 17,
+  "successful_fp32_values": 14592,
+  "failed_jobs": 6,
+  "failed_job_written_fp32_values": 512,
+  "scope": {
+    "real_core_guarded_mmio_simulation": true,
+    "physical_window_default_bytes": 268435456,
+    "startup_flush_clocks": 96,
+    "local_write_id": 0,
+    "production_interconnect": false,
+    "board_implementation": false,
+    "bitstream": false,
+    "model_execution": false
+  },
+  "excluded_diagnostic": {
+    "directory": "/tmp/fsa-guarded-mmio-attention.v7Mhl1",
+    "reason": "Numerical simulation passed; write guard comment changed during run so post-source-hash failed. Replaced by fully frozen independent run."
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/verify_mmio_attention.py": "3a3fdf2a0adf52f2497be3db7a8f4735df52480169d8d6ed723ac42c4b9af05d",
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032",
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  }
+}

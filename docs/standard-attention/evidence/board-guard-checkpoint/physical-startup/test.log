@@ -1,0 +1,1 @@
+PASS: physical guards 6561 descriptors, zero/nonzero/invalid windows; startup 2 resets, exact 96-edge flush and stable readiness, 326 total edges

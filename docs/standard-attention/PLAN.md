@@ -46,6 +46,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   concurrent-owner and complete attention checks are recorded in shared-read-review.md.
 * SA01 AXI-Lite descriptor mailbox and host protocol pass independent tests;
   its real-core wrapper now passes actual AXI-Lite runtime simulation (see mmio-runtime-review.md).
+* A guarded real-core wrapper now adds fixed physical admission, automatic
+  startup flush and write-response ID protection; see board-guard-review.md.
+  This is still isolated simulation, not a production NM37 configuration.
 * Next: integrate board master/
   address decoding, reset/ownership and physical host transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests

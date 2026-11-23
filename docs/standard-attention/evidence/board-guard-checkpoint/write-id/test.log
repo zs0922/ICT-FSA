@@ -1,0 +1,1 @@
+PASS: write ID guard checks=3690 cycles=222 legitimate_B=23 quarantined_B=7; W-before-AW, same-cycle AW/WLAST/B, response backpressure, BID ownership, fault drain; no arithmetic or production interconnect claim
