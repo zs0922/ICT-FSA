@@ -78,3 +78,26 @@ source hashes and lint (57 modules), bundle SHA256
 Full-core regression and original DeepSeek case 672 replay are running against
 this bundle. This package contains the PV FTZ fix as well as the publication cut;
 all prior full-board runs remain frozen predecessors.
+
+## Integrated functional acceptance
+
+The new package passes the full-core fixture at
+`/tmp/fsa-packaged-attention.8NKKCt`: 29 tiles, 17 final jobs, 6 rejects,
+224474 cycles versus 223641 before the publication cut (+833 fixture cycles),
+unchanged mixed error 2.57985208e-5 and memory AR512/R7200/AW137/W1888/B137.
+Control reads rise to 30437 due to the additional wait. Exact case 672 at
+`/tmp/fsa-deepseek-captured-attention.REZ9OP` also passes: mixed error
+2.66367657e-12, 15264 cycles versus 15117 before the cut. Both exit 0, verify
+source hashes, and pass independent first-tile Python FP64/readback checks.
+Evidence: `evidence/normalize-publication-integrated` and
+`evidence/normalize-publication-case672`. These cycle increases are explicit
+latency costs, not evidence of throughput improvement.
+
+The first isolated physical comparison attempts stopped before synthesis:
+Vivado 2020.2 rejects `read_verilog -define` outside compilation-unit mode.
+The runner now adds the explicit macro to each frozen normalization source copy;
+no arithmetic, timing constraint or repository RTL is changed by that workaround.
+Fresh before/after runs are `/tmp/fsa-normalize-control-timing.uHMVN6` and
+`/tmp/fsa-normalize-control-timing.YLGziZ`; both have entered synthesis. Original
+failed attempts remain intact. Full physical benefit and full model schedules
+for the publication candidate are still pending.

@@ -1,0 +1,1 @@
+PASS: actual attention AXI memory -> Python [query,feature], 2048 FP32 values; max mixed oracle error=0

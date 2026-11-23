@@ -12,6 +12,7 @@ from pathlib import Path
 import re,sys
 out=Path(sys.argv[1]);text=(out/'normalize.sv').read_text()
 header=text.split(');',1)[0]
+(out/'normalize.sv').write_text('`define FSA_NORMALIZE_PRODUCT_PIPELINE\n'+text+'\n`undef FSA_NORMALIZE_PRODUCT_PIPELINE\n')
 # This wrapper mirrors the fixed normalization interface, not arbitrary SV.
 ports=[('input','','clk'),('input','','reset'),('input','','begin_valid'),
  ('output','','begin_ready'),('input','[7:0]','value_dim'),

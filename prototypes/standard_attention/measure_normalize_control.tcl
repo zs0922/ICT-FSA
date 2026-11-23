@@ -3,7 +3,7 @@ if {$argc != 1} {error "expected fresh measurement directory"}
 set out [file normalize [lindex $argv 0]]
 set_param general.maxThreads 4
 read_verilog -sv [file join $out NormalizeArithmetic.sv]
-read_verilog -sv -define FSA_NORMALIZE_PRODUCT_PIPELINE [file join $out normalize.sv]
+read_verilog -sv [file join $out normalize.sv]
 read_verilog -sv [file join $out wrapper.sv]
 synth_design -mode out_of_context -top registered_normalize_control -part xcvu37p_CIV-fsvh2892-2L-e
 create_clock -name control_clock -period 6.667 [get_ports clk]
