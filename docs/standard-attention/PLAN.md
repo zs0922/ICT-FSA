@@ -17,7 +17,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; generated startup passes digital tests; complete model schedules and vendor boundaries pending |
-| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | First candidate synthesized, placement running; post-synth WNS -32.511ns exposes online-softmax chain; registered softmax correction passes RTL regressions and fresh implementation is running (softmax-staged-review.md) |
+| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Original chain fails synthesis timing. Complete online/PV/normalization/finalize pipeline passes whole-core RTL and structural checks; fresh full implementation running. Isolated PV and normalization pass 150MHz; this does not establish board timing (score-finalize-staged-review.md) |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
 | G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | GQA/cache and pinned Transformers random-weight prefill/decode dispatch pass software emulation; fixed pretrained Qwen3 four-token software-protocol smoke complete (112 calls/trajectory, matching tokens); Llama access HTTP401; no FPGA model run |
 | G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Not started |
@@ -103,7 +103,7 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 * Real-input RTL coverage expansion is running for all 16 heads of 28 Qwen3
   layers, prefill plus three decode calls (1,792 cases). Captures are complete;
-  full replay acceptance is pending (`qwen-all-heads-decode-review.md`).
+  softmax-only replay passes all 1,792 cases; later pipeline revisions require their own replay acceptance (`qwen-all-heads-decode-review.md`).
 
 * Staged softmax synthesis improves WNS -32.511ns to -8.132ns, still failing.
   New worst path is PV feature selection/FMA/result validation. A three-phase
@@ -114,3 +114,16 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
   -2.467ns unpipelined) and full-core regressions. Fresh whole-board implementation
   and 1,792-case captured-model replay are running; isolated success does not
   close G4/G5/G6 (`pv-staged-review.md`).
+
+* Current complete arithmetic package passes whole-core numerical and structural
+  checks, while fresh full implementation and selected real-Qwen replay run.
+  Generated startup/control/memory concurrent-traffic regression is also being
+  rerun for the latest elaboration. See `score-finalize-staged-review.md`.
+* New long-context RTL regression runs 64 KV blocks (1024 tokens) for a d128
+  prefill-tail query block and a one-token decode query. It reuses the actual AXI
+  driver and unchanged PWL/NR and true-exp oracles; it is not complete prefill of
+  all query blocks or a pretrained-model run. Results are pending under
+  `/tmp/fsa-long-attention.vqRwY8`; run with
+  `bash prototypes/standard_attention/run_long_attention.sh <verified-package>`.
+  Its diagnostic first-tile metadata does not describe final 64-tile output and
+  must not be used with single-tile Python reference scripts.

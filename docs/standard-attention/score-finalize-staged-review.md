@@ -50,3 +50,14 @@ A fresh complete implementation is active at
 is active at `/tmp/fsa-captured-attention.iXwTml`. Frozen earlier implementations
 and the PV-only 1792-case replay remain intact and active. No new complete-design
 timing pass or bitstream has been established; no board programming is performed.
+
+Selected 28 real-Qwen layer/head inputs now pass for the combined candidate at
+`/tmp/fsa-captured-attention.iXwTml`: max mixed error 3.38893771e-5, max absolute
+error 1.14830723e-4, unchanged from earlier selected-head results. The fixture
+uses 416901 simulation cycles; this is not FPGA latency. Independent Python
+first-tile FP64/reference and arithmetic readback checks also pass. Evidence:
+`evidence/all-arithmetic-qwen`. Full 1792-case all-head/prefill/decode replay of
+this exact package is now active at `/tmp/fsa-captured-attention.dRl2Hm`.
+Generated full-path/startup/concurrent-traffic regression is running separately
+at `/tmp/fsa-nm37-startup-path.iq0tJO`, and two synthetic 1024-KV-token long-stream
+tasks at `/tmp/fsa-long-attention.vqRwY8`. These are pending, not accepted results.
