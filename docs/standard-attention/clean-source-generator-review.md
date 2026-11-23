@@ -60,3 +60,11 @@ not a claim to reproduce the legacy JDK20 environment. Existing sbt boot/Ivy
 and Coursier download caches may be reused; source `target` directories and
 assembly output are new. A successful assembly alone will not establish
 RTL equivalence or physical acceptance.
+
+## Dependency restore accepted
+
+Initializer exits 0 with all 172 pinned dependencies restored in the new
+checkout. The complete report and compressed log are in
+`evidence/clean-source-dependencies`, together with the exact assembly
+experiment script. The root remains at `33ae5412`; no old source or result
+was changed. Full assembly and hardware comparison remain pending.
