@@ -1,0 +1,4 @@
+exit_code=127
+termination=Global max timing failed
+frozen_inputs_verified=true
+full_physical_acceptance=false
