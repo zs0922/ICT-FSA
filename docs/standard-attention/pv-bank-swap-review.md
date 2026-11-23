@@ -93,3 +93,14 @@ synthetic XDMA traffic completes85271reads/55892writes with541/546 cycles of
 simultaneous AR/AW demand. Evidence:`evidence/pv-bank-swap-startup`. This digital
 startup regression does not certify analog CDC or routed timing. Long-context,
 full model captures and whole-board implementation are still pending.
+
+## Long-context acceptance
+
+`Kxu36Z` exits0 with all input hashes independently verified. Exact ordered
+KV block indices0..63 complete for prefill-tail, then0..63 for single-query
+decode with no reset between tasks. Total128tiles/two final writes, mixed and
+absolute error4.90143848e-7,1815701cycles: identical to PV-prefetch before the
+bank-swap change. Evidence:`evidence/pv-bank-swap-long-context`. The per-tile C++
+oracle checks each step; exported first-tile metadata must not be paired with
+final-task output in the single-tile Python checker. This does not represent
+full1024-query prefill or model inference on a board.

@@ -26,8 +26,10 @@ frozen implementation commands. It stops short of claiming an accepted image.
 ## Current evidence and remaining acceptance
 
 Current source adds a [PV bank-swap experiment](pv-bank-swap-review.md) to remove
-the whole-tile history copy. Unit and package checks pass; integrated, model and
-physical acceptance are pending. The PV-prefetch physical/replay runs below use
+the whole-tile history copy. Unit, package, whole-core, generated startup and
+1024-KV two-task checks pass; full model replays and physical acceptance remain
+pending. Matched standalone synthesis removes 130814 FF and 29566 LUT; these
+are not yet whole-board savings. The PV-prefetch physical/replay runs below use
 the preceding frozen package, not this new memory organization.
 
 
