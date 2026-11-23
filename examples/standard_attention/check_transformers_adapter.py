@@ -1,14 +1,14 @@
 """Random-weight framework plumbing check; NOT pretrained/model quality acceptance."""
 import json
 import torch
-from transformers import LlamaConfig,LlamaForCausalLM,Qwen3Config,Qwen3ForCausalLM
+from transformers import LlamaConfig,LlamaForCausalLM,Qwen3Config,Qwen3ForCausalLM,Qwen2Config,Qwen2ForCausalLM
 from backend import AttentionBackend
 from transformers_adapter import TransformersAttentionAdapter
 from test_backend import EmulatedTransport
 
 torch.set_num_threads(1);torch.manual_seed(42)
 results=[]
-for cls,cfg,d in ((LlamaForCausalLM,LlamaConfig,64),(Qwen3ForCausalLM,Qwen3Config,128)):
+for cls,cfg,d in ((LlamaForCausalLM,LlamaConfig,64),(Qwen3ForCausalLM,Qwen3Config,128),(Qwen2ForCausalLM,Qwen2Config,128)):
     config=cfg(vocab_size=101,hidden_size=2*d,intermediate_size=4*d,
         num_hidden_layers=2,num_attention_heads=2,num_key_value_heads=1,
         head_dim=d,max_position_embeddings=128,attention_dropout=0.)
@@ -33,7 +33,7 @@ for cls,cfg,d in ((LlamaForCausalLM,LlamaConfig,64),(Qwen3ForCausalLM,Qwen3Confi
         'attention_dispatches':len(adapter.records),'completed_tiles':sum(r['backend']['completed_tiles'] for r in adapter.records),
         'flushed_qkv': [sum(r['flushed_qkv'][i] for r in adapter.records) for i in range(3)],'fpga_calls':0})
 print(json.dumps(results,indent=2))
-print('PASS: random-weight Llama/Qwen3 prefill/decode dispatch through software SA01 emulator')
+print('PASS: random-weight Llama/Qwen3/Qwen2 prefill/decode dispatch through software SA01 emulator')
 # Reject padded layouts explicitly, rather than silently interpreting them as
 # dense causal positions. Use a new adapter because faults poison the session.
 t=EmulatedTransport();backend=AttentionBackend(t,workspace_base=0,workspace_limit=24576)
@@ -44,3 +44,17 @@ with adapter,torch.inference_mode():
     else:raise AssertionError('padding was silently accepted')
 assert t.starts==0 and adapter.poisoned
 print('PASS: padded layout rejected before SA01 submission; adapter poisoned')
+
+# Qwen2 windowed attention must never be silently mapped to full causal SA01.
+model.config.use_sliding_window=True
+model.config.sliding_window=2
+model.config.max_window_layers=0
+transport=EmulatedTransport()
+backend=AttentionBackend(transport,workspace_base=0,workspace_limit=24576)
+adapter=TransformersAttentionAdapter(model,backend,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
+with adapter,torch.inference_mode():
+    try:model(tokens,use_cache=True)
+    except ValueError as e:assert 'window' in str(e)
+    else:raise AssertionError('windowed attention silently accepted')
+assert transport.starts==0 and adapter.poisoned
+print('PASS: Qwen2 sliding window rejected before SA01 submission')

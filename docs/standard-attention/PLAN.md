@@ -95,3 +95,8 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
   comparison, teacher/free generation, failure evidence and strict accounting.
   57 software tests pass; see `pretrained-board-runner.md`. Board execution remains
   pending an accepted and operator-programmed standard-attention image.
+
+* Qwen2 family dispatch is now audited against installed Transformers 4.51.3 and
+  passes random-weight GQA prefill/decode plus window/padding rejection tests.
+  Actual DeepSeek pretrained/board acceptance is still pending; see
+  `qwen2-adapter-review.md`.

@@ -13,8 +13,8 @@ class TransformersAttentionAdapter:
         if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
         if numeric_policy!='fp16-qk-fp32-v-flush-subnormals':
             raise ValueError('explicit fp16-qk-fp32-v-flush-subnormals policy required')
-        if model.config.model_type not in ('llama','qwen3'):
-            raise ValueError('only audited llama/qwen3 dispatch supported')
+        if model.config.model_type not in ('llama','qwen3','qwen2'):
+            raise ValueError('only audited llama/qwen3/qwen2 dispatch supported')
         if model.training:raise ValueError('eval mode required')
         self.model,self.backend=model,backend
         self.allowed={id(m) for m in model.modules() if hasattr(m,'q_proj') and hasattr(m,'k_proj')}
