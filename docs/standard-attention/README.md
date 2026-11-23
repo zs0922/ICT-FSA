@@ -22,6 +22,8 @@ Latest host work: [SA01 multi-tile scheduler](host-scheduler-review.md), with 39
 
 Latest model-facing scheduler: [batch/GQA and per-layer KV cache](grouped-cache-review.md); 44 software tests pass, no pretrained model or hardware execution claimed.
 
+Latest physical transport candidate: [explicit XDMA handles and mmap readback contract](xdma-transport-review.md). 51 software tests pass; hardware testing remains pending.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

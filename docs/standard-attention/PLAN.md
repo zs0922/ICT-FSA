@@ -66,7 +66,8 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   vendor/physical acceptance remains pending.
 * Generated UserYanker ownership tests confirm unowned R/B responses trigger simulation assertions, not synthesized recovery (nm37-response-ownership-review.md). Coordinated reset passes at this component boundary; live-board recovery remains unaccepted.
 * SA01 single-head multi-tile host scheduler now passes software protocol emulation, including tails/decode and failure poisoning (host-scheduler-review.md); not board transport acceptance.
-* Next: finish physical host
+* Experimental persistent XDMA transport and explicit mmap readback protocol pass software fault tests (xdma-transport-review.md); no board access performed.
+* Next: validate physical host
   transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.

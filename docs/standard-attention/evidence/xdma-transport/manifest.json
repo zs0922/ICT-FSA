@@ -1,0 +1,14 @@
+{
+  "parent_commit": "c29ac008",
+  "execution": "files-and-software-protocol-emulation",
+  "fpga_calls": 0,
+  "sources": {
+    "examples/standard_attention/xdma_transport.py": "582ebd7a4081c3baadabbf35d274832734516ae52530992312864714ad97f827",
+    "examples/standard_attention/test_xdma_transport.py": "d7ecbf2c369ffa3b394615ae302b837b9c0501846b8353c6e5f6c5bc889e916b",
+    "examples/standard_attention/mmio.py": "6a6050528a91e9ef25590ea97d489491b05ebf155fb406e5eee2e297dbbe4b20"
+  },
+  "logs": {
+    "regression.log": "afea7eeb2d61f56e5cb3a19a3e2ab32d7c7a9534bdda97073d122a41a3ec6f54",
+    "test.log": "d5a4875b4579cd8d17f8638658e481f105ebc0103894fd6f33918fb7e91153a0"
+  }
+}

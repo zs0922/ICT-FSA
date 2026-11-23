@@ -1,9 +1,10 @@
 """Experimental SA01 page protocol. No board address or device is assumed.
 
 The caller supplies an exclusively owned transport with ordered read32/write32
-operations. write32 must wait for the bus response and raise on errors. This is
-not yet an adapter for the production XDMA mmap API (which cannot report AXI
-SLVERR this way). No memory allocation, upload, reset, retry or CPU fallback.
+operations. Transports without observable AXI write responses must declare
+observable_write_response=False: shadow writes are read back and START/ACK
+are checked through endpoint state. This detects state mismatches, not every
+bus fault. No reset, retry or CPU fallback.
 """
 import math
 import struct
@@ -71,12 +72,19 @@ class DescriptorPort:
             if self._read(STATUS) & (BUSY | PENDING | DONE | ERROR):
                 raise RuntimeError('endpoint is not idle')
             for i, value in enumerate(struct.unpack('<26I', payload)):
-                self._write(SHADOW + 4*i, value)
+                offset=SHADOW + 4*i
+                self._write(offset, value)
+                if not getattr(self.transport, 'observable_write_response', True):
+                    if self._read(offset) != value:
+                        raise RuntimeError('descriptor shadow readback mismatch; START not issued')
             # After this point even a transport failure may leave hardware active.
             self.inflight = descriptor
             self._write(COMMAND, START)
             if self._read(SUBMITTED_JOB) != descriptor.job_id:
                 raise RuntimeError('submitted job ID mismatch')
+            if not getattr(self.transport, 'observable_write_response', True):
+                if not self._read(STATUS) & (BUSY | PENDING | DONE | ERROR):
+                    raise RuntimeError('START has no observable endpoint state')
         except Exception:
             self.poisoned = True
             raise
