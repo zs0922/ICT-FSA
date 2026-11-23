@@ -187,3 +187,13 @@ Evidence: `evidence/pv-bank-swap-routed-timing`. HBM endpoint and reset-netlist
 read-only checks are running on this exact final checkpoint. Full captured-model
 replays remain independently pending. No bitstream export or board/model
 execution is claimed at this checkpoint.
+
+## Current bank-swap DeepSeek complete replay
+
+The current package completed all 1344 captured DeepSeek input cases in exact
+selection order (terminal exit 0), with 20424294 cycles, maximum mixed error
+1.97532387e-5 and absolute error 2.83503328e-5. Frozen source hashes independently
+pass. An independent FP64 first-tile check passes (2048 values; mixed
+4.888710746914215e-7, absolute 6.148860318688776e-7). Results and cycles match
+the preceding PV-prefetch candidate. Evidence: `evidence/pv-bank-swap-deepseek-all`.
+This is captured-input RTL replay, not FPGA execution or a closed-loop model run.

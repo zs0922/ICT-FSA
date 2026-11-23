@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "cases": 1344,
+  "ordered_indices": true,
+  "cycles": 20424294,
+  "max_mixed_error": 1.97532387e-05,
+  "max_absolute_error": 2.83503328e-05,
+  "package_sha256": "f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49",
+  "scope": "DeepSeek captured-input RTL replay only"
+}
