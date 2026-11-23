@@ -151,7 +151,9 @@ staging. Legacy PE defaults remain unchanged. See
 * Its frozen whole-board implementation is
   `/tmp/fsa-nm37-standard-implementation.NBJ5Ux`. Isolated routed control timing
   is +0.235 ns versus +0.055 ns before the publication register; this does not
-  prove board timing. Full-board predecessors remain preserved and running.
+  prove board timing. Its final routed WNS is-1.305ns with89761 setup
+  failures; hold/pulse pass. See `normalize-publication-review.md` for final
+  reports and the separate old-launcher exit127. Other runs remain preserved.
 * The predecessor PV-FTZ package, SHA256
   `43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`,
   passes two 1024-KV-token causal RTL tasks (128 tiles, mixed error

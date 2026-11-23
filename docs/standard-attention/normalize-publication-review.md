@@ -229,3 +229,35 @@ Independent first-tile Python FP64 checking also passes; its scope is one
 tile, not the full replay. Evidence: `evidence/normalize-publication-qwen-all`.
 This does not establish score/PV-prefetch acceptance, actual FPGA model
 feedback, model quality, physical closure or performance speedup.
+
+## Final routed failure
+
+Frozen run `NBJ5Ux` has terminated. All frozen input hashes independently pass.
+Its final reports show WNS-1.305ns/TNS-44247.109ns and89761 setup failures out
+of584166 endpoints. Hold and pulse slacks are0.000ns with zero violations.
+All679258 nets are fully routed with zero routing errors.
+
+Worst setup path is PV `result_reg[6][12]/C` to
+`shadow_reg[99][198]/CE`:7.689ns data delay, logic0.511ns and route7.178ns
+(93.354%), six LUT levels, clock skew-0.142ns. This is a PV write-enable
+control path with dominant routing cost, not a newly identified long multiply
+chain. It strengthens the motivation for the later compact bank-storage
+experiment, whose own placement and routing still require acceptance.
+
+Final resource counts: LUT407924 (logic398297,LUTRAM9165,SRL462),
+FF264247,DSP514,RAMB36=60. DRC reports1742 findings:817/385/514 DSP pipeline
+warnings, one BUFG cascade warning, one no-routable-load warning and24 advisory
+findings; no Error/Critical severity in its summary. CDC/exception reports are
+retained, not declared closed because routing succeeded.
+
+Vivado explicitly terminates on `Global max timing failed; reports retained`.
+The old non-frozen Bash launcher subsequently exhibits the known script-read
+offset failure (`-ip-vivado-tcls: command not found`) and records exit127.
+The redirected outer implementation log therefore contains the launcher error;
+the complete underlying `design/vivado.log` preserves the tool run and timing
+failure. Do not replace127 with an invented successful or timing-only exit.
+The current bank-swap run uses the frozen launcher introduced earlier.
+
+Evidence: `evidence/normalize-publication-routed-failure`, including all final
+audit reports, both logs, original input manifest, actual exit code and hashes.
+No bitstream was exported or programmed.

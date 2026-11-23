@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "wns_ns": -1.305,
+    "tns_ns": -44247.109,
+    "setup_failing": 89761,
+    "setup_total": 584166,
+    "whs_ns": 0.0,
+    "ths_ns": 0.0,
+    "hold_failing": 0,
+    "hold_total": 584166,
+    "wpws_ns": 0.0,
+    "tpws_ns": 0.0,
+    "pulse_failing": 0,
+    "pulse_total": 278590
+  },
+  "timing_summary_pass": false,
+  "failures": [
+    "wns"
+  ],
+  "full_physical_acceptance": false,
+  "remaining_review": [
+    "route completion",
+    "DRC",
+    "clock periods",
+    "unconstrained endpoints",
+    "exceptions",
+    "CDC/reset"
+  ],
+  "process_exit": 127,
+  "frozen_inputs_verified": 116,
+  "scope": "Final routed failure, not accepted bitstream",
+  "source_directory": "/tmp/fsa-nm37-standard-implementation.NBJ5Ux"
+}
