@@ -188,3 +188,23 @@ See [review](controller-finalize-review.md) and
 online softmax state across key tiles, exponentiation/denominator and PV, then
 production frontend/full-attention regression. This remains a prototype simulation,
 not a completed standard attention accelerator or model/board validation.
+
+
+## Online softmax statistics and accuracy checkpoint
+
+[Standalone reproduction](../../prototypes/standard_attention/ONLINE_SOFTMAX.md)
+maintains query-row maximum and denominator across key tiles and outputs
+unnormalized weights plus the alpha factor needed to rescale a future PV
+numerator. It explicitly handles empty rows and commits history only after all
+outputs are consumed. This stage is not yet connected to the controller chain.
+
+Same-source 8/64-piece EasyFloat EXP2 comparisons pass 138 tiles, 35,328 weights
+and 11 rejected transactions each. A continuous 64-key-tile fixture exposed
+1.93% denominator drift with eight pieces; 64 pieces reduces the measured drift
+to 0.01395%, with exact agreement against the independently computed PWL/state
+oracle. The prototype defaults to 64 pieces; production PE is unchanged.
+See [review and limits](online-softmax-review.md) and
+[evidence](evidence/online-softmax-checkpoint/manifest.json).
+
+Next connect this stage to score finalization, then implement PV and final
+normalization. No complete attention/model, timing or new bitstream is claimed.

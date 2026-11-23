@@ -1,0 +1,5 @@
+Current source class: easyfloat.FMA: file:/tmp/fsa-online-softmax.vLN7yv/classes/
+Current source class: easyfloat.MulAddExp2: file:/tmp/fsa-online-softmax.vLN7yv/classes/
+Online EXP2 pieces: 8
+EXP2 slopes: 3eb95c1e,3eca22e7,3edc6e66,3ef061c9,3f0311b7,3f0eee96,3f1bde51,3f29f9c9
+EXP2 intercepts: 3f5cae0f,3f640507,3f6ae156,3f711d65,3f768dcf,3f7b00a2,3f7e3c91,3f800000

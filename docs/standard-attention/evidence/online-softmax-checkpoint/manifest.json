@@ -1,0 +1,178 @@
+{
+  "status": "passed",
+  "root_acceptance": true,
+  "baseline_commit": "e0bc77eb",
+  "runner": "prototypes/standard_attention/run_online_softmax.sh",
+  "default_pieces": 64,
+  "runs": [
+    {
+      "pieces": 8,
+      "result_directory": "/tmp/fsa-online-softmax.vLN7yv",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "tiles": 138,
+      "weights": 35328,
+      "row_recurrences": 2208,
+      "stalled_output_checks": 12381,
+      "rejected_transactions": 11,
+      "fixture_cycles": 20478,
+      "continuous_tile_stream": 64,
+      "continuous_stream_weights": 16384,
+      "max_exp_relative_error": 0.000940648655,
+      "max_denominator_relative_error": 0.0193072917,
+      "exp_limit": 0.002,
+      "short_stream_denominator_limit": 0.02,
+      "long_stream_denominator_limit": 0.08,
+      "generated_rtl": [
+        {
+          "file": "OnlineSoftmaxArithmetic.sv",
+          "sha256": "5e3ccd23caaa2dd4cf8dd793ae5d76581addea8d5d42689475eb5d7838da72cb"
+        }
+      ]
+    },
+    {
+      "pieces": 64,
+      "result_directory": "/tmp/fsa-online-softmax.oekNpt",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "tiles": 138,
+      "weights": 35328,
+      "row_recurrences": 2208,
+      "stalled_output_checks": 12381,
+      "rejected_transactions": 11,
+      "fixture_cycles": 20478,
+      "continuous_tile_stream": 64,
+      "continuous_stream_weights": 16384,
+      "max_exp_relative_error": 1.62536997e-05,
+      "max_denominator_relative_error": 0.000139525965,
+      "exp_limit": 5e-05,
+      "short_stream_denominator_limit": 0.002,
+      "long_stream_denominator_limit": 0.002,
+      "generated_rtl": [
+        {
+          "file": "OnlineSoftmaxArithmetic.sv",
+          "sha256": "34e919ce764f20ca3bf3a2202d3ed2298edc5c8942b5ddac497d29b3b30f95e2"
+        }
+      ]
+    }
+  ],
+  "oracle": "independent analytic PWL coefficients, FP32 ordered arithmetic, plus true-exp online reference",
+  "bitwise_pwl_domain": "bounded normal/zero fixtures; not all IEEE cases",
+  "reset_tested": [
+    "during input capture",
+    "while output stalled"
+  ],
+  "controller_connected": false,
+  "pv": false,
+  "normalized_attention": false,
+  "model_inference": false,
+  "physical_timing": false,
+  "bitstream_generated": false,
+  "production_pe_modified": false,
+  "artifacts": [
+    {
+      "file": "pieces8/compile.log",
+      "sha256": "ee2d7d22208cdb8a4c64d44f3d5d3ce714e54917ac8ae79f8bea64ab48e70e44",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/compile.log"
+    },
+    {
+      "file": "pieces8/generate.log",
+      "sha256": "f049a0d8871df4cb15af2fef360385a1e79df4c828531760c769f617e51f8348",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/generate.log"
+    },
+    {
+      "file": "pieces8/test.log",
+      "sha256": "90676417e80550de73be0218aa13fc0ec1d9cdc81111963e14acb4f2489c8e32",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/test.log"
+    },
+    {
+      "file": "pieces8/source-sha256.txt",
+      "sha256": "fc0d5101d960c6aaede72f83fcca12e7a32a8bdb902bda0b4f64997779a6ad71",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/source-sha256.txt"
+    },
+    {
+      "file": "pieces8/source-verification.log",
+      "sha256": "877a91b849419b21101ae771a8b2a2e8408da41663534b88b5997487dc95a588",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/source-verification.log"
+    },
+    {
+      "file": "pieces8/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/compiler-sha256.txt"
+    },
+    {
+      "file": "pieces8/versions.txt",
+      "sha256": "230adac0ff9acfc6d769b5a45901a9531a4765cd3a1f9499f5e4c80df17ef744",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/versions.txt"
+    },
+    {
+      "file": "pieces8/exp-pieces.txt",
+      "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/exp-pieces.txt"
+    },
+    {
+      "file": "pieces8/constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-online-softmax.vLN7yv/constant-python.log"
+    },
+    {
+      "file": "pieces64/compile.log",
+      "sha256": "865a9b72cc16c7a480b7cf31e01364f2392b1d661b4a77401f97a42928e56e55",
+      "source": "/tmp/fsa-online-softmax.oekNpt/compile.log"
+    },
+    {
+      "file": "pieces64/generate.log",
+      "sha256": "87e6ff07f7530a5fa550aa840f589000a0047825ed03116f8c6eeb6925718eee",
+      "source": "/tmp/fsa-online-softmax.oekNpt/generate.log"
+    },
+    {
+      "file": "pieces64/test.log",
+      "sha256": "8e0234e453a3823a32b707d33f404292795d98eff0e2bff1c6d7d163fd8e3537",
+      "source": "/tmp/fsa-online-softmax.oekNpt/test.log"
+    },
+    {
+      "file": "pieces64/source-sha256.txt",
+      "sha256": "fc0d5101d960c6aaede72f83fcca12e7a32a8bdb902bda0b4f64997779a6ad71",
+      "source": "/tmp/fsa-online-softmax.oekNpt/source-sha256.txt"
+    },
+    {
+      "file": "pieces64/source-verification.log",
+      "sha256": "877a91b849419b21101ae771a8b2a2e8408da41663534b88b5997487dc95a588",
+      "source": "/tmp/fsa-online-softmax.oekNpt/source-verification.log"
+    },
+    {
+      "file": "pieces64/compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-online-softmax.oekNpt/compiler-sha256.txt"
+    },
+    {
+      "file": "pieces64/versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-online-softmax.oekNpt/versions.txt"
+    },
+    {
+      "file": "pieces64/exp-pieces.txt",
+      "sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+      "source": "/tmp/fsa-online-softmax.oekNpt/exp-pieces.txt"
+    },
+    {
+      "file": "pieces64/constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-online-softmax.oekNpt/constant-python.log"
+    }
+  ],
+  "earlier_runs": [
+    {
+      "directory": "/tmp/fsa-online-softmax.tBtY3C",
+      "runner_exit": 0,
+      "tiles": 72,
+      "note": "Initial 8-piece coverage; superseded by expanded paired runs."
+    },
+    {
+      "directory": "/tmp/fsa-online-softmax.OLMqpz",
+      "runner_exit": 0,
+      "tiles": 138,
+      "note": "Expanded 8-piece run exposed 1.93% accumulated denominator approximation error; retained configurable 8 baseline and evaluated 64 pieces."
+    }
+  ]
+}
