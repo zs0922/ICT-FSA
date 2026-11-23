@@ -41,3 +41,21 @@ Isolated old/new PV synthesis uses identical arithmetic RTL/tool/part/boundary
 in `/tmp/fsa-pv-bank-memory-{old,new}01`; results are pending. This compares
 standalone synthesis only, not board resource/timing acceptance. Older physical
 runs and model replays remain frozen and are not counted for this changed RTL.
+
+## Whole core and elaboration accepted; physical run launched
+
+Whole-core `MdzAnT` exits0 with verified source hashes:29tiles,17finaljobs,
+6rejects,226196cycles, mixed2.57985208e-5/absolute2.59773347e-5. Counters match
+PV-prefetch:AR512/R7200/AW137/W1888/B137, AXILreads30683. Independent FP64
+first-tile mixed2.4721220255208287e-5 passes. Evidence:`pv-bank-swap-core`.
+
+Elaboration `bQceQh` exits0 with verified hashes and structural audit: legacy
+unchanged except ordering; one16×16 standard array, control32 and
+memory256/address34/localID2. Evidence:`pv-bank-swap-elaboration`.
+
+Full implementation is newly launched at
+`/tmp/fsa-nm37-standard-implementation.PFSulk`, frozen-driver record
+`/tmp/fsa-frozen-implementation-launch.bghpquf5`. This is pending, not a timing
+pass. Startup and long-context regressions are running. Complete Qwen/DeepSeek
+replays have separate launches `/tmp/fsa-pv-bank-swap-{qwen,deepseek}01-launch.log`;
+no earlier package's model replay is substituted. No bitstream is exported.
