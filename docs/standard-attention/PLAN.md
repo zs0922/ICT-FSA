@@ -20,7 +20,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Predecessor QK candidate fails post-place setup at -1.346 ns. New normalization publication candidate passes isolated routed timing (+0.235 ns), but full-board routing remains pending; no accepted new image (normalize-publication-review.md) |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
 | G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication all-head RTL replays remain running. Llama access HTTP401; no FPGA model run |
-| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Protocol specified below; fair measurements pending board acceptance |
+| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Repeated-request runner implemented and software-tested; fair measurements pending board acceptance |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
 marked passed by random QKV or a CPU-only KV adapter. Physical acceptance and
@@ -143,7 +143,7 @@ staging. Legacy PE defaults remain unchanged. See
 5. Complete G7 under the measurement protocol below. Preserve failures and
    original results; local commits only, no push.
 
-## G7 measurement protocol (not yet executed)
+## G7 measurement protocol (runner implemented; not yet board-executed)
 
 Freeze model/tokenizer/framework hashes, prompt token IDs, generation length,
 CPU thread count, numeric policy, source and loaded image for each comparison.

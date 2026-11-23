@@ -97,9 +97,13 @@ def main():
     p.add_argument('--workspace-base',type=lambda s:int(s,0),required=True)
     p.add_argument('--prompt',default='The capital of France is')
     p.add_argument('--new-tokens',type=int,default=4);p.add_argument('--threads',type=int,default=4)
+    p.add_argument('--benchmark-pairs',type=int,default=0,help='optional repeated protocol, minimum 10 measured pairs; expensive')
+    p.add_argument('--benchmark-warmups',type=int,default=3)
     p.add_argument('--dry-run',action='store_true',help='validate inputs/load CPU model; never open device')
     a=p.parse_args()
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
+    if a.benchmark_pairs<0 or (a.benchmark_pairs and (a.benchmark_pairs<10 or a.benchmark_warmups<3)):
+        raise ValueError('benchmark requires >=10 pairs and >=3 warmups')
     import transformers
     if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
     files=validate_inputs(a.snapshot,a.bitstream,a.confirm_loaded_bit_sha256,a.exclusive_device_and_workspace,a.model)
@@ -116,8 +120,9 @@ def main():
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
         'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run,
+        'benchmark_pairs':a.benchmark_pairs,'benchmark_warmups':a.benchmark_warmups,
         'source_hashes':{name:sha256(Path(__file__).with_name(name)) for name in
-            ('run_pretrained_fpga.py','run_pretrained_emulation.py',MODELS[a.model][0],'backend.py','transformers_adapter.py',
+            ('run_pretrained_fpga.py','benchmark_requests.py','run_pretrained_emulation.py',MODELS[a.model][0],'backend.py','transformers_adapter.py',
              'xdma_transport.py','mmio.py','descriptor.py','qk_layout.py','value_layout.py','output_layout.py')},
         'mmio_module_sha256':sha256(a.mmio_module)}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
@@ -136,6 +141,29 @@ def main():
         transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
             workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
         backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+        benchmark=None
+        if a.benchmark_pairs:
+            from benchmark_requests import run_pairs
+            def sample(use_fpga):
+                measurement={}
+                dispatch=[]
+                try:
+                    if use_fpga:
+                        ad=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
+                        dispatch=ad.records
+                        with ad:ids,_,times=trajectory(model,tokens,a.new_tokens,measurement=measurement)
+                        accounting=summarize_calls(dispatch,model.config.num_hidden_layers*a.new_tokens)
+                    else:
+                        ids,_,times=trajectory(model,tokens,a.new_tokens,measurement=measurement)
+                        accounting={'attention_dispatches':0,'hardware_execution_seconds':None}
+                except Exception:
+                    # Keep partial device evidence even when a request fails.
+                    (a.out/'benchmark-failed-calls.json').write_text(json.dumps(dispatch,indent=2)+'\n')
+                    raise
+                return {'token_ids':ids,'request':measurement,'model_call_seconds':times,
+                        'accounting':accounting,'calls':dispatch}
+            benchmark=run_pairs(lambda:sample(False),lambda:sample(True),a.out/'benchmark',
+                                warmups=a.benchmark_warmups,repetitions=a.benchmark_pairs)
         request_timings={k:{} for k in ('native','teacher_forced','free')}
         native_ids,native_logits,native_times=trajectory(model,tokens,a.new_tokens,measurement=request_timings['native'])
         adapter=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
@@ -150,7 +178,7 @@ def main():
             metrics.append({'max_abs':float(diff.max()),'mean_abs':float(diff.mean()),
                             'argmax_match':bool(ref.argmax()==out.argmax())})
         expected=model.config.num_hidden_layers*a.new_tokens
-        summary={'status':'completed_measurement','request_timings':request_timings,'native_ids':native_ids,'teacher_forced_ids':actual_ids,
+        summary={'status':'completed_measurement','benchmark':benchmark,'request_timings':request_timings,'native_ids':native_ids,'teacher_forced_ids':actual_ids,
             'free_ids':free_ids,'native_text':tokenizer.decode(native_ids),'free_text':tokenizer.decode(free_ids),
             'native_model_call_seconds':native_times,'teacher_forced_model_call_seconds':actual_times,
             'free_model_call_seconds':free_times,'same_context_logit_metrics':metrics,

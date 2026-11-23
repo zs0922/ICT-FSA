@@ -117,3 +117,44 @@ smoke run without warmups/repetitions. Follow PLAN.md G7 before claiming speedup
 Nine focused runner tests pass, including a deterministic clock fixture that
 separates model-call time from host gaps and checks the one-token boundary.
 Evidence: `evidence/request-timing`. No device was accessed.
+
+## Repeated request measurements (software-tested, not board-executed)
+
+After the new SA01 image has passed attention correctness and the existing
+operator/image/device preflight, add these options to the documented board-run
+command:
+
+```bash
+--benchmark-pairs 10 --benchmark-warmups 3
+```
+
+The default remains disabled. This is expensive: each backend runs one first
+session request, three warmups and ten measured requests, followed by the
+existing native/teacher-forced/free correctness trajectories. Use a fresh output
+directory and an otherwise idle host. The first-session label does not mean OS
+page caches were flushed or the board was power-cycled. Model loading and
+transport opening happen before these measurements.
+
+The same loaded model, transport and hardware workspace are reused. Each
+`trajectory` starts with a fresh model KV cache. Measured pairs alternate
+native→FPGA and FPGA→native. CPU is the pinned float32 eager model; FPGA uses
+explicit FP16-QK/FP32-V FTZ, so this is a mixed-precision comparison. The prompt,
+thread count, weights and source hashes are retained in provenance. Each sample
+records its generated IDs, request/TTFT/inter-token timing, model-call times,
+and complete per-attention dispatch accounting. CPU does not use the adapter.
+
+`benchmark/samples.jsonl` is flushed after every request, including a failed
+request. Failed FPGA calls are additionally preserved in
+`benchmark-failed-calls.json`; the run raises immediately without retry/reset or
+CPU fallback. `benchmark/summary.json` exists only after the full protocol
+completes. Individual samples and the summary deliberately do not assert fair
+performance acceptance: numerical agreement, prompt/dtype interpretation and
+host contention still require review. Hardware execution seconds remain null;
+MMIO wait time is not a hardware cycle count. JSON serialization happens after
+the recorded request interval. Raw samples are retained rather than reporting
+an unreviewed aggregate speedup.
+
+Software validation: `test_benchmark_requests` covers exact request counts,
+alternating measured order, output preservation, failure persistence/no retry,
+and invalid counts. Combined with existing board-runner tests, 12 tests pass;
+this uses no FPGA and does not validate real device performance.
