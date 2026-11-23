@@ -2,6 +2,8 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SEED=${FSA_NORMALIZE_SEED:-true}
+STAGES=${FSA_NORMALIZE_FMA_STAGES:-0}
+case "$STAGES" in 0|2) ;; *) echo "Invalid reciprocal FMA stages: $STAGES" >&2; exit 2;; esac
 case "$SEED" in true) DEFINE=;; false|default) DEFINE=-DLEGACY_SEED;; *) echo "Invalid seed: $SEED" >&2; exit 2;; esac
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/fsa-normalize.XXXXXX")
 JAR=${FSA_TOOL_JAR:-/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/generator.jar}
@@ -22,9 +24,10 @@ java -cp "$CP" scala.tools.nsc.Main -Ymacro-annotations -classpath "$CP" -Xplugi
  -d "$OUT/classes" "${SOURCES[@]}" > "$OUT/compile.log" 2>&1
 cd "$ROOT"
 printf '%s\n' "$SEED" > "$OUT/seed.txt"
-java -Dfsa.normalizeSeed="$SEED" -cp "$OUT/classes:$CP" GenerateNormalize "$OUT/rtl" > "$OUT/generate.log" 2>&1
+printf '%s\n' "$STAGES" > "$OUT/reciprocal-fma-stages.txt"
+java -Dfsa.normalizeSeed="$SEED" -Dfsa.normalizeFmaStages="$STAGES" -cp "$OUT/classes:$CP" GenerateNormalize "$OUT/rtl" > "$OUT/generate.log" 2>&1
 verilator --assert --cc --exe --build -j 4 --top-module normalize \
- -CFLAGS "-fno-fast-math -ffp-contract=off $DEFINE" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
+ -CFLAGS "-fno-fast-math -ffp-contract=off $DEFINE -DFSA_RECIPROCAL_FMA_STAGES=$STAGES" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
  "$ROOT/prototypes/standard_attention/normalize.sv" \
  "$ROOT/prototypes/standard_attention/test_normalize.cpp" > "$OUT/build.log" 2>&1
 "$OUT/model/Vnormalize" | tee "$OUT/test.log"

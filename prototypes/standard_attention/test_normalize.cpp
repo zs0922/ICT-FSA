@@ -7,6 +7,11 @@
 #include <stdexcept>
 #include <random>
 #include <algorithm>
+#ifndef FSA_RECIPROCAL_FMA_STAGES
+#define FSA_RECIPROCAL_FMA_STAGES 0
+#endif
+constexpr unsigned reciprocalCycles=19*(FSA_RECIPROCAL_FMA_STAGES+1);
+constexpr unsigned reciprocalBound=16*reciprocalCycles+32;
 Vnormalize d; uint64_t cycles=0,words=0; double maxerr=0; unsigned failures=0;
 uint32_t bits(float x){uint32_t y;memcpy(&y,&x,4);return y;}
 float fp(uint32_t x){float y;memcpy(&y,&x,4);return y;}
@@ -21,7 +26,7 @@ float r=.75f;
 #endif
 for(int j=0;j<9;++j){float p=std::fma(-m,r,2.f);r=std::fma(r,p,0.f);}return std::ldexp(r,-e);}
 void begin(unsigned dim,uint16_t rows,float*den){d.value_dim=dim;d.row_valid=rows;for(int l=0;l<16;++l)d.denominator[l]=bits(den[l]);d.begin_valid=1;d.eval();req(d.begin_ready,"begin ready");tick();d.begin_valid=0;}
-void ready(){for(int t=0;!d.in_ready&&t<400;++t)tick();req(d.in_ready,"reciprocal did not finish");}
+void ready(){for(int t=0;!d.in_ready&&t<reciprocalBound;++t)tick();req(d.in_ready,"reciprocal did not finish");}
 int main(int argc,char**argv){Verilated::commandArgs(argc,argv);try{
 std::mt19937 rng(117);reset();
 for(unsigned n=0;n<120;++n){unsigned dim=(n%3==0?16:n%3==1?64:128);uint16_t rows=n%11==0?0:n%5==0?0x5555:0xffff;float den[16];
@@ -61,5 +66,23 @@ for(int n=0;n<5;++n){reset();float den[16];for(auto&v:den)v=1;begin(16,0xffff,de
 reset();{float den[16];for(auto&v:den)v=2;begin(16,0xffff,den);ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);d.numerator[0]=0x00800000;tick();req(d.protocol_error&&!d.out_valid,"underflow must fail closed");++rejects;}
 // Reset reciprocal midway and output stall; next transaction must have no stale valid.
 for(int phase=0;phase<2;++phase){reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);if(phase){ready();d.in_valid=1;d.in_index=0;for(int l=0;l<16;++l)d.numerator[l]=bits(1.f);tick();req(d.out_valid,"output pending reset");}else for(int i=0;i<7;++i)tick();reset();for(int i=0;i<400;++i){tick();req(!d.out_valid&&!d.done&&!d.protocol_error,"stale after reset");}}
+// Abort every arithmetic age in both the first and final reciprocal lane.
+// Restart with a different denominator and verify all outputs, including stalls.
+unsigned aborts=0;
+for(unsigned last:{0u,15u})for(unsigned age=0;age<reciprocalCycles;++age){
+ reset();float den[16];for(auto&v:den)v=1.5f;begin(16,0xffff,den);
+ for(unsigned t=0;t<last*reciprocalCycles+age;++t)tick();
+ reset();for(unsigned t=0;t<reciprocalBound;++t){tick();req(!d.out_valid&&!d.done&&!d.protocol_error,"aborted reciprocal leaked");}
+ for(auto&v:den)v=2.f;begin(16,0xffff,den);ready();
+ d.out_ready=0;
+ for(unsigned f=0;f<16;++f){
+  d.in_valid=1;d.in_index=f;for(unsigned l=0;l<16;++l)d.numerator[l]=bits(1.f);
+  d.eval();req(d.in_ready,"restart ready");tick();d.in_valid=0;
+  for(unsigned stall=0;stall<3;++stall){req(d.out_valid&&d.out_index==f,"restart stalled result");for(unsigned l=0;l<16;++l)req(d.out_bits[l]==bits(.5f),"restart stale arithmetic");tick();}
+  d.out_ready=1;tick();d.out_ready=0;
+ }
+ req(d.done&&!d.busy,"restart completes");++aborts;
+}
+std::cout<<"PASS: reciprocal reset/restarts="<<aborts<<" fma_stages="<<FSA_RECIPROCAL_FMA_STAGES<<"\n";
 std::cout<<"PASS: 120 normalization transactions words="<<words<<" rejected="<<rejects<<" max_scaled_error="<<maxerr<<" division_tolerance_failures="<<failures<<" cycles="<<cycles<<"\n";
 return 0;}catch(const std::exception&e){std::cerr<<"FAIL cycle "<<cycles<<": "<<e.what()<<"\n";return 1;}}
