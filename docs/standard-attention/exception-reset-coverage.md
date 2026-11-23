@@ -3,7 +3,9 @@
 This is a coverage map, not a new test result or permission to reset live hardware.
 The current PV bank-swap package is
 `f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
-Full-board timing/CDC and actual standard-attention board recovery remain pending.
+Full-board setup/hold/pulse and bus-skew checks pass, and the experimental image
+is exported. CDC/reset assumptions have a bounded experimental review; actual
+standard-attention board recovery and production reset/retrain closure remain pending.
 
 | Condition | Verified behavior and evidence | Limit / next acceptance |
 |---|---|---|
@@ -31,8 +33,8 @@ Full-board timing/CDC and actual standard-attention board recovery remain pendin
    Until that exists, stop hardware submission and report the failed session;
    operator reinitialization/programming remains outside automatic runners.
 5. A fresh session after recovery must repeat capability/idle checks and a small
-   reference-checked attention task before model execution. This procedure is
-   still awaiting a timing-accepted image and actual board evidence.
+   reference-checked attention task before model execution. The experimental timing-checked image now exists, but this procedure still
+   awaits manual loading and actual board evidence.
 
 The software entry is documented in [pretrained-board-runner.md](pretrained-board-runner.md).
 No new reset path, RTL exception or automatic programming is introduced here.
