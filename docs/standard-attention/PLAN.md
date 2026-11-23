@@ -16,7 +16,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
-| G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; true startup, complete model schedules and vendor boundaries pending |
+| G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; generated startup passes digital tests; complete model schedules and vendor boundaries pending |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
 | G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | KV semantic adapter tests pass; no model downloaded/run |
@@ -61,9 +61,10 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   reads now passes (nm37-read-contention-review.md). Simultaneous synthetic
   XDMA-side reads and writes also pass (nm37-rw-contention-review.md);
   generated control Buffer/adapter and memory components now pass combined
-  runtime (nm37-full-path-review.md); actual startup/vendor/physical acceptance
-  remains pending.
-* Next: exercise production interconnect contention/startup, finish physical host
+  runtime (nm37-full-path-review.md). Generated HBM startup now passes
+  standalone and combined digital tests (nm37-startup-path-review.md);
+  vendor/physical acceptance remains pending.
+* Next: bound unexpected-ID/live-reset recovery, finish physical host
   transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.

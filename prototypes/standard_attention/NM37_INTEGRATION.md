@@ -41,6 +41,8 @@ bash prototypes/standard_attention/run_nm37_memory_path.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_read_contention.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_rw_contention.sh "$ELAB_RESULT"
 bash prototypes/standard_attention/run_nm37_full_path.sh "$ELAB_RESULT"
+bash prototypes/standard_attention/run_generated_hbm_startup.sh "$ELAB_RESULT"
+bash prototypes/standard_attention/run_nm37_startup_path.sh "$ELAB_RESULT"
 ```
 
 Never reuse an existing package output path; the packager refuses it. The runner

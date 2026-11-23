@@ -2,9 +2,10 @@
 import re,sys
 from pathlib import Path
 rtl,core,out=map(Path,sys.argv[1:4])
-contention=len(sys.argv)==5 and sys.argv[4] in ("--read-contention", "--rw-contention", "--full-path")
-write_contention=len(sys.argv)==5 and sys.argv[4] in ("--rw-contention", "--full-path")
-full_path=len(sys.argv)==5 and sys.argv[4]=="--full-path"
+contention=len(sys.argv)==5 and sys.argv[4] in ("--read-contention", "--rw-contention", "--full-path", "--startup-path")
+write_contention=len(sys.argv)==5 and sys.argv[4] in ("--rw-contention", "--full-path", "--startup-path")
+full_path=len(sys.argv)==5 and sys.argv[4] in ("--full-path", "--startup-path")
+startup_path=len(sys.argv)==5 and sys.argv[4]=="--startup-path"
 def ports(text,name,parameter=False):
  text=re.sub(r'//[^\n]*','',text)
  pattern=r'\)\s*\((.*?)\);' if parameter else r'module\s+'+name+r'\s*\((.*?)\);'
@@ -16,7 +17,7 @@ def ports(text,name,parameter=False):
  return result
 cp=ports(core.read_text(),'axi_control_attention',True)
 mods={n:ports((rtl/(n+'.sv')).read_text(),n) for n in ('AXI4Xbar','AXI4UserYanker','HBMAXIStartupGate')}
-lines=['module nm37_memory_attention('+','.join(f'{d} {w} {n}' for n,(d,w) in cp.items())+(',output logic xd_done, read_overlap' if contention else '')+(',output logic xd_write_done, write_overlap' if write_contention else '')+');']
+lines=['module nm37_memory_attention('+','.join(f'{d} {w} {n}' for n,(d,w) in cp.items())+(',output logic xd_done, read_overlap' if contention else '')+(',output logic xd_write_done, write_overlap' if write_contention else '')+(',input logic apb_clock, apb_complete, output logic startup_ready, apb_reset_n, axi_reset_n' if startup_path else '')+');']
 if contention:
  for n,(d,w) in mods['AXI4Xbar'].items():
   if n.startswith('auto_anon_in_0_'):lines.append(f'wire {w} xd_{n[15:]};')
@@ -74,7 +75,7 @@ inst('AXI4Xbar',connections)
 inst('AXI4UserYanker',{n:('clk' if n=='clock' else 'reset' if n=='reset' else ('x_'+n[8:] if n.startswith('auto_in_') else 'y_'+n[9:])) for n in mods['AXI4UserYanker']})
 connections={}
 for n,(d,w) in mods['HBMAXIStartupGate'].items():
- if n=='io_enable':v='initialized'
+ if n=='io_enable':v='startup_ready' if startup_path else 'initialized'
  elif n.startswith('io_in_'):v='y_'+n[6:]
  else:
   s=n[7:];v=scalar(s)
@@ -118,4 +119,6 @@ if write_contention:
        'host_aw_valid':'aw_valid','host_aw_ready':'aw_ready','host_w_valid':'w_valid','host_w_ready':'w_ready','host_b_valid':'b_valid','host_b_ready':'b_ready','host_b_id':'b_id','host_b_resp':'b_resp'}
  inst('nm37_write_contention_fixture',conn)
  lines.append("always @(posedge clk) if (!reset && aw_valid) assert(raw_aw_bits_id[4:2]==3'b100);")
+if startup_path:
+ inst('HBMStartupControl',{'io_apbClock':'apb_clock','io_axiClock':'clk','io_reset':'reset','io_apbComplete':'apb_complete','io_apbResetN':'apb_reset_n','io_axiResetN':'axi_reset_n','io_trafficReady':'startup_ready'})
 lines.append('endmodule');out.write_text('\n'.join(lines)+'\n')

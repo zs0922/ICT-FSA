@@ -1,0 +1,1 @@
+PASS: generated HBMStartupControl scenarios=27 checks=36315; stopped APB, release-edge ordering, completion loss fail-stop, no warm reopen, stopped-clock cold reset, cold recovery

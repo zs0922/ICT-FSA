@@ -36,6 +36,9 @@ unsigned totalXDReads=0,totalReadOverlap=0;
 #ifdef FSA_NM37_WRITE_CONTENTION
 unsigned totalXDWrites=0,totalWriteOverlap=0;
 #endif
+#ifdef FSA_NM37_STARTUP_PATH
+unsigned apbTick=0,startupChecks=0;
+#endif
 uint32_t bits(float x){uint32_t u;std::memcpy(&u,&x,4);return u;}
 uint16_t half(float x){if(x==0)return 0;uint32_t u=bits(x);return ((u>>16)&0x8000)|((((u>>23)&255)-112)<<10)|((u>>13)&1023);}
 float from_half(uint16_t x){if(!(x&0x7fff))return 0;uint32_t u=(uint32_t(x&0x8000)<<16)|((uint32_t((x>>10)&31)+112)<<23)|(uint32_t(x&1023)<<13);float y;std::memcpy(&y,&u,4);return y;}
@@ -169,13 +172,34 @@ struct Bench {
 #ifdef FSA_NM37_WRITE_CONTENTION
   if(!d.reset){totalXDWrites+=d.xd_write_done;totalWriteOverlap+=d.write_overlap;}
 #endif
+#ifdef FSA_NM37_STARTUP_PATH
+  // AXI period four fixture ticks, APB period six: 150:100 clock ratio.
+  for(unsigned sub=0;sub<4;sub++){
+   if(++apbTick%3==0)d.apb_clock=!d.apb_clock;
+   d.clk=sub<2;d.eval();
+   if(sub==0){d.r_valid=pendingR;d.b_valid=pendingB;}
+  }
+  cycle++;
+#else
   d.clk=1;d.eval();d.r_valid=pendingR;d.b_valid=pendingB;d.clk=0;d.eval();cycle++;
+#endif
  }
- void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized,"startup opened before 96 flush edges");
+ void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;
+#ifdef FSA_NM37_STARTUP_PATH
+ d.apb_complete=0;
+#endif
+heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized,"startup opened before 96 flush edges");
 #ifndef FSA_NM37_FULL_PATH
 check(!d.s_aw_ready&&!d.s_w_ready&&!d.s_ar_ready,"direct control opened before initialization");
 #endif
-step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
+step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");
+#ifdef FSA_NM37_STARTUP_PATH
+ for(unsigned i=0;i<17;i++){step();check(!d.startup_ready&&!d.ar_valid&&!d.aw_valid&&!d.w_valid,"traffic before APB completion");startupChecks++;}
+ d.apb_complete=1;
+ unsigned guard=0;while(!d.startup_ready){step();check(++guard<30,"HBM startup did not open");}
+ check(d.apb_reset_n&&d.axi_reset_n,"traffic before reset release");
+#endif
+histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
  unsigned write(uint64_t addr,uint32_t value,unsigned order=0){d.s_aw_address=0x9000ULL+addr;d.s_aw_id=control_id(writes);d.s_aw_len=0;d.s_aw_size=2;d.s_aw_burst=1;d.s_aw_lock=0;d.s_w_last=1;d.s_w_data=value;d.s_w_strb=15;d.s_b_ready=0;bool aw=false,w=false;for(unsigned n=0;;n++){d.s_aw_valid=!aw&&(order!=2||n>=3);d.s_w_valid=!w&&(order!=1||n>=3);eval();bool af=d.s_aw_valid&&d.s_aw_ready,wf=d.s_w_valid&&d.s_w_ready;step();aw|=af;w|=wf;if(aw&&w)break;check(n<100,"MMIO AW/W timeout");}d.s_aw_valid=d.s_w_valid=0;unsigned guard=0;while(!d.s_b_valid){step();check(++guard<100,"MMIO B timeout");}unsigned resp=d.s_b_resp;check(d.s_b_id==control_id(writes),"AXI BID not returned");for(unsigned i=0;i<3;i++){step();check(d.s_b_valid&&d.s_b_resp==resp&&d.s_b_id==control_id(writes),"MMIO B stall changed");}d.s_b_ready=1;step();d.s_b_ready=0;writes++;return resp;}
  uint32_t read(uint64_t addr,unsigned expected=0){d.s_ar_address=0x9000ULL+addr;d.s_ar_id=control_id(reads);d.s_ar_len=0;d.s_ar_size=2;d.s_ar_burst=1;d.s_ar_lock=0;d.s_ar_valid=1;d.s_r_ready=0;for(unsigned n=0;;n++){eval();bool fire=d.s_ar_ready;step();if(fire)break;check(n<100,"MMIO AR timeout");}d.s_ar_valid=0;unsigned guard=0;while(!d.s_r_valid){step();check(++guard<100,"MMIO R timeout");}uint32_t data=d.s_r_data;check(d.s_r_resp==expected&&d.s_r_id==control_id(reads)&&d.s_r_last,"AXI read response/id/last");if(addr==8&&(data&4)){check(!(data&8),"DONE overlaps ERROR");check(lastTile?doneW==valueDim*2:doneW==0,"STATUS DONE before final B response");check(!awSeen&&!pendingB&&!burstW,"STATUS DONE while write response pending");}for(unsigned i=0;i<3;i++){step();check(d.s_r_valid&&d.s_r_data==data&&d.s_r_id==control_id(reads)&&d.s_r_last,"MMIO R snapshot changed");}d.s_r_ready=1;step();d.s_r_ready=0;reads++;return data;}
  std::array<uint32_t,26> prepare(Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){
@@ -242,6 +266,10 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
 #ifdef FSA_NM37_WRITE_CONTENTION
  b.check(totalXDWrites>0&&totalWriteOverlap>0,"no actual XDMA-side write contention");
  std::printf("PASS: synthetic XDMA-side writes completed=%u simultaneous AW demand cycles=%u\n",totalXDWrites,totalWriteOverlap);
+#endif
+#ifdef FSA_NM37_STARTUP_PATH
+ b.check(startupChecks>0,"startup never tested");
+ std::printf("PASS: generated HBM startup with 150:100 independently phased clocks; blocked-before-completion checks=%u\n",startupChecks);
 #endif
  std::printf("PASS: full-address AXI control attention tiles=%u final_jobs=%u rejects=%u AXIL_writes=%u AXIL_reads=%u AR=%u Rbeats=%u AW=%u Wbeats=%u B=%u WbeforeAW=%u cycles=%u true_exp_mixed_error=%.9g abs=%.9g; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR\n",b.tiles,b.jobs,b.rejects,b.writes,b.reads,b.arCount,b.rCount,b.awCount,b.wCount,b.bCount,b.wBeforeAW,b.cycle,b.worstOutputScaled,b.worstOutputAbs);
 }

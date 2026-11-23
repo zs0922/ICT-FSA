@@ -1,4 +1,7 @@
-> 当前分支是 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）。
+> 当前分支为 `codex/a150-standard-attention`，标准 causal attention 集成实验。
+> 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，最新结果见 [HBM 启动与计算链路仿真](docs/standard-attention/nm37-startup-path-review.md)。生成的控制、计算、内存及启动组件已通过限定仿真；尚未完成整板、真实模型或新 bitstream 验收。下方保留历史版本说明，不代表本分支已完成板测。
+
+> 以下是此前 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）的历史入口。
 > 请先阅读 [实验入口](docs/inst-fetch/README.md)；下方既有版本表不代表本实验已通过板测。
 
 # A150 attention 后端实验分支
