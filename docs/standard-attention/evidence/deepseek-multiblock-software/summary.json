@@ -1,0 +1,201 @@
+{
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "files": {
+    "config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "threads": 4,
+  "model_dtype": "float32",
+  "fpga_calls": 0,
+  "mode": "software-SA01-protocol-emulation",
+  "prompt": "A computer receives a sequence of words, converts them into tokens, and uses attention to combine information from earlier positions. Explain in simple terms how keeping earlier keys and values can help generate the next token without recomputing every previous position. Give a short explanation with one concrete example.",
+  "prompt_token_ids": [
+    [
+      151646,
+      32,
+      6366,
+      21189,
+      264,
+      8500,
+      315,
+      4244,
+      11,
+      32722,
+      1105,
+      1119,
+      11211,
+      11,
+      323,
+      5711,
+      6529,
+      311,
+      15963,
+      1995,
+      504,
+      6788,
+      9892,
+      13,
+      81917,
+      304,
+      4285,
+      3793,
+      1246,
+      10282,
+      6788,
+      6894,
+      323,
+      2750,
+      646,
+      1492,
+      6923,
+      279,
+      1790,
+      3950,
+      2041,
+      37201,
+      628,
+      287,
+      1449,
+      3681,
+      2309,
+      13,
+      20678,
+      264,
+      2805,
+      16148,
+      448,
+      825,
+      14175,
+      3110,
+      13
+    ]
+  ],
+  "new_tokens": 8,
+  "native_token_ids": [
+    7281,
+    11,
+    10339,
+    1246,
+    279,
+    6529,
+    16953,
+    4278
+  ],
+  "emulated_teacher_forced_argmax": [
+    7281,
+    11,
+    10339,
+    1246,
+    279,
+    6529,
+    16953,
+    4278
+  ],
+  "emulated_free_token_ids": [
+    7281,
+    11,
+    10339,
+    1246,
+    279,
+    6529,
+    16953,
+    4278
+  ],
+  "native_text": " Also, explain how the attention mechanism works",
+  "emulated_free_text": " Also, explain how the attention mechanism works",
+  "native_call_seconds": [
+    0.6299633840098977,
+    0.09733799396781251,
+    0.09274957497837022,
+    0.09128372295526788,
+    0.09190676896832883,
+    0.09200032596709207,
+    0.09084446798078716,
+    0.0947886350331828
+  ],
+  "emulated_teacher_forced_seconds": [
+    1.5206155350315385,
+    0.3930387769942172,
+    0.3989290180034004,
+    0.39669007901102304,
+    0.4138662230107002,
+    0.4497357489890419,
+    0.543401061964687,
+    0.4899289199966006
+  ],
+  "emulated_free_seconds": [
+    1.8453639860381372,
+    0.4626446380279958,
+    0.39908142702188343,
+    0.3996366370120086,
+    0.40358090499648824,
+    0.4022728140116669,
+    0.4216419050353579,
+    0.40927825804101303
+  ],
+  "logit_metrics_same_context": [
+    {
+      "max_abs": 0.028844833374023438,
+      "mean_abs": 0.0039474875666201115,
+      "rms": 0.0051916856318712234,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.021694183349609375,
+      "mean_abs": 0.001440717140212655,
+      "rms": 0.0019086082465946674,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.016907691955566406,
+      "mean_abs": 0.0013208535965532064,
+      "rms": 0.0016358875436708331,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.01732158660888672,
+      "mean_abs": 0.0013992124004289508,
+      "rms": 0.0017160451970994473,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.012171745300292969,
+      "mean_abs": 0.001099606859497726,
+      "rms": 0.0013935969909653068,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.01471567153930664,
+      "mean_abs": 0.0012324042618274689,
+      "rms": 0.0016337546985596418,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.011118412017822266,
+      "mean_abs": 0.0014855039771646261,
+      "rms": 0.0018734137993305922,
+      "argmax_match": true
+    },
+    {
+      "max_abs": 0.013926029205322266,
+      "mean_abs": 0.0008467739098705351,
+      "rms": 0.0011117254616692662,
+      "argmax_match": true
+    }
+  ],
+  "teacher_forced_attention_calls": 224,
+  "free_attention_calls": 224,
+  "teacher_forced_completed_tiles": 14784,
+  "flushed_qkv_teacher_forced": [
+    184,
+    281,
+    0
+  ],
+  "acceptance": "measurement only; no hardware/PWL or general model-quality acceptance"
+}

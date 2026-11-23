@@ -6,7 +6,9 @@ No existing bitstream, PE pipeline, source checkout, or board results are modifi
 Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.
 
 A [pinned DeepSeek software smoke](deepseek-pretrained-review.md) now also completes;
-this does not establish DeepSeek RTL or board acceptance.
+this does not establish complete DeepSeek RTL or board acceptance.
+[Multi-block real-model software measurements](multiblock-model-review.md) cover
+56/57-token prefill plus eight generation steps for both pinned models.
 
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 

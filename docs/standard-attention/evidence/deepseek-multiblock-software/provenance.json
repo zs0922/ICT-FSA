@@ -1,0 +1,18 @@
+{
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "files": {
+    "config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "threads": 4,
+  "model_dtype": "float32",
+  "fpga_calls": 0,
+  "mode": "software-SA01-protocol-emulation",
+  "prompt": "A computer receives a sequence of words, converts them into tokens, and uses attention to combine information from earlier positions. Explain in simple terms how keeping earlier keys and values can help generate the next token without recomputing every previous position. Give a short explanation with one concrete example."
+}
