@@ -1,0 +1,6 @@
+{
+  "stage": "post_synthesis_not_routed",
+  "implementation": "/tmp/fsa-nm37-standard-implementation.uddmtd",
+  "package": "/tmp/fsa-package-softmax-pv-internal-01",
+  "elaboration": "/tmp/fsa-nm37-attention-elaboration.hTz5Jf"
+}

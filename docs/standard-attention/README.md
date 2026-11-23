@@ -18,7 +18,7 @@ releases. Numerical evidence applies only to the frozen RTL package that ran it.
 | Fixed pretrained model | [Pinned Qwen3 CPU/emulated prefill and decode](pretrained-comparison.md), matching four-token greedy trajectory | FPGA-produced attention fed back into model layers; broader quality/performance acceptance |
 | Real Qwen operand replay | [1,792 all-head prefill/decode cases](qwen-all-heads-decode-review.md) pass for the softmax-only staged package | Latest arithmetic-pipeline package must independently pass; captured replay is not closed-loop model inference |
 | Board interconnect | [Combined generated control/memory path](nm37-full-path-review.md), synthetic concurrent traffic and [startup checks](nm37-startup-path-review.md) | Vendor PCIe/HBM, CDC/constraints and physical/board acceptance |
-| Arithmetic timing repair | [PV](pv-staged-review.md), [softmax internal stages](softmax-internal-pipeline-review.md), [normalization](normalize-pipeline-review.md), [score finalization](score-finalize-staged-review.md) have unit numerical/reset tests | Whole-core regression, final routed timing and resource/performance comparison for the combined revision |
+| Arithmetic timing repair | [PV](pv-staged-review.md), [softmax internal stages](softmax-internal-pipeline-review.md), [normalization](normalize-pipeline-review.md), [score finalization](score-finalize-staged-review.md) have unit numerical/reset tests | Final routed timing and resource/performance comparison for the combined revision |
 | Physical diagnosis | [Constrained component paths](arithmetic-path-diagnostic.md) identify additional failures after PV repair | No complete design is yet accepted at 150MHz; no standard-attention bitstream or board throughput claim |
 
 The current combined candidate is generated at
@@ -27,8 +27,11 @@ The current combined candidate is generated at
 Package generation/lint, whole-core regression at
 `/tmp/fsa-packaged-attention.w1KKU5`, and board elaboration/structural review at
 `/tmp/fsa-nm37-attention-elaboration.rmoknm` pass. Full implementation is running
-at `/tmp/fsa-nm37-standard-implementation.NRHb7C`; selected real-Qwen replay is
-running at `/tmp/fsa-captured-attention.iXwTml`. See
+at `/tmp/fsa-nm37-standard-implementation.NRHb7C`. Selected real-Qwen replay
+passes at `/tmp/fsa-captured-attention.iXwTml` (28 cases); the independent
+1,792-case replay is running at `/tmp/fsa-captured-attention.dRl2Hm`.
+The [1024-token KV recurrence test](long-context-review.md) and generated
+startup/concurrent-memory regression also pass for this package. See
 [combined pipeline review](score-finalize-staged-review.md) for scope and evidence. Do not reuse
 old timing reports, old captured-input results or old bitstreams to certify it.
 

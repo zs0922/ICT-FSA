@@ -108,3 +108,26 @@ A new full board implementation is active at
 `/tmp/fsa-package-softmax-pv-internal-01`. A new all-head/three-decode replay of
 1,792 captured Qwen cases is active at `/tmp/fsa-captured-attention.sWZ0CD`.
 These are not yet accepted. Earlier implementation/replay outputs remain intact.
+
+## Whole-board synthesis after PV internal stages
+
+The frozen `uddmtd` run has now completed synthesis. Reports are preserved in
+`evidence/pv-internal-synthesis` with hashes. These are estimated, pre-placement
+paths, not routed acceptance.
+
+| Whole-board synthesis | Softmax external staging | Plus PV internal stages |
+|---|---:|---:|
+| WNS (ns) | -8.132 | -4.803 |
+| Setup failing endpoints | 139631 | 7040 |
+| Total LUT | 435832 | 430063 |
+| FF | 228231 | 236524 |
+| DSP | 514 | 514 |
+| RAMB36 | 60 | 60 |
+
+The new worst setup path runs from online-softmax `base2_reg[0][9]` to
+`exp_value_reg[0][23]`: 11.270ns data delay, 50 logic levels, 4.456ns logic and
+6.814ns estimated routing. This confirms the bottleneck moved away from PV to
+EXP2; it does not establish that every PV path meets routed timing. Hold WHS
+is -0.891ns and pulse-width slack -0.102ns at this stage. No timing pass is
+claimed. The later all-arithmetic candidate already adds internal softmax,
+normalization and score-finalization stages and is being implemented separately.

@@ -1,0 +1,19 @@
+Slack (VIOLATED) :        -4.803ns  (required time - arrival time)
+  Source:                 dutDomain/standard/core/core/datapath/core/compute/compute/compute/scores/online/base2_reg[0][9]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_harnessSysPLL  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            dutDomain/standard/core/core/datapath/core/compute/compute/compute/scores/online/exp_value_reg[0][23]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_harnessSysPLL  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             clk_out1_harnessSysPLL
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (clk_out1_harnessSysPLL rise@6.667ns - clk_out1_harnessSysPLL rise@0.000ns)
+  Data Path Delay:        11.270ns  (logic 4.456ns (39.539%)  route 6.814ns (60.461%))
+  Logic Levels:           50  (CARRY8=11 DSP_A_B_DATA=1 DSP_ALU=2 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=2 DSP_PREADD_DATA=1 LUT2=5 LUT3=3 LUT4=1 LUT5=5 LUT6=17)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    6.537ns = ( 13.203 - 6.667 ) 
+    Source Clock Delay      (SCD):    6.236ns
+    Clock Pessimism Removal (CPR):    -0.446ns
+  Clock Uncertainty:      0.079ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.142ns
+    Phase Error              (PE):    0.000ns
+
