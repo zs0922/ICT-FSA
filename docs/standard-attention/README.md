@@ -59,7 +59,7 @@ case 672, NM37 structure/startup, and two 1024-KV causal tasks pass. The long
 regression covers one prefill-tail query block and one single-query decode,
 not a full 1024-query prefill or closed-loop model inference.
 
-| Latest-candidate gate | Evidence / live result |
+| Frozen normalization-publication predecessor gate | Evidence / live result |
 |---|---|
 | Whole core and startup | 17 final jobs in each fixture; hashes verified |
 | Long context | 128 tiles / two tasks; mixed error 4.90143848e-7 |
