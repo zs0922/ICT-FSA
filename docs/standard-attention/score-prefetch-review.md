@@ -155,3 +155,28 @@ candidate confirms the same issue. Do not insert an arbitrary delay into AXI
 ready/valid: preserve independent AW/W ordering, backpressure, fault isolation,
 reset and response completion. No RTL change is justified solely by this
 placement estimate. Evidence: `evidence/score-postplace-diagnosis`.
+
+## Source audit of the HBM-ready chain
+
+`attention_write_id_guard.sv` computes `owned` from registered AW/WLAST state
+**or the current-cycle handshakes**. `fault_now` classifies a handshaken B response
+against that ownership. `guarded_mmio_attention.sv` includes it in aggregate
+error, which suppresses descriptor issue through the nested control/router.
+Consequently AWREADY can reach descriptor-register enables even though neither
+the descriptor nor the compute arithmetic consumes AWREADY as data.
+
+The ownership check deliberately permits a response coincident with completion
+of AW/WLAST and rejects a stray or wrong-ID response. Removing current-cycle
+terms without buffering would falsely reject supported handshakes. Registering
+only the error without controlling new descriptors could instead start work
+before the fault becomes visible. Forward AW/W offers must remain irrevocable
+and outstanding work must drain after a fault.
+
+If the current candidate confirms this path, first evaluate a conservative
+new-descriptor pause while an external B response is present (independent of
+AWREADY), or a fully registered B/ownership check with delayed task admission.
+The former may expose a simpler gating expression without touching the data
+channels; the latter needs response storage and backpressure accounting. Neither
+is implemented or claimed equivalent yet. Required directed coverage includes
+AW-before-W, W-before-AW, AW/WLAST/B coincidence, stray/wrong-ID B simultaneous
+with descriptor offer, response stalls, and reset with documented bus quiescence.
