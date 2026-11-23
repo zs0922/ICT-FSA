@@ -16,7 +16,9 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
 motivated by the normalization-publication post-place worst path. Unit numerical,
-stall and reset tests pass; package/integrated/physical validation is pending.
+stall and reset tests pass, along with package, whole-core, selected DeepSeek,
+NM37 elaboration and generated startup checks. Full model schedules, long-context
+and physical validation are pending.
 Rebuilding current source includes it; preceding frozen runs do not.
 
 Source now also contains a [score output-register experiment](score-prefetch-review.md)

@@ -90,8 +90,9 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 ## Current candidate checkpoint
 
 The latest source adds a PV output register before normalization validation.
-Unit tests and package generation/lint pass; its whole-core, 1024-KV, selected
-DeepSeek and NM37 elaboration checks are running. Package SHA256 is
+Unit, package generation/lint, whole-core, selected DeepSeek, NM37 elaboration
+and generated startup checks pass. Its own 1024-KV and complete Qwen/DeepSeek
+replays and full physical implementation are running. Package SHA256 is
 `f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
 See `pv-prefetch-review.md`. It is not yet accepted physically or as a model
 backend; earlier frozen packages remain separate evidence.

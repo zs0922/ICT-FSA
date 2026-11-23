@@ -66,3 +66,19 @@ memory256/address34/localID2. Evidence: `pv-prefetch-integrated`,
 long-context remain running. New full implementation has been launched from
 this elaboration with the reset attribute fix; see
 `/tmp/fsa-pv-prefetch-impl-launch01.log`. No new timing acceptance claimed.
+
+## Generated startup acceptance and full-replay launches
+
+Generated startup HDoc8y exits 0 with all source hashes verified. Independently
+phased 150:100 clocks pass 119 blocked-before-completion checks. Full core
+completes 29 tiles / 17 final jobs / five rejects, 228672 cycles, unchanged
+mixed error 2.57985208e-5. Concurrent synthetic XDMA-side traffic completes
+85271 reads and 55892 writes, with simultaneous AR/AW demand on 541/546 cycles.
+This digital fixture does not establish analog CDC or physical timing acceptance.
+Evidence: `evidence/pv-prefetch-startup`.
+
+The same package now has complete Qwen 1792-case replay running at
+`/tmp/fsa-captured-attention.JHqCp0` and DeepSeek 1344-case replay at
+`/tmp/fsa-deepseek-captured-attention.2jQnX3`. Long-context remains Sip6q8 and
+full implementation is `/tmp/fsa-nm37-standard-implementation.1Itlur`.
+These are pending, not passes; no actual FPGA/model invocation has occurred.
