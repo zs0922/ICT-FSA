@@ -1,0 +1,1 @@
+PASS: control + real datapath structural lint only (not runtime or board acceptance)

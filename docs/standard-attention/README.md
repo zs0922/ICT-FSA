@@ -360,7 +360,7 @@ host allocation lifetime and full model/physical validation remain separate gate
 No bitstream or board performance is claimed.
 
 
-## Shared attention read-port checkpoint (latest)
+## Shared attention read-port checkpoint
 
 Q/K and V now connect through an explicit two-owner router to one AXI256 read
 interface in the isolated attention wrapper. Production DMA/IFETCH are unchanged.
@@ -378,3 +378,18 @@ test checks fault-versus-completion priority without claiming arithmetic coverag
 The next gate is actual board master allocation/ID remapping and MMIO completion
 integration, followed by legacy regression and implementation. This prototype
 adds no board measurement, real-model result or bitstream.
+
+
+## SA01 control mailbox checkpoint (latest)
+
+An AXI-Lite32 mailbox now snapshots a 26-word descriptor on START and records
+completion identity/errors. It rejects modification while pending/active or before
+completion ACK; ACK cannot clear sticky errors. Independent AXI-Lite testing and
+Python packing/client tests pass, including actual RTL snapshot byte comparison.
+
+See [reproduction](../../prototypes/standard_attention/MMIO_CONTROL.md),
+[register/ownership contract](mmio-contract.md) and [acceptance](mmio-review.md).
+A wrapper connects control to the real shared-read attention core and passes
+structural lint; execution of attention through AXI-Lite remains to be tested.
+No production BAR address or XDMA transport is assumed. Board diplomacy/reset
+integration, complete runtime regression and physical implementation remain pending.

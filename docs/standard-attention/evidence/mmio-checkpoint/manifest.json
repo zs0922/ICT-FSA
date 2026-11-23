@@ -1,0 +1,60 @@
+{
+  "baseline_commit": "d0aca066",
+  "root_acceptance": true,
+  "runs": {
+    "control": {
+      "result_directory": "/tmp/fsa-attention-mmio.edrtRg",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": [
+        "PASS: AXI-Lite control frontend writes=282 reads=59 rejected_writes=41 descriptor_handshakes=8 Bstall=1128 Rstall=236 cycles=3074; AW/W independent, WSTRB, descriptor snapshot, busy guards, sticky error and identity; simulated core contract, not arithmetic"
+      ],
+      "evidence_sha256": {
+        "descriptor-snapshot.bin": "4a9c190a467e30f7f7a1be61b6b325a918d504c66ee1bc44dabf37a4606454bc",
+        "source-verification.log": "9cf88c8b55d05ae5747de84b3232b9edc6931a47e0ca308b7c008eb9234951b7",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882",
+        "python-capture.log": "7e81d32814260909634e9e2747332a66b9dba690d7d43d62ebb5f91c7dec1763",
+        "python-client.log": "62cfbeb2911bb226088bfb0918eb4b05008ea70b20bce854ee2ca8a564bd37a5",
+        "test.log": "4c5d2ee30f35a7141aaf991b6297df96ce227efbc3b641f7b1938c70b17dac27",
+        "build.log": "d3d71ea1ac949618c3301b55f3f4602b70adcd5e0e5f26f7a509d55b945bcf4d",
+        "source-sha256.txt": "d514dbc54c1df94781cfa784075029174790b70f48d56ed0276af1e926c01609"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed"
+    },
+    "wiring-lint": {
+      "result_directory": "/tmp/fsa-mmio-shared-lint.Jbivy1",
+      "exit_code": 0,
+      "source_verification": "passed",
+      "summary": [
+        "PASS: control + real datapath structural lint only (not runtime or board acceptance)"
+      ],
+      "evidence_sha256": {
+        "source-verification.log": "912b259fbd3267a01b2b3619c3655bb693ff4b6f8590a8792a75c447b717ce4c",
+        "prior-source-verification.log": "bf8e937851fd7147b9edfe8aab2294d8cc6407e5df8598a099a43a81bc29d4ea",
+        "versions.txt": "26daf9ad1ba36ee1c20cab9a869d0a1fbb8117230c80c78ec2d8cf597f64c4a5",
+        "test.log": "bee393bf4d9c1966e8e2eb150b6562f94416a9da12eb65d8ae335832d0708ea0",
+        "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source-sha256.txt": "3986544d2a23ddd97035f32626e7ff9cfac239e70c1389cdc4b5a6975e054db5"
+      }
+    }
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/descriptor.py": "d613ed341fbc3c613a482cfa2bef115030af69cfeefb3f7d6e19cf0be2f6dcb3",
+    "examples/standard_attention/mmio.py": "f8e8c78a975cc663cdb6f03c0cc95361eaa2360ee975db524af922228f36b65e",
+    "examples/standard_attention/test_mmio.py": "c1a2d8d906c0697f33c6a6b20d82e22f256e6b6a00983fe5668cd00eb168abe2",
+    "examples/standard_attention/verify_mmio_capture.py": "2048edbd9bbe4d46fe414be4a237cf78a95d64fbaa1852b01fe1382588ffe593"
+  },
+  "scope": {
+    "axi_lite_frontend_simulation": true,
+    "fake_core_for_control_tests": true,
+    "real_core_wiring_lint": true,
+    "real_core_via_mmio_runtime": false,
+    "board_address_assigned": false,
+    "xdma_transport_implemented": false,
+    "bitstream": false,
+    "physical_implementation": false
+  },
+  "python_test_methods": 6,
+  "descriptor_capture_bytes": 104
+}

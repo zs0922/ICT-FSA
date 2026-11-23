@@ -1,0 +1,1 @@
+PASS: AXI-Lite control frontend writes=282 reads=59 rejected_writes=41 descriptor_handshakes=8 Bstall=1128 Rstall=236 cycles=3074; AW/W independent, WSTRB, descriptor snapshot, busy guards, sticky error and identity; simulated core contract, not arithmetic
