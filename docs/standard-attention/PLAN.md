@@ -17,9 +17,9 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; generated startup passes digital tests; complete model schedules and vendor boundaries pending |
-| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Latest QK accumulation pipeline has synthesis setup WNS +0.303 ns / TNS 0, but synthesis hold and pulse checks still fail. Full placement/routing is running; no accepted new image (qk-accumulate-staged-review.md) |
+| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Predecessor QK candidate fails post-place setup at -1.346 ns. New normalization publication candidate passes isolated routed timing (+0.235 ns), but full-board routing remains pending; no accepted new image (normalize-publication-review.md) |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
-| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. Latest QK all-head RTL replays remain running. Llama access HTTP401; no FPGA model run |
+| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication all-head RTL replays remain running. Llama access HTTP401; no FPGA model run |
 | G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Protocol specified below; fair measurements pending board acceptance |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
@@ -89,23 +89,33 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 ## Current candidate checkpoint
 
-The active package is the QK-accumulation-staged candidate with explicit PV-result FTZ, SHA256
-`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`.
-It includes internal PV, online softmax, normalization, score finalization and QK
-accumulation staging. Legacy PE defaults are unchanged.
+The current integration candidate includes the normalization publication register,
+with package SHA256
+`a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`.
+It contains PV-result FTZ, internal PV/softmax/normalization/score-finalization/QK
+staging. Legacy PE defaults remain unchanged. See
+`normalize-publication-review.md` for precise latency costs and evidence.
 
-* Whole-core, selected Qwen and generated startup/concurrent-memory regressions
-  pass for this package; see `qk-accumulate-staged-review.md`.
-* The latest package passes two 1024-KV-token causal RTL tasks: 128 tiles, two
-  final writebacks, mixed error 4.90143848e-7. This covers a prefill-tail query
-  block and one-token decode, not all 1024 prefill queries (`long-context-review.md`).
-* Latest Qwen all-head replay (1792 cases) is running. DeepSeek full-head replay
-  failed on case 672 due to legitimate PV arithmetic underflow being rejected;
-  see `deepseek-pv-underflow.md`. The FTZ repair passes unit and real-case/whole-core checks; fresh full replays and
-  physical implementation are running (`deepseek-pv-underflow.md`). Their completion cannot be inherited from the accepted
-  older PV-only package's 1792-case replay.
-* Latest DeepSeek selected-head replay passes 28 real inputs, including score
-  range 161.15, with mixed error 1.1282081e-5 (`deepseek-pretrained-review.md`).
+* This exact package passes whole-core, DeepSeek original case 672, NM37
+  elaboration/structural audit and generated startup/concurrent-memory simulation.
+* Its long-context regression is running at `/tmp/fsa-long-attention.5JxaAr`.
+  Its full captured-input replays are Qwen 1792 cases at
+  `/tmp/fsa-captured-attention.voCXGB` and DeepSeek 1344 cases at
+  `/tmp/fsa-deepseek-captured-attention.DhAmWq`; these are pending, not passes.
+* Its frozen whole-board implementation is
+  `/tmp/fsa-nm37-standard-implementation.NBJ5Ux`. Isolated routed control timing
+  is +0.235 ns versus +0.055 ns before the publication register; this does not
+  prove board timing. Full-board predecessors remain preserved and running.
+* The predecessor PV-FTZ package, SHA256
+  `43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`,
+  passes two 1024-KV-token causal RTL tasks (128 tiles, mixed error
+  4.90143848e-7), specifically a prefill-tail block and one-token decode.
+  Its full replays and physical implementation remain pending; those passes
+  cannot be attributed to the new publication package.
+* Before FTZ repair, DeepSeek case 672 failed because legitimate PV arithmetic
+  underflow was rejected. The repaired case and focused unit tests pass; see
+  `deepseek-pv-underflow.md`. Prior selected-head results and older complete
+  Qwen replays are historical evidence, not acceptance of later packages.
 * Both pinned real models have short and multi-block CPU protocol-emulation
   trajectories with matching generated tokens in the measured prompts. These
   have zero FPGA calls and do not establish general model quality
