@@ -17,11 +17,11 @@ foreach index {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15} {
  foreach pin $targets {
   puts $f "PIN $pin"
   puts $f "  CLOCKS [get_clocks -quiet -of_objects $pin]"
-  foreach net [get_nets -segments -of_objects $pin] {
-   puts $f "  NET $net"
-   foreach driver [get_pins -of_objects $net -filter {DIRECTION == OUT}] {
-    puts $f "    DRIVER $driver REF=[get_property REF_NAME [get_cells -of_objects $driver]]"
-   }
+  # -leaf crosses hierarchical boundaries without enumerating all constant-net
+  # aliases and their loads. Only source pins, not the whole shared GND net.
+  set nets [get_nets -quiet -of_objects $pin]
+  foreach driver [get_pins -quiet -leaf -of_objects $nets -filter {DIRECTION == OUT}] {
+   puts $f "  DRIVER $driver REF=[get_property REF_NAME [get_cells -of_objects $driver]]"
   }
   if {$index > 0 && [get_property REF_PIN_NAME $pin] in {BREADY RREADY}} {incr count}
  }

@@ -112,3 +112,11 @@ exceptions/check_timing. First validation is running at
 No pass, constant tie-off conclusion, timing waiver or new image acceptance
 is claimed until the actual driver evidence is inspected. It does not modify
 constraints or write checkpoints.
+
+The first HBM inspection was explicitly terminated (exit 143) after its
+`get_nets -segments` traversal expanded shared constant nets into hundreds of
+thousands of repeated aliases. Its partial output is retained, not accepted.
+The diagnostic now queries leaf output drivers of each endpoint's net and
+avoids enumerating all constant-net segments. Validation attempt02 is running
+at `/tmp/fsa-hbm-constraints-review02`; implementation/model jobs were not
+stopped or changed. No endpoint waiver follows from the partial first run.
