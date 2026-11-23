@@ -38,3 +38,28 @@ the frozen build's original `design.shell.sdc` after opening the same checkpoint
 The helper accepts this optional third argument and records `clocks.txt`. This
 run is pending: restoring shell clocks must be verified, not assumed to restore
 all vendor IP constraints. Original unclocked diagnostic reports remain intact.
+
+## Explicit original shell constraints restore finite setup paths
+
+The follow-up completed successfully. Reloading the frozen original shell SDC
+restores `sys_clock` 10ns and the automatically derived `clk_out1_harnessSysPLL`
+6.667ns. All four sampled paths are now in that DUT clock group:
+
+| Block | Setup slack (synthesis estimate) | Data delay |
+|---|---:|---:|
+| online EXP2 | -4.803 ns | 11.270 ns |
+| PV before internal pipeline | -8.132 ns | 14.500 ns |
+| normalization | -4.359 ns | 10.740 ns |
+| score finalize | -3.015 ns | 9.396 ns |
+
+The PV slack matches the original in-process global synthesis worst path. This
+resolves the missing clock issue for these selected internal paths; it does not
+constitute a complete vendor-IP constraint or CDC review. Archive:
+`evidence/arithmetic-path-constrained`, including the exact original shell SDC
+and restored clock report. Prior unclocked reports are retained as diagnostic
+failure evidence. No fabricated timing exceptions or slower clock was applied.
+
+This is evidence that PV-only pipeline repair will not close the entire design:
+EXP2, reciprocal normalization and score finalization need additional cuts.
+The optional reciprocal two-stage experiment is documented separately in
+`normalize-pipeline-review.md`; its default remains unchanged until acceptance.

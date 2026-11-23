@@ -1,0 +1,95 @@
+
+****** Vivado v2020.2_AR75986 (64-bit)
+  **** SW Build 3064766 on Wed Nov 18 09:12:47 MST 2020
+  **** IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/zhangsi/.Xilinx/Vivado/2020.2/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/report_arithmetic_paths.tcl
+# if {$argc < 2 || $argc > 3} {error "expected DCP NEW_REPORT_DIRECTORY ?ORIGINAL_SHELL_SDC?"}
+# lassign $argv dcp out sdc
+# if {[file exists $out]} {error "refusing existing report directory"}
+# file mkdir $out
+# set_param general.maxThreads 4
+# open_checkpoint $dcp
+Command: open_checkpoint /tmp/fsa-nm37-standard-implementation.aQCRHA/design/obj/post_synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2337.410 ; gain = 0.000 ; free physical = 107759 ; free virtual = 349834
+INFO: [Device 21-403] Loading part xcvu37p_CIV-fsvh2892-2L-e
+WARNING: [Device 21-425] Part: xcvu37p_c is not listed in special parts list.
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3824.750 ; gain = 19.000 ; free physical = 106184 ; free virtual = 348260
+INFO: [Netlist 29-17] Analyzing 41487 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 4 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2020.2_AR75986
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:00.48 ; elapsed = 00:00:00.51 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97306 ; free virtual = 339536
+Restored from archive | CPU: 0.520000 secs | Memory: 2.065277 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.48 ; elapsed = 00:00:00.51 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97306 ; free virtual = 339536
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97423 ; free virtual = 339652
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3185 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 514 instances
+  HBM_ONE_STACK_INTF => HBM_ONE_STACK_INTF (HBM_REF_CLK, HBM_SNGLBLI_INTF_APB, HBM_SNGLBLI_INTF_AXI(x16)): 1 instance 
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 63 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1536 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 9 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 442 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 10 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 606 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 2 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2020.2_AR75986 (64-bit) build 3064766
+open_checkpoint: Time (s): cpu = 00:03:36 ; elapsed = 00:02:59 . Memory (MB): peak = 7894.602 ; gain = 5557.191 ; free physical = 97422 ; free virtual = 339652
+# if {$sdc ne ""} {
+#  if {![file isfile $sdc]} {error "missing original shell constraints"}
+#  read_xdc $sdc
+# }
+Parsing XDC File [/tmp/fsa-nm37-standard-implementation.aQCRHA/design/design.shell.sdc]
+WARNING: [Timing 38-3] User defined clock exists on pin pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/nm37_xdma_pcie4c_ip_gt_i/inst/gen_gtwizard_gtye4_top.nm37_xdma_pcie4c_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[27].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[3].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK [See /tmp/fsa-nm37-standard-implementation.aQCRHA/design/obj/ip/nm37_xdma/ip_0/source/ip_pcie4_uscale_plus_x1y0.xdc:116] and will prevent any subsequent automatic derivation of generated clocks on that pin. If the user defined clock specifies '-add', any existing auto-derived clocks on that pin are retained. [/tmp/fsa-nm37-standard-implementation.aQCRHA/design/design.shell.sdc:7]
+INFO: [Timing 38-2] Deriving generated clocks [/tmp/fsa-nm37-standard-implementation.aQCRHA/design/design.shell.sdc:7]
+get_clocks: Time (s): cpu = 00:00:27 ; elapsed = 00:00:09 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97612 ; free virtual = 339842
+Finished Parsing XDC File [/tmp/fsa-nm37-standard-implementation.aQCRHA/design/design.shell.sdc]
+read_xdc: Time (s): cpu = 00:00:27 ; elapsed = 00:00:09 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97641 ; free virtual = 339871
+# report_clocks -file [file join $out clocks.txt]
+# puts "DIAGNOSTIC ONLY: restored DCP clocks must be checked; infinite slack is not a timing pass"
+DIAGNOSTIC ONLY: restored DCP clocks must be checked; infinite slack is not a timing pass
+# foreach block {online pv norm finalize} {
+#  set regs [get_cells -quiet -hier -filter [format {NAME =~ */%s/* && (REF_NAME == FDRE || REF_NAME == FDSE)} $block]]
+#  if {[llength $regs]==0} {error "missing register group $block"}
+#  report_timing -from $regs -to $regs -delay_type max -max_paths 10 -input_pins -file [file join $out ${block}_setup.txt]
+# }
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+report_timing: Time (s): cpu = 00:00:58 ; elapsed = 00:00:18 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 97503 ; free virtual = 339734
+CRITICAL WARNING: [Vivado 12-4439] The number of objects collected by the 'to' option of 'report_timing' is very large: 132810. This may lead to serious performance issues and out-of-memory conditions in handling the results.
+Resolution: Further filtering of the command results, or narrowing the scope of the command is recommended.
+CRITICAL WARNING: [Vivado 12-4439] The number of objects collected by the 'from' option of 'report_timing' is very large: 132810. This may lead to serious performance issues and out-of-memory conditions in handling the results.
+Resolution: Further filtering of the command results, or narrowing the scope of the command is recommended.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+# close_design
+close_design: Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 7894.602 ; gain = 0.000 ; free physical = 100502 ; free virtual = 342734
+# puts "MEASUREMENT COMPLETE: internal register groups only, not all cross-block paths"
+MEASUREMENT COMPLETE: internal register groups only, not all cross-block paths
+# exit
+INFO: [Common 17-206] Exiting Vivado at Mon Nov 23 11:49:37 2026...
