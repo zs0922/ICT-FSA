@@ -83,3 +83,17 @@ This exact package now has independent long-context regression running at
 `/tmp/fsa-captured-attention.GbYy1U`, and complete DeepSeek 1344-case replay at
 `/tmp/fsa-deepseek-captured-attention.1hzCLm`. These remain pending; no older
 package's pass is substituted. Whole-board implementation remains in progress.
+
+## Reset constraint follow-up (not waived)
+
+The preserved all-arithmetic routed report contains CDC-8 on
+`wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR`.
+Generated `AsyncResetSynchronizerPrimitiveShiftReg_d3_i0.sv` shows three
+asynchronously reset registers shifting a constant one, with output `sync_0`,
+and no explicit ASYNC_REG attribute. Generated source alone does not establish
+implemented properties or placement. A separate read-only implemented-netlist
+inspection is running at `/tmp/fsa-reset-chain-audit01`, using
+`prototypes/standard_attention/inspect_reset_chain.tcl` against the preserved
+`NRHb7C` routed checkpoint. It enumerates all three cells, attributes and pin/net
+connections and re-reports CDC. No constraint is relaxed or checkpoint changed;
+this pending diagnosis is not CDC acceptance and does not alter live builds.
