@@ -104,3 +104,8 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 * Real-input RTL coverage expansion is running for all 16 heads of 28 Qwen3
   layers, prefill plus three decode calls (1,792 cases). Captures are complete;
   full replay acceptance is pending (`qwen-all-heads-decode-review.md`).
+
+* Staged softmax synthesis improves WNS -32.511ns to -8.132ns, still failing.
+  New worst path is PV feature selection/FMA/result validation. A three-phase
+  PV candidate passes standalone arithmetic/reset tests; integrated/physical
+  acceptance pending (`pv-staged-review.md`).

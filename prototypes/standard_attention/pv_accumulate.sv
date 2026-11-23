@@ -18,6 +18,7 @@ module pv_accumulate (
 );
  typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT} state_t;
  state_t state;
+ logic [1:0] phase;
  logic [511:0] history[0:127],shadow[0:127],weights[0:15];
  logic [15:0] keeps[0:15];
  logic [511:0] alpha,v,acc;
@@ -26,7 +27,8 @@ module pv_accumulate (
  logic [7:0] dim,history_dim,feature,emit_index;
  logic [3:0] w_index,key_index;
  logic [31:0] operand_a[0:15],operand_b[0:15],operand_c[0:15],result[0:15];
- logic [15:0] underflow;
+ logic [31:0] fma_a[0:15],fma_b[0:15],fma_c[0:15],raw_result[0:15];
+ logic [15:0] underflow,raw_underflow;
  logic bad_begin,bad_weight,bad_value,bad_result;
  function automatic logic valid_number(input logic [31:0] x);
    valid_number=(x[30:23]!=8'hff) && (x[30:23]!=0 || x[22:0]==0);
@@ -63,9 +65,9 @@ module pv_accumulate (
 `ifndef FSA_INTEGRATED_PV
      .clock(clk),.reset(reset),
 `endif
-     .io_a(operand_a[lane]),
-     .io_b(operand_b[lane]),.io_c(operand_c[lane]),.io_out(result[lane]),
-     .underflow(underflow[lane]));
+     .io_a(fma_a[lane]),
+     .io_b(fma_b[lane]),.io_c(fma_c[lane]),.io_out(raw_result[lane]),
+     .underflow(raw_underflow[lane]));
  end
  // Static generated banks avoid a dynamically indexed giant reset/copy loop.
  for(genvar f=0;f<128;f++) begin: committed_history
@@ -90,12 +92,25 @@ module pv_accumulate (
  end
  always_ff @(posedge clk) begin
    if(reset) begin
-     state<=IDLE;tile_done<=0;protocol_error<=0;
+     state<=IDLE;phase<=0;tile_done<=0;protocol_error<=0;
      history_present<=0;history_rows<=0;history_dim<=0;
      rows<=0;dim<=0;feature<=0;emit_index<=0;w_index<=0;key_index<=0;
      alpha<=0;v<=0;acc<=0;fresh_reg<=0;
    end else begin
      tile_done<=0;
+     // Hold feature/key/state until the dependent FMA is validated and committed.
+     // Payloads are overwritten before use; only phase/state need reset.
+     if(state==SCALE || state==ACCUM) begin
+       if(phase==0) begin
+         for(integer lane=0;lane<16;lane++) begin
+           fma_a[lane]<=operand_a[lane];fma_b[lane]<=operand_b[lane];fma_c[lane]<=operand_c[lane];
+         end
+         phase<=1;
+       end else if(phase==1) begin
+         for(integer lane=0;lane<16;lane++) result[lane]<=raw_result[lane];
+         underflow<=raw_underflow;phase<=2;
+       end else phase<=0;
+     end
      case(state)
        IDLE: if(begin_valid && begin_ready) begin
          if(bad_begin) begin state<=FAULT;protocol_error<=1;end
@@ -116,14 +131,14 @@ module pv_accumulate (
          if(bad_value) begin state<=FAULT;protocol_error<=1;end
          else begin v<=value_bits;state<=SCALE;end
        end
-       SCALE: begin
+       SCALE: if(phase==2) begin
          if(bad_result) begin state<=FAULT;protocol_error<=1;end
          else begin
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
            key_index<=0;state<=ACCUM;
          end
        end
-       ACCUM: begin
+       ACCUM: if(phase==2) begin
          if(bad_result) begin state<=FAULT;protocol_error<=1;end
          else begin
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];

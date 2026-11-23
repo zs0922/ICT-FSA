@@ -1,0 +1,222 @@
+Slack (VIOLATED) :        -8.132ns  (required time - arrival time)
+  Source:                 dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/feature_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_harnessSysPLL  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/shadow_reg[14][192]/R
+                            (rising edge-triggered cell FDRE clocked by clk_out1_harnessSysPLL  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             clk_out1_harnessSysPLL
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (clk_out1_harnessSysPLL rise@6.667ns - clk_out1_harnessSysPLL rise@0.000ns)
+  Data Path Delay:        14.500ns  (logic 3.731ns (25.731%)  route 10.769ns (74.269%))
+  Logic Levels:           67  (CARRY8=16 LUT1=1 LUT2=5 LUT3=3 LUT4=6 LUT5=5 LUT6=29 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    6.537ns = ( 13.203 - 6.667 ) 
+    Source Clock Delay      (SCD):    6.236ns
+    Clock Pessimism Removal (CPR):    -0.446ns
+  Clock Uncertainty:      0.079ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.142ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_harnessSysPLL rise edge)
+                                                      0.000     0.000 r  
+    BH42                                              0.000     0.000 r  sys_clock_p (IN)
+                         net (fo=0)                   0.000     0.000    sys_clock_ibufds/I
+    HPIOBDIFFINBUF_X0Y36 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.615     0.615 r  sys_clock_ibufds/DIFFINBUF_INST/O
+                         net (fo=1, estimated)        0.050     0.665    sys_clock_ibufds/OUT
+    BH42                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.665 r  sys_clock_ibufds/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.276     0.941    _sys_clock_ibufds_O
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.969 r  _sys_clock_ibufds_O_BUFG_inst/O
+                         net (fo=21, unplaced)        2.584     3.553    harnessSysPLL/inst/clk_in1
+                         MMCME4_ADV (Prop_MMCME4_ADV_CLKIN1_CLKOUT0)
+                                                     -0.127     3.426 r  harnessSysPLL/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.198     3.624    harnessSysPLL/inst/clk_out1_harnessSysPLL
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     3.652 r  harnessSysPLL/inst/clkout1_buf/O
+                         net (fo=209072, unplaced)    2.584     6.236    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/clk_out1
+                         FDRE                                         r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/feature_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     6.313 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/feature_reg[1]/Q
+                         net (fo=16488, unplaced)     0.293     6.606    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_17__59_1[1]
+                         LUT6 (Prop_LUT6_I2_O)        0.099     6.705 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_470__12/O
+                         net (fo=1, unplaced)         0.032     6.737    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_470__12_n_0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     6.806 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_238__28/O
+                         net (fo=1, unplaced)         0.000     6.806    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_238__28_n_0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     6.836 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_122__28/O
+                         net (fo=1, unplaced)         0.187     7.023    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_122__28_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.100     7.123 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_67__28/O
+                         net (fo=1, unplaced)         0.185     7.308    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_67__28_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     7.346 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_51__27/O
+                         net (fo=1, unplaced)         0.185     7.531    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_51__27_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.038     7.569 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_24__58/O
+                         net (fo=11, unplaced)        0.220     7.789    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/operand_a[1]_286[23]
+                         LUT1 (Prop_LUT1_I0_O)        0.070     7.859 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_8__45/O
+                         net (fo=1, unplaced)         0.242     8.101    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry_i_8__45_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[2])
+                                                      0.109     8.210 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/prodExp_s1_carry/O[2]
+                         net (fo=5, unplaced)         0.203     8.413    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/_GEN[2]
+                         LUT4 (Prop_LUT4_I1_O)        0.090     8.503 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry_i_26__11/O
+                         net (fo=4, unplaced)         0.197     8.700    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry_i_26__11_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     8.738 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0_i_7__2/O
+                         net (fo=4, unplaced)         0.197     8.935    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0_i_7__2_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.068     9.003 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0_i_1__285/O
+                         net (fo=1, unplaced)         0.242     9.245    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0_i_1__285_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[3])
+                                                      0.134     9.379 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0/CO[3]
+                         net (fo=23, unplaced)        0.143     9.522    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/expDiff_s1_carry__0_n_4
+                         LUT3 (Prop_LUT3_I1_O)        0.038     9.560 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_29__13/O
+                         net (fo=115, unplaced)       0.274     9.834    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_29__13_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.070     9.904 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_33__13/O
+                         net (fo=4, unplaced)         0.152    10.056    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_33__13_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.090    10.146 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_22__29/O
+                         net (fo=10, unplaced)        0.174    10.320    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__7_i_22__29_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.100    10.420 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__5_i_21__29/O
+                         net (fo=7, unplaced)         0.210    10.630    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/adderOutAbs_s10_carry__5_i_21__29_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.038    10.668 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_89/O
+                         net (fo=2, unplaced)         0.140    10.808    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_89_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.090    10.898 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_82/O
+                         net (fo=1, unplaced)         0.105    11.003    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_82_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150    11.153 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_47/O
+                         net (fo=2, unplaced)         0.185    11.338    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_47_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    11.376 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_29/O
+                         net (fo=4, unplaced)         0.197    11.573    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_29_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.038    11.611 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_62/O
+                         net (fo=1, unplaced)         0.020    11.631    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_62_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199    11.830 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][62]_i_31/CO[7]
+                         net (fo=1, unplaced)         0.005    11.835    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][62]_i_31_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.857 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_140/CO[7]
+                         net (fo=1, unplaced)         0.005    11.862    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_140_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.884 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][62]_i_42/CO[7]
+                         net (fo=1, unplaced)         0.005    11.889    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][62]_i_42_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.911 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_58__29/CO[7]
+                         net (fo=1, unplaced)         0.005    11.916    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_58__29_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.938 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_41__93/CO[7]
+                         net (fo=1, unplaced)         0.005    11.943    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_41__93_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.965 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_36__93/CO[7]
+                         net (fo=1, unplaced)         0.005    11.970    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_36__93_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.992 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_43__61/CO[7]
+                         net (fo=1, unplaced)         0.005    11.997    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_43__61_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.019 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][63]_i_34/CO[7]
+                         net (fo=1, unplaced)         0.005    12.024    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][63]_i_34_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.046 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][63]_i_21/CO[7]
+                         net (fo=1, unplaced)         0.005    12.051    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][63]_i_21_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[3])
+                                                      0.082    12.133 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][63]_i_11/O[3]
+                         net (fo=203, unplaced)       0.192    12.325    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/p_0_in_1
+                         LUT3 (Prop_LUT3_I1_O)        0.038    12.363 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][63]_i_44/O
+                         net (fo=14, unplaced)        0.181    12.544    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][63]_i_44_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090    12.634 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_183__26/O
+                         net (fo=1, unplaced)         0.185    12.819    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_183__26_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    12.857 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_182__26/O
+                         net (fo=1, unplaced)         0.185    13.042    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_182__26_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    13.080 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_179__26/O
+                         net (fo=1, unplaced)         0.185    13.265    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_179__26_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    13.303 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_176__10/O
+                         net (fo=1, unplaced)         0.185    13.488    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_176__10_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    13.526 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_171__29/O
+                         net (fo=1, unplaced)         0.185    13.711    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_171__29_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038    13.749 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_149__29/O
+                         net (fo=1, unplaced)         0.185    13.934    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_149__29_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    13.972 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_120__25/O
+                         net (fo=1, unplaced)         0.185    14.157    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_120__25_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    14.195 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_50__45/O
+                         net (fo=1, unplaced)         0.185    14.380    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_50__45_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038    14.418 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_24__109/O
+                         net (fo=7, unplaced)         0.210    14.628    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_exp0_carry_i_24__109_n_0
+                         LUT2 (Prop_LUT2_I0_O)        0.038    14.666 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_85/O
+                         net (fo=2, unplaced)         0.185    14.851    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_85_n_0
+                         LUT2 (Prop_LUT2_I0_O)        0.038    14.889 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_60/O
+                         net (fo=23, unplaced)        0.237    15.126    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_60_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    15.164 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_14/O
+                         net (fo=1, unplaced)         0.185    15.349    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_14_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    15.387 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_3/O
+                         net (fo=2, unplaced)         0.185    15.572    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/_rawFMA_io_out_mantissa[2]
+                         LUT6 (Prop_LUT6_I1_O)        0.038    15.610 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_11/O
+                         net (fo=1, unplaced)         0.020    15.630    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][39]_i_11_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199    15.829 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][39]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005    15.834    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][39]_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    15.856 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][47]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005    15.861    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][47]_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    15.883 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][54]_i_3/CO[7]
+                         net (fo=5, unplaced)         0.231    16.114    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/p_0_in_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    16.152 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][58]_i_4/O
+                         net (fo=12, unplaced)        0.222    16.374    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][58]_i_4_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    16.412 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_102/O
+                         net (fo=2, unplaced)         0.185    16.597    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_102_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    16.635 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_51/O
+                         net (fo=3, unplaced)         0.191    16.826    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_51_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.068    16.894 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_13/O
+                         net (fo=1, unplaced)         0.242    17.136    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][54]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[2])
+                                                      0.069    17.205 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow_reg[3][54]_i_4/CO[2]
+                         net (fo=2, unplaced)         0.185    17.390    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/io_out_overflow
+                         LUT4 (Prop_LUT4_I1_O)        0.038    17.428 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_2/O
+                         net (fo=15, unplaced)        0.227    17.655    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][62]_i_2_n_0
+                         LUT2 (Prop_LUT2_I1_O)        0.038    17.693 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][53]_i_2/O
+                         net (fo=31, unplaced)        0.244    17.937    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][53]_i_2_n_0
+                         LUT2 (Prop_LUT2_I0_O)        0.038    17.975 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][50]_i_1/O
+                         net (fo=131, unplaced)       0.277    18.252    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/result[1]_322[18]
+                         LUT6 (Prop_LUT6_I4_O)        0.038    18.290 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][511]_i_361/O
+                         net (fo=1, unplaced)         0.185    18.475    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][511]_i_361_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.038    18.513 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][511]_i_273/O
+                         net (fo=1, unplaced)         0.185    18.698    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][511]_i_273_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.038    18.736 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[1].fma/rawFMA/shadow[3][511]_i_191/O
+                         net (fo=1, unplaced)         0.185    18.921    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[13].fma/rawFMA/shadow[3][511]_i_35
+                         LUT4 (Prop_LUT4_I1_O)        0.038    18.959 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[13].fma/rawFMA/shadow[3][511]_i_92/O
+                         net (fo=1, unplaced)         0.185    19.144    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[7].fma/rawFMA/shadow[3][511]_i_14_1
+                         LUT6 (Prop_LUT6_I5_O)        0.038    19.182 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[7].fma/rawFMA/shadow[3][511]_i_35/O
+                         net (fo=1, unplaced)         0.140    19.322    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/acc[255]_i_2_0
+                         LUT6 (Prop_LUT6_I0_O)        0.090    19.412 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[3][511]_i_14/O
+                         net (fo=2, unplaced)         0.185    19.597    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[3][511]_i_14_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.038    19.635 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/acc[255]_i_2/O
+                         net (fo=11, unplaced)        0.220    19.855    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/acc[255]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    19.893 f  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[62][255]_i_3/O
+                         net (fo=12, unplaced)        0.222    20.115    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[62][255]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    20.153 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[14][255]_i_1/O
+                         net (fo=514, unplaced)       0.308    20.461    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/feature_reg[3]_2
+                         LUT2 (Prop_LUT2_I0_O)        0.038    20.499 r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma/rawFMA/shadow[14][213]_i_1/O
+                         net (fo=22, unplaced)        0.237    20.736    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/arithmetic[6].fma_n_169
+                         FDRE                                         r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/shadow_reg[14][192]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_harnessSysPLL rise edge)
+                                                      6.667     6.667 r  
+    BH42                                              0.000     6.667 r  sys_clock_p (IN)
+                         net (fo=0)                   0.000     6.667    sys_clock_ibufds/I
+    HPIOBDIFFINBUF_X0Y36 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.518     7.184 r  sys_clock_ibufds/DIFFINBUF_INST/O
+                         net (fo=1, estimated)        0.040     7.224    sys_clock_ibufds/OUT
+    BH42                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     7.224 r  sys_clock_ibufds/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.247     7.471    _sys_clock_ibufds_O
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024     7.495 r  _sys_clock_ibufds_O_BUFG_inst/O
+                         net (fo=21, unplaced)        2.439     9.934    harnessSysPLL/inst/clk_in1
+                         MMCME4_ADV (Prop_MMCME4_ADV_CLKIN1_CLKOUT0)
+                                                      0.630    10.564 r  harnessSysPLL/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.176    10.740    harnessSysPLL/inst/clk_out1_harnessSysPLL
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.764 r  harnessSysPLL/inst/clkout1_buf/O
+                         net (fo=209072, unplaced)    2.439    13.203    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/clk_out1
+                         FDRE                                         r  dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/shadow_reg[14][192]/C
+                         clock pessimism             -0.446    12.758    
+                         clock uncertainty           -0.079    12.678    
+                         FDRE (Setup_FDRE_C_R)       -0.074    12.604    dutDomain/standard/core/core/datapath/core/compute/compute/compute/pv/shadow_reg[14][192]
+  -------------------------------------------------------------------
+                         required time                         12.604    
+                         arrival time                         -20.736    
+  -------------------------------------------------------------------
+                         slack                                 -8.132    
+

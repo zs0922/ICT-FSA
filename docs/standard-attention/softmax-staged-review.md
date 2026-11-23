@@ -52,3 +52,27 @@ standard mode contains one core and one 16x16 PE array. New full implementation
 is running at `/tmp/fsa-nm37-standard-implementation.aQCRHA` with the frozen staged
 package `/tmp/fsa-package-softmax-staged-01`. Physical results are pending. No new bitstream, board execution, or model-on-FPGA acceptance is
 claimed. No old build has been overwritten and no programming is performed.
+
+## Synthesized follow-up (not routed acceptance)
+
+The staged candidate has finished synthesis. Global WNS improves from -32.511ns
+to -8.132ns. Worst setup is now PV `feature_reg[1]/C` to
+`shadow_reg[14][192]/R`: 14.500ns estimated data delay, 67 logic levels,
+3.731ns logic / 10.769ns estimated routing. This replaces the former 173-level
+softmax chain as the worst reported setup path. It still fails 150MHz.
+TNS is -829072.562ns (139631 failing setup endpoints), so the WNS improvement
+alone does not establish timing closure. Hold and pulse-width also fail at this
+pre-placement stage: WHS -0.891ns, WPWS -0.102ns. Full implementation continues.
+
+| Synthesized resource | Original chain | Staged softmax | Difference |
+|---|---:|---:|---:|
+| Total LUT | 435871 | 435832 | -39 |
+| FF | 226122 | 228231 | +2109 |
+| DSP | 514 | 514 | 0 |
+| RAMB36 | 60 | 60 | 0 |
+
+Reports and the complete worst setup path are archived in
+`evidence/softmax-staged-synthesis`. The next candidate separates PV operand
+selection, FMA evaluation and result validation/commit with registers, retaining
+the exact dependent FMA order. Its implementation/regression are separate from
+this frozen physical run. No PE arithmetic pipeline is changed.
