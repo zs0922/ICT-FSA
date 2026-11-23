@@ -158,3 +158,17 @@ simultaneous AXI demand are exercised. Evidence:
 `evidence/normalize-publication-startup`. This digital simulation does not
 validate the HBM PHY, routed CDC, or actual board startup. The new full-board
 run is `/tmp/fsa-nm37-standard-implementation.NBJ5Ux`; it remains pending.
+
+## Completed 1024-KV regression
+
+`/tmp/fsa-long-attention.5JxaAr` exits 0, with package and final input hash
+verification. It completes 128 tile checks and two causal d128 tasks across
+1024 KV tokens, 2 final writebacks, mixed/absolute error 4.90143848e-7,
+1797823 fixture cycles. The scope is one prefill-tail query block and one
+single-query decode task with no reset between tasks, not all 1024 prefill
+queries or model inference. The cycle total includes fixture handshakes and
+polling; its difference from earlier fixtures is not an application speedup.
+The exported metadata describes the first tile while output describes final
+completion, so the single-tile Python checker is intentionally not applied.
+Per-tile C++ oracle checks cover both tasks. Evidence:
+`evidence/normalize-publication-long-context`.

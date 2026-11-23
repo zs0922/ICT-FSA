@@ -98,7 +98,9 @@ staging. Legacy PE defaults remain unchanged. See
 
 * This exact package passes whole-core, DeepSeek original case 672, NM37
   elaboration/structural audit and generated startup/concurrent-memory simulation.
-* Its long-context regression is running at `/tmp/fsa-long-attention.5JxaAr`.
+* Its long-context regression passes at `/tmp/fsa-long-attention.5JxaAr`: 128
+  tiles / two tasks, mixed error 4.90143848e-7, verified hashes. Scope is one
+  prefill-tail query block plus one-query decode across 1024 KV tokens.
   Its full captured-input replays are Qwen 1792 cases at
   `/tmp/fsa-captured-attention.voCXGB` and DeepSeek 1344 cases at
   `/tmp/fsa-deepseek-captured-attention.DhAmWq`; these are pending, not passes.
