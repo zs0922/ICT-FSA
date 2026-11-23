@@ -1,7 +1,8 @@
 """Real core + generated xbar/yanker/startup gate; XDMA idle in this stage."""
 import re,sys
 from pathlib import Path
-rtl,core,out=map(Path,sys.argv[1:])
+rtl,core,out=map(Path,sys.argv[1:4])
+contention=len(sys.argv)==5 and sys.argv[4]=="--read-contention"
 def ports(text,name,parameter=False):
  text=re.sub(r'//[^\n]*','',text)
  pattern=r'\)\s*\((.*?)\);' if parameter else r'module\s+'+name+r'\s*\((.*?)\);'
@@ -13,7 +14,10 @@ def ports(text,name,parameter=False):
  return result
 cp=ports(core.read_text(),'axi_control_attention',True)
 mods={n:ports((rtl/(n+'.sv')).read_text(),n) for n in ('AXI4Xbar','AXI4UserYanker','HBMAXIStartupGate')}
-lines=['module nm37_memory_attention('+','.join(f'{d} {w} {n}' for n,(d,w) in cp.items())+');']
+lines=['module nm37_memory_attention('+','.join(f'{d} {w} {n}' for n,(d,w) in cp.items())+(',output logic xd_done, read_overlap' if contention else '')+');']
+if contention:
+ for n,(d,w) in mods['AXI4Xbar'].items():
+  if n.startswith('auto_anon_in_0_'):lines.append(f'wire {w} xd_{n[15:]};')
 mem={n for n in cp if re.match(r'^(aw|ar|w|b|r)_',n)}
 for n in mem:lines.append(f'wire {cp[n][1]} core_{n};')
 def inst(name,connections):lines.append(name+' '+name+'_inst('+','.join(f'.{n}({v})' for n,v in connections.items())+');')
@@ -26,7 +30,8 @@ connections={}
 for n,(d,w) in mods['AXI4Xbar'].items():
  if n in ('clock','reset'):v='clk' if n=='clock' else 'reset'
  elif n.startswith('auto_anon_out_'):v='x_'+n[len('auto_anon_out_'):]
- elif n.startswith('auto_anon_in_0_'):v="'0" if d=='input' else ''
+ elif n.startswith('auto_anon_in_0_'):
+  v='xd_'+n[15:] if contention else ("'0" if d=='input' else '')
  else:
   s=n[len('auto_anon_in_1_'):];v='core_'+scalar(s)
   if s.endswith('_bits_addr'):v+='[33:0]'
@@ -39,7 +44,10 @@ for n,(d,w) in mods['HBMAXIStartupGate'].items():
  elif n.startswith('io_in_'):v='y_'+n[6:]
  else:
   s=n[7:];v=scalar(s)
-  if s in ('b_bits_id','r_bits_id'):v="{3'b100,"+v+'}'
+  if contention and s.startswith(('ar_','r_')):
+   v='raw_'+s
+   lines.append(f'wire {w} {v};')
+  elif s in ('b_bits_id','r_bits_id'):v="{3'b100,"+v+'}'
   elif s in ('aw_bits_id','ar_bits_id'):
    v='gate_'+s;lines.append(f'wire [4:0] {v};');lines.append(f'assign {scalar(s)} = {v}[1:0];')
    lines.append(f'always @(posedge clk) if (!reset && {s[:2]}_valid) assert ({v}[4:2] == 3\'b100);')
@@ -47,4 +55,20 @@ for n,(d,w) in mods['HBMAXIStartupGate'].items():
    v='gate_'+s;lines.append(f'wire [33:0] {v};');lines.append(f'assign {scalar(s)} = {{30\'b0,{v}}};')
  connections[n]=v
 inst('HBMAXIStartupGate',connections)
+if contention:
+ for n,(d,w) in mods['AXI4Xbar'].items():
+  if not n.startswith('auto_anon_in_0_') or d!='input':continue
+  suffix=n[15:]
+  if suffix.startswith(('ar_','r_')):continue
+  lines.append(f"assign xd_{suffix} = '0;")
+ lines += ["assign xd_ar_bits_addr=34'h0f000000;", "assign xd_ar_bits_len=0;", "assign xd_ar_bits_size=5;", "assign xd_ar_bits_burst=1;",
+           "assign ar_address={30'b0,raw_ar_bits_addr};", "assign ar_id=raw_ar_bits_id[1:0];", "assign ar_len=raw_ar_bits_len;", "assign ar_size=raw_ar_bits_size;", "assign ar_burst=raw_ar_bits_burst;"]
+ conn={'clk':'clk','reset':'reset','enable':'initialized','done':'xd_done','overlap':'read_overlap',
+       'xd_ar_valid':'xd_ar_valid','xd_ar_ready':'xd_ar_ready','xd_ar_id':'xd_ar_bits_id','xd_echo':'xd_ar_bits_echo_real_last',
+       'xd_r_valid':'xd_r_valid','xd_r_ready':'xd_r_ready','xd_r_id':'xd_r_bits_id','xd_r_data':'xd_r_bits_data','xd_r_resp':'xd_r_bits_resp','xd_r_last':'xd_r_bits_last','xd_r_echo':'xd_r_bits_echo_real_last',
+       'mem_ar_valid':'raw_ar_valid','mem_ar_ready':'raw_ar_ready','mem_ar_id':'raw_ar_bits_id','mem_ar_addr':'raw_ar_bits_addr','mem_ar_len':'raw_ar_bits_len',
+       'mem_r_valid':'raw_r_valid','mem_r_ready':'raw_r_ready','mem_r_id':'raw_r_bits_id','mem_r_data':'raw_r_bits_data','mem_r_resp':'raw_r_bits_resp','mem_r_last':'raw_r_bits_last',
+       'host_ar_valid':'ar_valid','host_ar_ready':'ar_ready','host_r_valid':'r_valid','host_r_ready':'r_ready','host_r_id':'r_id','host_r_data':'r_data','host_r_resp':'r_resp','host_r_last':'r_last'}
+ inst('nm37_read_contention_fixture',conn)
+ lines.append("always @(posedge clk) if (!reset && ar_valid) assert(raw_ar_bits_id[4:2]==3'b100);")
 lines.append('endmodule');out.write_text('\n'.join(lines)+'\n')

@@ -12,6 +12,8 @@ Latest shared-memory component check: [generated NM37 crossbar regression](nm37-
 
 Latest numerical integration check: [real attention through generated memory components](nm37-memory-path-review.md), with XDMA idle. Full-board/CDC/startup and active-contention acceptance remain pending.
 
+Latest concurrent check: [real attention with XDMA-side read traffic](nm37-read-contention-review.md). Synthetic reads compete through generated memory components; competing writes and vendor XDMA/CDC remain untested here.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

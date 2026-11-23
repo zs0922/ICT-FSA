@@ -18,6 +18,9 @@ using Vaxi_control_attention = Vnm37_memory_attention;
 // Independent oracle: FP16 inputs -> reverse-row FP32 FMA per physical slice,
 // then ordered FP32 additions across slices. This is NOT a single fused d-dot.
 constexpr unsigned N=16;
+#ifdef FSA_NM37_READ_CONTENTION
+unsigned totalXDReads=0,totalReadOverlap=0;
+#endif
 uint32_t bits(float x){uint32_t u;std::memcpy(&u,&x,4);return u;}
 uint16_t half(float x){if(x==0)return 0;uint32_t u=bits(x);return ((u>>16)&0x8000)|((((u>>23)&255)-112)<<10)|((u>>13)&1023);}
 float from_half(uint16_t x){if(!(x&0x7fff))return 0;uint32_t u=(uint32_t(x&0x8000)<<16)|((uint32_t((x>>10)&31)+112)<<23)|(uint32_t(x&1023)<<13);float y;std::memcpy(&y,&u,4);return y;}
@@ -145,6 +148,9 @@ struct Bench {
   if(d.aw_valid&&d.aw_ready){check(lastTile&&!awSeen&&!pendingB,"unexpected output AW");check(d.aw_id==0,"AWID must be local zero");check(d.aw_address==outputAddress+uint64_t(doneW)*32&&d.aw_len+1==writeBurst()&&d.aw_size==5&&d.aw_burst==1,"output AW attrs");awSeen=true;awCount++;}
   if(d.w_valid&&d.w_ready){check(lastTile&&burstW<writeBurst()&&!pendingB,"unexpected output W");check(d.w_strb==0xffffffffu&&d.w_last==(burstW+1==writeBurst()),"output W metadata");if(!awSeen)wBeforeAW++;for(unsigned i=0;i<8;i++){unsigned wi=(doneW+burstW)*8+i;float actual=val(d.w_data[i]),want=val(expectedOut[wi/16][wi%16]);check(std::isfinite(actual)&&std::fabs(double(actual)-want)<=5e-7*std::max(1.,std::fabs(double(want))),"write data independent PWL/NR oracle");double exact=nextIdeal[wi%16]>0?nextIdealNum[wi/16][wi%16]/nextIdeal[wi%16]:0;double err=std::fabs(actual-exact);worstOutputAbs=std::max(worstOutputAbs,err);worstOutputScaled=std::max(worstOutputScaled,err/std::max(1.,std::fabs(exact)));check(worstOutputScaled<0.002,"true-exp error bound");mem[outputAddress+uint64_t(wi)*4]=d.w_data[i];}burstW++;wCount++;}
   if(d.b_valid&&d.b_ready){check(awSeen&&burstW==writeBurst(),"B before complete write");doneW+=burstW;burstW=0;awSeen=pendingB=false;bdelay=0;bCount++;jobBs++;}
+#ifdef FSA_NM37_READ_CONTENTION
+  if(!d.reset){totalXDReads+=d.xd_done;totalReadOverlap+=d.read_overlap;}
+#endif
   d.clk=1;d.eval();d.r_valid=pendingR;d.b_valid=pendingB;d.clk=0;d.eval();cycle++;
  }
  void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized&&!d.s_aw_ready&&!d.s_w_ready&&!d.s_ar_ready,"startup opened before 96 flush edges");step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
@@ -207,5 +213,9 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
   b.check(b.read(24)==1&&b.write(12,2)==2,"wrong BID fault not sticky");b.rejects++;
  }
  #endif
+#ifdef FSA_NM37_READ_CONTENTION
+ b.check(totalXDReads>0&&totalReadOverlap>0,"no actual XDMA-side read contention");
+ std::printf("PASS: synthetic XDMA-side reads completed=%u simultaneous AR demand cycles=%u\n",totalXDReads,totalReadOverlap);
+#endif
  std::printf("PASS: full-address AXI control attention tiles=%u final_jobs=%u rejects=%u AXIL_writes=%u AXIL_reads=%u AR=%u Rbeats=%u AW=%u Wbeats=%u B=%u WbeforeAW=%u cycles=%u true_exp_mixed_error=%.9g abs=%.9g; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR\n",b.tiles,b.jobs,b.rejects,b.writes,b.reads,b.arCount,b.rCount,b.awCount,b.wCount,b.bCount,b.wBeforeAW,b.cycle,b.worstOutputScaled,b.worstOutputAbs);
 }

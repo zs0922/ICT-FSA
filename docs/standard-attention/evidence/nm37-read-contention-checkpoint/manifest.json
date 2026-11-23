@@ -1,0 +1,30 @@
+{
+  "parent_commit": "14fe344d",
+  "result": "/tmp/fsa-nm37-read-contention.bTqDXe",
+  "elaboration": "/tmp/fsa-nm37-attention-elaboration.XPGN3c",
+  "tiles": 29,
+  "final_jobs": 17,
+  "rejects": 5,
+  "synthetic_xdma_reads": 30773,
+  "simultaneous_ar_demand_cycles": 475,
+  "fixture_cycles_not_performance": 83133,
+  "competing_writes": false,
+  "vendor_xdma": false,
+  "files": {
+    "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "build.log": "a12a04c479f5f59a327a0213a5fd28a98807863f9d7f935be08734a5d24f98ec",
+    "k-fp32.bin": "a23afa16b19fdf532956165666f05c8f9e12c4bbe255522f52298d0868bd65a8",
+    "metadata.json": "393a8fd3171b0c7dcbcb81867f1fd3c9d7a1d9f552039afe561241cc99c86d75",
+    "nm37_memory_attention.sv": "af3562930b4d737a763f6c17c9363d8705dc28c3b3e3265082192d74fbd0f892",
+    "python-fp64.log": "81ccc46c53a8f2e434b11aa421d620231d345492ef393a25189bc301d9636119",
+    "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291",
+    "q-fp32.bin": "bdaa934cb6194a058146a4498c0c9453cb876232605402990555395976f203f1",
+    "source-sha256.txt": "90470098ce527c74ebd4478847737165462220dd6c67ba33bd52a65cb2fe5485",
+    "source-verification.log": "a2db4498ba4a509dc58eeb783a7c6b7b8bc4730b2b53ade1f259b1512a01e9a9",
+    "structural-review.log": "e6593f72211f6c88f0435a1431420b69c7b4e4025cfa8fd506a7f33ccd7f2926",
+    "test.log": "208a5adc9032c5a44e16be9edb86f24da9cf325912d23023d9fd5400a5d4df84",
+    "v-fp32.bin": "ba829312e9d3f895608ca3a9e4413d074bbf89872eb91bdedaa049784c01d437",
+    "versions.txt": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a"
+  }
+}

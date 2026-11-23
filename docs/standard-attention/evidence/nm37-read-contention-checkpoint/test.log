@@ -1,0 +1,2 @@
+PASS: synthetic XDMA-side reads completed=30773 simultaneous AR demand cycles=475
+PASS: full-address AXI control attention tiles=29 final_jobs=17 rejects=5 AXIL_writes=954 AXIL_reads=10303 AR=506 Rbeats=7136 AW=134 Wbeats=1856 B=134 WbeforeAW=255 cycles=83133 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR
