@@ -39,9 +39,11 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   final completion joins compute/V success with the last successful AXI B.
 * Standalone Q/K fetch and explicit FP16 packing now pass independent tests.
   Descriptor/dispatch requirements are documented, not yet production implemented.
-* Next: connect Q/K preload to actual SRAM, validate the entire descriptor before
-  any reads, and autonomously issue LOAD/reserve/DOT handshakes; then integrate
-  board memory/command frontend and completion/error reporting, and run full-system
+* Autonomous prototype now connects Q/K preload to actual SRAM, validates the
+  descriptor before reads and issues LOAD/reserve/DOT on ready/valid handshakes.
+  See autonomous-review.md for independent acceptance and its limits.
+* Next: integrate shared board memory/command frontend and completion/error
+  reporting, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
   cannot establish complete accelerator or real-model support.
 * Integrator archives frozen-source evidence and makes local commits only.

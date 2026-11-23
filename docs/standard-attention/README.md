@@ -324,7 +324,7 @@ and physical implementation remain pending. This is not a new board image or a
 real-model run. Existing PE depth, board builds and results are unchanged.
 
 
-## Q/K memory loader checkpoint (latest)
+## Q/K memory loader checkpoint
 
 The standalone Q/K loader now reads packed FP16 slices over AXI256 and emits
 full scratchpad rows after validating the complete tile. Independent acceptance
@@ -340,3 +340,21 @@ complete descriptor/context checks and actual BankedSRAM integration are next;
 this component does not yet replace the complete-attention testbench loader.
 Production MMIO/shared AXI, physical implementation and real-model execution
 remain pending. No board results or existing builds were modified.
+
+
+## Autonomous descriptor checkpoint (latest)
+
+The new isolated top connects Q/K memory loading to real scratchpad and owns
+LOAD/reserve/DOT handshakes. A descriptor is validated before any memory traffic;
+Q/K preload completes before compute starts, and final completion waits for
+output write acknowledgement. Python `TileDescriptor` applies the same bounds
+and continuation rules.
+
+See [reproduction](../../prototypes/standard_attention/AUTONOMOUS_ATTENTION.md),
+[contract and source review](autonomous-contract.md), and
+[independent acceptance](autonomous-review.md).
+
+This replaces manual testbench preload/command injection. It is not yet the
+production frontend: separate simulated AXI ports, shared board routing/MMIO,
+host allocation lifetime and full model/physical validation remain separate gates.
+No bitstream or board performance is claimed.

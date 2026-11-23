@@ -1,0 +1,71 @@
+{
+  "baseline_commit": "3a80e6d9",
+  "root_acceptance": true,
+  "result_directory": "/tmp/fsa-autonomous-attention.jAuj61",
+  "runner_exit": 0,
+  "source_verification": "passed",
+  "summary": [
+    "WRITEBACK: bursts=250 words=27840 B=250 W-before-AW=485 successful_jobs=30 successful_words=27392",
+    "MEMORY: QK bursts=580 FP16words=119344 V bursts=570 FP32words=58624",
+    "PASS: autonomous attention tiles=109 jobs=30 values=58624 finalwords=28160 weights=28672 raw=59392 SRAM=118784 rejects=31 stalls=1515 cycles=146202 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05"
+  ],
+  "counts": {
+    "successful_kv_tiles": 109,
+    "successful_final_jobs": 30,
+    "successful_fp32_output_values": 27392,
+    "rejection_cases": 31,
+    "descriptor_rejections": 20,
+    "context_rejections": 7,
+    "qk_response_errors": 1,
+    "write_response_errors": 3,
+    "reset_aborted_tasks": 1,
+    "computed_output_values_including_failed_jobs": 28160,
+    "written_values_including_partial_failed_jobs": 27840,
+    "fixture_cycles_not_performance": 146202,
+    "python_descriptor_test_methods": 3,
+    "python_readback_values": 256
+  },
+  "numerics": {
+    "max_true_exp_mixed_error": 2.57985208e-05,
+    "max_true_exp_absolute_error": 3.31233497e-05,
+    "true_exp_mixed_limit": 0.002,
+    "arithmetic_oracle_mixed_limit": 5e-07,
+    "python_readback_max_mixed_error": 0
+  },
+  "generated_rtl_sha256": {
+    "AutonomousAttentionParts.sv": "e11f0d30db83ecff53097f0def4f1b8391d6f510bbf84a64dd59847cc8cc26a4"
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/descriptor.py": "d613ed341fbc3c613a482cfa2bef115030af69cfeefb3f7d6e19cf0be2f6dcb3",
+    "examples/standard_attention/test_descriptor.py": "db1fe1eaaf6757194e8955dbee65acdc9a8d583fb56e0e6c201e6882fc0d2944",
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032",
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  },
+  "evidence_sha256": {
+    "test.log": "75d9a9a24d07847aeb7ae6e3a1512f22535f0062a5faec76a8dc8a1a6fdf9917",
+    "compile.log": "760dae1e434d529bf63de4208f9e0e9a674c4494fb802362fc03857a5eeb7bba",
+    "generate.log": "606ba3d1903182a3a3ac604c4982e7538ae07c3a42e56aee1a0f6cbf1e69ef8e",
+    "build.log": "57b651494812cd30db5a6b33a2aca67402833005d844325b60bbc3cc1f274658",
+    "source-sha256.txt": "38296423c83d406479944c6d872dcf00575e5413ed82795de10144c16e16e059",
+    "source-verification.log": "ae3ef6eddf9dfce0da74dbf8735c2f183003b7ecfb4814637074c5542f336258",
+    "versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+    "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+    "python-descriptor.log": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+    "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291",
+    "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330"
+  },
+  "scope": {
+    "actual_scratchpad_and_pe": true,
+    "descriptor_only_testbench_submission": true,
+    "autonomous_load_reserve_dot": true,
+    "separate_behavioral_memory_ports": true,
+    "production_mmio": false,
+    "shared_board_axi": false,
+    "physical_implementation": false,
+    "bitstream": false,
+    "real_model_execution": false
+  }
+}
