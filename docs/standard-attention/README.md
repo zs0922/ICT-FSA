@@ -1,5 +1,6 @@
 # Standard causal-model attention development
 
+Current board-model entry: [pinned Qwen3 runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. Software tests pass; no standard-attention board image has been accepted yet.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
 Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.

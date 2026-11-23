@@ -1,0 +1,144 @@
+"""Explicit pinned Qwen3 board run; never programs, resets, retries or falls back.
+
+--confirm-loaded-bit-sha256 is an operator assertion, not device authentication.
+SA01 capability/version/idle checks are mandatory before the first DMA write.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import time
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from backend import AttentionBackend
+from transformers_adapter import TransformersAttentionAdapter
+from xdma_transport import XDMATransport
+from run_pretrained_emulation import REVISION
+
+
+def sha256(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+
+def validate_inputs(snapshot, bitstream, confirmed_hash, exclusive):
+    if not exclusive:raise ValueError('explicit exclusive device/workspace ownership required')
+    if snapshot.name!=REVISION:raise ValueError('expected pinned Qwen snapshot')
+    config=json.loads((snapshot/'config.json').read_text())
+    expected={'model_type':'qwen3','num_hidden_layers':28,'num_attention_heads':16,
+              'num_key_value_heads':8,'head_dim':128}
+    if any(config.get(k)!=v for k,v in expected.items()):raise ValueError('Qwen config mismatch')
+    if len(confirmed_hash)!=64 or sha256(bitstream)!=confirmed_hash:
+        raise ValueError('bitstream hash differs from operator-confirmed loaded image')
+    weights=list(snapshot.glob('*.safetensors'))
+    if len(weights)!=1 or sha256(weights[0])!='f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b':
+        raise ValueError('pinned pretrained weight SHA256 mismatch')
+    return {p.name:sha256(p) for p in sorted(snapshot.iterdir()) if p.is_file()}
+
+
+def trajectory(model,tokens,count,forced=None):
+    cache=None;current=tokens;ids=[];logits=[];seconds=[]
+    with torch.inference_mode():
+        for step in range(count):
+            start=time.perf_counter();out=model(current,past_key_values=cache,use_cache=True)
+            seconds.append(time.perf_counter()-start)
+            last=out.logits[:,-1,:].detach().clone()
+            chosen=int(last.argmax(-1));ids.append(chosen);logits.append(last)
+            current=torch.tensor([[chosen if forced is None else forced[step]]])
+            cache=out.past_key_values
+    return ids,logits,seconds
+
+
+def summarize_calls(records,expected):
+    if len(records)!=expected:raise RuntimeError('missing attention dispatches')
+    counters={k:0 for k in ('submitted_tiles','completed_tiles','uploaded_bytes','downloaded_bytes')}
+    timings={k:0. for k in ('prepare_seconds','upload_seconds','control_submit_seconds',
+                           'control_wait_seconds','download_seconds','total_seconds')}
+    for r in records:
+        b=r['backend']
+        if b['execution']!='xdma-sa01-unverified-image':raise RuntimeError('non-XDMA execution; no fallback allowed')
+        if b['submitted_tiles']!=b['completed_tiles']:raise RuntimeError('incomplete FPGA jobs')
+        for k in counters:counters[k]+=b[k]
+        for h in b['head_traces']:
+            for k in timings:timings[k]+=h['timing'][k]
+    return {'attention_dispatches':len(records),**counters,'head_timing_seconds':timings,
+            'hardware_execution_seconds':None,
+            'timing_note':'control wait includes polling and host latency; not a hardware cycle counter'}
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--bitstream',type=Path,required=True)
+    p.add_argument('--confirm-loaded-bit-sha256',required=True)
+    p.add_argument('--exclusive-device-and-workspace',action='store_true')
+    p.add_argument('--device',required=True);p.add_argument('--bdf',required=True)
+    p.add_argument('--mmio-module',type=Path,required=True)
+    p.add_argument('--workspace-base',type=lambda s:int(s,0),required=True)
+    p.add_argument('--prompt',default='The capital of France is')
+    p.add_argument('--new-tokens',type=int,default=4);p.add_argument('--threads',type=int,default=4)
+    p.add_argument('--dry-run',action='store_true',help='validate inputs/load CPU model; never open device')
+    a=p.parse_args()
+    if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
+    import transformers
+    if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
+    files=validate_inputs(a.snapshot,a.bitstream,a.confirm_loaded_bit_sha256,a.exclusive_device_and_workspace)
+    if a.workspace_base<0 or a.workspace_base%32 or a.workspace_base+24576>256*1024*1024:
+        raise ValueError('invalid exclusive workspace')
+    if not a.mmio_module.is_file():raise ValueError('missing explicit MMIO module')
+    a.out.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(a.threads);torch.manual_seed(42)
+    import transformers
+    provenance={'revision':REVISION,'model_files':files,'torch':torch.__version__,
+        'transformers':transformers.__version__,'threads':a.threads,'prompt':a.prompt,
+        'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
+        'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
+        'workspace':[a.workspace_base,a.workspace_base+24576],
+        'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run}
+    (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
+    model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
+        torch_dtype=torch.float32,attn_implementation='eager').eval()
+    tokens=tokenizer(a.prompt,return_tensors='pt')['input_ids']
+    if tokens.shape[1]==0:raise ValueError('empty prompt')
+    if a.dry_run:
+        print('DRY RUN: model/artifact inputs validated; zero device access; no board acceptance');return
+    transport=None;records={};summary={'status':'running','fpga_calls_confirmed':0}
+    try:
+        # Open once and retain the same workspace/session through both trajectories.
+        transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
+            workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+        backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+        native_ids,native_logits,native_times=trajectory(model,tokens,a.new_tokens)
+        adapter=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
+        records['teacher_forced']=adapter.records
+        with adapter:actual_ids,actual_logits,actual_times=trajectory(model,tokens,a.new_tokens,native_ids)
+        ad2=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
+        records['free']=ad2.records
+        with ad2:free_ids,free_logits,free_times=trajectory(model,tokens,a.new_tokens)
+        metrics=[]
+        for ref,out in zip(native_logits,actual_logits):
+            diff=(ref-out).abs()
+            metrics.append({'max_abs':float(diff.max()),'mean_abs':float(diff.mean()),
+                            'argmax_match':bool(ref.argmax()==out.argmax())})
+        expected=model.config.num_hidden_layers*a.new_tokens
+        summary={'status':'completed_measurement','native_ids':native_ids,'teacher_forced_ids':actual_ids,
+            'free_ids':free_ids,'native_text':tokenizer.decode(native_ids),'free_text':tokenizer.decode(free_ids),
+            'native_model_call_seconds':native_times,'teacher_forced_model_call_seconds':actual_times,
+            'free_model_call_seconds':free_times,'same_context_logit_metrics':metrics,
+            'teacher_forced':summarize_calls(adapter.records,expected),'free':summarize_calls(ad2.records,expected),
+            'prompt_token_ids':tokens.tolist(),'acceptance':'measurement, not model quality or speedup acceptance'}
+        torch.save({'native':native_logits,'teacher_forced':actual_logits,'free':free_logits},a.out/'logits.pt')
+    except Exception as exc:
+        summary={'status':'failed','error':repr(exc),'workspace_reusable':False,
+                 'recovery':'retain reservation; no automatic retry/reset; establish hardware quiescence'}
+        raise
+    finally:
+        (a.out/'calls.json').write_text(json.dumps(records,indent=2)+'\n')
+        (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+        if transport is not None:transport.close()
+    print(json.dumps(summary,indent=2),flush=True)
+
+if __name__=='__main__':main()

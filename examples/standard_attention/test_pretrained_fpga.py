@@ -1,0 +1,74 @@
+"""Runner accounting/preflight tests: no device access or board claims."""
+import tempfile
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import torch
+from run_pretrained_fpga import summarize_calls,trajectory,validate_inputs
+
+class RunnerTests(unittest.TestCase):
+    def test_accounting_rejects_emulation_and_missing_calls(self):
+        with self.assertRaises(RuntimeError):summarize_calls([],1)
+        with self.assertRaises(RuntimeError):summarize_calls([{'backend':{'execution':'software-protocol-emulation'}}],1)
+    def test_accounting_requires_completions(self):
+        b={'execution':'xdma-sa01-unverified-image','submitted_tiles':2,'completed_tiles':1}
+        with self.assertRaises(RuntimeError):summarize_calls([{'backend':b}],1)
+    def test_accounting_times_are_not_hardware_time(self):
+        keys=('prepare_seconds','upload_seconds','control_submit_seconds','control_wait_seconds','download_seconds','total_seconds')
+        b={'execution':'xdma-sa01-unverified-image','submitted_tiles':2,'completed_tiles':2,
+           'uploaded_bytes':64,'downloaded_bytes':32,'head_traces':[{'timing':dict.fromkeys(keys,0.1)}]}
+        s=summarize_calls([{'backend':b}],1)
+        self.assertEqual(s['completed_tiles'],2);self.assertIsNone(s['hardware_execution_seconds'])
+    def test_ownership_rejected_before_file_io(self):
+        with self.assertRaises(ValueError):validate_inputs(Path('/nonexistent'),Path('/nonexistent'),'0'*64,False)
+    def test_failed_run_preserves_records_and_closes_without_fallback(self):
+        import run_pretrained_fpga as runner
+        from transformers import Qwen3Config,Qwen3ForCausalLM
+        from test_backend import EmulatedTransport
+        model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,
+            num_hidden_layers=1,num_attention_heads=2,num_key_value_heads=1,head_dim=16,
+            _attn_implementation='eager')).eval()
+        transport=EmulatedTransport();transport.close=lambda:setattr(transport,'closed',True)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'result';mmio=Path(tmp)/'mmio.py';mmio.touch()
+            args=['runner','--snapshot',tmp,'--out',str(out),'--bitstream',tmp,
+                  '--confirm-loaded-bit-sha256','0'*64,'--exclusive-device-and-workspace',
+                  '--device','xdma0','--bdf','0000:18:00.0','--mmio-module',str(mmio),
+                  '--workspace-base','0','--new-tokens','1']
+            with patch.object(sys,'argv',args), patch.object(runner,'validate_inputs',return_value={}), \
+                 patch.object(runner.AutoModelForCausalLM,'from_pretrained',return_value=model), \
+                 patch.object(runner,'XDMATransport',return_value=transport):
+                # A callable tokenizer fixture; no model/network/device download.
+                class Tokenizer:
+                    def __call__(self,*a,**k):return {'input_ids':torch.tensor([[1,2]])}
+                    def decode(self,ids):return str(ids)
+                with patch.object(runner.AutoTokenizer,'from_pretrained',return_value=Tokenizer()):
+                    with self.assertRaisesRegex(RuntimeError,'non-XDMA'):
+                        runner.main()
+            self.assertTrue(transport.closed)
+            summary=json.loads((out/'summary.json').read_text())
+            self.assertEqual(summary['status'],'failed');self.assertFalse(summary['workspace_reusable'])
+            self.assertEqual(len(json.loads((out/'calls.json').read_text())['teacher_forced']),1)
+    def test_native_and_adapter_dispatch(self):
+        from transformers import Qwen3Config,Qwen3ForCausalLM
+        from test_backend import EmulatedTransport
+        from backend import AttentionBackend
+        from transformers_adapter import TransformersAttentionAdapter
+        torch.set_num_threads(2);torch.manual_seed(42)
+        model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,
+            num_hidden_layers=2,num_attention_heads=2,num_key_value_heads=1,head_dim=16,
+            _attn_implementation='eager')).eval()
+        tokens=torch.tensor([[1,2,3,4,5]])
+        ids,_,times=trajectory(model,tokens,3)
+        backend=AttentionBackend(EmulatedTransport(),workspace_base=0,workspace_limit=24576)
+        ad=TransformersAttentionAdapter(model,backend,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
+        with ad:actual,_,_=trajectory(model,tokens,3,ids)
+        self.assertEqual(len(ad.records),6);self.assertEqual(len(times),3)
+        self.assertEqual([r['query_length'] for r in ad.records],[5,5,1,1,1,1])
+        # Software fixture must never be accepted as board evidence.
+        with self.assertRaises(RuntimeError):summarize_calls(ad.records,6)
+        self.assertEqual(len(actual),3)
+
+if __name__=='__main__':unittest.main()

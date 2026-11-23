@@ -17,7 +17,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; generated startup passes digital tests; complete model schedules and vendor boundaries pending |
-| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | First candidate synthesized, placement running; post-synth WNS -32.511ns exposes online-softmax chain; pipeline correction needed (qwen3-captured-rtl-review.md) |
+| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | First candidate synthesized, placement running; post-synth WNS -32.511ns exposes online-softmax chain; registered softmax correction passes RTL regressions and fresh implementation is running (softmax-staged-review.md) |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
 | G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | GQA/cache and pinned Transformers random-weight prefill/decode dispatch pass software emulation; fixed pretrained Qwen3 four-token software-protocol smoke complete (112 calls/trajectory, matching tokens); Llama access HTTP401; no FPGA model run |
 | G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Not started |
@@ -90,3 +90,8 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 * Physical follow-up: registered softmax candidate passes standalone reset/recurrence,
   whole-core and selected real-Qwen replay regressions. Fresh full implementation
   is running; see `softmax-staged-review.md`. Frequency acceptance remains open.
+
+* Real-board Qwen entry now exists with pinned artifacts, persistent XDMA, native CPU
+  comparison, teacher/free generation, failure evidence and strict accounting.
+  57 software tests pass; see `pretrained-board-runner.md`. Board execution remains
+  pending an accepted and operator-programmed standard-attention image.

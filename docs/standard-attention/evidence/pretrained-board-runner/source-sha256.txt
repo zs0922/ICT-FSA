@@ -1,0 +1,2 @@
+cbfe83bce6d6c771e9742b15c22bcfcf631818f3b1f283f112b1f81bc27d77fa  examples/standard_attention/run_pretrained_fpga.py
+f209ffa23ffccca8c8826f56c8d944a52d869a554573df7ff8bd89ec2ac64e4a  examples/standard_attention/test_pretrained_fpga.py
