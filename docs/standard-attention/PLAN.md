@@ -19,7 +19,7 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Current bank-swap candidate passes whole-core, generated startup/concurrent traffic and consecutive prefill-tail/decode across 1024 KV tokens; complete captured-model schedules are running. Vendor/board runtime remains pending |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Clean-source assembly and byte-identical PV-prefetch core/board regeneration pass. Current bank-swap candidate has matched standalone synthesis savings but full-board PFSulk is running. Earlier QK/PV-FTZ routed setups fail at -1.781/-2.425 ns; no accepted image |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
-| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch DeepSeek also passes. Current bank-swap full replays are running independently; predecessor results do not certify it. Llama access HTTP401; no FPGA model run |
+| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap full replays are running independently; predecessor results do not certify it. Llama access HTTP401; no FPGA model run |
 | G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Repeated-request runner implemented and software-tested; fair measurements pending board acceptance |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
@@ -89,24 +89,40 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 ## Current candidate checkpoint
 
-The latest source adds a PV output register before normalization validation.
-Unit, package generation/lint, whole-core, selected DeepSeek, NM37 elaboration
-and generated startup checks pass. Its own 1024-KV two-task regression also
-passes (128 tiles, mixed error 4.90143848e-7). Complete Qwen/DeepSeek replays
-and full physical implementation are running. Package SHA256 is
+The current candidate replaces the PV all-entry result copy with two alternating
+payload banks. Package SHA256:
+`f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
+Unit, whole-core, generated startup, structural elaboration and consecutive
+1024-KV prefill-tail/decode regressions pass. The long-context test covers
+128 tiles and two final writes, not full 1024-query prefill. Matched standalone
+PV synthesis reduces FF from 139703 to 8889 and LUT from 53854 to 24288,
+using distributed RAM; these are not whole-board resource or frequency results.
+
+Its own complete Qwen/DeepSeek replays and full-board implementation `PFSulk`
+remain running. See `pv-bank-swap-review.md`. There is no accepted standard
+attention bitstream or FPGA closed-loop model result.
+
+### Preserved PV-prefetch predecessor
+
+The previous candidate registers PV output before normalization validation.
+Package SHA256:
 `f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
-See `pv-prefetch-review.md`. It is not yet accepted physically or as a model
-backend; earlier frozen packages remain separate evidence.
+Unit, whole-core, selected DeepSeek, generated startup, elaboration and
+128-tile long-context tests pass. Complete model replays and full routing
+remain separate running jobs. Placement shows PV-dominated congestion;
+see `pv-prefetch-review.md`. Earlier or later package results do not certify it.
 
 ### Score-prefetch predecessor
 
-The newest timing candidate adds registered score-memory output before online
+This preserved candidate adds registered score-memory output before online
 softmax validation; package SHA256
 `2ada09125a53a183a9ddd976d5e56ce4054b6faf586092fb80a24bcd276514bb`.
 Whole-core, original DeepSeek case 672, structural elaboration and generated
 startup/concurrent-memory regressions pass. Its 128-tile / two-task 1024-KV
 long-context regression also passes (mixed error 4.90143848e-7, verified hashes).
-Full Qwen/DeepSeek replays and whole-board implementation are running independently. See
+Full Qwen (1792 cases) and DeepSeek (1344 cases) replays now pass with
+verified ordered indices and source hashes. Whole-board implementation remains
+pending. See
 `score-prefetch-review.md`; the added load cycles are not a measured speedup.
 
 ### Preserved normalization-publication predecessor
@@ -138,7 +154,8 @@ staging. Legacy PE defaults remain unchanged. See
   4.90143848e-7), specifically a prefill-tail block and one-token decode.
   Its DeepSeek 1344-case replay passes (see `deepseek-pv-underflow.md`);
   its Qwen 1792-case replay also passes (mixed error 5.75202911e-5);
-  physical implementation remains pending. Those passes
+  its completed routed implementation fails setup at -2.425 ns
+  (see `pv-ftz-routed-review.md`). Those numerical passes
   cannot be attributed to the new publication package.
 * Before FTZ repair, DeepSeek case 672 failed because legitimate PV arithmetic
   underflow was rejected. The repaired case and focused unit tests pass; see
