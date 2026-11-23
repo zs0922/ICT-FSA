@@ -36,3 +36,19 @@ bash prototypes/standard_attention/run_controller_score.sh
 bash prototypes/standard_attention/package_attention.sh /tmp/new-qk-staged-package
 bash prototypes/standard_attention/run_packaged_attention.sh /tmp/new-qk-staged-package
 ```
+
+## Integrated follow-up
+
+Package generation/lint passes (57 modules, bundle SHA256
+`7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`).
+Whole-core AXI-Lite/AXI regression passes 29 tiles, 17 final jobs, six rejected
+transactions, 7200 read beats and 137 completed write responses. True-exp mixed
+error remains 2.57985208e-5 (absolute 2.59773347e-5). Fixture cycles increase from
+220344 to 223641; this is not an acceleration claim. Independent first-tile
+Python FP64 checking also passes. Evidence: `evidence/qk-accumulate-integrated`.
+
+Board elaboration at `/tmp/fsa-nm37-attention-elaboration.9ecRJv` passes structural
+review: default legacy unchanged apart from ordering, standard has one 16x16
+array, control address32 and memory256/address34/localID2. Fresh full implementation
+is running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`; selected real-Qwen
+replay is running at `/tmp/fsa-captured-attention.NCBf3u`. Neither is yet accepted.

@@ -9,6 +9,14 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 ## Current evidence and remaining acceptance
 
+Latest candidate adds [QK partial-score accumulation staging](qk-accumulate-staged-review.md)
+after the preceding candidate still showed synthesis WNS -2.496ns. Unit reset,
+whole-core numerical and board structural checks pass; full implementation is
+running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`. Its frozen package is
+`/tmp/fsa-package-qk-accumulate-staged-01`. Real-Qwen replay, generated startup,
+long-context and routed acceptance for this revision remain pending. No accepted
+standard-attention bitstream exists yet.
+
 Earlier checkpoints below are development history, not interchangeable accepted
 releases. Numerical evidence applies only to the frozen RTL package that ran it.
 
@@ -21,7 +29,7 @@ releases. Numerical evidence applies only to the frozen RTL package that ran it.
 | Arithmetic timing repair | [PV](pv-staged-review.md), [softmax internal stages](softmax-internal-pipeline-review.md), [normalization](normalize-pipeline-review.md), [score finalization](score-finalize-staged-review.md) have unit numerical/reset tests | Final routed timing and resource/performance comparison for the combined revision |
 | Physical diagnosis | [Constrained component paths](arithmetic-path-diagnostic.md) identify additional failures after PV repair | No complete design is yet accepted at 150MHz; no standard-attention bitstream or board throughput claim |
 
-The current combined candidate is generated at
+The preceding combined candidate is generated at
 `/tmp/fsa-package-all-arithmetic-staged-01` (bundle SHA256
 `69f22db7cc836022675a2ea7b1234e100a95ce1af09cbb941701472781e21ae5`).
 Package generation/lint, whole-core regression at
