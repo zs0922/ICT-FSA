@@ -22,3 +22,18 @@ implementation, and current frozen runs do not include it. Even if this changes
 CDC-8 classification, fresh implementation and CDC/DRC/timing review remain
 necessary; PCIe vendor critical findings and unconstrained HBM ports are not
 waived by this repair.
+
+## Attribute experiment accepted; new physical run pending
+
+The isolated Vivado experiment exits 0 and passes every connectivity guard.
+CDC-8 count changes from one to zero, CDC-9 from 21 to 22; other summary counts
+remain CDC-3=77, CDC-7=7, CDC-10=2, CDC-11=16, CDC-15=172. The original DCP hash
+is unchanged. Evidence: `evidence/reset-chain-annotation`. This is an in-memory
+attribute/classification experiment, not re-placement or timing acceptance.
+
+New implementation launches now freeze the annotation helper into inputs.json,
+apply it after synthesis and before optimization/placement, and save a separate
+post_synth_reset_attributes checkpoint. The original post_synth is retained.
+A fresh score-prefetch build is launched using the accepted oQj1lV elaboration;
+see `/tmp/fsa-score-prefetch-resetattrs-impl-launch01.log` for its independent
+output. Older live builds retain their original scripts and attributes.

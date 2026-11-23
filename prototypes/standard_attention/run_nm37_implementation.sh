@@ -14,6 +14,7 @@ cp -a "$ELAB/standard" "$OUT/design"
 mkdir "$OUT/shell"
 cp -a "$ROOT/fpga/fpga-shells/xilinx" "$OUT/shell/"
 cp "$P/implement_nm37_standard.tcl" "$OUT/implement.tcl"
+cp "$P/annotate_reset_chain.tcl" "$OUT/annotate_reset_chain.tcl"
 python3 - "$OUT" <<'PY'
 from pathlib import Path
 import sys,json,hashlib

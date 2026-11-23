@@ -86,5 +86,11 @@ existing output directory and never adjusts constraints, reruns optimization or
 writes a checkpoint/bitstream. Missing expected clocks are an error, not a pass;
 retain reports and diagnose the original constraint loading. Report generation
 success does not waive DRC, unrouted nets, exceptions, CDC or timing violations.
-The helper is pending execution against the new completed routed checkpoint;
-syntax checks alone are not physical validation.
+The helper has been executed against the completed all-arithmetic `NRHb7C`
+checkpoint. Reports are retained in `evidence/all-arithmetic-routed-audit`:
+route completion passes, but setup fails, and CDC/constraint findings remain
+open. This is a diagnosed failed candidate, not physical acceptance of newer
+packages. See [the targeted reset-chain review](reset-chain-review.md) for the
+implemented three-flop chain with missing ASYNC_REG. Its guarded annotation passes the separate checkpoint experiment and is now
+applied after synthesis for new launches. Previously frozen physical runs remain
+unchanged; the annotation alone does not close physical acceptance.
