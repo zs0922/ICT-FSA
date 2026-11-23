@@ -1,0 +1,11 @@
+{
+  "bitstream_sha256": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "package_sha256": "f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49",
+  "qwen_replay_cases": 1792,
+  "deepseek_replay_cases": 1344,
+  "routed_setup_hold_pulse_pass": true,
+  "bus_skew_constraints_pass": 14,
+  "board_tested": false,
+  "release_approved": false,
+  "scope": "experimental bring-up; captured-input RTL replay, not closed-loop model inference; production reset/retrain review remains bounded"
+}

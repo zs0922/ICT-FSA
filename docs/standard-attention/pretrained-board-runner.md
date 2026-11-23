@@ -8,7 +8,8 @@ separate reference trajectory; it is not substituted for failing FPGA calls.
 
 Do not run this against the historical d16 A150/IFETCH image. The new standard
 attention image requires successful physical acceptance and operator programming.
-No suitable newly accepted image exists at this checkpoint. The script checks
+The experimental SA01 image and its bounded review are now available via
+[the151 handoff](board-handoff-151.md); production/board acceptance is still pending. The script checks
 SA01 capability/version/idle before DMA, but those registers identify the ABI,
 not the exact loaded bitstream. A matching file hash also cannot authenticate
 what is loaded; the operator must confirm the actual programmed image and

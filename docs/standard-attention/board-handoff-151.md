@@ -3,9 +3,8 @@
 This is the SA01 standard causal-attention image, not the old d16 IFETCH image.
 No device has been programmed by this workflow. Timing/route/DRC and all14
 bus-skew constraints pass; production reset/retrain assumptions remain documented
-in [the CDC review](bank-swap-cdc-review.md). The current bank-swap DeepSeek1344
-captured-case replay passes; Qwen1792-case replay is still pending at this
-checkpoint. These are RTL operand replays, not a closed-loop FPGA model run.
+in [the CDC review](bank-swap-cdc-review.md). The current bank-swap DeepSeek1344 and Qwen1792
+captured-case replays both pass, with source hashes independently checked. These are RTL operand replays, not a closed-loop FPGA model run.
 
 ## Staged artifacts
 

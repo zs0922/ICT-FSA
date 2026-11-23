@@ -197,3 +197,14 @@ pass. An independent FP64 first-tile check passes (2048 values; mixed
 4.888710746914215e-7, absolute 6.148860318688776e-7). Results and cycles match
 the preceding PV-prefetch candidate. Evidence: `evidence/pv-bank-swap-deepseek-all`.
 This is captured-input RTL replay, not FPGA execution or a closed-loop model run.
+
+## Current bank-swap Qwen complete replay
+
+All1792 cases complete in exact order with terminal exit0 and independently
+verified frozen hashes. Results:27211074 cycles, maximum mixed error5.75202911e-5,
+absolute1.14830723e-4. The independent FP64 first-tile comparison passes across
+2048 values (absolute/mixed8.4908885963908e-7). Evidence:
+`evidence/pv-bank-swap-qwen-all`. This matches the PV-prefetch predecessor's
+cycles and errors. Together with the1344-case DeepSeek replay, both captured
+model input schedules now pass for the current bank-swap package. They still
+are not closed-loop FPGA inference or board performance evidence.

@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "cases": 1792,
+  "ordered_indices": true,
+  "cycles": 27211074,
+  "max_mixed_error": 5.75202911e-05,
+  "max_absolute_error": 0.000114830723,
+  "package_sha256": "f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49",
+  "scope": "Qwen captured-input RTL replay only"
+}

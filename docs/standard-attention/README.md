@@ -37,7 +37,7 @@ All results below belong to this package; earlier candidates are separate histor
 | Unit, core, generated startup | Pass; source hashes independently checked | Digital tests do not certify analog CDC |
 | Long context | 128 tiles, two consecutive tasks, KV length1024; pass | Prefill-tail plus decode, not full1024-query model prefill |
 | DeepSeek captured inputs | All1344 cases pass; mixed error1.97532387e-5 | Not closed-loop FPGA model inference |
-| Qwen captured inputs | Complete1792-case replay still running | Do not substitute predecessor results |
+| Qwen captured inputs | All1792 cases pass; mixed error5.75202911e-5 | Captured-input replay, not model feedback |
 | Whole-board routed timing | PFSulk exit0; setup WNS+0.012ns, hold+0.010ns, pulse0ns; zero failures | CDC/constraint review remains separate |
 | Routed resources | LUT380924, FF133849, DSP514, RAMB36=60 | These are full-board resources, not just attention |
 | CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) in progress | Vendor reset/calibration assumptions retained explicitly |
