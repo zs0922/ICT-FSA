@@ -94,3 +94,21 @@ packages. See [the targeted reset-chain review](reset-chain-review.md) for the
 implemented three-flop chain with missing ASYNC_REG. Its guarded annotation passes the separate checkpoint experiment and is now
 applied after synthesis for new launches. Previously frozen physical runs remain
 unchanged; the annotation alone does not close physical acceptance.
+
+## HBM inactive-port and external-reset diagnosis (running)
+
+The NRHb7C routed check_timing report lists 30 constant-clock READY endpoints
+on HBM interfaces 1–15, and prst_n as the single port without input delay.
+Source AXIHBM.scala exposes only AXI_00; generated design.shell.sdc contains
+`set_false_path -through [get_ports {prst_n}]`. Neither source fact alone
+waives the implemented findings: check_timing still lists zero input ports
+with a recognized false-path exemption.
+
+`inspect_hbm_constraints.tcl DCP NEW_OUTPUT_DIR` is a read-only diagnostic
+which enumerates READY/clock/reset drivers for HBM ports 0–15, checks the exact
+30 inactive READY endpoints, and records prst_n endpoint fanout plus original
+exceptions/check_timing. First validation is running at
+`/tmp/fsa-hbm-constraints-review01` against the preserved NRHb7C routed DCP.
+No pass, constant tie-off conclusion, timing waiver or new image acceptance
+is claimed until the actual driver evidence is inspected. It does not modify
+constraints or write checkpoints.
