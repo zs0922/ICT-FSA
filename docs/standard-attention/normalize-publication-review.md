@@ -172,3 +172,31 @@ The exported metadata describes the first tile while output describes final
 completion, so the single-tile Python checker is intentionally not applied.
 Per-tile C++ oracle checks cover both tasks. Evidence:
 `evidence/normalize-publication-long-context`.
+
+## Whole-board synthesis comparison (not physical acceptance)
+
+The frozen publication run `NBJ5Ux` completes synthesis and the two post-synthesis
+reports, then enters logic optimization. Setup WNS is +0.303 ns / TNS 0 / zero
+failing endpoints. Hold WHS is -0.891 ns / THS -12791.342 ns / 289392 failing
+endpoints. Pulse slack is -0.102 ns with 8 failing endpoints. These are
+pre-placement estimates, not proof of a usable board image.
+
+| Synthesized resource | PV-FTZ before publication (`G3vGhc`) | Publication (`NBJ5Ux`) |
+|---|---:|---:|
+| Whole board LUT | 422443 | 413867 |
+| Whole board logic LUT | 411652 | 403076 |
+| Whole board LUTRAM / SRL | 10106 / 685 | 10106 / 685 |
+| Whole board FF | 278195 | 265016 |
+| Whole board DSP / RAMB36 | 514 / 60 | 514 / 60 |
+| Normalization hierarchy LUT | 15917 | 14905 |
+| Normalization hierarchy FF | 4851 | 5337 |
+| Normalization hierarchy DSP | 34 | 34 |
+
+Normalization shows the expected extra-register cost (+486 FF in this hierarchy)
+and fewer LUTs (-1012). Whole-board FF falls despite that local increase; do not
+attribute the whole-design delta solely to the added registers or use it as a
+final physical resource claim. Each is an independent global synthesis run;
+retiming/optimization and hierarchy accounting affect comparisons. Routed
+resource and timing results are pending. Original reports, tool version and
+frozen input manifests are archived under
+`evidence/normalize-publication-synthesis`; original runs remain untouched.
