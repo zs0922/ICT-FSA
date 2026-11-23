@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "groups": {
+    "PATTERN *sync_gen34/sync_vec*sync_cell_i/sync_reg* COUNT 32": {
+      "REF_NAME=FDRE": 32,
+      "ASYNC_REG=1": 32,
+      "PERIOD=10.000": 32
+    },
+    "PATTERN *sync_mac_in_detect/sync_vec*sync_cell_i/sync_reg* COUNT 32": {
+      "REF_NAME=FDRE": 32,
+      "ASYNC_REG=1": 32,
+      "PERIOD=10.000": 32
+    },
+    "PATTERN *U_TXOUTCLK_FREQ_COUNTER/freq_cnt_o_reg* COUNT 144": {
+      "REF_NAME=FDRE": 144,
+      "ASYNC_REG=": 144,
+      "PERIOD=10.000": 144
+    },
+    "PATTERN *U_TXOUTCLK_FREQ_COUNTER/testclk_en_dly* COUNT 16": {
+      "REF_NAME=FDRE": 16,
+      "ASYNC_REG=1": 16,
+      "PERIOD=5.000": 16
+    },
+    "PATTERN *U_TXOUTCLK_FREQ_COUNTER/testclk_cnt_reg* COUNT 168": {
+      "REF_NAME=FDCE": 144,
+      "ASYNC_REG=": 168,
+      "PERIOD=5.000": 144,
+      "REF_NAME=CARRY8": 24
+    },
+    "PATTERN *U_TXOUTCLK_FREQ_COUNTER/hold_clk_reg* COUNT 48": {
+      "REF_NAME=FDRE": 48,
+      "ASYNC_REG=": 48,
+      "PERIOD=10.000": 48
+    }
+  },
+  "chain_flops_checked": 64,
+  "scope": "Read-only routed structures, not analog CDC signoff"
+}

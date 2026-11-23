@@ -1,0 +1,33 @@
+{
+  "root": "/tmp/fsa-nm37-standard-implementation.PFSulk/design/obj/ip/nm37_xdma/ip_0",
+  "files": [
+    {
+      "path": "ip_0/hdl/gtwizard_ultrascale_v1_7_gtye4_cal_freqcnt.v",
+      "sha256": "1995ec6ff032a0278aa37f1d9761bf971b600fa05cee1a9aeba4cfc33c27f26c"
+    },
+    {
+      "path": "ip_0/hdl/gtwizard_ultrascale_v1_7_gtye4_cpll_cal_tx.v",
+      "sha256": "70e312730944a54fc9890af780c4456bdec5ac5045b23aa244102aa93dda90f8"
+    },
+    {
+      "path": "source/nm37_xdma_pcie4c_ip_gt_cdr_ctrl_on_eidle.v",
+      "sha256": "c187c3025814ca42a87906871864c8758f69141bf5e5c4559d48768887851103"
+    },
+    {
+      "path": "source/nm37_xdma_pcie4c_ip_gt_receiver_detect_rxterm.v",
+      "sha256": "3218fc1dae9acd4dd2b2c427c2d3dda7366af3fbb075de915b78b13ad3790ef6"
+    },
+    {
+      "path": "source/nm37_xdma_pcie4c_ip_sync_cell.v",
+      "sha256": "eea9e1c56ff39e527c6384a6f056aad79043a962039ced0b09a542bd44cbbf7d"
+    },
+    {
+      "path": "source/nm37_xdma_pcie4c_ip_pcie4c_uscale_core_top.v",
+      "sha256": "4efa0daf5b2d7fa2ec2356a7ab2aebd68f0f6f3cc1d048f198e903d377b6cb07"
+    },
+    {
+      "path": "ip_0/synth/nm37_xdma_pcie4c_ip_gt.xdc",
+      "sha256": "2ab5142ef88a5166e31a075793935f5b371992e6a0ac98d2bdfd70b2db6feb4c"
+    }
+  ]
+}

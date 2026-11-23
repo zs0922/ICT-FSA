@@ -25,56 +25,27 @@ frozen implementation commands. It stops short of claiming an accepted image.
 
 ## Current evidence and remaining acceptance
 
-Current source adds a [PV bank-swap experiment](pv-bank-swap-review.md) to remove
-the whole-tile history copy. Unit, package, whole-core, generated startup and
-1024-KV two-task checks pass; full model replays and physical acceptance remain
-pending. Matched standalone synthesis removes 130814 FF and 29566 LUT; these
-are not yet whole-board savings. The PV-prefetch physical/replay runs below use
-the preceding frozen package, not this new memory organization.
+The current [PV bank-swap candidate](pv-bank-swap-review.md) removes the
+whole-tile history copy by exchanging committed/work bank roles. Its frozen
+package SHA256 is `f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
+All results below belong to this package; earlier candidates are separate history.
 
+| Current gate | Result | Remaining limit |
+|---|---|---|
+| Unit, core, generated startup | Pass; source hashes independently checked | Digital tests do not certify analog CDC |
+| Long context | 128 tiles, two consecutive tasks, KV length1024; pass | Prefill-tail plus decode, not full1024-query model prefill |
+| DeepSeek captured inputs | All1344 cases pass; mixed error1.97532387e-5 | Not closed-loop FPGA model inference |
+| Qwen captured inputs | Complete1792-case replay still running | Do not substitute predecessor results |
+| Whole-board routed timing | PFSulk exit0; setup WNS+0.012ns, hold+0.010ns, pulse0ns; zero failures | CDC/constraint review remains separate |
+| Routed resources | LUT380924, FF133849, DSP514, RAMB36=60 | These are full-board resources, not just attention |
+| CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) in progress | Vendor reset/calibration assumptions retained explicitly |
+| Image and board model | No accepted/exported standard-attention image yet | No standard-model FPGA throughput or speedup claim |
 
-Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
-motivated by the normalization-publication post-place worst path. Unit numerical,
-stall and reset tests pass, along with package, whole-core, selected DeepSeek,
-NM37 elaboration, generated startup and 1024-KV two-task checks. Full model
-schedules and physical validation are pending.
-Rebuilding current source includes it; preceding frozen runs do not.
-
-Source now also contains a [score output-register experiment](score-prefetch-review.md)
-with unit, whole-core, selected real-input, elaboration and generated startup
-acceptance. Its 128-tile / two-task 1024-KV long-context regression passes;
-all1344 DeepSeek cases now pass; complete Qwen replay is running;
-physical validation is pending. Startup evidence does not establish hardware CDC
-acceptance.
-The frozen normalization-publication candidate described below remains the
-preceding full-board run. The score-register package now has its own physical
-run (`yODsPs`). Rebuilding current source includes the newer experiment.
-
-The preceding frozen candidate includes [normalization result publication
-staging](normalize-publication-review.md) and [explicit PV-result FTZ](deepseek-pv-underflow.md).
-Its bundle SHA256 is
-`a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`
-(`/tmp/fsa-package-normalize-publish-01`). Whole-core, focused real DeepSeek
-case 672, NM37 structure/startup, and two 1024-KV causal tasks pass. The long
-regression covers one prefill-tail query block and one single-query decode,
-not a full 1024-query prefill or closed-loop model inference.
-
-| Frozen normalization-publication predecessor gate | Evidence / live result |
-|---|---|
-| Whole core and startup | 17 final jobs in each fixture; hashes verified |
-| Long context | 128 tiles / two tasks; mixed error 4.90143848e-7 |
-| Isolated routed normalization control | WNS +0.235 ns vs +0.055 ns before publication register; not board timing |
-| Full Qwen / DeepSeek operand replays | Completed: `voCXGB` 1792 cases / `DhAmWq` 1344 cases; frozen normalization-publication package only |
-| Full NM37 implementation | Running: `/tmp/fsa-nm37-standard-implementation.NBJ5Ux` |
-| Actual standard-attention model on FPGA | Not started; no accepted image exists |
-
-The earlier QK-staged, pre-FTZ package completes all 1792 Qwen cases
-([record](qk-accumulate-staged-review.md)); its final routed setup fails
-at -1.781 ns ([routed review](qk-staged-routed-review.md)). Its earlier
-post-place failure motivated the normalization control change. Neither that
-replay nor its timing reports certify the latest package. Other older physical
-jobs remain preserved for comparison. No standard-attention bitstream is yet
-accepted or available for programming.
+The preceding normalization-publication physical run completed with setup
+WNS-1.305ns (hold/pulse pass); it is no longer a running acceptance candidate.
+Both PV-prefetch predecessor model replays complete. The bank-swap design must
+pass its own complete replay and review before these gates can be closed.
+Old results and build trees remain preserved.
 
 The [board runner](pretrained-board-runner.md) now provides optional paired
 request measurements (`--benchmark-pairs 10 --benchmark-warmups 3`) with raw

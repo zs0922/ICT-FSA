@@ -72,3 +72,79 @@ This closes the digital behavior question for the changed launch register.
 It does not certify recovery/removal at vendor destination flops, analog CDC,
 or live PCIe retraining. Those remain part of the endpoint review; no exception
 was added to hide the seven changed source rows.
+
+## Vendor source review: what the findings represent
+
+The source identities in `evidence/pv-bank-swap-vendor-cdc` refer to the IP
+actually generated in PFSulk, not another Vivado/IP release. Vendor RTL is
+left unchanged and is not copied into the repository.
+
+* **144 CDC-15 frequency-counter bits:** eight lanes each capture an18-bit
+  counter. In `gtwizard_ultrascale_v1_7_gtye4_cal_freqcnt.v`, the reference
+  domain drives a measurement enable through two ASYNC_REG flops into the
+  measured-clock domain. That counter advances only while enable is asserted
+  (once per four measured-clock edges). The reference FSM ends measurement,
+  waits in HOLD until its counter reaches15, then samples the stopped counter
+  in UPDATE; DONE is issued later. Its parent calibration FSM consumes the
+  result only after DONE. This is a bounded settling-time protocol, **not**
+  a general per-bit synchronizer or an acknowledged asynchronous data transfer.
+  Acceptance requires the measured clock to provide enough edges to propagate
+  enable-low before UPDATE. A stopped/restarting measured clock is a separate
+  calibration/retry assumption; the source alone does not prove arbitrary
+  clock-stoppage safety. Actual routed clock/enable connectivity is being checked.
+* **16 CDC-11 lane fanout findings:** eight lane-local chains for each of two
+  level controls (rate[1] and MAC-in-detect). The per-lane consumers are CDR and
+  receiver-termination state machines; each uses the vendor `sync_cell` chain
+  with ASYNC_REG and shift-register extraction disabled. Independent chains can
+  observe a transition on different cycles, so this is not evidence of a single
+  coherent eight-lane sampled word. No FSA data is crossing this structure.
+  Routed chain depth/attributes and clocks are being checked separately.
+* **Two CDC-10 reset findings:** the vendor combines reset/link-state conditions
+  before `XPM_CDC_ASYNC_RST` (two destination sync stages), then registers the
+  resulting user reset/link-up signal. They describe combinational reset causes,
+  not a missing synchronizer on FSA payload. The generated qualified external
+  reset test covers its input controller, not all hot-reset/link transitions.
+* **Seven CDC-7 findings:** five terminate in vendor PCIe asynchronous-reset
+  registers and two in the board deglitch register. The former include PIPE rate
+  and speed-change state and the user/PIPE MAC-detect logic. The latter implement
+  asynchronous assertion followed by debouncing and domain-specific reset
+  catchers. These are explicit reset paths, not ordinary data synchronizers.
+
+The28 debounce CDC-15 rows are two asynchronous causes reaching14 counter CLR
+pins. The new counter bit accounts for the two added rows; it does not introduce
+another data bus CDC. However, downstream reset catchers do not by themselves
+prove the counter's release meets recovery/removal. Retain this startup assumption
+and verify the actual reset sequence; do not label all CDC warnings waived merely
+because routed setup/hold passes. Experimental bring-up and production CDC closure
+remain distinct acceptance scopes.
+
+## Routed vendor inspection result
+
+`inspect_vendor_cdc.tcl` completed read-only (exit0); the original routed DCP
+SHA256 is unchanged. All16 lane-local chains have four FDRE stages each,
+ASYNC_REG=1 and10ns destination clocks. Each stage1–3 D pin is directly driven
+by the preceding stage Q. Stage0 crosses hierarchy and is identified by the
+separate CDC report; this diagnostic does not claim its local net listing is a
+flat fan-in traversal.
+
+All144 frequency-result flops use10ns clocks. All16 enable synchronizer flops
+have ASYNC_REG=1 and5ns clocks; all144 measured-counter flops also use5ns clocks.
+The48 HOLD counter bits use10ns clocks. Under these declared running clocks,
+the16-reference-edge settling interval is160ns, exceeding the two measured-edge
+synchronization latency (10ns nominal, plus phase uncertainty and the final
+counter update). This supports the vendor protocol for normal calibration;
+it is not a guarantee for arbitrary clock loss/restart.
+
+The vendor `testclk_cnt_reg*` exception selector matches144 FDCE **and24 CARRY8**
+cells (three carry cells per lane). Thus it includes combinational cells as
+startpoints, explaining the eight `Invalid startpoint` warnings without implying
+that all counter flops were absent. Do not silently replace these exceptions or
+claim every selected path is suppressed; the fresh check_timing/CDC reports and
+active-clock constraints remain the basis for acceptance. The data-hold protocol
+above, rather than an exception alone, supplies the functional rationale.
+
+Evidence: `evidence/pv-bank-swap-vendor-cdc` contains routed cell connections,
+summary assertions, source/XDC identities, Vivado log and unchanged DCP hash.
+No vendor source, constraints or checkpoint was changed. This closes the chain
+attribute and declared-clock questions; reset release and remaining exception
+coverage still need their stated acceptance scopes recorded before signoff.
