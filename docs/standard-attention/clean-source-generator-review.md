@@ -1,0 +1,46 @@
+# Clean-source generator reproduction audit
+
+The standard-attention prototype is not yet a clean-machine release. Its
+generation scripts default to a historical bootstrap JAR, then compile current
+FSA, EasyFloat and board Scala sources ahead of that JAR. Frozen source/package
+hashes support the recorded experiments, but do not replace a source rebuild.
+
+## Existing provenance and environment
+
+- Bootstrap directory: `inst-fetch-resetfix02`, source record
+  `d90ed6ab390e20171f2f9fe2333378ba667e33a0`.
+- Its integrity JSON points to the preceding `inst-fetch-resetfix01/generator.jar`,
+  with recorded SHA256
+  `217d1b78223a8ec99eeacf55bd0e911c2f9c1a06f3542f85824cbfc22bedf99b`.
+  This historical record alone is not a new hash check of the default file.
+- Current PV candidate elaboration `ZQUzWT/versions.txt` records **OpenJDK
+  21.0.13.1**, not the legacy README's JDK20.0.2, and firtool1.75.0.
+  Direct Scala invocation working on JDK21 does not prove sbt1.8.2's parser
+  works on that JDK. Keep these tool paths distinct in acceptance records.
+
+## Isolated rebuild in progress
+
+New detached checkout:
+`/home/zhangsi/tmp/FSA-m1/standard-clean-source01`, commit `33ae5412`.
+Existing source/build trees are not modified. Dependency objects are copied
+from `a150-inst-fetch` using the repository initializer's `--local-source`;
+it checks the lock pins and uses no hardlinks or Git alternates. A preliminary
+read-only check found all 172 locked commits in that local source. Completion
+still requires the initializer's own report and exit status.
+
+```bash
+python3 scripts/ict_deps.py \
+  --root /home/zhangsi/tmp/FSA-m1/standard-clean-source01 \
+  --local-source /home/zhangsi/tmp/FSA-m1/a150-inst-fetch \
+  --report /tmp/fsa-standard-clean-dependencies01.json
+```
+
+Live restore log: `/tmp/fsa-standard-clean-dependencies01.log`. This local-copy
+experiment tests the pinned-source build without a new network download; it
+does not establish availability of upstream URLs on another server.
+
+Required next gates: full assembly without the historical JAR; generation using
+the newly built JAR; package and board structural comparison; appropriate core
+regressions. Existing routed candidates remain tied to their original frozen
+inputs until those comparisons complete. Do not replace a running job's JAR or
+declare its result to have come from this new build.

@@ -12,6 +12,9 @@ this does not establish complete DeepSeek RTL or board acceptance.
 
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
+The [clean-source generator audit](clean-source-generator-review.md) tracks removal
+of the historical bootstrap JAR dependency; this is not yet a portable release.
+
 ## Current evidence and remaining acceptance
 
 Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
@@ -45,13 +48,14 @@ not a full 1024-query prefill or closed-loop model inference.
 | Whole core and startup | 17 final jobs in each fixture; hashes verified |
 | Long context | 128 tiles / two tasks; mixed error 4.90143848e-7 |
 | Isolated routed normalization control | WNS +0.235 ns vs +0.055 ns before publication register; not board timing |
-| Full Qwen / DeepSeek operand replays | Running: `voCXGB` / `DhAmWq`; no completed acceptance yet |
+| Full Qwen / DeepSeek operand replays | Completed: `voCXGB` 1792 cases / `DhAmWq` 1344 cases; frozen normalization-publication package only |
 | Full NM37 implementation | Running: `/tmp/fsa-nm37-standard-implementation.NBJ5Ux` |
 | Actual standard-attention model on FPGA | Not started; no accepted image exists |
 
-The earlier QK-staged, pre-FTZ package now completes all 1792 Qwen cases
-([record](qk-accumulate-staged-review.md)); its full-board post-place setup fails
-at -1.346 ns, which motivated the normalization control change. Neither that
+The earlier QK-staged, pre-FTZ package completes all 1792 Qwen cases
+([record](qk-accumulate-staged-review.md)); its final routed setup fails
+at -1.781 ns ([routed review](qk-staged-routed-review.md)). Its earlier
+post-place failure motivated the normalization control change. Neither that
 replay nor its timing reports certify the latest package. Other older physical
 jobs remain preserved for comparison. No standard-attention bitstream is yet
 accepted or available for programming.
