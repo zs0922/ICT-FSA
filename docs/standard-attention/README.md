@@ -229,3 +229,18 @@ See [review and evidence](controller-online-review.md). Next implement FP32 PV
 numerator accumulation and final normalization, coordinating numerator and
 softmax-state commits. No V is consumed yet: this is not a complete attention
 output, real-model execution or a new timing-closed bitstream.
+
+
+## Standalone PV and final normalization checkpoint
+
+[PV and normalization](pv-normalize-review.md) now have independent current-source
+RTL acceptance: 97 PV tiles / 41,984 bitwise-checked values and 120 normalization
+jobs / 133,120 values. PV preserves FP32 numerator state across 64 key tiles and
+supports value dimensions 16/64/128. Normalization has maximum measured scaled
+error 1.47887e-7 against CPU division. An optional reciprocal initial value fixes
+the near-two mantissa convergence corner while preserving the legacy default.
+
+These modules are not yet connected to the controller/online-statistics path.
+The next gate is joint history commit/fault handling and complete attention
+simulation; no real-model, board timing, or new bitstream result is claimed.
+See [commands and interface contract](../../prototypes/standard_attention/PV_NORMALIZE.md).

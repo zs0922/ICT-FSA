@@ -1,0 +1,1 @@
+PASS: 120 normalization transactions words=133120 rejected=14 max_scaled_error=1.47887e-07 division_tolerance_failures=0 cycles=49537

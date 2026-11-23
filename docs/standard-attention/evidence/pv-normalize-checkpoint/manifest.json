@@ -1,0 +1,87 @@
+{
+  "baseline_commit": "5ea00c4e",
+  "status": "standalone PV and normalization passed",
+  "source_verification": "passed for each recorded run",
+  "runs": {
+    "pv": {
+      "result_directory": "/tmp/fsa-pv-accumulate.Qivvjw",
+      "root_acceptance": true,
+      "role": "numerical acceptance",
+      "test_summary": "PASS: PV accumulator tiles=97 output_words=41984 stalled_checks=3517 rejected=26 resets=31 cycles=57195; strict FP32 std::fma recurrence, normal/zero bounded fixtures",
+      "generated_rtl_sha256": {
+        "PVArithmetic.sv": "a9019b4e9190912d2a0ff66b44e286f32f9557b7fbb5c52696f99df811a66360"
+      }
+    },
+    "normalize": {
+      "result_directory": "/tmp/fsa-normalize.J8InGt",
+      "root_acceptance": true,
+      "role": "numerical acceptance",
+      "test_summary": "PASS: 120 normalization transactions words=133120 rejected=14 max_scaled_error=1.47887e-07 division_tolerance_failures=0 cycles=49537",
+      "generated_rtl_sha256": {
+        "NormalizeArithmetic.sv": "bf843cac58a7cf3b62a7333c6fe4e72cdd58897a25534f391986e42ab6b7e8f4"
+      }
+    },
+    "legacy-seed": {
+      "result_directory": "/tmp/fsa-normalize.ZLF91E",
+      "root_acceptance": false,
+      "role": "legacy defect characterization; older test revision has 13 rather than 14 rejects",
+      "test_summary": "PASS: 120 normalization transactions words=133120 rejected=13 max_scaled_error=0.999939 division_tolerance_failures=5142 cycles=49228",
+      "generated_rtl_sha256": {
+        "NormalizeArithmetic.sv": "32388944a238cefa692c1a84dbabbc44f4dc344cb993ebaf9c21d9d1a600a833"
+      }
+    },
+    "default-seed": {
+      "result_directory": "/tmp/fsa-normalize.A1k7td",
+      "root_acceptance": false,
+      "role": "legacy defect characterization; older test revision has 13 rather than 14 rejects",
+      "test_summary": "PASS: 120 normalization transactions words=133120 rejected=13 max_scaled_error=0.999939 division_tolerance_failures=5142 cycles=49228",
+      "generated_rtl_sha256": {
+        "NormalizeArithmetic.sv": "32388944a238cefa692c1a84dbabbc44f4dc344cb993ebaf9c21d9d1a600a833"
+      }
+    }
+  },
+  "default_and_explicit_false_generated_rtl_identical": true,
+  "normalization_error_metric": "abs(actual - CPU_float_division) / max(1e-6, abs(CPU_float_division))",
+  "normalization_error_limit": 5e-06,
+  "scope": {
+    "connected_to_controller": false,
+    "full_attention": false,
+    "real_model": false,
+    "place_and_route": false,
+    "bitstream": false,
+    "board_test": false
+  },
+  "artifact_sha256": {
+    "default-seed/compile.log": "b85aad756fbc2374782e07e67864b3dcf907334cb0663613a0b00a6a2dee63f3",
+    "default-seed/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "default-seed/generate.log": "1fdfeef020a1b140c200d3275b9c2de29471fccb8085f2bf81ac584fbfad7403",
+    "default-seed/seed.txt": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0",
+    "default-seed/source-sha256.txt": "2a6e0a9415ef2690630767aa71cc9ceaa17f33c7827f5540416b0d098ed45698",
+    "default-seed/source-verification.log": "4833333bea9759112728816d117852086da749b52c046234d082ac42d3d7c9cc",
+    "default-seed/test.log": "fb2e245bcf057c19b5a2c1cd84f765f463836fb8cdff09b15a17f7182fec6973",
+    "default-seed/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "legacy-seed/compile.log": "b85aad756fbc2374782e07e67864b3dcf907334cb0663613a0b00a6a2dee63f3",
+    "legacy-seed/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "legacy-seed/generate.log": "ac5c8f467708015629ce53dc6709a1cd9e13b43f44755244f221fc32094fa557",
+    "legacy-seed/seed.txt": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
+    "legacy-seed/source-sha256.txt": "2a6e0a9415ef2690630767aa71cc9ceaa17f33c7827f5540416b0d098ed45698",
+    "legacy-seed/source-verification.log": "4833333bea9759112728816d117852086da749b52c046234d082ac42d3d7c9cc",
+    "legacy-seed/test.log": "fb2e245bcf057c19b5a2c1cd84f765f463836fb8cdff09b15a17f7182fec6973",
+    "legacy-seed/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "normalize/compile.log": "4738c14f993f686de35d07e793ddde3364e501ea4e7cc6d448b476e2b244b41c",
+    "normalize/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "normalize/generate.log": "dcea7b815db73692d46a285aeed9eddf5e7b75bf1b902bef56b00dadb87d357f",
+    "normalize/seed.txt": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+    "normalize/source-sha256.txt": "36dcbe845ae12d032fade3de68931c30abaffcc3cdf3e873c9f8d5e397bc1239",
+    "normalize/source-verification.log": "4833333bea9759112728816d117852086da749b52c046234d082ac42d3d7c9cc",
+    "normalize/test.log": "441fe09041e5762be6465a3580c96aeff9b43640e9d641a8c0502cc0f322a580",
+    "normalize/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+    "pv/compile.log": "43f7bf9621ef758658b2a65e9ff1452aa93d9daa94e2fc14c726edd4e9759c7d",
+    "pv/compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+    "pv/generate.log": "48394adecf659ee8dccfad119ad22f96f5cc3d609415edd58b9b892cc6ab9e0b",
+    "pv/source-sha256.txt": "5976901aa2f380a5b333ce92df61c9f4ebaea86a0b9dcecdeab9bf4116332348",
+    "pv/source-verification.log": "d33f1e908a25d05a4c70b93717dee68ec57a20c9e841fd594606eeb2562c3d7b",
+    "pv/test.log": "1609ab91c3d5231a0958415ee52a112b1a3c291ac8dfc0852672e4e8cacee0d5",
+    "pv/versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0"
+  }
+}

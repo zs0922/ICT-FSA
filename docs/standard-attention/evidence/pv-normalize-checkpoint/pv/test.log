@@ -1,0 +1,1 @@
+PASS: PV accumulator tiles=97 output_words=41984 stalled_checks=3517 rejected=26 resets=31 cycles=57195; strict FP32 std::fma recurrence, normal/zero bounded fixtures

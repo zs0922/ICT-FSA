@@ -22,7 +22,7 @@ Important!!!
    result arrives L cycles after its operands are presented, so dependent
    ops are issued every (L + 1) cycles.
 */
-class Reciprocal(expWidth: Int, mantissaWidth: Int, fmaLatency: Int = 0) extends Module {
+class Reciprocal(expWidth: Int, mantissaWidth: Int, fmaLatency: Int = 0, useThreeQuarterSeed: Boolean = false) extends Module {
 
   val io = IO(new Bundle {
     val in = Input(UInt((1 + expWidth + mantissaWidth).W))
@@ -73,11 +73,12 @@ class Reciprocal(expWidth: Int, mantissaWidth: Int, fmaLatency: Int = 0) extends
     age := age + 1.U
   }
 
-  // r0 = 1.0 TODO: improve r0
+  // Legacy default remains 1.0. Optional 0.75 bounds |1 - m*r0| <= 0.5
+  // for normalized m in [1,2), ensuring convergence near m=2.
   val r0 = Wire(chiselTypeOf(xm))
   r0.sign := false.B
-  r0.exp := 0.S
-  r0.mantissa := (BigInt(1) << mantissaWidth).U
+  r0.exp := (if (useThreeQuarterSeed) -1 else 0).S
+  r0.mantissa := (if (useThreeQuarterSeed) BigInt(3) << (mantissaWidth - 1) else BigInt(1) << mantissaWidth).U
   r0.isZero := false.B
   r0.isInf := false.B
   r0.isNaN := false.B

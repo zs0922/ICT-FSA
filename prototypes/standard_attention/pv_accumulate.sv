@@ -1,0 +1,143 @@
+// Standalone online-softmax numerator state: n' = alpha*n + sum_key(p*V).
+// Query is lane, value feature is output beat. Does NOT divide by denominator.
+// All numerical work completes in shadow before output; history commits only
+// when the last output is accepted. No partial tile can modify history.
+module pv_accumulate (
+ input logic clk,reset,
+ input logic begin_valid, output logic begin_ready,
+ input logic [7:0] value_dim, input logic fresh,
+ input logic [511:0] alpha_bits, input logic [15:0] row_valid,
+ input logic weight_valid, output logic weight_ready,
+ input logic [511:0] weight_bits, input logic [15:0] weight_keep,
+ input logic [3:0] weight_index,
+ input logic value_valid, output logic value_ready,
+ input logic [511:0] value_bits, input logic [7:0] value_index,
+ output logic out_valid, input logic out_ready,
+ output logic [511:0] out_bits, output logic [7:0] out_index,
+ output logic tile_done,protocol_error
+);
+ typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT} state_t;
+ state_t state;
+ logic [511:0] history[0:127],shadow[0:127],weights[0:15];
+ logic [15:0] keeps[0:15];
+ logic [511:0] alpha,v,acc;
+ logic [15:0] rows,history_rows;
+ logic fresh_reg,history_present;
+ logic [7:0] dim,history_dim,feature,emit_index;
+ logic [3:0] w_index,key_index;
+ logic [31:0] operand_a[0:15],operand_b[0:15],operand_c[0:15],result[0:15];
+ logic [15:0] underflow;
+ logic bad_begin,bad_weight,bad_value,bad_result;
+ function automatic logic valid_number(input logic [31:0] x);
+   valid_number=(x[30:23]!=8'hff) && (x[30:23]!=0 || x[22:0]==0);
+ endfunction
+ function automatic logic unit_number(input logic [31:0] x);
+   unit_number=valid_number(x) && (x[30:0]==0 || (!x[31] && x<=32'h3f800000));
+ endfunction
+ assign begin_ready=!reset && state==IDLE;
+ assign weight_ready=!reset && state==WEIGHTS;
+ assign value_ready=!reset && state==VALUES;
+ assign out_valid=!reset && state==EMIT;
+ assign out_bits=shadow[emit_index[6:0]];
+ assign out_index=emit_index;
+ for(genvar lane=0;lane<16;lane++) begin: arithmetic
+   always_comb begin
+     operand_a[lane]=0;operand_b[lane]=0;operand_c[lane]=0;
+     if(rows[lane]) begin
+       if(state==SCALE) begin
+         // Bypass history entirely for zero alpha or fresh context.
+         if(!fresh_reg && alpha[lane*32+:31]!=0) begin
+           operand_a[lane]=history[feature[6:0]][lane*32+:32];
+           operand_b[lane]=alpha[lane*32+:32];
+         end
+       end else if(state==ACCUM) begin
+         operand_c[lane]=acc[lane*32+:32];
+         if(keeps[key_index][lane]) begin
+           operand_a[lane]=weights[key_index][lane*32+:32];
+           operand_b[lane]=v[key_index*32+:32];
+         end
+       end
+     end
+   end
+   PVArithmetic fma(.clock(clk),.reset(reset),.io_a(operand_a[lane]),
+     .io_b(operand_b[lane]),.io_c(operand_c[lane]),.io_out(result[lane]),
+     .underflow(underflow[lane]));
+ end
+ // Static generated banks avoid a dynamically indexed giant reset/copy loop.
+ for(genvar f=0;f<128;f++) begin: committed_history
+   always_ff @(posedge clk) begin
+     if(!reset && state==EMIT && out_valid && out_ready && emit_index==dim-1'b1 && 8'(f)<dim)
+       history[f]<=shadow[f];
+   end
+ end
+ always_comb begin
+   bad_begin=(value_dim!=16 && value_dim!=64 && value_dim!=128) ||
+     (!fresh && (!history_present || value_dim!=history_dim || (history_rows & ~row_valid)!=0));
+   bad_weight=weight_index!=w_index || (weight_keep & ~rows)!=0;
+   bad_value=value_index!=feature;
+   bad_result=0;
+   for(integer lane=0;lane<16;lane++) begin
+     if(!unit_number(alpha_bits[lane*32+:32]) ||
+        ((fresh || !history_rows[lane] || !row_valid[lane]) && alpha_bits[lane*32+:31]!=0)) bad_begin=1;
+     if(!unit_number(weight_bits[lane*32+:32])) bad_weight=1;
+     if(!valid_number(value_bits[lane*32+:32])) bad_value=1;
+     if(!valid_number(result[lane]) || underflow[lane]) bad_result=1;
+   end
+ end
+ always_ff @(posedge clk) begin
+   if(reset) begin
+     state<=IDLE;tile_done<=0;protocol_error<=0;
+     history_present<=0;history_rows<=0;history_dim<=0;
+     rows<=0;dim<=0;feature<=0;emit_index<=0;w_index<=0;key_index<=0;
+     alpha<=0;v<=0;acc<=0;fresh_reg<=0;
+   end else begin
+     tile_done<=0;
+     case(state)
+       IDLE: if(begin_valid && begin_ready) begin
+         if(bad_begin) begin state<=FAULT;protocol_error<=1;end
+         else begin
+           state<=WEIGHTS;alpha<=alpha_bits;rows<=row_valid;dim<=value_dim;
+           fresh_reg<=fresh;w_index<=0;feature<=0;emit_index<=0;
+         end
+       end
+       WEIGHTS: if(weight_valid && weight_ready) begin
+         if(bad_weight) begin state<=FAULT;protocol_error<=1;end
+         else begin
+           weights[w_index]<=weight_bits;keeps[w_index]<=weight_keep;
+           if(w_index==15) state<=VALUES;
+           else w_index<=w_index+1'b1;
+         end
+       end
+       VALUES: if(value_valid && value_ready) begin
+         if(bad_value) begin state<=FAULT;protocol_error<=1;end
+         else begin v<=value_bits;state<=SCALE;end
+       end
+       SCALE: begin
+         if(bad_result) begin state<=FAULT;protocol_error<=1;end
+         else begin
+           for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
+           key_index<=0;state<=ACCUM;
+         end
+       end
+       ACCUM: begin
+         if(bad_result) begin state<=FAULT;protocol_error<=1;end
+         else begin
+           for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
+           if(key_index==15) begin
+             for(integer lane=0;lane<16;lane++) shadow[feature[6:0]][lane*32+:32]<=result[lane];
+             if(feature==dim-1'b1) begin state<=EMIT;emit_index<=0;end
+             else begin feature<=feature+1'b1;state<=VALUES;end
+           end else key_index<=key_index+1'b1;
+         end
+       end
+       EMIT: if(out_valid && out_ready) begin
+         if(emit_index==dim-1'b1) begin
+           history_present<=1;history_dim<=dim;history_rows<=rows;
+           state<=IDLE;tile_done<=1;
+         end else emit_index<=emit_index+1'b1;
+       end
+       default: state<=FAULT;
+     endcase
+   end
+ end
+endmodule
