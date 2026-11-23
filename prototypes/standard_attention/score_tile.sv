@@ -2,7 +2,7 @@
 // Ordered input: 256 scores per dimension slice. First slice initializes;
 // later slices use an external FP32 adder. One outstanding add at a time.
 // Reset must also flush the external adder; stale responses are not tagged.
-module score_tile (
+module score_tile #(parameter integer INDEX_BITS = 8) (
  input logic clk, reset,
  input logic begin_valid,
  output logic begin_ready,
@@ -19,13 +19,13 @@ module score_tile (
  output logic out_valid,
  input logic out_ready,
  output logic [31:0] out_bits,
- output logic [7:0] out_index,
+ output logic [INDEX_BITS-1:0] out_index,
  output logic busy
 );
  typedef enum logic [2:0] {IDLE, INPUTS, REQUEST, RESPONSE, OUTPUTS} state_t;
  state_t state;
- logic [31:0] memory [0:255];
- logic [7:0] index;
+ logic [31:0] memory [0:(1<<INDEX_BITS)-1];
+ logic [INDEX_BITS-1:0] index;
  logic [3:0] slice_index, slice_count;
  logic [31:0] pending;
  wire supported = slices == 1 || slices == 4 || slices == 8;
@@ -50,7 +50,7 @@ module score_tile (
     INPUTS: if(in_valid && in_ready) begin
      if(slice_index == 0) begin
       memory[index] <= in_bits;
-      if(index == 255) begin
+      if((&index)) begin
        index <= 0;
        if(slice_count == 1) state <= OUTPUTS;
        else slice_index <= 1;
@@ -63,14 +63,14 @@ module score_tile (
     REQUEST: if(add_valid && add_ready) state <= RESPONSE;
     RESPONSE: if(sum_valid && sum_ready) begin
      memory[index] <= sum_bits;
-     if(index == 255) begin
+     if((&index)) begin
       index <= 0;
       if(slice_index + 1 == slice_count) state <= OUTPUTS;
       else begin slice_index <= slice_index + 1; state <= INPUTS; end
      end else begin index <= index + 1; state <= INPUTS; end
     end
     OUTPUTS: if(out_valid && out_ready) begin
-     if(index == 255) begin state <= IDLE; index <= 0; end
+     if((&index)) begin state <= IDLE; index <= 0; end
      else index <= index + 1;
     end
     default: state <= IDLE;

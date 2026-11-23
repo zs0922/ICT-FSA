@@ -116,3 +116,37 @@ bash prototypes/standard_attention/run_tests.sh
 
 This runner creates a fresh temporary result directory and saves build/test logs.
 It performs no network access, device access, programming or production build.
+
+## Fourth checkpoint: reserved wavefront capture and 16 score banks
+
+`score_capture.sv` reserves a 16-beat, 16-lane capture buffer before a scheduler
+may launch a slice. `capture_valid` has no ready: once reserved, all 256 words fit
+regardless of downstream adder stalls. First data must arrive AFTER reservation.
+The prototype assumes lanes already aligned and each beat holds 16 scores;
+actual score traversal/lane orientation requires a production mapping test.
+
+After capture, data drains to sixteen independent 16-entry score banks. Each bank
+retains FP32 bit patterns and has its own adder handshake; shared row advancement
+waits for all banks. A subsequent capture can overlap the final pending additions
+of the previous slice, but its drain waits until the banks can accept it. Final
+output is sixteen complete vector beats and supports output backpressure.
+The capture and score payloads each occupy 1024 logical bytes (2048 total), before
+pending operands/control. This is not a synthesis area/BRAM inference claim.
+
+Reservation is mandatory: data received outside the capture phase sets sticky
+`protocol_error`. The diagnostic is cleared by reset. Malformed traffic must cause
+the eventual system supervisor to abort; this prototype does not implement board
+recovery or silently reinterpret unexpected beats. Reset must flush upstream and
+external arithmetic together, as in the scalar prototype.
+
+Validated 12 successive d16/d64/d128 tiles: 3072 banked output words and 10240
+independent external additions over 12874 test cycles. The driver sends every
+wavefront as 16 uninterrupted beats, holds adders stalled initially, then varies
+ready/response latency independently per lane. It also checks output backpressure,
+row/lane ordering and unsolicited-data diagnostics. Existing scalar test still
+covers 4864 words after parameterizing its bank depth. These cycle counts describe
+test stimuli, not a performance estimate for production FSA.
+
+Run `prototypes/standard_attention/run_tests.sh` for all current checks. The real
+EasyFloat adder, score extraction from the mesh before CMP quantization, Chisel
+integration, masked online softmax and model execution are still outstanding.
