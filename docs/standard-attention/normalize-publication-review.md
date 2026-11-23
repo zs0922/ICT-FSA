@@ -101,3 +101,14 @@ Fresh before/after runs are `/tmp/fsa-normalize-control-timing.uHMVN6` and
 `/tmp/fsa-normalize-control-timing.YLGziZ`; both have entered synthesis. Original
 failed attempts remain intact. Full physical benefit and full model schedules
 for the publication candidate are still pending.
+
+## NM37 elaboration acceptance
+
+The publication candidate completes baseline/legacy/standard generation and RTL
+lowering at `/tmp/fsa-nm37-attention-elaboration.pt4wnU` (exit 0, all source
+hashes verified). Structural audit confirms unchanged legacy RTL apart from
+ordering, one standard core with one 16x16 array, control address width 32 and
+memory data/address/local-ID widths 256/34/2. Evidence is archived under
+`evidence/normalize-publication-elaboration`. The actual generated startup-path
+simulation and the 1024-KV long-context regression are running; neither is
+claimed complete here. This is not routed timing or board acceptance.
