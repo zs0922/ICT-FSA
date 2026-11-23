@@ -14,15 +14,36 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 
 ## Current evidence and remaining acceptance
 
-Latest candidate adds [QK partial-score accumulation staging](qk-accumulate-staged-review.md)
-after the preceding candidate still showed synthesis WNS -2.496ns. Unit reset,
-whole-core numerical and board structural checks pass. New synthesis setup WNS
-is +0.303ns with zero setup failures, but hold/pulse checks and routed acceptance
-remain open; full implementation is
-running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`. Its frozen package is
-`/tmp/fsa-package-qk-accumulate-staged-01`. Selected real-Qwen replay, generated startup and 1024-token KV recurrence pass;
-the full 1792-case replay and routed acceptance for this revision remain pending. No accepted
-standard-attention bitstream exists yet.
+The current integration candidate includes [normalization result publication
+staging](normalize-publication-review.md) and [explicit PV-result FTZ](deepseek-pv-underflow.md).
+Its bundle SHA256 is
+`a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`
+(`/tmp/fsa-package-normalize-publish-01`). Whole-core, focused real DeepSeek
+case 672, NM37 structure/startup, and two 1024-KV causal tasks pass. The long
+regression covers one prefill-tail query block and one single-query decode,
+not a full 1024-query prefill or closed-loop model inference.
+
+| Latest-candidate gate | Evidence / live result |
+|---|---|
+| Whole core and startup | 17 final jobs in each fixture; hashes verified |
+| Long context | 128 tiles / two tasks; mixed error 4.90143848e-7 |
+| Isolated routed normalization control | WNS +0.235 ns vs +0.055 ns before publication register; not board timing |
+| Full Qwen / DeepSeek operand replays | Running: `voCXGB` / `DhAmWq`; no completed acceptance yet |
+| Full NM37 implementation | Running: `/tmp/fsa-nm37-standard-implementation.NBJ5Ux` |
+| Actual standard-attention model on FPGA | Not started; no accepted image exists |
+
+The earlier QK-staged, pre-FTZ package now completes all 1792 Qwen cases
+([record](qk-accumulate-staged-review.md)); its full-board post-place setup fails
+at -1.346 ns, which motivated the normalization control change. Neither that
+replay nor its timing reports certify the latest package. Other older physical
+jobs remain preserved for comparison. No standard-attention bitstream is yet
+accepted or available for programming.
+
+The [board runner](pretrained-board-runner.md) now provides optional paired
+request measurements (`--benchmark-pairs 10 --benchmark-warmups 3`) with raw
+CPU/FPGA samples and failure preservation. Software tests pass; this protocol
+has not yet run on the new hardware. It does not turn MMIO wait time into a
+hardware cycle count or establish a speedup without measurement review.
 
 Earlier checkpoints below are development history, not interchangeable accepted
 releases. Numerical evidence applies only to the frozen RTL package that ran it.
@@ -44,7 +65,8 @@ Package generation/lint, whole-core regression at
 `/tmp/fsa-nm37-attention-elaboration.rmoknm` pass. Full implementation is running
 at `/tmp/fsa-nm37-standard-implementation.NRHb7C`. Selected real-Qwen replay
 passes at `/tmp/fsa-captured-attention.iXwTml` (28 cases); the independent
-1,792-case replay is running at `/tmp/fsa-captured-attention.dRl2Hm`.
+1,792-case replay completes at `/tmp/fsa-captured-attention.dRl2Hm`
+([archived evidence](evidence/all-arithmetic-all-heads/SHA256SUMS)).
 The [1024-token KV recurrence test](long-context-review.md) and generated
 startup/concurrent-memory regression also pass for this package. See
 [combined pipeline review](score-finalize-staged-review.md) for scope and evidence. Do not reuse
@@ -499,7 +521,7 @@ See [commands](../../prototypes/standard_attention/CONTROL_BRIDGE.md),
 This remains isolated simulation; production diplomacy wiring, clock/reset/CDC
 and physical implementation are still required.
 
-## NM37 source integration (latest)
+## Historical checkpoint: NM37 source integration
 
 `StandardAttentionNM37Config` now selects the standard core instead of legacy
 FSA, attaches its independent memory master to the existing HBM xbar, and keeps
@@ -512,13 +534,13 @@ See [experimental commands](../../prototypes/standard_attention/NM37_INTEGRATION
 This is source/elaboration integration, not completed production-interconnect
 simulation, place-and-route, a new bitstream or model execution.
 
-### Current functional repair: PV intermediate FTZ
+### Pre-publication checkpoint: PV intermediate FTZ
 
 The full DeepSeek replay exposed a legitimate tiny-product underflow on original
 case 672, rejected by the earlier PV guard. The repair explicitly permits signed
 FTZ for PV FMA intermediate results while retaining overflow and invalid-input
 checks. Unit/reset tests, the real failing case, and full-core regression pass.
-See [diagnosis and acceptance](deepseek-pv-underflow.md). Current package SHA256:
+See [diagnosis and acceptance](deepseek-pv-underflow.md). Pre-publication package SHA256:
 `43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`.
 Full Qwen/DeepSeek replay and fresh physical acceptance remain pending. Older
 physical runs use the pre-repair guard and do not certify this candidate.
