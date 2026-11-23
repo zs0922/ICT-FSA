@@ -6,6 +6,7 @@ import _root_.circt.stage.ChiselStage
 class OnlineSoftmaxArithmetic(constants: Seq[(BigInt, BigInt)]) extends Module {
   val io = IO(new Bundle {
     val x = Input(UInt(32.W)); val y = Input(UInt(32.W))
+    val delta_input = Input(UInt(32.W)); val base2_input = Input(UInt(32.W))
     val a = Input(UInt(32.W)); val b = Input(UInt(32.W)); val c = Input(UInt(32.W))
     val delta = Output(UInt(32.W)); val base2 = Output(UInt(32.W))
     val exp_result = Output(UInt(32.W)); val fma_result = Output(UInt(32.W))
@@ -15,11 +16,11 @@ class OnlineSoftmaxArithmetic(constants: Seq[(BigInt, BigInt)]) extends Module {
   difference.io.c := io.y ^ "h80000000".U
   io.delta := difference.io.out
   val conversion = Module(new easyfloat.FMA(8,23,8,23))
-  conversion.io.a := difference.io.out; conversion.io.b := "h3fb8aa3b".U; conversion.io.c := 0.U
+  conversion.io.a := io.delta_input; conversion.io.b := "h3fb8aa3b".U; conversion.io.c := 0.U
   io.base2 := conversion.io.out
   val exponential = Module(new easyfloat.MulAddExp2(8,23,constants))
   exponential.io.in_exp2 := true.B
-  exponential.io.in_a := conversion.io.out
+  exponential.io.in_a := io.base2_input
   exponential.io.in_b := 0.U; exponential.io.in_c := 0.U
   io.exp_result := exponential.io.out
   val accumulation = Module(new easyfloat.FMA(8,23,8,23))

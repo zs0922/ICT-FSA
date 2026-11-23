@@ -1,0 +1,4 @@
+e5acbefa89251c6abf15f52d570b08a5cd611dd1084c24d92de230b16f704d11  /tmp/fsa-package-softmax-staged-01/manifest.json
+9858365a08449ca7eaa3c16fa31cf486fae631d0192ff50d04bf52282ba0f746  /tmp/fsa-package-softmax-staged-01/standard_attention_core.sv
+0f07a56f54fc018ca611dfe8bc5a5f00a470a07cf47c66f43a111cd0881467f8  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_axi_control_attention.cpp
+c32efcfe1a0a93147459c52516ab08b4e8a4164937f530654d0d73075ec91568  /home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_packaged_attention.sh

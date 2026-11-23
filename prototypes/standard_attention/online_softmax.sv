@@ -17,6 +17,8 @@ module online_softmax (
  typedef enum logic [2:0] {IDLE,CAPTURE,VALIDATE,INIT,ACCUM,EMIT,FAULT} state_t;
  state_t state;
  logic [3:0] index;
+ // Four arithmetic register boundaries followed by validation/commit.
+ logic [2:0] phase;
  logic [511:0] scores[0:15],weights[0:15];
  logic [15:0] keeps[0:15];
  logic [31:0] history_max[0:15],history_den[0:15];
@@ -25,6 +27,7 @@ module online_softmax (
  logic [31:0] next_max[0:15],alpha[0:15],den[0:15];
  logic [15:0] old_valid,declared_valid,observed_valid,next_valid;
  logic [31:0] delta[0:15],base2[0:15],raw_exp[0:15],exp_value[0:15],sum[0:15];
+ logic [31:0] raw_delta[0:15],raw_base2[0:15],raw_sum[0:15],selected_exp[0:15];
  logic [31:0] x[0:15],a[0:15],b[0:15],c[0:15];
  logic bad_descriptor,bad_input,bad_max,bad_arithmetic;
  function automatic logic greater(input logic [31:0] a,b);
@@ -60,9 +63,10 @@ module online_softmax (
      .clock(clk),.reset(reset),
 `endif
      .io_x(x[lane]),.io_y(next_max[lane]),.io_a(a[lane]),.io_b(b[lane]),.io_c(c[lane]),
-     .io_delta(delta[lane]),.io_base2(base2[lane]),.io_exp_result(raw_exp[lane]),.io_fma_result(sum[lane]));
+     .io_delta_input(delta[lane]),.io_base2_input(base2[lane]),
+     .io_delta(raw_delta[lane]),.io_base2(raw_base2[lane]),.io_exp_result(raw_exp[lane]),.io_fma_result(raw_sum[lane]));
    // Explicit policy: exp(+-0)=1, base-2 exponent <= -126 flushes to zero.
-   assign exp_value[lane]=delta[lane][30:0]==0 ? 32'h3f800000 :
+   assign selected_exp[lane]=delta[lane][30:0]==0 ? 32'h3f800000 :
      (base2[lane][31] && base2[lane][30:0]>=31'h42fc0000 ? 32'b0 : raw_exp[lane]);
  end
  always_comb begin
@@ -83,7 +87,7 @@ module online_softmax (
  end
  always_ff @(posedge clk) begin
    if(reset) begin
-     state<=IDLE;index<=0;tile_done<=0;protocol_error<=0;
+     state<=IDLE;index<=0;phase<=0;tile_done<=0;protocol_error<=0;
      history_valid<=0;old_valid<=0;declared_valid<=0;observed_valid<=0;next_valid<=0;
      for(integer lane=0;lane<16;lane++) begin
        history_max[lane]<=0;history_den[lane]<=0;old_max[lane]<=0;old_den[lane]<=0;
@@ -124,6 +128,21 @@ module online_softmax (
        if(bad_max) begin state<=FAULT;protocol_error<=1;end else state<=INIT;
      end
      if(state==INIT || state==ACCUM) begin
+       // Operands, index and state remain stable until commit. No overlap is
+       // allowed across dependent denominator updates; operation order is unchanged.
+       if(phase<4) begin
+         for(integer lane=0;lane<16;lane++) begin
+           case(phase)
+             0: delta[lane]<=raw_delta[lane];
+             1: base2[lane]<=raw_base2[lane];
+             2: exp_value[lane]<=selected_exp[lane];
+             3: sum[lane]<=raw_sum[lane];
+             default: ;
+           endcase
+         end
+         phase<=phase+1'b1;
+       end else begin
+       phase<=0;
        if(bad_arithmetic) begin state<=FAULT;protocol_error<=1;end
        else begin
          for(integer lane=0;lane<16;lane++) begin
@@ -135,6 +154,7 @@ module online_softmax (
          else if(index==15) begin state<=EMIT;index<=0;end
          else index<=index+1'b1;
        end
+     end
      end
      if(out_valid && out_ready) begin
        if(index==15) begin

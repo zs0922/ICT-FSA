@@ -1,0 +1,1 @@
+PASS: full-address AXI control attention tiles=29 final_jobs=17 rejects=6 AXIL_writes=982 AXIL_reads=10366 AR=512 Rbeats=7200 AW=137 Wbeats=1888 B=137 WbeforeAW=232 cycles=83977 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR

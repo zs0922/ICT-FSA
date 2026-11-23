@@ -86,3 +86,7 @@ explicit. Report CPU reference execution separately from FPGA execution.
 
 The source-controlled tests emit artifacts in new output directories. No build,
 log, bitstream or old result is overwritten. Programming remains operator-driven.
+
+* Physical follow-up: registered softmax candidate passes standalone reset/recurrence,
+  whole-core and selected real-Qwen replay regressions. Fresh full implementation
+  is running; see `softmax-staged-review.md`. Frequency acceptance remains open.
