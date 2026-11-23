@@ -36,6 +36,12 @@ def main():
     torch.set_num_threads(a.threads)
     torch.manual_seed(42)
     files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(a.snapshot.iterdir()) if f.is_file()}
+    weights=list(a.snapshot.glob('*.safetensors'))
+    if not weights:raise ValueError('no completed model weight file')
+    for weight in weights:
+        blob=weight.resolve().name
+        if len(blob)!=64 or files[weight.name]!=blob:
+            raise ValueError('weight SHA256 does not match immutable hub blob identity')
     provenance={'repo':'Qwen/Qwen3-0.6B','revision':REVISION,'files':files,
         'torch':torch.__version__,'transformers':transformers.__version__,
         'threads':a.threads,'model_dtype':'float32','fpga_calls':0,

@@ -23,7 +23,8 @@ PY
   --out /tmp/fsa-qwen3-pretrained-attempt01 --threads 4 --new-tokens 4
 ```
 
-The code checks target config dimensions, hashes downloaded files and records
+The code checks target config dimensions, requires completed safetensors whose
+SHA256 matches the immutable hub blob identity, hashes downloaded files and records
 Torch/Transformers versions, prompt token IDs and policy. It then runs:
 
 1. Native eager prefill and greedy decode, recording logits/times.
