@@ -1,15 +1,16 @@
 # Standard attention: independent source-to-RTL reproduction
 
 This is the **standard causal-attention development branch**, not the legacy
-A150 d16/IFETCH flow exposed by `scripts/fsa.py`. The standard image has not yet
-passed whole-board timing. These commands build and verify it; they do not
-export an accepted bitstream or program a board. Existing designs/results must
+A150 d16/IFETCH flow exposed by `scripts/fsa.py`. The current bank-swap candidate passes whole-board routed setup, hold and
+pulse timing. These commands build and verify it and provide an explicit
+experimental export step; they never program a board or certify model acceptance. Existing designs/results must
 remain in their own directories.
 
-The validated hardware source is `33ae5412`; the commands below pin
-`bd13f2b09ccb09ac28725b82fcb57765f158e6b8`, which adds documentation, evidence and
-a frozen implementation launcher without changing hardware. These commits are
-local-only. Until explicitly published, use a local repository or transferred
+The commands below pin `fa8d586c533398c2ed31a66bf5ef022d1d6d5975`, including
+the bank-swap RTL and generated-reset tests. Clean generator assembly was
+independently validated at `33ae5412`; the new bank-swap implementation uses that
+newly assembled JAR with its own generated SV package, not a historical JAR
+fallback. These commits are local-only. Use a local repository or transferred
 Git bundle containing them; do not expect GitHub to resolve them.
 
 ## 1. New checkout and locked dependencies
@@ -22,7 +23,7 @@ export WORK=/absolute/path/to/new-standard-attention-attempt01
 export SRC="$WORK/source"
 mkdir "$WORK"
 git clone --no-hardlinks --no-checkout --no-recurse-submodules "$REPO" "$SRC"
-git -C "$SRC" checkout --detach bd13f2b09ccb09ac28725b82fcb57765f158e6b8
+git -C "$SRC" checkout --detach fa8d586c533398c2ed31a66bf5ef022d1d6d5975
 cd "$SRC"
 ```
 
@@ -141,9 +142,11 @@ python3 "$SRC/prototypes/standard_attention/audit_nm37_elaboration.py" "$ELAB"
 
 Read the final package and elaboration messages, not only the `Results:` line.
 The structural audit requires one16×16 standard PE array, control32 and
-memory256/address34/localID2, and unchanged legacy hardware. The actual new-JAR
-experiment produced byte-identical package, legacy/standard RTL and board IP
-Tcl/SDC/configuration; see [evidence](clean-source-generator-review.md).
+memory256/address34/localID2, and unchanged legacy hardware. The clean-JAR equivalence experiment used the preceding PV-prefetch package
+and produced byte-identical generated hardware there; see
+[evidence](clean-source-generator-review.md). The current bank-swap package has
+separate elaboration, simulation and physical evidence; it is not byte-identical
+to that predecessor.
 
 ## 5. Functional and reset/startup simulation
 
@@ -197,3 +200,38 @@ After a suitable image is physically accepted and manually programmed, follow
 [the pinned-model board runner](pretrained-board-runner.md), including actual
 FPGA participation accounting, numerical comparisons, teacher-forced and free
 generation, then paired CPU/FPGA request measurements. Those remain outstanding.
+
+## 7. Export an experimental image from the completed routed checkpoint
+
+Use the **implementation directory printed by step6**, not ELAB or a legacy
+A150 build. Read [the current CDC review](bank-swap-cdc-review.md). Retain its
+reset/calibration and untested board-recovery limits. Export is not programming,
+a production release, or proof of model numerical correctness.
+
+```bash
+export IMPL=/absolute/path/printed/by/the/implementation/driver
+export DCP="$IMPL/design/obj/post_route.dcp"
+export BITS="$WORK/standard-bits-experimental-attempt01"
+export BIT="$BITS/STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit"
+(
+  set -euo pipefail
+  test -f "$DCP"
+  mkdir "$BITS"  # fails if an old result directory already exists
+  sha256sum "$DCP" > "$BITS/checkpoint.sha256"
+  cp "$SRC/scripts/ict/export.tcl" "$BITS/export.tcl"
+  vivado -mode batch -log "$BITS/vivado.log" -journal "$BITS/vivado.jou" \
+    -source "$BITS/export.tcl" -tclargs "$DCP" "$BITS" 150 "$BIT"
+  sha256sum --check "$BITS/checkpoint.sha256"
+  test -s "$BIT"
+  (cd "$BITS" && sha256sum STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit export.tcl > SHA256SUMS)
+)
+```
+
+Vivado regenerates reports, checks global/DUT setup/hold, pulse width and DRC,
+then writes the image. A failed command or merely existing `.bit` is not a
+successful export: inspect terminal exit status, the timing reports and log.
+Keep the frozen package/source hashes and original implementation `inputs.json`
+with these artifacts. The standard backend uses its SA01 descriptor ABI at
+0x9000; do not run the old `fsa.py`/legacy attention runner against this image.
+Manual loading and actual device/workspace confirmation precede the linked
+pretrained board runner. No new board result is claimed by this section.
