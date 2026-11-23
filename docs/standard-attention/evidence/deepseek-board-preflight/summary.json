@@ -1,0 +1,6 @@
+{
+  "status": "dry_run_complete",
+  "device_access": false,
+  "fpga_calls": 0,
+  "loaded_image_authenticated": false
+}

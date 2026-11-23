@@ -39,7 +39,8 @@ python examples/standard_attention/run_pretrained_emulation.py \
 The runner requires the exact locked file set/hash and model config before
 loading. It measures native CPU, teacher-forced emulated attention, and free
 emulated generation with explicit zero FPGA calls. Default `--model qwen3`
-retains the prior Qwen target; the board runner remains restricted to Qwen3.
+retains the prior Qwen target; the board runner now also has an explicit `--model deepseek-qwen` selector
+under the same hardware/image prerequisites (see the board entry below).
 No latency here is a board speedup measurement. Short greedy tokens without a
 chat template are a plumbing smoke, not reasoning/model-quality evaluation.
 
@@ -119,3 +120,12 @@ calls: 1344 cases, with GQA ratio six verified. Full replay is active at
 `/tmp/fsa-deepseek-all-heads-decode01`. Its source manifest additionally binds the
 model lock file. This full run and closed-loop model/board execution remain
 unaccepted; selected-head success does not stand in for them.
+
+## Experimental board entry prepared
+
+[The board runner](pretrained-board-runner.md) now accepts explicit
+`--model deepseek-qwen`, with this model's lock and dimensions and unchanged
+ownership/image/SA01/no-fallback checks. Default Qwen remains compatible. The full
+61-test suite and a real-weight, zero-device dry-run pass. No board execution has
+occurred: a physically accepted and operator-programmed standard-attention image
+is still required, followed by actual numerical/model/performance validation.

@@ -1,0 +1,40 @@
+{
+  "model": "deepseek-qwen",
+  "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "model_files": {
+    "config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "threads": 4,
+  "prompt": "The capital of France is",
+  "bitstream_sha256_operator_confirmed": "e003ed913c4d2883bea4b8a82d80572bc9732e49fc51a92a073fef5b68facd98",
+  "loaded_image_authenticated": false,
+  "device": "xdma0",
+  "bdf": "0000:18:00.0",
+  "workspace": [
+    0,
+    24576
+  ],
+  "numeric_policy": "fp16-qk-fp32-v-flush-subnormals",
+  "dry_run": true,
+  "source_hashes": {
+    "run_pretrained_fpga.py": "f2423497c28581f339572d20959540db9a43552b7fcc6e96f842962934cc2968",
+    "run_pretrained_emulation.py": "74ce26442b9ef676ceb171fbfe8d068a11b3308868979432c1463ae08fd3b4af",
+    "deepseek_snapshot.json": "b805d5f69127ccdee5225de89a2e700086f24779539568e73953fbf79bd5bf97",
+    "backend.py": "cd53e6d1fb0b95b75404b68bdb7fc32a103aade83e41a43731f24a94db039b6e",
+    "transformers_adapter.py": "c4d4d69a95750ca2b95161ca7c5784f832842d32d66aadd37f87f77f431c198a",
+    "xdma_transport.py": "582ebd7a4081c3baadabbf35d274832734516ae52530992312864714ad97f827",
+    "mmio.py": "6a6050528a91e9ef25590ea97d489491b05ebf155fb406e5eee2e297dbbe4b20",
+    "descriptor.py": "d613ed341fbc3c613a482cfa2bef115030af69cfeefb3f7d6e19cf0be2f6dcb3",
+    "qk_layout.py": "ed98c822b3f1d32cd759a2b6c45ce84e9e657df0b68416ad9a3ab3985e2c98dc",
+    "value_layout.py": "f4540f5387c47baf7e49d87910569b23e1ab27cfe9214d296961539267c7df86",
+    "output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  },
+  "mmio_module_sha256": "8079e3347ae513e22ac073d9ec9379b35a42e237e9fed1a854f2aec9114e7aad"
+}

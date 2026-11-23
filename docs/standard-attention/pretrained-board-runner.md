@@ -1,4 +1,4 @@
-# Pinned Qwen3 board execution entry (hardware acceptance pending)
+# Pinned-model board execution entry (hardware acceptance pending)
 
 `examples/standard_attention/run_pretrained_fpga.py` connects the pinned
 Transformers adapter to the persistent XDMA transport. It never programs the
@@ -13,6 +13,14 @@ SA01 capability/version/idle before DMA, but those registers identify the ABI,
 not the exact loaded bitstream. A matching file hash also cannot authenticate
 what is loaded; the operator must confirm the actual programmed image and
 exclusive use of both the device and the 24KiB workspace.
+
+The default is `--model qwen3`. The explicit `--model deepseek-qwen` selects
+[the independently pinned DeepSeek snapshot](deepseek-pretrained-review.md),
+revision `ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562`. For that experiment, replace
+SNAPSHOT and OUT below and add `--model deepseek-qwen` to both dry-run and hardware
+commands. Both models remain pending actual board acceptance; the selector does
+not relax image, exclusive-workspace, file-hash, numerical-policy or no-fallback
+requirements. Llama pretrained access/acceptance remains outstanding.
 
 After those prerequisites, set the explicit paths on the board server:
 
@@ -89,3 +97,8 @@ any loaded image or usable bitstream. Evidence is in
 fail hash validation, even when structural dimensions still match. The output
 provenance also hashes backend/adapter/transport/packing sources and the selected
 MMIO module. Dry run writes an explicit zero-device-access summary.
+
+The DeepSeek selector passes the full 61-test software suite and a dry-run with
+the real pinned weights, an explicitly non-bitstream fixture and a transport mock
+that raises on any device open. Device opens remain zero. Evidence:
+`evidence/deepseek-board-preflight`; this is preflight only, not FPGA proof.

@@ -1,4 +1,4 @@
-"""Explicit pinned Qwen3 board run; never programs, resets, retries or falls back.
+"""Explicit pinned-model experimental board run; never programs, resets, retries or falls back.
 
 --confirm-loaded-bit-sha256 is an operator assertion, not device authentication.
 SA01 capability/version/idle checks are mandatory before the first DMA write.
@@ -13,7 +13,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from backend import AttentionBackend
 from transformers_adapter import TransformersAttentionAdapter
 from xdma_transport import XDMATransport
-from run_pretrained_emulation import REVISION
+from run_pretrained_emulation import MODELS
 
 
 def sha256(path):
@@ -23,18 +23,17 @@ def sha256(path):
     return h.hexdigest()
 
 
-def validate_inputs(snapshot, bitstream, confirmed_hash, exclusive):
+def validate_inputs(snapshot, bitstream, confirmed_hash, exclusive, model_name="qwen3"):
     if not exclusive:raise ValueError('explicit exclusive device/workspace ownership required')
-    if snapshot.name!=REVISION:raise ValueError('expected pinned Qwen snapshot')
+    lock_name,expected=MODELS[model_name]
+    lock=json.loads(Path(__file__).with_name(lock_name).read_text())
+    if snapshot.name!=lock['revision']:raise ValueError('expected pinned model snapshot')
     config=json.loads((snapshot/'config.json').read_text())
-    expected={'model_type':'qwen3','num_hidden_layers':28,'num_attention_heads':16,
-              'num_key_value_heads':8,'head_dim':128}
-    if any(config.get(k)!=v for k,v in expected.items()):raise ValueError('Qwen config mismatch')
+    if any(config.get(k)!=v for k,v in expected.items()):raise ValueError('pinned model config mismatch')
     if len(confirmed_hash)!=64 or sha256(bitstream)!=confirmed_hash:
         raise ValueError('bitstream hash differs from operator-confirmed loaded image')
-    lock=json.loads(Path(__file__).with_name('qwen3_snapshot.json').read_text())
     files={p.name:sha256(p) for p in sorted(snapshot.iterdir()) if p.is_file()}
-    if lock['revision']!=REVISION or files!=lock['files']:
+    if files!=lock['files']:
         raise ValueError('pinned model/config/tokenizer file set or SHA256 mismatch')
     return files
 
@@ -71,6 +70,7 @@ def summarize_calls(records,expected):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--model',choices=MODELS,default='qwen3')
     p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--bitstream',type=Path,required=True)
     p.add_argument('--confirm-loaded-bit-sha256',required=True)
@@ -85,21 +85,22 @@ def main():
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
     import transformers
     if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
-    files=validate_inputs(a.snapshot,a.bitstream,a.confirm_loaded_bit_sha256,a.exclusive_device_and_workspace)
+    files=validate_inputs(a.snapshot,a.bitstream,a.confirm_loaded_bit_sha256,a.exclusive_device_and_workspace,a.model)
     if a.workspace_base<0 or a.workspace_base%32 or a.workspace_base+24576>256*1024*1024:
         raise ValueError('invalid exclusive workspace')
     if not a.mmio_module.is_file():raise ValueError('missing explicit MMIO module')
     a.out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(a.threads);torch.manual_seed(42)
     import transformers
-    provenance={'revision':REVISION,'model_files':files,'torch':torch.__version__,
+    model_lock=json.loads(Path(__file__).with_name(MODELS[a.model][0]).read_text())
+    provenance={'model':a.model,'repo':model_lock['repo'],'revision':model_lock['revision'],'model_files':files,'torch':torch.__version__,
         'transformers':transformers.__version__,'threads':a.threads,'prompt':a.prompt,
         'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
         'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run,
         'source_hashes':{name:sha256(Path(__file__).with_name(name)) for name in
-            ('run_pretrained_fpga.py','qwen3_snapshot.json','backend.py','transformers_adapter.py',
+            ('run_pretrained_fpga.py','run_pretrained_emulation.py',MODELS[a.model][0],'backend.py','transformers_adapter.py',
              'xdma_transport.py','mmio.py','descriptor.py','qk_layout.py','value_layout.py','output_layout.py')},
         'mmio_module_sha256':sha256(a.mmio_module)}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')

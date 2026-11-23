@@ -42,6 +42,21 @@ class RunnerTests(unittest.TestCase):
             with patch.object(runner,'sha256',side_effect=corrupt_config):
                 with self.assertRaisesRegex(ValueError,'config'):
                     validate_inputs(snapshot,bit,'0'*64,True)
+    def test_deepseek_requires_its_own_lock(self):
+        import run_pretrained_fpga as runner
+        lock=json.loads(Path(runner.__file__).with_name('deepseek_snapshot.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot=Path(tmp)/lock['revision'];snapshot.mkdir()
+            for name in lock['files']:(snapshot/name).touch()
+            (snapshot/'config.json').write_text(json.dumps(runner.MODELS['deepseek-qwen'][1]))
+            bit=Path(tmp)/'not-a-real-image.fixture';bit.touch()
+            def digest(p):return '0'*64 if p==bit else lock['files'][p.name]
+            with patch.object(runner,'sha256',side_effect=digest):
+                self.assertEqual(validate_inputs(snapshot,bit,'0'*64,True,'deepseek-qwen'),lock['files'])
+                with self.assertRaisesRegex(ValueError,'snapshot'):
+                    validate_inputs(snapshot,bit,'0'*64,True,'qwen3')
+                with self.assertRaisesRegex(ValueError,'loaded image'):
+                    validate_inputs(snapshot,bit,'f'*64,True,'deepseek-qwen')
     def test_ownership_rejected_before_file_io(self):
         with self.assertRaises(ValueError):validate_inputs(Path('/nonexistent'),Path('/nonexistent'),'0'*64,False)
     def test_failed_run_preserves_records_and_closes_without_fallback(self):
