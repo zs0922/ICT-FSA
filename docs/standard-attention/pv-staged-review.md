@@ -53,3 +53,28 @@ constrains the internal clock to 6.667ns and excludes external I/O. It uses the
 same device but has neither board congestion nor board clock/I/O constraints;
 its report cannot establish whole-board frequency or acceptance. Existing full
 implementation runs remain active and untouched.
+
+## Measured limitation and next internal-pipeline candidate
+
+Selected real Qwen heads (28 layers, short prefill) also pass for the three-phase
+PV version: mixed error 3.38893771e-5, absolute error 1.14830723e-4, unchanged from
+the softmax-only version. Fixture cycles increase 151552 -> 273457. Independent
+Python FP64/reference and arithmetic readback checks pass for the first capture.
+Evidence: `evidence/pv-staged-qwen`.
+
+The isolated combinational FMA, with registered input/output and completed
+routing, **fails** 150MHz: WNS -2.467ns, data delay 9.117ns, 47 logic levels
+(3.586ns logic / 5.531ns routing). The worst path is `ar_reg[26]/C` to
+`underflow_reg/D`. Hold/pulse-width pass within this isolated fixture. It uses
+1371 LUTs, 129 FFs and 2 DSPs. This is evidence that register cuts outside the
+operator are insufficient even before board congestion; it is not a whole-board
+maximum frequency estimate. Reports: `evidence/pv-fma-unpipelined`.
+
+A follow-up exposes the existing RawFloat_FMA `nStages=2` option through FMA with
+a default of zero, and enables it only for PVArithmetic. PV now explicitly waits
+for those two stages before capturing and validating the result. Existing PE
+callers retain the zero default. The reset boundary sweep expands to 85 positions.
+This candidate passes standalone regression: 182 tiles, 63744 output values,
+6026 stalled checks, 26 rejected transactions and 116 resets, including all 85
+arithmetic boundary aborts. Evidence: `evidence/pv-internal-staged`. Integrated
+and isolated timing tests are running; no new timing acceptance is claimed yet.

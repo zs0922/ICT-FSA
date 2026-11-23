@@ -82,7 +82,7 @@ int main(){
  // Reset at the first blocked output: discard shadow and committed context.
  {Tile t=fixture(16,0,true);begin(t);sendw(t,16);unsigned sent=0;d.out_ready=0;for(unsigned c=0;c<2000&&!d.out_valid;c++){d.value_valid=sent<t.dim;d.value_index=sent;for(unsigned k=0;k<16;k++)d.value_bits[k]=sent<t.dim?t.v[sent][k]:0;eval();bool fire=d.value_valid&&d.value_ready;tick();if(fire)sent++;}ck(d.out_valid&&sent==16,"reset-output setup");reset();run(fixture(16,6,true));}
  // Reset at every phase of SCALE and all 16 dependent key accumulations.
- for(unsigned abort_after=0;abort_after<51;abort_after++){
+ for(unsigned abort_after=0;abort_after<85;abort_after++){
   Tile t=fixture(16,0,true);begin(t);sendw(t,16);
   d.value_valid=1;d.value_index=0;
   for(unsigned k=0;k<16;k++)d.value_bits[k]=t.v[0][k];
@@ -90,6 +90,6 @@ int main(){
   for(unsigned c=0;c<abort_after;c++)tick();
   reset();run(fixture(16,5,true));
  }
- std::printf("PASS: 51 PV arithmetic phase reset/restart cases\n");
+ std::printf("PASS: 85 PV arithmetic phase reset/restart cases\n");
  std::printf("PASS: PV accumulator tiles=%u output_words=%u stalled_checks=%u rejected=%u resets=%u cycles=%u; strict FP32 std::fma recurrence, normal/zero bounded fixtures\n",tiles,words,stalls,rejects,resets,cycles);d.final();
 }

@@ -178,7 +178,8 @@ class FMA
 (
   mulExpWidth: Int, mulMantissaWidth: Int,
   addExpWidth: Int, addMantissaWidth: Int,
-  afterAdd: Boolean = false
+  afterAdd: Boolean = false,
+  nStages: Int = 0
 ) extends Module {
 
   val io = IO(new Bundle {
@@ -192,7 +193,8 @@ class FMA
     1 + mulExpWidth, 1 + mulMantissaWidth,
     1 + mulExpWidth, 1 + mulMantissaWidth,
     1 + addExpWidth, 1 + addMantissaWidth,
-    afterAdd = afterAdd
+    afterAdd = afterAdd,
+    nStages = nStages
   ))
 
   rawFMA.io.a.fromIEEE(io.a, mulExpWidth, mulMantissaWidth)

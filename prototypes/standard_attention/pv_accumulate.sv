@@ -18,7 +18,7 @@ module pv_accumulate (
 );
  typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT} state_t;
  state_t state;
- logic [1:0] phase;
+ logic [2:0] phase;
  logic [511:0] history[0:127],shadow[0:127],weights[0:15];
  logic [15:0] keeps[0:15];
  logic [511:0] alpha,v,acc;
@@ -62,8 +62,9 @@ module pv_accumulate (
      end
    end
    PVArithmetic fma(
+     .clock(clk),
 `ifndef FSA_INTEGRATED_PV
-     .clock(clk),.reset(reset),
+     .reset(reset),
 `endif
      .io_a(fma_a[lane]),
      .io_b(fma_b[lane]),.io_c(fma_c[lane]),.io_out(raw_result[lane]),
@@ -106,9 +107,12 @@ module pv_accumulate (
            fma_a[lane]<=operand_a[lane];fma_b[lane]<=operand_b[lane];fma_c[lane]<=operand_c[lane];
          end
          phase<=1;
-       end else if(phase==1) begin
+       end else if(phase<3) begin
+         // RawFloat_FMA has two internal register cuts.
+         phase<=phase+1'b1;
+       end else if(phase==3) begin
          for(integer lane=0;lane<16;lane++) result[lane]<=raw_result[lane];
-         underflow<=raw_underflow;phase<=2;
+         underflow<=raw_underflow;phase<=4;
        end else phase<=0;
      end
      case(state)
@@ -131,14 +135,14 @@ module pv_accumulate (
          if(bad_value) begin state<=FAULT;protocol_error<=1;end
          else begin v<=value_bits;state<=SCALE;end
        end
-       SCALE: if(phase==2) begin
+       SCALE: if(phase==4) begin
          if(bad_result) begin state<=FAULT;protocol_error<=1;end
          else begin
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
            key_index<=0;state<=ACCUM;
          end
        end
-       ACCUM: if(phase==2) begin
+       ACCUM: if(phase==4) begin
          if(bad_result) begin state<=FAULT;protocol_error<=1;end
          else begin
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];

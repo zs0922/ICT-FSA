@@ -1,0 +1,2 @@
+PASS: 85 PV arithmetic phase reset/restart cases
+PASS: PV accumulator tiles=182 output_words=63744 stalled_checks=6026 rejected=26 resets=116 cycles=365300; strict FP32 std::fma recurrence, normal/zero bounded fixtures
