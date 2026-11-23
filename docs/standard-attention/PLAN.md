@@ -89,6 +89,15 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 ## Current candidate checkpoint
 
+The latest source adds a PV output register before normalization validation.
+Unit tests and package generation/lint pass; its whole-core, 1024-KV, selected
+DeepSeek and NM37 elaboration checks are running. Package SHA256 is
+`f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
+See `pv-prefetch-review.md`. It is not yet accepted physically or as a model
+backend; earlier frozen packages remain separate evidence.
+
+### Score-prefetch predecessor
+
 The newest timing candidate adds registered score-memory output before online
 softmax validation; package SHA256
 `2ada09125a53a183a9ddd976d5e56ce4054b6faf586092fb80a24bcd276514bb`.

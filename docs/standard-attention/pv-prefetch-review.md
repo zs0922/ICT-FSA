@@ -33,3 +33,36 @@ output words, 6170 stalled checks, 25 rejected cases, 121 resets, 385086 cycles.
 All 85 arithmetic phase abort/restarts and three new output-prefetch restart
 cases pass. Evidence: `evidence/pv-prefetch-unit`. Package/integrated/physical
 acceptance remains pending.
+
+## Package accepted; integrated regressions launched
+
+Package process exits 0: 57 modules, generation/lint/hash checks pass. Bundle
+SHA256 `f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
+Evidence: `evidence/pv-prefetch-package`. Independent running checks:
+
+- Whole-core: `/tmp/fsa-packaged-attention.yRkCmi`.
+- 1024-KV long-context: `/tmp/fsa-long-attention.Sip6q8`.
+- Original DeepSeek case 672: `/tmp/fsa-deepseek-captured-attention.wfWM69`.
+- NM37 elaboration: `/tmp/fsa-nm37-attention-elaboration.ZQUzWT`.
+
+None is counted as a pass until terminal status and source hashes are checked.
+The score-prefetch physical runs yODsPs and 9r4ob4 precede this PV cut; the latter
+adds the independently checked reset synchronizer attributes, not this RTL.
+
+## Integrated and elaboration acceptance
+
+Whole-core yRkCmi exits 0 with verified hashes: 29 tiles, 17 final jobs, six
+rejects, 226196 cycles (score-prefetch predecessor: 225272). Mixed error remains
+2.57985208e-5, absolute 2.59773347e-5. Memory counts AR512/R7200/AW137/W1888/B137
+remain unchanged; polling AXI-Lite reads are 30683. This is a simulation fixture,
+not hardware or end-to-end performance. Independent first-tile FP64 check passes.
+Original DeepSeek case 672 wfWM69 exits 0 with verified hashes, 15271 cycles,
+mixed error 2.66367657e-12; independent FP64 mixed error 2.662280118581606e-12.
+
+Elaboration ZQUzWT exits 0 with verified hashes and structural audit: legacy
+unchanged except ordering; one 16x16 standard array; negotiated control32 and
+memory256/address34/localID2. Evidence: `pv-prefetch-integrated`,
+`pv-prefetch-case672`, `pv-prefetch-elaboration`. Generated startup and
+long-context remain running. New full implementation has been launched from
+this elaboration with the reset attribute fix; see
+`/tmp/fsa-pv-prefetch-impl-launch01.log`. No new timing acceptance claimed.
