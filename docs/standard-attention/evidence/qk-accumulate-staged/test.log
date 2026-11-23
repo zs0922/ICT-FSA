@@ -1,0 +1,9 @@
+tile d=16 passed cycle=300
+tile d=64 passed cycle=1173
+tile d=128 passed cycle=2851
+tile d=64 passed cycle=3733
+tile d=64 passed cycle=4622
+tile d=128 passed cycle=6311
+tile d=16 passed cycle=6506
+PASS: production controller + BankedSRAM + InputDelayer + 16x16 mesh + FP32 capture; 60 commands, 960 writes, 960 reads, 15360 SRAM data checks, 15360 PE wavefront checks, 7680 raw, 7680 aligned, 1792 final scores, 5888 adds, 400 blocked final-response cycles, 7 no-credit rejections, 6506 cycles; d16/d64/d128 A/B/A, precise cycle/data checks and no early task retirement
+PASS: pipelined QK accumulation reset/restart boundaries=5; cycles=13511
