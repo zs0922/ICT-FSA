@@ -7,6 +7,8 @@ OUT=$(mktemp -d "${TMPDIR:-/tmp}/fsa-standard-tests.XXXXXX")
 printf 'Results: %s\n' "$OUT"
 "$PYTHON_BIN" "$ROOT/examples/standard_attention/test_reference.py" > "$OUT/reference.log" 2>&1
 "$PYTHON_BIN" "$ROOT/examples/standard_attention/test_tiled.py" > "$OUT/tiled.log" 2>&1
+"$PYTHON_BIN" "$ROOT/examples/standard_attention/test_model_shapes.py" > "$OUT/model-shapes.log" 2>&1
+"$PYTHON_BIN" "$ROOT/examples/standard_attention/test_kv_cache.py" > "$OUT/kv-cache.log" 2>&1
 for NAME in position_mask score_tile score_capture; do
   SOURCES=("$ROOT/prototypes/standard_attention/$NAME.sv")
   case "$NAME" in

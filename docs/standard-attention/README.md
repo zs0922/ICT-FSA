@@ -1,8 +1,10 @@
-# Standard causal-model attention: first implementation checkpoint
+# Standard causal-model attention development
 
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
 No model weights downloaded and no FPGA calls performed in this checkpoint.
+
+See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
 ## Target and honest support boundary
 
@@ -85,3 +87,20 @@ implementation; do not reuse the old IFETCH timing/bitstream as new RTL evidence
 See [datapath proposal and standalone tests](datapath.md). Added tiled online
 attention specification and a separately simulated position-mask RTL prototype.
 These validate building blocks; no production RTL path or real model is enabled.
+
+
+## Integrated parallel checkpoint
+
+- [Array integration audit](array-integration.md): capture before CMP precision
+  conversion; lane/query and beat/key mapping is source-derived, awaiting RTL traces.
+- [KV adapter semantics](model-adapter.md): seven CPU-only cache tests, including
+  computation failure atomicity and FP16/BF16 conversion checks.
+- [Real EasyFloat accumulation](../../prototypes/standard_attention/REAL_ADDER.md):
+  actual RTL additions, not a C++ arithmetic response stub.
+- Synthetic QKV tests use all three target model head configurations (nine shape
+  cases); no weights, tokenizer or actual language model ran.
+
+Integrator independently ran both `run_tests.sh` and `run_real_adder.sh` successfully.
+Selected logs and hashes are retained in [acceptance evidence](evidence/parallel-acceptance/manifest.json).
+Next production gate is a tagged mesh harness proving raw FP32 score mapping and
+valid timing, followed by dot-only issue/completion and masked finalization.

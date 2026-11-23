@@ -1,0 +1,68 @@
+{
+  "status": "standalone_tests_passed",
+  "production_integrated": false,
+  "fpga_executed": false,
+  "model_weights_executed": false,
+  "artifacts": [
+    {
+      "file": "protocol-reference.log",
+      "sha256": "d1aaab86fa02d87997171aeb3220b40f5e28046ec4d1674848f9ec5f589f297c",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/reference.log"
+    },
+    {
+      "file": "protocol-tiled.log",
+      "sha256": "41d12405e467720a6976611d921d88d5cba6d3b4623f7bdd8dd6afbd30bea611",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/tiled.log"
+    },
+    {
+      "file": "protocol-model-shapes.log",
+      "sha256": "0cec8af754af3e47aa44b22ec8ef1b7cf04e57d8213ee4b7ff83a80eb5aeca8d",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/model-shapes.log"
+    },
+    {
+      "file": "protocol-kv-cache.log",
+      "sha256": "266ccb7e366515dce389671f4742a85e408ce173590b1744ae625df8f6fb7c5a",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/kv-cache.log"
+    },
+    {
+      "file": "protocol-position_mask-test.log",
+      "sha256": "fc1231952b873dda5675089bf070a7e3d7d8b703dcff84e6118a73c51470afd9",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/position_mask-test.log"
+    },
+    {
+      "file": "protocol-score_tile-test.log",
+      "sha256": "2ea0e37797611bd009291b23bd80b4d3cd1d2ef0df006c9af49842f03520b212",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/score_tile-test.log"
+    },
+    {
+      "file": "protocol-score_capture-test.log",
+      "sha256": "591b9a8f76bd032b787c1063a4aecbde7ce5276599a003b9d64fe5eb1d3953ee",
+      "source": "/tmp/fsa-standard-tests.2jokKJ/score_capture-test.log"
+    },
+    {
+      "file": "real_adder-test.log",
+      "sha256": "e1a521df57816cd96a23e1d9031a1b48905579a848c7222edc4d262286158bc6",
+      "source": "/tmp/fsa-real-adder.I7wcKd/test.log"
+    },
+    {
+      "file": "real_adder-generate.log",
+      "sha256": "e6b08d2a83fa75cb19d4e795aa6905053ee944a71f3639fc194fc9f2de139f88",
+      "source": "/tmp/fsa-real-adder.I7wcKd/generate.log"
+    },
+    {
+      "file": "real_adder-versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-real-adder.I7wcKd/versions.txt"
+    },
+    {
+      "file": "real_adder-source-sha256.txt",
+      "sha256": "1d25b2c54465aab9c82026edd6783265f3598662076d757ee7d42924a7d1ef0d",
+      "source": "/tmp/fsa-real-adder.I7wcKd/source-sha256.txt"
+    },
+    {
+      "file": "real_adder-compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-real-adder.I7wcKd/compiler-sha256.txt"
+    }
+  ]
+}
