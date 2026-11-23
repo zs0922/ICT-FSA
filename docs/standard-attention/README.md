@@ -7,29 +7,52 @@ Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA cal
 
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
-Latest integration correction: [generated NM37 control path](nm37-control-path-review.md). The initial elaboration-only checkpoint lost write acknowledgements through Fragmenter echo metadata; use the corrected standard configuration, not that intermediate checkpoint. No new board image is accepted yet.
+## Current evidence and remaining acceptance
 
-Latest shared-memory component check: [generated NM37 crossbar regression](nm37-xbar-review.md). Synthetic dual-master traffic is distinct from real attention running through the complete HBM path.
+Earlier checkpoints below are development history, not interchangeable accepted
+releases. Numerical evidence applies only to the frozen RTL package that ran it.
 
-Latest numerical integration check: [real attention through generated memory components](nm37-memory-path-review.md), with XDMA idle. Full-board/CDC/startup and active-contention acceptance remain pending.
+| Area | Current evidence | Remaining work |
+|---|---|---|
+| Host backend and model adapter | Persistent XDMA transport, explicit conversion/error policy, GQA/cache dispatch; [model adapter review](transformers-adapter-review.md), [Qwen2 family audit](qwen2-adapter-review.md) | Actual standard-attention image and model-on-FPGA execution |
+| Fixed pretrained model | [Pinned Qwen3 CPU/emulated prefill and decode](pretrained-comparison.md), matching four-token greedy trajectory | FPGA-produced attention fed back into model layers; broader quality/performance acceptance |
+| Real Qwen operand replay | [1,792 all-head prefill/decode cases](qwen-all-heads-decode-review.md) pass for the softmax-only staged package | Latest arithmetic-pipeline package must independently pass; captured replay is not closed-loop model inference |
+| Board interconnect | [Combined generated control/memory path](nm37-full-path-review.md), synthetic concurrent traffic and [startup checks](nm37-startup-path-review.md) | Vendor PCIe/HBM, CDC/constraints and physical/board acceptance |
+| Arithmetic timing repair | [PV](pv-staged-review.md), [softmax internal stages](softmax-internal-pipeline-review.md), [normalization](normalize-pipeline-review.md), [score finalization](score-finalize-staged-review.md) have unit numerical/reset tests | Whole-core regression, final routed timing and resource/performance comparison for the combined revision |
+| Physical diagnosis | [Constrained component paths](arithmetic-path-diagnostic.md) identify additional failures after PV repair | No complete design is yet accepted at 150MHz; no standard-attention bitstream or board throughput claim |
 
-Latest concurrent check: [real attention with XDMA-side read traffic](nm37-read-contention-review.md). Synthetic reads compete through generated memory components; competing writes and vendor XDMA/CDC remain untested here.
+The current combined candidate is generated at
+`/tmp/fsa-package-all-arithmetic-staged-01` (bundle SHA256
+`69f22db7cc836022675a2ea7b1234e100a95ce1af09cbb941701472781e21ae5`).
+Package generation/lint, whole-core regression at
+`/tmp/fsa-packaged-attention.w1KKU5`, and board elaboration/structural review at
+`/tmp/fsa-nm37-attention-elaboration.rmoknm` pass. Full implementation is running
+at `/tmp/fsa-nm37-standard-implementation.NRHb7C`; selected real-Qwen replay is
+running at `/tmp/fsa-captured-attention.iXwTml`. See
+[combined pipeline review](score-finalize-staged-review.md) for scope and evidence. Do not reuse
+old timing reports, old captured-input results or old bitstreams to certify it.
 
-Latest concurrent check: [real attention with synthetic XDMA-side reads and writes](nm37-rw-contention-review.md). This passes the bounded simulated traffic workload, not vendor PCIe/HBM or physical implementation.
+Reproduce the current RTL package and whole-core regression from this branch,
+with the documented local tool environment loaded:
 
-Latest combined check: [generated control and memory paths together](nm37-full-path-review.md), with real attention and synthetic XDMA read/write contention. Generated startup now passes [digital startup checks](nm37-startup-path-review.md); CDC, vendor boundaries and physical acceptance remain pending.
+```bash
+EXPERIMENT_ROOT=$(mktemp -d /tmp/fsa-standard-reproduce.XXXXXX)
+PACKAGE="$EXPERIMENT_ROOT/package"
+bash prototypes/standard_attention/package_attention.sh "$PACKAGE"
+bash prototypes/standard_attention/run_packaged_attention.sh "$PACKAGE"
+bash prototypes/standard_attention/run_nm37_elaboration.sh "$PACKAGE"
+# Each runner prints a new result directory. Inspect its final result/logs.
+# For the printed elaboration path:
+# python3 prototypes/standard_attention/audit_nm37_elaboration.py /actual/elaboration/path
+# bash prototypes/standard_attention/run_nm37_implementation.sh /actual/elaboration/path
+```
 
-Latest host work: [SA01 multi-tile scheduler](host-scheduler-review.md), with 39 software tests passing. This is protocol emulation, not board execution.
-
-Latest model-facing scheduler: [batch/GQA and per-layer KV cache](grouped-cache-review.md); 44 software tests pass, no pretrained model or hardware execution claimed.
-
-Latest physical transport candidate: [explicit XDMA handles and mmap readback contract](xdma-transport-review.md). 51 software tests pass; hardware testing remains pending.
-
-Latest framework check: [Transformers 4.51.3 Llama/Qwen3 dispatch](transformers-adapter-review.md), random-weight prefill/decode with explicit numerical conversion policy. Pretrained and board acceptance remain pending.
-
-Pretrained measurement entry: [fixed Qwen3 comparison](pretrained-comparison.md). Fixed-weight four-token software run complete with matching native/emulated greedy tokens; hardware/PWL and broader quality acceptance remain pending.
-
-Latest real-input/physical evidence: [28 Qwen heads replayed through RTL](qwen3-captured-rtl-review.md); numerical replay passes, but synthesized softmax critical path misses 150MHz substantially. Physical acceptance is not achieved.
+These developer runners use local compiler/JAR/cache defaults; see
+[physical bring-up](physical-bringup.md) before moving to another server. They
+are not a self-contained source-bootstrap release. No command above programs a
+board or proves numerical/model correctness merely by producing RTL. The
+[pretrained board runner](pretrained-board-runner.md) requires an accepted image
+and explicit device mapping before hardware execution.
 
 ## Target and honest support boundary
 

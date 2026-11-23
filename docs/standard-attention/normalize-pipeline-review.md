@@ -82,3 +82,18 @@ immediately after acceptance while expecting the captured 1/2 result. All
 aborts. Both finish with exit 0 and verified source hashes. Evidence:
 `evidence/normalize-full-pipeline` and `evidence/normalize-full-control`.
 The new isolated physical measurement remains pending.
+
+## Full arithmetic pipeline isolated timing passes
+
+The 2/2 isolated route at `/tmp/fsa-normalize-timing.fsfm9d` finished with exit 0
+and verified frozen inputs. All 20465 routable nets are fully routed, zero routing
+errors. At 6.667ns the final WNS is +0.996ns (TNS 0), WHS +0.039ns (THS 0),
+pulse-width slack +3.058ns. Worst path is internal reciprocal after-add register
+to reg_p mantissa reset, 5.552ns / 19 logic levels. Resources are 13989 LUT,
+4252 FF and 34 DSP. This includes the artificial registered-input/output fixture;
+it cannot be substituted for complete board resources or timing. External I/O
+is excluded. Evidence: `evidence/normalize-timing-full`.
+
+This supports integrating both reciprocal and product stages, as selected in
+`ControllerAttentionParts`; the complete arithmetic candidate still needs its
+own integrated numerical regression, timing and board acceptance.

@@ -32,3 +32,21 @@ configuration is unchanged. Package generation is running at
 `/tmp/fsa-package-all-arithmetic-staged-01`. Whole-core, real captured inputs,
 board elaboration and full timing validation remain required. The normalization
 2/2 isolated route is still pending, so no 150MHz closure claim is made.
+
+## Combined arithmetic pipeline regression accepted, physical run active
+
+Package `all-arithmetic-staged-01` generation/lint passes, bundle SHA256
+`69f22db7cc836022675a2ea7b1234e100a95ce1af09cbb941701472781e21ae5`.
+Whole-core AXI regression `/tmp/fsa-packaged-attention.w1KKU5` passes 29 tiles,
+17 final jobs, six rejects; maximum true-exp mixed error 2.57985208e-5 remains
+unchanged. The fixture uses 220344 cycles (209648 with only softmax/PV internal
+staging). Independent Python FP64 reference also passes for its exported first
+tile. Board elaboration `/tmp/fsa-nm37-attention-elaboration.rmoknm` and structural
+review pass: default legacy unchanged apart from ordering, one 16x16 standard
+array, control/memory widths unchanged. Evidence: `evidence/all-arithmetic-integrated`.
+
+A fresh complete implementation is active at
+`/tmp/fsa-nm37-standard-implementation.NRHb7C`. Selected real-Qwen 28-head replay
+is active at `/tmp/fsa-captured-attention.iXwTml`. Frozen earlier implementations
+and the PV-only 1792-case replay remain intact and active. No new complete-design
+timing pass or bitstream has been established; no board programming is performed.
