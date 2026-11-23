@@ -108,7 +108,8 @@ The previous candidate registers PV output before normalization validation.
 Package SHA256:
 `f0ae4ed08c49598a99a2bc82d08c7813c3aa95b8da98858427a8ce0000ed847c`.
 Unit, whole-core, selected DeepSeek, generated startup, elaboration and
-128-tile long-context tests pass. Complete model replays and full routing
+128-tile long-context tests pass. The complete DeepSeek replay also passes
+1344 cases with independently checked hashes. Qwen replay and full routing
 remain separate running jobs. Placement shows PV-dominated congestion;
 see `pv-prefetch-review.md`. Earlier or later package results do not certify it.
 

@@ -131,3 +131,16 @@ The hierarchical SLR crossing rows overlap and must not be summed as independent
 crossings. This evidence supports testing PV storage compaction before further
 arithmetic cuts; only the newer bank-swap physical run can establish its actual
 packing/routing benefit. The prefetch candidate's final routing remains pending.
+
+## Completed DeepSeek full replay
+
+`2jQnX3` terminated with exit 0. Selection and completion indices both equal
+0..1343 exactly in order. All frozen source/capture hashes pass independent
+post-run verification. Total20424294cycles; maximum mixed error1.97532387e-5,
+absolute2.83503328e-5. Independent first-tile FP64 reference passes2048values
+(mixed4.888710746914215e-7, absolute6.148860318688776e-7).
+
+The generic test executable labels cases “Qwen”; the frozen selection manifest
+identifies the actual DeepSeek capture set. This is RTL replay, not closed-loop
+FPGA model inference, and applies to PV-prefetch rather than the later bank
+swap. Evidence: `evidence/pv-prefetch-deepseek-all`.
