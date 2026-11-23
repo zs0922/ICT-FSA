@@ -1,0 +1,104 @@
+checkpoint=/tmp/fsa-nm37-standard-implementation.NRHb7C/design/obj/post_route.dcp
+diagnostic_only=true
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg
+  REF_NAME=FDCE
+  ASYNC_REG=
+  DONT_TOUCH=
+  LOC=SLICE_X116Y9
+  BEL=SLICEL.EFF
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/Q direction=OUT
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/s_axi_aresetn
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/Q
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/s_axi_aresetn
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/C direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CE direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/<const1>
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CLR direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/D direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg_n_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg
+  REF_NAME=FDCE
+  ASYNC_REG=
+  DONT_TOUCH=
+  LOC=SLICE_X116Y9
+  BEL=SLICEL.EFF2
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/Q direction=OUT
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg_n_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/Q
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/C direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CE direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/<const1>
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CLR direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/D direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg_n_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/Q
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg
+  REF_NAME=FDCE
+  ASYNC_REG=
+  DONT_TOUCH=
+  LOC=SLICE_X116Y9
+  BEL=SLICEL.FFF
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/Q direction=OUT
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg_n_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/Q
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/C direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/C
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/axi_aclk
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CE direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/<const1>
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CLR
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/reg_0
+  PIN wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/D direction=IN
+    NET wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/<const1>
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/CE
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/D
+      wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
