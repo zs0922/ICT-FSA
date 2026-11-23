@@ -52,3 +52,22 @@ review: default legacy unchanged apart from ordering, standard has one 16x16
 array, control address32 and memory256/address34/localID2. Fresh full implementation
 is running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`; selected real-Qwen
 replay is running at `/tmp/fsa-captured-attention.NCBf3u`. Neither is yet accepted.
+
+## Selected Qwen and generated startup acceptance
+
+The selected 28-layer real-Qwen replay completes at
+`/tmp/fsa-captured-attention.NCBf3u`: 28 jobs, mixed error 3.38893771e-5,
+absolute error 1.14830723e-4, 425833 cycles (previous candidate 416901).
+Independent first-capture Python FP64 and readback checks pass. This is captured
+operand replay, not FPGA execution or closed-loop model inference. Evidence:
+`evidence/qk-accumulate-qwen`. The independent full 1792-case run is active at
+`/tmp/fsa-captured-attention.8wgoqU`; it is not yet accepted.
+
+Generated startup/full-path regression completes at
+`/tmp/fsa-nm37-startup-path.JlzOpo`: 29 tiles, 17 final jobs, five rejected cases,
+226215 cycles, mixed error 2.57985208e-5. Synthetic concurrent XDMA-side traffic
+completes 84365 reads and 55277 writes, with 507/534 simultaneous AR/AW demand
+cycles. All 119 blocked-before-startup checks pass with independently phased
+150:100 clocks. This is generated digital interface/startup logic plus a memory
+fixture, not vendor PCIe/HBM physical hardware. Source verification passes.
+Evidence: `evidence/qk-accumulate-startup`.
