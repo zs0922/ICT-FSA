@@ -1,4 +1,4 @@
-"""Capture selected or all real Qwen heads across short prefill/decode for RTL replay."""
+"""Capture selected or all real pinned-model heads across short prefill/decode for RTL replay."""
 import argparse,json,hashlib,math
 from pathlib import Path
 import torch
@@ -7,13 +7,10 @@ from backend import AttentionBackend
 from test_backend import EmulatedTransport
 from transformers_adapter import TransformersAttentionAdapter
 
-p=argparse.ArgumentParser();p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--steps',type=int,default=1);p.add_argument('--all-heads',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--steps',type=int,default=1);p.add_argument('--all-heads',action='store_true');p.add_argument('--model',choices=('qwen3','deepseek-qwen'),default='qwen3');a=p.parse_args()
 if not 1<=a.steps<=12:raise ValueError('short-capture steps must be 1..12')
-if a.snapshot.name!='c1899de289a04d12100db370d81485cdf75e47ca':raise ValueError('wrong snapshot')
-lock=json.loads(Path(__file__).with_name('qwen3_snapshot.json').read_text())
-from run_pretrained_fpga import sha256
-files={p.name:sha256(p) for p in a.snapshot.iterdir() if p.is_file()}
-if files!=lock['files']:raise ValueError('pinned snapshot hashes differ')
+from run_pretrained_emulation import validate_snapshot
+lock,files=validate_snapshot(a.snapshot,a.model)
 a.out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(4)
 backend=AttentionBackend(EmulatedTransport(),workspace_base=0,workspace_limit=24576)
 original=backend.grouped_attention
@@ -34,7 +31,7 @@ def capture(q,k,v,**kwargs):
             padded=torch.zeros(16,x.shape[-1],dtype=torch.float32);padded[:len(x)]=x.float()
             data=padded.numpy().astype('<f4').tobytes();(folder/(name+'_input.bin')).write_bytes(data)
             hashes[name]=hashlib.sha256(data).hexdigest()
-        records.append({'step':step,'layer':len(adapter.records)%28,'query_head':head,'kv_head':kh,
+        records.append({'step':step,'layer':len(adapter.records)%model.config.num_hidden_layers,'query_head':head,'kv_head':kh,
                         'head_dim':q.shape[-1],'query_base':start,'query_end':start+ql,'kv_length':kl,
                         'max_visible_score_range':float(ranges[0,head].max()),
                         'q_abs_max':float(q.abs().max()),'k_abs_max':float(k.abs().max()),'v_abs_max':float(v.abs().max()),'hashes':hashes})
@@ -50,6 +47,6 @@ with adapter,torch.inference_mode():
         result=model(current,past_key_values=cache,use_cache=True)
         current=result.logits[:,-1,:].argmax(-1,keepdim=True)
         generated.append(int(current.item()));cache=result.past_key_values
-assert len(records)==28*a.steps*(16 if a.all_heads else 1)
-(a.out/'manifest.json').write_text(json.dumps({'revision':a.snapshot.name,'prompt_token_ids':tokens.tolist(),'policy':'post-RoPE FP16 QK FTZ, FP32 V; CPU-emulated preceding layers','fpga_calls':0,'model_files':files,'steps':a.steps,'all_heads':a.all_heads,'generated_ids':generated,'cases':records},indent=2)+'\n')
+assert len(records)==model.config.num_hidden_layers*a.steps*(model.config.num_attention_heads if a.all_heads else 1)
+(a.out/'manifest.json').write_text(json.dumps({'repo':lock['repo'],'model':a.model,'num_layers':model.config.num_hidden_layers,'num_query_heads':model.config.num_attention_heads,'num_kv_heads':model.config.num_key_value_heads,'revision':a.snapshot.name,'prompt_token_ids':tokens.tolist(),'policy':'post-RoPE FP16 QK FTZ, FP32 V; CPU-emulated preceding layers','fpga_calls':0,'model_files':files,'steps':a.steps,'all_heads':a.all_heads,'generated_ids':generated,'cases':records},indent=2)+'\n')
 print('PASS: captured',len(records),'layer/head/step cases; maximum visible score range',max(x['max_visible_score_range'] for x in records))

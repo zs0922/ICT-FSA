@@ -72,3 +72,32 @@ measurements under concurrent synthesis/simulation load, without warmup/repeats.
 They are not a fair CPU/FPGA benchmark or acceleration claim. The complete 60-test
 software suite also passes, and the existing locked Qwen snapshot still validates.
 Evidence: `evidence/deepseek-pretrained-smoke` (calls/logits compressed, hashes).
+
+## Actual QKV capture and pending RTL check
+
+The pinned model now produces 28 selected-head prefill captures (one per layer)
+at `/tmp/fsa-deepseek-real-qkv-attempt01`. Selection uses the largest visible
+score range per layer. The maximum is 161.1484375, materially wider than the
+previous Qwen example; current arithmetic range support must be measured rather
+than assumed. The manifest records exact tensor hashes and GQA head mapping.
+Capture evidence: `evidence/deepseek-qkv-capture`. The preceding layers run in
+software protocol emulation, not RTL/FPGA.
+
+`prepare_model_capture.py` verifies the pinned model file identities, 28 layers,
+12:2 GQA (ratio six), case ordering, absolute causal bounds, tensor byte count and
+hashes. The real capture passes; wrong GQA mapping, corrupted hash, wrong revision
+and missing cases are rejected before any descriptor output is written.
+
+```bash
+python examples/standard_attention/capture_pretrained_qkv.py \
+  --model deepseek-qwen --snapshot "$SNAPSHOT" --out /path/to/new-captures
+bash prototypes/standard_attention/run_deepseek_captured_attention.sh \
+  /path/to/verified-rtl-package /path/to/new-captures
+```
+
+Selected-head actual RTL replay is active at
+`/tmp/fsa-deepseek-captured-attention.UP1BUm`, using the QK-staged package. It is
+not yet accepted. This dedicated runner preserves the existing frozen Qwen runs;
+its shared C++ fixture labels cases as “Qwen” (the model family), but the verified
+manifest identifies DeepSeek. No closed-loop model or board claim follows from
+captured operand replay.
