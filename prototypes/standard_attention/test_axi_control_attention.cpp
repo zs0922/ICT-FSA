@@ -21,6 +21,9 @@ constexpr unsigned N=16;
 #ifdef FSA_NM37_READ_CONTENTION
 unsigned totalXDReads=0,totalReadOverlap=0;
 #endif
+#ifdef FSA_NM37_WRITE_CONTENTION
+unsigned totalXDWrites=0,totalWriteOverlap=0;
+#endif
 uint32_t bits(float x){uint32_t u;std::memcpy(&u,&x,4);return u;}
 uint16_t half(float x){if(x==0)return 0;uint32_t u=bits(x);return ((u>>16)&0x8000)|((((u>>23)&255)-112)<<10)|((u>>13)&1023);}
 float from_half(uint16_t x){if(!(x&0x7fff))return 0;uint32_t u=(uint32_t(x&0x8000)<<16)|((uint32_t((x>>10)&31)+112)<<23)|(uint32_t(x&1023)<<13);float y;std::memcpy(&y,&u,4);return y;}
@@ -151,6 +154,9 @@ struct Bench {
 #ifdef FSA_NM37_READ_CONTENTION
   if(!d.reset){totalXDReads+=d.xd_done;totalReadOverlap+=d.read_overlap;}
 #endif
+#ifdef FSA_NM37_WRITE_CONTENTION
+  if(!d.reset){totalXDWrites+=d.xd_write_done;totalWriteOverlap+=d.write_overlap;}
+#endif
   d.clk=1;d.eval();d.r_valid=pendingR;d.b_valid=pendingB;d.clk=0;d.eval();cycle++;
  }
  void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized&&!d.s_aw_ready&&!d.s_w_ready&&!d.s_ar_ready,"startup opened before 96 flush edges");step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
@@ -216,6 +222,10 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
 #ifdef FSA_NM37_READ_CONTENTION
  b.check(totalXDReads>0&&totalReadOverlap>0,"no actual XDMA-side read contention");
  std::printf("PASS: synthetic XDMA-side reads completed=%u simultaneous AR demand cycles=%u\n",totalXDReads,totalReadOverlap);
+#endif
+#ifdef FSA_NM37_WRITE_CONTENTION
+ b.check(totalXDWrites>0&&totalWriteOverlap>0,"no actual XDMA-side write contention");
+ std::printf("PASS: synthetic XDMA-side writes completed=%u simultaneous AW demand cycles=%u\n",totalXDWrites,totalWriteOverlap);
 #endif
  std::printf("PASS: full-address AXI control attention tiles=%u final_jobs=%u rejects=%u AXIL_writes=%u AXIL_reads=%u AR=%u Rbeats=%u AW=%u Wbeats=%u B=%u WbeforeAW=%u cycles=%u true_exp_mixed_error=%.9g abs=%.9g; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR\n",b.tiles,b.jobs,b.rejects,b.writes,b.reads,b.arCount,b.rCount,b.awCount,b.wCount,b.bCount,b.wBeforeAW,b.cycle,b.worstOutputScaled,b.worstOutputAbs);
 }

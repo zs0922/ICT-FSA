@@ -14,6 +14,8 @@ Latest numerical integration check: [real attention through generated memory com
 
 Latest concurrent check: [real attention with XDMA-side read traffic](nm37-read-contention-review.md). Synthetic reads compete through generated memory components; competing writes and vendor XDMA/CDC remain untested here.
 
+Latest concurrent check: [real attention with synthetic XDMA-side reads and writes](nm37-rw-contention-review.md). This passes the bounded simulated traffic workload, not vendor PCIe/HBM or physical implementation.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

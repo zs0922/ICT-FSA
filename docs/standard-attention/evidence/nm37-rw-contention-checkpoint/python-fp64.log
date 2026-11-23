@@ -1,0 +1,1 @@
+PASS: independent MMIO attention FP64 reference {"max_absolute_error": 2.4721220255208287e-05, "max_mixed_error": 2.4721220255208287e-05, "mixed_limit": 0.002, "reference": "FP64 matmul / sqrt(d), true-exp softmax, matmul", "scope": "single captured successful tile, simulated memory, no board claim", "values": 256}

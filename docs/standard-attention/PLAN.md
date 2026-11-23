@@ -58,8 +58,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   routing, backpressure and coordinated queued-write reset tests; see
   nm37-xbar-review.md. Real-core-through-memory-chain runtime now passes with XDMA idle
   (nm37-memory-path-review.md). Real attention with synthetic XDMA-side
-  reads now passes (nm37-read-contention-review.md); competing writes and
-  complete board integration remain pending.
+  reads now passes (nm37-read-contention-review.md). Simultaneous synthetic
+  XDMA-side reads and writes also pass (nm37-rw-contention-review.md);
+  complete board integration remains pending.
 * Next: exercise production interconnect contention/startup, finish physical host
   transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests
