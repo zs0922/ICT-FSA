@@ -112,3 +112,8 @@ AR/AW demand on 507/534 cycles. There are 119 blocked-before-HBM-completion
 checks under independently phased 150:100 clocks. Evidence:
 `evidence/pv-ftz-startup`. These generated digital boundary tests are not vendor
 PHY simulation, actual board CDC acceptance or physical timing proof.
+
+The FTZ long-context regression also completes: 128 tiles / two d128 causal
+1024-KV tasks, 1798110 cycles, mixed error 4.90143848e-7, verified source hashes.
+See `long-context-review.md` and `evidence/pv-ftz-long-context` for exact scope.
+Full model replays and physical acceptance remain open.

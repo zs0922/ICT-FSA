@@ -44,3 +44,16 @@ and absolute errors remain 4.90143848e-7. Fixture cycles increase from 1757314
 to 1798110 after the QK accumulation pipeline; this latency must be included in
 later throughput evaluation. Evidence: `evidence/qk-accumulate-long-context`.
 All scope restrictions above still apply; this is not full-model or board evidence.
+
+## PV-result FTZ repair regression
+
+The repaired package SHA256
+`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`
+passes the same two causal d128/1024-KV tasks at
+`/tmp/fsa-long-attention.qzoj0b`, exit 0 and post-run source hashes verified:
+128 tiles, 2 final writes, 1798110 cycles, mixed/absolute error 4.90143848e-7.
+Cycles and maximum errors match the preceding QK-staged fixture. Evidence is in
+`evidence/pv-ftz-long-context`. The change permits PV intermediate FTZ for tiny
+real-model weights; see `deepseek-pv-underflow.md`. This regression retains its
+original scope (prefill-tail query block plus one-query decode, not all query
+blocks or closed-loop pretrained inference), and does not establish board timing.
