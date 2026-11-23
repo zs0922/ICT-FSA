@@ -2,8 +2,9 @@
 import re,sys
 from pathlib import Path
 rtl,core,out=map(Path,sys.argv[1:4])
-contention=len(sys.argv)==5 and sys.argv[4] in ("--read-contention", "--rw-contention")
-write_contention=len(sys.argv)==5 and sys.argv[4]=="--rw-contention"
+contention=len(sys.argv)==5 and sys.argv[4] in ("--read-contention", "--rw-contention", "--full-path")
+write_contention=len(sys.argv)==5 and sys.argv[4] in ("--rw-contention", "--full-path")
+full_path=len(sys.argv)==5 and sys.argv[4]=="--full-path"
 def ports(text,name,parameter=False):
  text=re.sub(r'//[^\n]*','',text)
  pattern=r'\)\s*\((.*?)\);' if parameter else r'module\s+'+name+r'\s*\((.*?)\);'
@@ -22,7 +23,39 @@ if contention:
 mem={n for n in cp if re.match(r'^(aw|ar|w|b|r)_',n)}
 for n in mem:lines.append(f'wire {cp[n][1]} core_{n};')
 def inst(name,connections):lines.append(name+' '+name+'_inst('+','.join(f'.{n}({v})' for n,v in connections.items())+');')
-inst('axi_control_attention',{n:('core_'+n if n in mem else n) for n in cp})
+if not full_path:
+ inst('axi_control_attention',{n:('core_'+n if n in mem else n) for n in cp})
+else:
+ bp=ports((rtl/'AXI4Buffer.sv').read_text(),'AXI4Buffer')
+ ap=ports((rtl/'AXI4StandardAttention.sv').read_text(),'AXI4StandardAttention')
+ for n,(d,w) in bp.items():
+  if n.startswith('auto_out_'):lines.append(f'wire {w} ctrl_{n[9:]};')
+ bc={}
+ for n,(d,w) in bp.items():
+  if n in ('clock','reset'):v='clk' if n=='clock' else 'reset'
+  elif n.startswith('auto_out_'):v='ctrl_'+n[9:]
+  else:
+   suffix=n[8:]
+   v='s_'+suffix.replace('_bits_addr','_address').replace('_bits_','_')
+   if suffix.endswith('_bits_prot'):v="3'b0"
+   elif suffix.endswith('_bits_addr'):v+='[31:0]'
+  bc[n]=v
+ inst('AXI4Buffer',bc)
+ ac={}
+ for n,(d,w) in ap.items():
+  if n in ('clock','reset'):v='clk' if n=='clock' else 'reset'
+  elif n.startswith('auto_config_in_'):v='ctrl_'+n[15:]
+  else:
+   suffix=n[13:];v='core_'+suffix.replace('_bits_addr','_address').replace('_bits_','_')
+   if suffix.endswith('_bits_addr'):v+='[33:0]'
+  ac[n]=v
+ inst('AXI4StandardAttention',ac)
+ lines += ["assign core_aw_address[63:34]=0;", "assign core_ar_address[63:34]=0;", "assign s_b_id=0;", "assign s_r_id=0;"]
+ for signal in ('initialized','busy','tile_done','protocol_error','done_job_id'):
+  lines.append(f'assign {signal}=AXI4StandardAttention_inst.core.{signal};')
+ for channel in ('aw','ar'):
+  lines.append(f"always @(posedge clk) if (!reset && s_{channel}_valid) assert(s_{channel}_address[63:32]==0 && s_{channel}_id==0 && s_{channel}_len==0 && s_{channel}_size==2);")
+
 for name,prefix in [('AXI4Xbar','auto_anon_out_'),('AXI4UserYanker','auto_out_')]:
  for n,(d,w) in mods[name].items():
   if n.startswith(prefix):lines.append(f'wire {w} '+('x_' if name=='AXI4Xbar' else 'y_')+n[len(prefix):]+';')

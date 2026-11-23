@@ -1,0 +1,32 @@
+{
+  "parent_commit": "31b49f26",
+  "result": "/tmp/fsa-nm37-full-path.QZlPh5",
+  "elaboration": "/tmp/fsa-nm37-attention-elaboration.XPGN3c",
+  "tiles": 29,
+  "final_jobs": 17,
+  "rejects": 5,
+  "synthetic_reads": 31876,
+  "synthetic_writes": 20287,
+  "read_overlap_cycles": 529,
+  "write_overlap_cycles": 595,
+  "fixture_cycles_not_performance": 86144,
+  "control_and_memory_combined": true,
+  "vendor_ip_or_physical_acceptance": false,
+  "files": {
+    "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+    "build.log": "cda1a1c45ffb8001c69a25a1bcb1d0abe91f2a97743eec146b39674e448ca192",
+    "k-fp32.bin": "a23afa16b19fdf532956165666f05c8f9e12c4bbe255522f52298d0868bd65a8",
+    "metadata.json": "393a8fd3171b0c7dcbcb81867f1fd3c9d7a1d9f552039afe561241cc99c86d75",
+    "nm37_memory_attention.sv": "732ef4d058c658980745f1a8e24dfad238107422d0630eaec0f53780bb543ba9",
+    "python-fp64.log": "81ccc46c53a8f2e434b11aa421d620231d345492ef393a25189bc301d9636119",
+    "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291",
+    "q-fp32.bin": "bdaa934cb6194a058146a4498c0c9453cb876232605402990555395976f203f1",
+    "source-sha256.txt": "b0ac66d4b4c27d97c04a59476682709850c5117180a4ade8e4a39a6600013bdc",
+    "source-verification.log": "361cf3063410bfb72da16189e0b562e72b0bd4aa78a6142fecb4d6172b11c1a7",
+    "structural-review.log": "e6593f72211f6c88f0435a1431420b69c7b4e4025cfa8fd506a7f33ccd7f2926",
+    "test.log": "bfa59c4cefc7d2e49ccd60afc3ce884b6baf74391b11179ccc18be0b24254be5",
+    "v-fp32.bin": "ba829312e9d3f895608ca3a9e4413d074bbf89872eb91bdedaa049784c01d437",
+    "versions.txt": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a"
+  }
+}

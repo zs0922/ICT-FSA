@@ -18,6 +18,18 @@ using Vaxi_control_attention = Vnm37_memory_attention;
 // Independent oracle: FP16 inputs -> reverse-row FP32 FMA per physical slice,
 // then ordered FP32 additions across slices. This is NOT a single fused d-dot.
 constexpr unsigned N=16;
+#ifdef FSA_NM37_FULL_PATH
+constexpr uint64_t high_control_offset=0x10000000ULL; // Representable by Lite32.
+#else
+constexpr uint64_t high_control_offset=0x100000000ULL;
+#endif
+unsigned control_id(unsigned count){
+#ifdef FSA_NM37_FULL_PATH
+ return 0; // Actual XDMA AXI-Lite ingress has no transaction-ID field.
+#else
+ return count%16;
+#endif
+}
 #ifdef FSA_NM37_READ_CONTENTION
 unsigned totalXDReads=0,totalReadOverlap=0;
 #endif
@@ -159,9 +171,13 @@ struct Bench {
 #endif
   d.clk=1;d.eval();d.r_valid=pendingR;d.b_valid=pendingB;d.clk=0;d.eval();cycle++;
  }
- void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized&&!d.s_aw_ready&&!d.s_w_ready&&!d.s_ar_ready,"startup opened before 96 flush edges");step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
- unsigned write(uint64_t addr,uint32_t value,unsigned order=0){d.s_aw_address=0x9000ULL+addr;d.s_aw_id=writes%16;d.s_aw_len=0;d.s_aw_size=2;d.s_aw_burst=1;d.s_aw_lock=0;d.s_w_last=1;d.s_w_data=value;d.s_w_strb=15;d.s_b_ready=0;bool aw=false,w=false;for(unsigned n=0;;n++){d.s_aw_valid=!aw&&(order!=2||n>=3);d.s_w_valid=!w&&(order!=1||n>=3);eval();bool af=d.s_aw_valid&&d.s_aw_ready,wf=d.s_w_valid&&d.s_w_ready;step();aw|=af;w|=wf;if(aw&&w)break;check(n<100,"MMIO AW/W timeout");}d.s_aw_valid=d.s_w_valid=0;unsigned guard=0;while(!d.s_b_valid){step();check(++guard<100,"MMIO B timeout");}unsigned resp=d.s_b_resp;check(d.s_b_id==writes%16,"AXI BID not returned");for(unsigned i=0;i<3;i++){step();check(d.s_b_valid&&d.s_b_resp==resp&&d.s_b_id==writes%16,"MMIO B stall changed");}d.s_b_ready=1;step();d.s_b_ready=0;writes++;return resp;}
- uint32_t read(uint64_t addr,unsigned expected=0){d.s_ar_address=0x9000ULL+addr;d.s_ar_id=reads%16;d.s_ar_len=0;d.s_ar_size=2;d.s_ar_burst=1;d.s_ar_lock=0;d.s_ar_valid=1;d.s_r_ready=0;for(unsigned n=0;;n++){eval();bool fire=d.s_ar_ready;step();if(fire)break;check(n<100,"MMIO AR timeout");}d.s_ar_valid=0;unsigned guard=0;while(!d.s_r_valid){step();check(++guard<100,"MMIO R timeout");}uint32_t data=d.s_r_data;check(d.s_r_resp==expected&&d.s_r_id==reads%16&&d.s_r_last,"AXI read response/id/last");if(addr==8&&(data&4)){check(!(data&8),"DONE overlaps ERROR");check(lastTile?doneW==valueDim*2:doneW==0,"STATUS DONE before final B response");check(!awSeen&&!pendingB&&!burstW,"STATUS DONE while write response pending");}for(unsigned i=0;i<3;i++){step();check(d.s_r_valid&&d.s_r_data==data&&d.s_r_id==reads%16&&d.s_r_last,"MMIO R snapshot changed");}d.s_r_ready=1;step();d.s_r_ready=0;reads++;return data;}
+ void reset(){check(!rb[0].active&&!rb[1].active&&!pendingR&&!awSeen&&!pendingB&&!burstW,"reset while bus active");d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.reset=1;heldAR=heldAW=heldW=false;badB=badID=false;for(unsigned i=0;i<4;i++)step();d.reset=0;for(unsigned i=0;i<96;i++){eval();check(!d.initialized,"startup opened before 96 flush edges");
+#ifndef FSA_NM37_FULL_PATH
+check(!d.s_aw_ready&&!d.s_w_ready&&!d.s_ar_ready,"direct control opened before initialization");
+#endif
+step();}eval();check(d.initialized,"startup did not open after 96 flush edges");check(!d.protocol_error&&!d.busy,"reset flush");histNum.clear();histIdealNum.clear();histMax={};histDen={};histValid=0;idealDen={};}
+ unsigned write(uint64_t addr,uint32_t value,unsigned order=0){d.s_aw_address=0x9000ULL+addr;d.s_aw_id=control_id(writes);d.s_aw_len=0;d.s_aw_size=2;d.s_aw_burst=1;d.s_aw_lock=0;d.s_w_last=1;d.s_w_data=value;d.s_w_strb=15;d.s_b_ready=0;bool aw=false,w=false;for(unsigned n=0;;n++){d.s_aw_valid=!aw&&(order!=2||n>=3);d.s_w_valid=!w&&(order!=1||n>=3);eval();bool af=d.s_aw_valid&&d.s_aw_ready,wf=d.s_w_valid&&d.s_w_ready;step();aw|=af;w|=wf;if(aw&&w)break;check(n<100,"MMIO AW/W timeout");}d.s_aw_valid=d.s_w_valid=0;unsigned guard=0;while(!d.s_b_valid){step();check(++guard<100,"MMIO B timeout");}unsigned resp=d.s_b_resp;check(d.s_b_id==control_id(writes),"AXI BID not returned");for(unsigned i=0;i<3;i++){step();check(d.s_b_valid&&d.s_b_resp==resp&&d.s_b_id==control_id(writes),"MMIO B stall changed");}d.s_b_ready=1;step();d.s_b_ready=0;writes++;return resp;}
+ uint32_t read(uint64_t addr,unsigned expected=0){d.s_ar_address=0x9000ULL+addr;d.s_ar_id=control_id(reads);d.s_ar_len=0;d.s_ar_size=2;d.s_ar_burst=1;d.s_ar_lock=0;d.s_ar_valid=1;d.s_r_ready=0;for(unsigned n=0;;n++){eval();bool fire=d.s_ar_ready;step();if(fire)break;check(n<100,"MMIO AR timeout");}d.s_ar_valid=0;unsigned guard=0;while(!d.s_r_valid){step();check(++guard<100,"MMIO R timeout");}uint32_t data=d.s_r_data;check(d.s_r_resp==expected&&d.s_r_id==control_id(reads)&&d.s_r_last,"AXI read response/id/last");if(addr==8&&(data&4)){check(!(data&8),"DONE overlaps ERROR");check(lastTile?doneW==valueDim*2:doneW==0,"STATUS DONE before final B response");check(!awSeen&&!pendingB&&!burstW,"STATUS DONE while write response pending");}for(unsigned i=0;i<3;i++){step();check(d.s_r_valid&&d.s_r_data==data&&d.s_r_id==control_id(reads)&&d.s_r_last,"MMIO R snapshot changed");}d.s_r_ready=1;step();d.s_r_ready=0;reads++;return data;}
  std::array<uint32_t,26> prepare(Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){
   check(!d.busy,"prepare while busy");oracle(t,p);online_oracle(fresh);lastTile=last;valueDim=vd;doneW=burstW=jobBs=bdelay=0;valueData.assign(vd,{});nextNum.assign(vd,{});nextIdealNum.assign(vd,{});expectedOut.assign(vd,{});
   for(unsigned s=0;s<t.count;s++)for(unsigned kind=0;kind<2;kind++)for(unsigned j=0;j<N;j++)for(unsigned r=0;r<N;r+=2){auto&slice=t.slices[s];uint16_t lo=half(kind?slice.k[j][r]:slice.q[15-j][r]),hi=half(kind?slice.k[j][r+1]:slice.q[15-j][r+1]);mem[qkAddress+(s*32+kind*16+j)*32+r*2]=uint32_t(lo)|(uint32_t(hi)<<16);}
@@ -182,9 +198,9 @@ struct Bench {
 int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO capability");auto run=[&](Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){b.submit(b.prepare(t,p,fresh,last,vd,seed));b.finish();};
  // Full addresses with matching low bytes must never alias control registers.
  {unsigned ar=b.arCount,w=b.wCount;
-  b.check(b.write(0x10000000cULL,1)==2,"high address aliased START");
+  b.check(b.write(high_control_offset+12,1)==2,"high address aliased START");
   b.check(b.write(0x100c,1)==2,"neighbor page aliased START");
-  b.check(b.read(0x100000000ULL,2)==0,"high page aliased capability");
+  b.check(b.read(high_control_offset,2)==0,"high page aliased capability");
   b.check(b.read(8)==0&&b.arCount==ar&&b.wCount==w,"invalid page started work");
  }
  {Tile t=make_tile(1,11);run(t,{0,16,0,16,false},true,true,16,3);}

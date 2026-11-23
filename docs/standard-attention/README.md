@@ -16,6 +16,8 @@ Latest concurrent check: [real attention with XDMA-side read traffic](nm37-read-
 
 Latest concurrent check: [real attention with synthetic XDMA-side reads and writes](nm37-rw-contention-review.md). This passes the bounded simulated traffic workload, not vendor PCIe/HBM or physical implementation.
 
+Latest combined check: [generated control and memory paths together](nm37-full-path-review.md), with real attention and synthetic XDMA read/write contention. Actual startup/CDC, vendor boundaries and physical acceptance remain pending.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,
