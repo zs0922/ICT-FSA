@@ -148,3 +148,38 @@ summary assertions, source/XDC identities, Vivado log and unchanged DCP hash.
 No vendor source, constraints or checkpoint was changed. This closes the chain
 attribute and declared-clock questions; reset release and remaining exception
 coverage still need their stated acceptance scopes recorded before signoff.
+
+## Generated ResetWrangler digital regression
+
+The exact six generated modules in PFSulk pass a new independent-clock test:
+6 release episodes,901090 checks, terminal exit0. It exercises each of three
+reset sources, interruption halfway through debounce, overlapping causes,
+asynchronous assertion without clock advancement, and one stopped destination.
+Running domains release after debounce; the stopped destination remains reset
+until its own three rising edges after restart. Source hashes independently pass.
+Reproduce with `bash prototypes/standard_attention/run_generated_reset_wrangler.sh
+/absolute/path/to/design/rtl` (one shell command). Evidence is
+`evidence/pv-bank-swap-reset-wrangler`.
+
+This validates the intended digital startup contract behind the28 counter-reset
+rows and two deglitch rows; it does not simulate metastability or vendor PCIe/HBM
+retraining, nor authorize reset with outstanding DMA. Those limits remain explicit.
+
+## Remaining exceptions and experimental-export scope
+
+The current exceptions report has eight Invalid-startpoint rows, all from the
+vendor counter selector discussed above. Its ten Non-existent-path rows are
+clock-group entries (positions92–97), involving xdma_ref_clk or pipe_clk and
+vendor GT TXOUTCLK/intclk; they are not missing FSA register startpoints. A
+non-existent timed path is not itself an active unconstrained path. Active-path
+coverage is checked separately in check_timing, whose remaining endpoints are
+the30 unused HBM READY pins and the asynchronous prst_n input already inspected.
+No timing exception was added to suppress an FSA path.
+
+The routed timing/route/DRC and source/netlist inspections support producing an
+**experimental image for controlled bring-up**. This does not close production
+CDC, clock-loss/retrain or error recovery acceptance. Export may run while the
+last Qwen replay is pending; its artifact must retain that pending qualification
+and must not be presented as a release-approved or board-tested image. No board
+programming is performed by export. Model/board acceptance still requires the
+new ABI image to be manually loaded and the device/workspace identified.
