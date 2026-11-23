@@ -17,10 +17,10 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
 | G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Connected controller/dot/scale/mask/online/PV/normalization prototype implemented; AXI V read and output writeback connected in simulation; autonomous Q/K loading and shared-read wrapper pass isolated tests; explicit NM37 standard frontend/wiring now elaborates; full-interconnect runtime and physical acceptance pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | In progress: generated control/adapter/core/memory components pass bounded concurrent tests; generated startup passes digital tests; complete model schedules and vendor boundaries pending |
-| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Original chain fails synthesis timing. Complete online/PV/normalization/finalize pipeline passes whole-core RTL and structural checks; fresh full implementation running. Isolated PV and normalization pass 150MHz; this does not establish board timing (score-finalize-staged-review.md) |
+| G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Latest QK accumulation pipeline has synthesis setup WNS +0.303 ns / TNS 0, but synthesis hold and pulse checks still fail. Full placement/routing is running; no accepted new image (qk-accumulate-staged-review.md) |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
-| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | GQA/cache and pinned Transformers random-weight prefill/decode dispatch pass software emulation; fixed pretrained Qwen3 four-token software-protocol smoke complete (112 calls/trajectory, matching tokens); Llama access HTTP401; no FPGA model run |
-| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Not started |
+| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. Latest QK all-head RTL replays remain running. Llama access HTTP401; no FPGA model run |
+| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Protocol specified below; fair measurements pending board acceptance |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
 marked passed by random QKV or a CPU-only KV adapter. Physical acceptance and
@@ -87,50 +87,76 @@ explicit. Report CPU reference execution separately from FPGA execution.
 The source-controlled tests emit artifacts in new output directories. No build,
 log, bitstream or old result is overwritten. Programming remains operator-driven.
 
-* Physical follow-up: registered softmax candidate passes standalone reset/recurrence,
-  whole-core and selected real-Qwen replay regressions. Fresh full implementation
-  is running; see `softmax-staged-review.md`. Frequency acceptance remains open.
+## Current candidate checkpoint
 
-* Real-board Qwen entry now exists with pinned artifacts, persistent XDMA, native CPU
-  comparison, teacher/free generation, failure evidence and strict accounting.
-  57 software tests pass; see `pretrained-board-runner.md`. Board execution remains
-  pending an accepted and operator-programmed standard-attention image.
+The active package is the QK-accumulation-staged candidate, SHA256
+`7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`.
+It includes internal PV, online softmax, normalization, score finalization and QK
+accumulation staging. Legacy PE defaults are unchanged.
 
-* Qwen2 family dispatch is now audited against installed Transformers 4.51.3 and
-  passes random-weight GQA prefill/decode plus window/padding rejection tests.
-  Actual DeepSeek pretrained/board acceptance is still pending; see
-  `qwen2-adapter-review.md`.
+* Whole-core, selected Qwen and generated startup/concurrent-memory regressions
+  pass for this package; see `qk-accumulate-staged-review.md`.
+* The latest package passes two 1024-KV-token causal RTL tasks: 128 tiles, two
+  final writebacks, mixed error 4.90143848e-7. This covers a prefill-tail query
+  block and one-token decode, not all 1024 prefill queries (`long-context-review.md`).
+* Latest Qwen all-head replay (1792 cases) and DeepSeek all-head replay (1344
+  cases) are running. Their completion cannot be inherited from the accepted
+  older PV-only package's 1792-case replay.
+* Latest DeepSeek selected-head replay passes 28 real inputs, including score
+  range 161.15, with mixed error 1.1282081e-5 (`deepseek-pretrained-review.md`).
+* Both pinned real models have short and multi-block CPU protocol-emulation
+  trajectories with matching generated tokens in the measured prompts. These
+  have zero FPGA calls and do not establish general model quality
+  (`multiblock-model-review.md`).
+* The board runner supports explicit Qwen3/DeepSeek selection; 61 software tests
+  and real-weight dry-run guards pass. No accepted standard-attention bitstream
+  or actual standard-attention board/model run exists yet.
 
-* Real-input RTL coverage expansion is running for all 16 heads of 28 Qwen3
-  layers, prefill plus three decode calls (1,792 cases). Captures are complete;
-  softmax-only replay passes all 1,792 cases; later pipeline revisions require their own replay acceptance (`qwen-all-heads-decode-review.md`).
+## Remaining execution order
 
-* Staged softmax synthesis improves WNS -32.511ns to -8.132ns, still failing.
-  New worst path is PV feature selection/FMA/result validation. A three-phase
-  PV candidate passes standalone arithmetic/reset tests; integrated/physical
-  acceptance pending (`pv-staged-review.md`).
+1. Finish the latest frozen all-head replays and verify final exit status, exact
+   case counts and source hashes. Investigate any failures before changing RTL.
+2. Finish latest full routing; inspect setup/hold/pulse, clock constraints,
+   exceptions, CDC, route completion and DRC. If timing fails, use actual routed
+   endpoints and per-cell/net delays to choose the next repair, then rerun the
+   affected numerical/reset and physical checks in new output directories.
+3. Export only a reviewed experimental image with exact source/config/checkpoint
+   hashes. Programming remains operator-driven. Existing A150/IFETCH identity
+   does not establish compatibility with this SA01 standard-attention design.
+4. After actual new image/device confirmation, run attention numerical tests,
+   then real-model teacher-forced and free generation with persistent transport,
+   complete FPGA dispatch accounting and no fallback.
+5. Complete G7 under the measurement protocol below. Preserve failures and
+   original results; local commits only, no push.
 
-* Internal PV FMA cuts pass isolated routed 150MHz timing (WNS +0.613ns versus
-  -2.467ns unpipelined) and full-core regressions. Fresh whole-board implementation
-  and 1,792-case captured-model replay are running; isolated success does not
-  close G4/G5/G6 (`pv-staged-review.md`).
+## G7 measurement protocol (not yet executed)
 
-* Current complete arithmetic package passes whole-core numerical and structural
-  checks, while fresh full implementation and selected real-Qwen replay run.
-  Generated startup/control/memory concurrent-traffic regression is also being
-  rerun for the latest elaboration. See `score-finalize-staged-review.md`.
-* New long-context RTL regression runs 64 KV blocks (1024 tokens) for a d128
-  prefill-tail query block and a one-token decode query. It reuses the actual AXI
-  driver and unchanged PWL/NR and true-exp oracles; it is not complete prefill of
-  all query blocks or a pretrained-model run. Results are pending under
-  `/tmp/fsa-long-attention.vqRwY8`; run with
-  `bash prototypes/standard_attention/run_long_attention.sh <verified-package>`.
-  Its diagnostic first-tile metadata does not describe final 64-tile output and
-  must not be used with single-tile Python reference scripts.
+Freeze model/tokenizer/framework hashes, prompt token IDs, generation length,
+CPU thread count, numeric policy, source and loaded image for each comparison.
+Use CPU eager as a labelled reference; also report a CPU SDPA baseline only when
+its semantics and dtype are explicitly matched. Native float32 versus FPGA
+FP16-QK/FP32-V is a mixed-precision comparison, not identical arithmetic.
 
-* The combined arithmetic package now passes the two 1024-KV-token causal RTL
-  tasks: 128 tiles, two final writebacks, max mixed error 4.90143848e-7.
-  See `long-context-review.md` for exact scope; this does not close full-model or
-  complete-prefill acceptance. Selected real-Qwen 28-input replay and generated
-  startup/concurrent-memory regression also pass; full all-head replay and
-  complete physical implementation are still running.
+Run on an otherwise idle measurement host. First retain one cold request, then
+three warm-up requests and at least ten measured requests per backend. Alternate
+backend order across paired repetitions. Keep the model and FPGA session loaded,
+but start each request with an empty model KV cache and fresh request state.
+Do not silently retry failed FPGA requests or omit their failure records.
+
+Record separate scopes:
+
+* Model load and tokenization, separately from inference.
+* Request wall time from tokenized input to final selected token, including
+  sampling/host loop overhead. End-to-end generated tokens/s is generated token
+  count divided by this wall time; do not divide by attention-only time.
+* TTFT from the same request start to first selected token; inter-token latency
+  for later tokens; distinguish prefill from decode.
+* Per-layer attention preparation, upload, control submission, polling wait and
+  download, plus dispatch/tile/byte counts. Polling wait is not hardware time.
+* Hardware execution time only if a validated hardware counter is available;
+  otherwise report null. Report medians and p95 with repeat count and raw data.
+
+Teacher-forced runs compare identical token contexts and logits. Free-generation
+runs measure the actual trajectory and retain token differences; matching short
+outputs is not a general quality guarantee. An eight-token software smoke or
+single run during synthesis cannot be substituted for these measurements.
