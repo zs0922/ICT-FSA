@@ -51,3 +51,17 @@ pass. Logs and source hashes are archived under `evidence/host-scheduler/`.
 Next: grouped-head/batch and model cache scheduling, production transport with
 explicit error/ownership semantics, then identical workloads against the new
 standard-attention image. The old d16 A150/IFETCH image cannot run this protocol.
+
+## Long schedule regression
+
+`check_long_schedule.py` additionally exercises d64 with KV1024 on the same
+backend/workspace: prefill1024 (4,096 tiles), decode1 at position1023 (64 tiles),
+and chunk17 at position1007 (128 tiles). All submitted tiles complete and output
+matches masked Torch SDPA; max absolute errors are respectively 7.45058e-8,
+4.47035e-8 and 1.49012e-8. Inputs are bounded synthetic normal values. Evidence
+is in `evidence/long-schedule/`. This uses the true-exp CPU emulator, not the RTL
+or FPGA. The recorded wall times must not be reported as accelerator times.
+
+```bash
+"$FSA_CONST_PYTHON" examples/standard_attention/check_long_schedule.py
+```

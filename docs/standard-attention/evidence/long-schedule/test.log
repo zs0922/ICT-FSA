@@ -1,0 +1,30 @@
+[
+  {
+    "query_length": 1024,
+    "kv_length": 1024,
+    "query_start": 0,
+    "max_abs": 7.450580596923828e-08,
+    "completed_tiles": 4096,
+    "emulator_wall_seconds_not_fpga": 0.589296035002917,
+    "fpga_calls": 0
+  },
+  {
+    "query_length": 1,
+    "kv_length": 1024,
+    "query_start": 1023,
+    "max_abs": 4.470348358154297e-08,
+    "completed_tiles": 64,
+    "emulator_wall_seconds_not_fpga": 0.009338641015347093,
+    "fpga_calls": 0
+  },
+  {
+    "query_length": 17,
+    "kv_length": 1024,
+    "query_start": 1007,
+    "max_abs": 1.4901161193847656e-08,
+    "completed_tiles": 128,
+    "emulator_wall_seconds_not_fpga": 0.017822066030930728,
+    "fpga_calls": 0
+  }
+]
+PASS: long prefill/decode/chunk schedules across repeated contexts; software only
