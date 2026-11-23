@@ -81,3 +81,38 @@ No device access, image programming or production timing change is involved.
 Observed result: `PASS: 1160016 position-mask vectors` with local Verilator.
 CPU validation: 5 dense-reference tests (27 SDPA cases) and 3 tiled-reference
 methods (24 parameterized cases plus cancellation/rescale) passed.
+
+## Third checkpoint: partial-score storage handshake prototype
+
+`prototypes/standard_attention/score_tile.sv` stores 256 FP32 bit patterns.
+Input order is 256 entries for each dimension slice; accepted slice counts are
+1/4/8. The first slice overwrites every entry. Later slices submit old+new operands
+to an external FP32 adder and commit only on a sum handshake. Final output is
+blocked until every slice has retired. Output order is 0..255; backpressure keeps
+payload/index stable. A new tile starts only after all outputs are consumed.
+
+The C++ testbench models the adder with host float addition and 1..8 cycle delayed
+responses. It checks 18 back-to-back tiles plus reset/reuse: 4864 output words,
+15360 adder requests, 126940 cycles. It covers input gaps, request/output stalls,
+invalid slice-count rejection, finalization order and partially initialized reset.
+This validates data retention/protocol, NOT the actual EasyFloat adder. Special
+values, real arithmetic rounding and reset during an outstanding real arithmetic
+operation require integration tests. Reset must flush the external adder too;
+the current single-outstanding protocol has no transaction epoch tags.
+
+The scalar, asynchronous-read array is a correctness prototype. It does NOT prove
+BRAM inference, area, timing or adequate throughput. Production array outputs are
+not backpressurable: integration requires reserved capture space for a complete
+issued wavefront, and either lane banking or a capture FIFO plus serialized drain.
+Do not connect in_ready directly to the fixed-latency PE controls. A production
+16-lane accumulator and synchronous-memory schedule remain to be implemented.
+
+Run all checkpoint tests with the selected PyTorch Python environment:
+
+```bash
+export FSA_TEST_PYTHON=/absolute/path/to/python
+bash prototypes/standard_attention/run_tests.sh
+```
+
+This runner creates a fresh temporary result directory and saves build/test logs.
+It performs no network access, device access, programming or production build.
