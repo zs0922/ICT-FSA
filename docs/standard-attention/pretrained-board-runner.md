@@ -247,3 +247,8 @@ The real pinned Qwen3-0.6B tokenizer/model also load successfully on CPU in
 that staged environment (28layers,596049920parameters, Transformers4.51.3,
 Torch2.6.0+cu124). `qwen-cpu-load01.json` records zero FPGA calls. This proves
 CPU initialization only, not generation or hardware model acceptance.
+
+DeepSeek snapshot staging and CPU initialization also pass on151: five pinned
+files,28layers,1777088000parameters, zero device access. The emitted Transformers
+sliding-window/eager warning is preserved in `deepseek-cpu-load01.log.gz`; CPU
+loading does not establish model generation or FPGA numerical acceptance.

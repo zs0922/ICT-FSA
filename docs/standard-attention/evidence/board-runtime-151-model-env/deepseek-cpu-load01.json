@@ -1,0 +1,12 @@
+{
+  "status": "cpu_model_loaded",
+  "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "files_verified": 5,
+  "transformers": "4.51.3",
+  "torch": "2.6.0+cu124",
+  "parameters": 1777088000,
+  "layers": 28,
+  "device_access": false,
+  "fpga_calls": 0
+}

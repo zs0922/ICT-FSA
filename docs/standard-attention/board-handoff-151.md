@@ -85,8 +85,8 @@ XDMA execution traces. Compare saved same-context logits, token IDs and free
 outputs; completion alone is not model quality acceptance. CPU reference is
 explicit and separate; failing FPGA attention never silently falls back.
 
-For DeepSeek, first verify its staged snapshot against `deepseek_snapshot.json`;
-then substitute `--model deepseek-qwen`, snapshot revision
+The staged DeepSeek snapshot has also passed its five file hashes and CPU
+initialization on151. For its board run, substitute `--model deepseek-qwen`, snapshot revision
 `ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562`, and a fresh output directory. Staging
 or CPU loading is not hardware model acceptance. Llama access remains outstanding.
 
