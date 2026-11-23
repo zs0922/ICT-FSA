@@ -13,8 +13,8 @@ Latest candidate adds [QK partial-score accumulation staging](qk-accumulate-stag
 after the preceding candidate still showed synthesis WNS -2.496ns. Unit reset,
 whole-core numerical and board structural checks pass; full implementation is
 running at `/tmp/fsa-nm37-standard-implementation.aQe8OO`. Its frozen package is
-`/tmp/fsa-package-qk-accumulate-staged-01`. Selected real-Qwen replay and generated startup pass; the full 1792-case replay,
-long-context and routed acceptance for this revision remain pending. No accepted
+`/tmp/fsa-package-qk-accumulate-staged-01`. Selected real-Qwen replay, generated startup and 1024-token KV recurrence pass;
+the full 1792-case replay and routed acceptance for this revision remain pending. No accepted
 standard-attention bitstream exists yet.
 
 Earlier checkpoints below are development history, not interchangeable accepted

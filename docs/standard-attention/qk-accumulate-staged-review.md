@@ -71,3 +71,8 @@ cycles. All 119 blocked-before-startup checks pass with independently phased
 150:100 clocks. This is generated digital interface/startup logic plus a memory
 fixture, not vendor PCIe/HBM physical hardware. Source verification passes.
 Evidence: `evidence/qk-accumulate-startup`.
+
+The [1024-token KV recurrence](long-context-review.md) also independently passes
+for this package: 128 tiles, two final tasks without an intervening reset,
+mixed error 4.90143848e-7, 1798110 simulated cycles. This covers a prefill tail
+and single-query decode, not complete 1024-query prefill or model inference.

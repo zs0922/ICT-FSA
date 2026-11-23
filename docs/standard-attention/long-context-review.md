@@ -1,7 +1,7 @@
 # 1024-KV-token RTL recurrence acceptance
 
 The combined arithmetic package (`69f22db7cc836022675a2ea7b1234e100a95ce1af09cbb941701472781e21ae5`)
-passes two synthetic causal tasks with d128 on the physical 16x16 array:
+passes two synthetic causal tasks with d128 on the actual 16x16 array RTL in simulation:
 
 - Prefill tail: absolute query rows 1008..1023, KV positions 0..1023.
 - Decode: one valid query at absolute position 1023, KV positions 0..1023.
@@ -34,3 +34,13 @@ writeback, the log's cumulative output error is still zero/unupdated; that is
 not evidence of exact intermediate arithmetic. Likewise, the reused fixture's
 first-tile metadata and final-task output describe different scopes: do not run
 the single-tile Python reference script on these diagnostic files.
+
+## QK accumulation pipeline follow-up
+
+The later package `7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`
+independently passes the same two-task/128-tile test at
+`/tmp/fsa-long-attention.04qcfD`, with exit 0 and source verification. Final mixed
+and absolute errors remain 4.90143848e-7. Fixture cycles increase from 1757314
+to 1798110 after the QK accumulation pipeline; this latency must be included in
+later throughput evaluation. Evidence: `evidence/qk-accumulate-long-context`.
+All scope restrictions above still apply; this is not full-model or board evidence.
