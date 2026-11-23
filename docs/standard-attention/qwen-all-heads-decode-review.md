@@ -1,4 +1,4 @@
-# Real Qwen all-head prefill/decode replay — in progress
+# Real Qwen all-head prefill/decode RTL replay
 
 The capture tool now supports `--steps` and `--all-heads`, preserving selected
 worst-range-head/single-prefill defaults. Full snapshot files are checked against
@@ -16,10 +16,19 @@ attention task with the full current KV supplied, matching the host backend's
 recompute strategy. Cases share the hardware simulation instance and its
 START/STATUS/ACK interface, but no hardware KV residency is claimed.
 
-The staged package `/tmp/fsa-package-softmax-staged-01` is replaying at
-`/tmp/fsa-captured-attention.Aj2vQ9`. Initial cases pass the unchanged arithmetic
-oracle and true-exp tolerance; the full 1,792-case run is **not yet accepted**.
-No final maximum error, cycle count or board performance is available yet.
+The softmax-staged package `/tmp/fsa-package-softmax-staged-01` completed all
+1,792 cases at `/tmp/fsa-captured-attention.Aj2vQ9`, exit 0. All input/source
+hashes were checked again after execution. The unchanged PWL/FMA/NR arithmetic
+oracle and true-exp error bound pass for all cases. Final maximum mixed error
+is 5.75202911e-5, maximum absolute error 1.14830723e-4; fixture runtime is
+9,567,861 simulation cycles. These are not FPGA runtime measurements.
+Independent Python FP64 true-exp and output-layout checks also pass for the
+first captured tile (the only tile exported for Python checks). Evidence is
+in `evidence/qwen-all-heads-replay`.
+
+The newer PV-internal-pipeline package is separately replaying the same inputs
+at `/tmp/fsa-captured-attention.sWZ0CD`; that run remains pending. The successful
+softmax-only replay does not certify this later RTL revision.
 
 This extends real-input coverage across all heads and decode positions, but
 model layers and generation still execute through the CPU protocol emulator
