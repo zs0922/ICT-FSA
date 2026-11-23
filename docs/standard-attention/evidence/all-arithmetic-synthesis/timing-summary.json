@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "wns_ns": -2.496,
+    "tns_ns": -1149.16,
+    "setup_failing": 672,
+    "setup_total": 589671,
+    "whs_ns": -0.891,
+    "ths_ns": -12632.588,
+    "hold_failing": 285987,
+    "hold_total": 589671,
+    "wpws_ns": -0.102,
+    "tpws_ns": -0.62,
+    "pulse_failing": 8,
+    "pulse_total": 286702
+  },
+  "timing_summary_pass": false,
+  "failures": [
+    "wns",
+    "whs",
+    "wpws"
+  ],
+  "full_physical_acceptance": false,
+  "remaining_review": [
+    "route completion",
+    "DRC",
+    "clock periods",
+    "unconstrained endpoints",
+    "exceptions",
+    "CDC/reset"
+  ]
+}

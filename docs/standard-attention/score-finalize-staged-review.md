@@ -69,3 +69,25 @@ checks using independently phased 150:100 clocks. Mixed error remains
 2.57985208e-5; fixture cycles 222345. Evidence: `evidence/all-arithmetic-startup`.
 This covers generated digital control/memory/startup components and synthetic
 traffic, not vendor PCIe/HBM PHY, analog CDC behavior or physical board acceptance.
+
+## Combined whole-board synthesis: remaining QK accumulation path
+
+The frozen `NRHb7C` candidate completed synthesis. Evidence with hashes is in
+`evidence/all-arithmetic-synthesis`. WNS improves from -4.803ns for PV-only
+internal staging to -2.496ns; setup failing endpoints fall from 7040 to 672.
+This is not a routed timing pass. WHS is -0.891ns and pulse-width slack -0.102ns.
+
+Resources change from 430063 to 425616 total LUT, 236524 to 272069 FF, 514 to
+482 DSP, with 60 RAMB36 unchanged. These are synthesis counts, not final placed
+resources or measured throughput.
+
+The worst path is capture bank 12 `index_reg[0]` to lane 12 `held_reg[0]/R`:
+8.864ns, 44 logic levels, 2.683ns logic / 6.181ns estimated routing. Its logical
+source is the indexed partial-score memory feeding the FP32 FMA(a,1,b) in
+`GenerateControllerScore.scala`, with immediate result capture in
+`controller_score_capture.sv`. The destination /R alone must not be interpreted
+as a board reset-distribution problem: synthesis can implement arithmetic result
+selection with a register synchronous-reset pin. The next repair should register
+operands and use internal adder stages with valid/response alignment, preserving
+one outstanding add per lane and reset cancellation. Current full implementation
+and captured replay remain frozen and continue; no new image is accepted.
