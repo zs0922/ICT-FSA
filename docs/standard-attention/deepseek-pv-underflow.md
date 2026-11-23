@@ -103,3 +103,12 @@ Full implementation is running at `/tmp/fsa-nm37-standard-implementation.G3vGhc`
 generated startup regression at `/tmp/fsa-nm37-startup-path.9QClJN`. Complete
 Qwen/DeepSeek replays and the 1024-KV long-context test are also pending. These
 jobs use the new FTZ bundle and do not overwrite earlier failed results.
+
+Generated startup regression `/tmp/fsa-nm37-startup-path.9QClJN` completes exit 0
+with source checks passing for the FTZ elaboration: 29 tiles, 17 final jobs,
+5 rejection/fault cases, 226215 cycles, mixed error 2.57985208e-5. Synthetic
+XDMA-side reads/writes complete 84365/55277 transactions, with simultaneous
+AR/AW demand on 507/534 cycles. There are 119 blocked-before-HBM-completion
+checks under independently phased 150:100 clocks. Evidence:
+`evidence/pv-ftz-startup`. These generated digital boundary tests are not vendor
+PHY simulation, actual board CDC acceptance or physical timing proof.
