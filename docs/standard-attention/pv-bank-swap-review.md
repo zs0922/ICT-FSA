@@ -82,3 +82,14 @@ final numbers. No Fmax conclusion follows from this resource-only OOC run.
 Evidence: `evidence/pv-bank-swap-synthesis` includes both source variants, tool
 logs, primitive counts, utilization and frozen-input hashes. Whole-board
 `PFSulk` and all integration/model gates remain independently required.
+
+## Generated startup accepted
+
+`VexeIU` exits0 with all source hashes verified. Independently phased150:100
+clocks pass119 blocked-before-completion checks. Generated control/core/HBM
+startup fixture completes29tiles/17finaljobs/5rejects in228672cycles; mixed
+error2.57985208e-5, absolute2.59773347e-5, unchanged from PV-prefetch. Concurrent
+synthetic XDMA traffic completes85271reads/55892writes with541/546 cycles of
+simultaneous AR/AW demand. Evidence:`evidence/pv-bank-swap-startup`. This digital
+startup regression does not certify analog CDC or routed timing. Long-context,
+full model captures and whole-board implementation are still pending.
