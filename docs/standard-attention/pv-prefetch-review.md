@@ -144,3 +144,15 @@ The generic test executable labels cases “Qwen”; the frozen selection manife
 identifies the actual DeepSeek capture set. This is RTL replay, not closed-loop
 FPGA model inference, and applies to PV-prefetch rather than the later bank
 swap. Evidence: `evidence/pv-prefetch-deepseek-all`.
+
+## Completed Qwen full replay
+
+`JHqCp0` exits0 with exact ordered indices0..1791,1792tiles/jobs and
+27211074cycles. All frozen input hashes independently pass. Maximum mixed
+error5.75202911e-5, absolute1.14830723e-4. Independent first-tile FP64
+reference passes2048values at maximum absolute/mixed error8.4908885963908e-7.
+Evidence: `evidence/pv-prefetch-qwen-all`.
+
+Both complete capture sets now pass for PV-prefetch. These are captured-input
+RTL replays, not FPGA model inference, and do not certify the later bank-swap
+package. Its own full replays remain running separately.
