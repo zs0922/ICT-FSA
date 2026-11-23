@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "exported",
+  "purpose": "EXPERIMENTAL_BOARD_TEST",
+  "release_approved": false,
+  "board_tested": false,
+  "profile": "STANDARD-ATTENTION-A150-APB100",
+  "abi": "SA01",
+  "control_base": "0x9000",
+  "clock_mhz": 150,
+  "apb_mhz": 100,
+  "source_commit": "fa8d586c533398c2ed31a66bf5ef022d1d6d5975",
+  "rtl_package_sha256": "f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49",
+  "dcp": "/tmp/fsa-nm37-standard-implementation.PFSulk/design/obj/post_route.dcp",
+  "dcp_sha256": "7c303b82798302ff4f35935b0d7947baea125e01f87c164bed4bca69ea3bcff0",
+  "export_script_sha256": "8842c494d75405c3f8bd9d7519d31aef50cc44f298c9dd515354dc122d3844c8",
+  "qualification_at_launch": {
+    "deepseek_captured_cases_pass": 1344,
+    "qwen_captured_replay": "running",
+    "cdc": "reviewed for experimental bring-up; production reset/retrain closure pending"
+  },
+  "bitstream": "STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit",
+  "exit_code": 0,
+  "bitstream_sha256": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "bitstream_bytes": 84989293,
+  "bus_skew": {
+    "constraints": 14,
+    "worst_slack_ns": 2.989,
+    "pass": true
+  },
+  "hardware_programmed_by_agent": false
+}

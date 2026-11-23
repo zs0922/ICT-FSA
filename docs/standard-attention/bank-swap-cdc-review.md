@@ -195,3 +195,19 @@ The template now emits `audit/bus_skew.txt` on future implementations. A read-on
 `/tmp/fsa-standard-bank-swap-bus-skew01`. No RTL, checkpoint or constraint changed.
 Experimental image generation may continue, but do not mark skew acceptance or
 full physical acceptance passed until that report is inspected.
+
+### Bus-skew completion and experimental image
+
+The read-only current-DCP bus-skew inspection exits0. All14 summary rows meet
+their constraints; minimum slack is+2.989ns (4ns requirement,1.011ns actual).
+The other pointer/handshake constraints also pass. No VIOLATED path is reported.
+The original routed checkpoint SHA256 remains unchanged.
+
+Experimental bitgen also exits0 after repeated setup/hold/pulse, route and DRC
+reports; write_bitstream reports zero errors and zero critical warnings. Image:
+`/tmp/fsa-standard-bank-swap-experimental01/STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit`.
+SHA256: `91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43`.
+Evidence: `evidence/pv-bank-swap-bitstream-export`.
+The artifact manifest retains pending Qwen qualification at launch, unclosed
+production reset/retrain assumptions and no board test/release approval. This
+is a real exported image, not evidence of a loaded board or FPGA model inference.

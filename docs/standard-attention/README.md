@@ -1,6 +1,6 @@
 # Standard causal-model attention development
 
-Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. Software tests pass; no standard-attention board image has been accepted yet.
+Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. Software tests pass; an experimental standard-attention image is exported, with board/model acceptance pending.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
 Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.
@@ -39,7 +39,7 @@ All results below belong to this package; earlier candidates are separate histor
 | Whole-board routed timing | PFSulk exit0; setup WNS+0.012ns, hold+0.010ns, pulse0ns; zero failures | CDC/constraint review remains separate |
 | Routed resources | LUT380924, FF133849, DSP514, RAMB36=60 | These are full-board resources, not just attention |
 | CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) in progress | Vendor reset/calibration assumptions retained explicitly |
-| Image and board model | No accepted/exported standard-attention image yet | No standard-model FPGA throughput or speedup claim |
+| Image and board model | Experimental image exported; not board-tested | No standard-model FPGA throughput or speedup claim |
 
 The preceding normalization-publication physical run completed with setup
 WNS-1.305ns (hold/pulse pass); it is no longer a running acceptance candidate.
