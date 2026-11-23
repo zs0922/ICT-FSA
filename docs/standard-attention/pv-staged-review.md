@@ -78,3 +78,33 @@ This candidate passes standalone regression: 182 tiles, 63744 output values,
 6026 stalled checks, 26 rejected transactions and 116 resets, including all 85
 arithmetic boundary aborts. Evidence: `evidence/pv-internal-staged`. Integrated
 and isolated timing tests are running; no new timing acceptance is claimed yet.
+
+## Two-stage FMA isolated route and integrated regression
+
+With the same 6.667ns OOC clock/device/fixture, the internally pipelined FMA
+finishes routing with 1560/1560 routable nets routed and zero routing errors.
+Setup WNS is +0.613ns (TNS 0), hold WHS +0.049ns, pulse-width slack +3.058ns.
+The worst data path is 6.035ns / 24 logic levels from the internal after-add
+register to underflow output. This passes the isolated timing summary, not board
+constraints, CDC, congestion or whole-accelerator acceptance.
+
+| Isolated routed resource | Combinational FMA | Two internal stages |
+|---|---:|---:|
+| LUT | 1371 | 995 |
+| FF | 129 | 401 |
+| DSP | 2 | 2 |
+| WNS at 6.667ns | -2.467ns | +0.613ns |
+
+Integrated regression passes 29 tiles / 17 final jobs / six rejects with
+unchanged true-exp mixed error 2.57985208e-5. Its fixture uses 204713 cycles versus
+144373 for external-only PV staging and 83977 for softmax-only staging. This
+increase must be included in later wall-time/throughput evaluation. Board
+elaboration and structural review again pass, including unchanged default legacy
+structure and one standard 16x16 array. Evidence: `evidence/pv-fma-pipelined`.
+
+A new full board implementation is active at
+`/tmp/fsa-nm37-standard-implementation.uddmtd`, using the frozen elaboration
+`/tmp/fsa-nm37-attention-elaboration.hTz5Jf` and package
+`/tmp/fsa-package-softmax-pv-internal-01`. A new all-head/three-decode replay of
+1,792 captured Qwen cases is active at `/tmp/fsa-captured-attention.sWZ0CD`.
+These are not yet accepted. Earlier implementation/replay outputs remain intact.

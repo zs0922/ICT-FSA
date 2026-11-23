@@ -109,3 +109,8 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
   New worst path is PV feature selection/FMA/result validation. A three-phase
   PV candidate passes standalone arithmetic/reset tests; integrated/physical
   acceptance pending (`pv-staged-review.md`).
+
+* Internal PV FMA cuts pass isolated routed 150MHz timing (WNS +0.613ns versus
+  -2.467ns unpipelined) and full-core regressions. Fresh whole-board implementation
+  and 1,792-case captured-model replay are running; isolated success does not
+  close G4/G5/G6 (`pv-staged-review.md`).

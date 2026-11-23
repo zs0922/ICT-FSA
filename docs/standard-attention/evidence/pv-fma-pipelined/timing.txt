@@ -1,0 +1,1800 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2020.2_AR75986 (lin64) Build 3064766 Wed Nov 18 09:12:47 MST 2020
+| Date              : Mon Nov 23 11:38:38 2026
+| Host              : server48 running 64-bit Ubuntu 24.04.3 LTS
+| Command           : report_timing_summary -max_paths 10 -file /tmp/fsa-pv-fma-timing.x7p6UP/timing.txt
+| Design            : registered_pv_fma
+| Device            : xcvu37p_CIV-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.28 05-08-2020
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (96)
+6. checking no_output_delay (33)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (96)
+-------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 96 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (33)
+--------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 33 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.613        0.000                      0                  423        0.049        0.000                      0                  423        3.058        0.000                       0                   402  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock             Waveform(ns)         Period(ns)      Frequency(MHz)
+-----             ------------         ----------      --------------
+arithmetic_clock  {0.000 3.333}        6.667           149.992         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                 WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                 -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+arithmetic_clock        0.613        0.000                      0                  423        0.049        0.000                      0                  423        3.058        0.000                       0                   402  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  arithmetic_clock
+  To Clock:  arithmetic_clock
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.613ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.049ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.058ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.613ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            underflow_reg/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        6.035ns  (logic 2.222ns (36.819%)  route 3.813ns (63.181%))
+  Logic Levels:           24  (CARRY8=4 LUT3=1 LUT4=2 LUT5=5 LUT6=12)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 f  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 f  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 f  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 f  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 f  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 f  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 f  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 f  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 f  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 f  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 f  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.198     5.223    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y103       LUT5 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.110     5.333 f  fma/rawFMA/result[25]_i_1/O
+                         net (fo=2, routed)           0.137     5.470    fma/rawFMA/D[24]
+    SLICE_X152Y102       LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     5.594 f  fma/rawFMA/underflow_i_5/O
+                         net (fo=1, routed)           0.150     5.744    fma/rawFMA/underflow_i_5_n_0
+    SLICE_X152Y103       LUT6 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.051     5.795 f  fma/rawFMA/underflow_i_2/O
+                         net (fo=1, routed)           0.062     5.857    fma/rawFMA/underflow_i_2_n_0
+    SLICE_X152Y103       LUT6 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.149     6.006 r  fma/rawFMA/underflow_i_1/O
+                         net (fo=1, routed)           0.059     6.065    uf
+    SLICE_X152Y103       FDRE                                         r  underflow_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y103       FDRE                                         r  underflow_reg/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y103       FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.025     6.678    underflow_reg
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -6.065    
+  -------------------------------------------------------------------
+                         slack                                  0.613    
+
+Slack (MET) :             1.030ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.618ns  (logic 1.898ns (33.784%)  route 3.720ns (66.216%))
+  Logic Levels:           21  (CARRY8=4 LUT3=1 LUT4=2 LUT5=4 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.198     5.223    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y103       LUT5 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.110     5.333 r  fma/rawFMA/result[25]_i_1/O
+                         net (fo=2, routed)           0.315     5.648    io_out_resExp[2]
+    SLICE_X152Y103       FDRE                                         r  result_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y103       FDRE                                         r  result_reg[25]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y103       FDRE (Setup_EFF2_SLICEM_C_D)
+                                                      0.025     6.678    result_reg[25]
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -5.648    
+  -------------------------------------------------------------------
+                         slack                                  1.030    
+
+Slack (MET) :             1.105ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.543ns  (logic 1.887ns (34.043%)  route 3.656ns (65.957%))
+  Logic Levels:           21  (CARRY8=4 LUT3=1 LUT4=3 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.198     5.223    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y103       LUT4 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     5.322 r  fma/rawFMA/result[24]_i_1/O
+                         net (fo=2, routed)           0.251     5.573    io_out_resExp[1]
+    SLICE_X152Y103       FDRE                                         r  result_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y103       FDRE                                         r  result_reg[24]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y103       FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     6.678    result_reg[24]
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -5.573    
+  -------------------------------------------------------------------
+                         slack                                  1.105    
+
+Slack (MET) :             1.152ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.496ns  (logic 1.886ns (34.316%)  route 3.610ns (65.684%))
+  Logic Levels:           21  (CARRY8=4 LUT3=1 LUT4=2 LUT5=4 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.196     5.221    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y103       LUT5 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.098     5.319 r  fma/rawFMA/result[28]_i_1/O
+                         net (fo=2, routed)           0.207     5.526    io_out_resExp[5]
+    SLICE_X152Y103       FDRE                                         r  result_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y103       FDRE                                         r  result_reg[28]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y103       FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     6.678    result_reg[28]
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -5.526    
+  -------------------------------------------------------------------
+                         slack                                  1.152    
+
+Slack (MET) :             1.153ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.495ns  (logic 1.839ns (33.467%)  route 3.656ns (66.533%))
+  Logic Levels:           21  (CARRY8=4 LUT3=1 LUT4=3 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.245     5.270    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y104       LUT4 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.051     5.321 r  fma/rawFMA/result[26]_i_1/O
+                         net (fo=1, routed)           0.204     5.525    io_out_resExp[3]
+    SLICE_X152Y104       FDRE                                         r  result_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y104       FDRE                                         r  result_reg[26]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y104       FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     6.678    result_reg[26]
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -5.525    
+  -------------------------------------------------------------------
+                         slack                                  1.153    
+
+Slack (MET) :             1.248ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[30]/S
+                            (rising edge-triggered cell FDSE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.301ns  (logic 1.788ns (33.729%)  route 3.513ns (66.271%))
+  Logic Levels:           20  (CARRY8=4 LUT3=1 LUT4=2 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.306     5.331    fma_n_29
+    SLICE_X152Y102       FDSE                                         r  result_reg[30]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y102       FDSE                                         r  result_reg[30]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y102       FDSE (Setup_HFF_SLICEM_C_S)
+                                                     -0.074     6.579    result_reg[30]
+  -------------------------------------------------------------------
+                         required time                          6.579    
+                         arrival time                          -5.331    
+  -------------------------------------------------------------------
+                         slack                                  1.248    
+
+Slack (MET) :             1.257ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[23]/S
+                            (rising edge-triggered cell FDSE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.292ns  (logic 1.788ns (33.787%)  route 3.504ns (66.213%))
+  Logic Levels:           20  (CARRY8=4 LUT3=1 LUT4=2 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.297     5.322    fma_n_29
+    SLICE_X152Y101       FDSE                                         r  result_reg[23]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y101       FDSE                                         r  result_reg[23]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y101       FDSE (Setup_GFF2_SLICEM_C_S)
+                                                     -0.074     6.579    result_reg[23]
+  -------------------------------------------------------------------
+                         required time                          6.579    
+                         arrival time                          -5.322    
+  -------------------------------------------------------------------
+                         slack                                  1.257    
+
+Slack (MET) :             1.257ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[27]/S
+                            (rising edge-triggered cell FDSE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.292ns  (logic 1.788ns (33.787%)  route 3.504ns (66.213%))
+  Logic Levels:           20  (CARRY8=4 LUT3=1 LUT4=2 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.297     5.322    fma_n_29
+    SLICE_X152Y101       FDSE                                         r  result_reg[27]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y101       FDSE                                         r  result_reg[27]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y101       FDSE (Setup_HFF_SLICEM_C_S)
+                                                     -0.074     6.579    result_reg[27]
+  -------------------------------------------------------------------
+                         required time                          6.579    
+                         arrival time                          -5.322    
+  -------------------------------------------------------------------
+                         slack                                  1.257    
+
+Slack (MET) :             1.257ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[29]/S
+                            (rising edge-triggered cell FDSE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.292ns  (logic 1.788ns (33.787%)  route 3.504ns (66.213%))
+  Logic Levels:           20  (CARRY8=4 LUT3=1 LUT4=2 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 r  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 r  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 r  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 r  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 r  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 r  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 r  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 r  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 r  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 r  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 r  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.297     5.322    fma_n_29
+    SLICE_X152Y101       FDSE                                         r  result_reg[29]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y101       FDSE                                         r  result_reg[29]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y101       FDSE (Setup_HFF2_SLICEM_C_S)
+                                                     -0.074     6.579    result_reg[29]
+  -------------------------------------------------------------------
+                         required time                          6.579    
+                         arrival time                          -5.322    
+  -------------------------------------------------------------------
+                         slack                                  1.257    
+
+Slack (MET) :             1.260ns  (required time - arrival time)
+  Source:                 fma/rawFMA/adderOutAbs_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (arithmetic_clock rise@6.667ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        5.388ns  (logic 1.841ns (34.169%)  route 3.547ns (65.831%))
+  Logic Levels:           21  (CARRY8=4 LUT3=2 LUT4=2 LUT5=3 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.688 - 6.667 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.030     0.030    fma/rawFMA/clk
+    SLICE_X162Y104       FDRE                                         r  fma/rawFMA/adderOutAbs_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X162Y104       FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  fma/rawFMA/adderOutAbs_reg[20]/Q
+                         net (fo=12, routed)          0.231     0.339    fma/rawFMA/p_19_in
+    SLICE_X162Y102       LUT4 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.096     0.435 r  fma/rawFMA/result[31]_i_11/O
+                         net (fo=4, routed)           0.229     0.664    fma/rawFMA/result[31]_i_11_n_0
+    SLICE_X163Y103       LUT6 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.761 r  fma/rawFMA/io_out_exp0_carry_i_20/O
+                         net (fo=2, routed)           0.145     0.906    fma/rawFMA/io_out_exp0_carry_i_20_n_0
+    SLICE_X162Y103       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.070     0.976 r  fma/rawFMA/io_out_exp0_carry_i_15/O
+                         net (fo=77, routed)          0.246     1.222    fma/rawFMA/io_out_exp0_carry_i_15_n_0
+    SLICE_X163Y101       LUT4 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.141     1.363 r  fma/rawFMA/result[7]_i_82/O
+                         net (fo=1, routed)           0.177     1.540    fma/rawFMA/result[7]_i_82_n_0
+    SLICE_X163Y101       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.147     1.687 r  fma/rawFMA/result[7]_i_43/O
+                         net (fo=4, routed)           0.142     1.829    fma/rawFMA/result[7]_i_43_n_0
+    SLICE_X162Y99        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.037     1.866 r  fma/rawFMA/result[7]_i_36/O
+                         net (fo=2, routed)           0.230     2.096    fma/rawFMA/result[7]_i_36_n_0
+    SLICE_X158Y99        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.157     2.253 f  fma/rawFMA/result[7]_i_13/O
+                         net (fo=2, routed)           0.473     2.726    fma/rawFMA/result[7]_i_13_n_0
+    SLICE_X154Y102       LUT5 (Prop_A5LUT_SLICEM_I1_O)
+                                                      0.112     2.838 r  fma/rawFMA/result[7]_i_3/O
+                         net (fo=2, routed)           0.142     2.980    fma/rawFMA/_rawFMA_io_out_mantissa[2]
+    SLICE_X153Y102       LUT6 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     3.104 r  fma/rawFMA/result[7]_i_11/O
+                         net (fo=1, routed)           0.009     3.113    fma/rawFMA/result[7]_i_11_n_0
+    SLICE_X153Y102       CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.190     3.303 f  fma/rawFMA/result_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.329    fma/rawFMA/result_reg[7]_i_2_n_0
+    SLICE_X153Y103       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.344 f  fma/rawFMA/result_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.370    fma/rawFMA/result_reg[15]_i_2_n_0
+    SLICE_X153Y104       CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.022     3.392 f  fma/rawFMA/result_reg[23]_i_3/CO[7]
+                         net (fo=6, routed)           0.205     3.597    fma/rawFMA/result_reg[23]_i_3_n_0
+    SLICE_X154Y105       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     3.698 f  fma/rawFMA/io_out_underflow_carry_i_13/O
+                         net (fo=4, routed)           0.151     3.849    fma/rawFMA/io_out_underflow_carry_i_13_n_0
+    SLICE_X154Y106       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     3.902 f  fma/rawFMA/io_out_underflow_carry_i_12/O
+                         net (fo=4, routed)           0.109     4.011    fma/rawFMA/io_out_underflow_carry_i_12_n_0
+    SLICE_X152Y106       LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.052     4.063 f  fma/rawFMA/io_out_overflow_carry_i_7/O
+                         net (fo=3, routed)           0.055     4.118    fma/rawFMA/io_out_overflow_carry_i_7_n_0
+    SLICE_X152Y106       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.098     4.216 f  fma/rawFMA/io_out_underflow_carry_i_10/O
+                         net (fo=5, routed)           0.090     4.306    fma/rawFMA/io_out_underflow_carry_i_10_n_0
+    SLICE_X152Y105       LUT5 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.051     4.357 f  fma/rawFMA/io_out_underflow_carry_i_11/O
+                         net (fo=3, routed)           0.048     4.405    fma/rawFMA/io_out_underflow_carry_i_11_n_0
+    SLICE_X152Y105       LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.039     4.444 f  fma/rawFMA/io_out_overflow_carry_i_1/O
+                         net (fo=1, routed)           0.182     4.626    fma/rawFMA_n_40
+    SLICE_X152Y105       CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[2])
+                                                      0.069     4.695 f  fma/io_out_overflow_carry/CO[2]
+                         net (fo=2, routed)           0.291     4.986    fma/rawFMA/CO[0]
+    SLICE_X154Y100       LUT6 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.039     5.025 f  fma/rawFMA/result[30]_i_1/O
+                         net (fo=37, routed)          0.282     5.307    fma/rawFMA/cIsInf2_reg_0
+    SLICE_X152Y103       LUT3 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.053     5.360 r  fma/rawFMA/result[14]_i_1/O
+                         net (fo=1, routed)           0.058     5.418    io_out_resMantissa[14]
+    SLICE_X152Y103       FDRE                                         r  result_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      6.667     6.667 r  
+                                                      0.000     6.667 r  clk (IN)
+                         net (fo=412, unset)          0.021     6.688    clk
+    SLICE_X152Y103       FDRE                                         r  result_reg[14]/C
+                         clock pessimism              0.000     6.688    
+                         clock uncertainty           -0.035     6.653    
+    SLICE_X152Y103       FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     6.678    result_reg[14]
+  -------------------------------------------------------------------
+                         required time                          6.678    
+                         arrival time                          -5.418    
+  -------------------------------------------------------------------
+                         slack                                  1.260    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.049ns  (arrival time - required time)
+  Source:                 fma/rawFMA/expDiff_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/expDiff2_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.103ns  (logic 0.039ns (37.864%)  route 0.064ns (62.136%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.007ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.012     0.012    fma/rawFMA/clk
+    SLICE_X153Y98        FDRE                                         r  fma/rawFMA/expDiff_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X153Y98        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     0.051 r  fma/rawFMA/expDiff_reg[3]/Q
+                         net (fo=1, routed)           0.064     0.115    fma/rawFMA/expDiff[3]
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[3]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X154Y98        FDRE (Hold_AFF2_SLICEM_C_D)
+                                                      0.047     0.066    fma/rawFMA/expDiff2_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.115    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 fma/rawFMA/expDiff_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/expDiff2_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.105ns  (logic 0.039ns (37.143%)  route 0.066ns (62.857%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X153Y98        FDRE                                         r  fma/rawFMA/expDiff_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X153Y98        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     0.052 r  fma/rawFMA/expDiff_reg[7]/Q
+                         net (fo=1, routed)           0.066     0.118    fma/rawFMA/expDiff[7]
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[7]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X154Y98        FDRE (Hold_HFF_SLICEM_C_D)
+                                                      0.046     0.065    fma/rawFMA/expDiff2_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -0.065    
+                         arrival time                           0.118    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 fma/rawFMA/cExp_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/cExp2_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.117ns  (logic 0.039ns (33.333%)  route 0.078ns (66.667%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X152Y97        FDRE                                         r  fma/rawFMA/cExp_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X152Y97        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.039     0.052 r  fma/rawFMA/cExp_reg[1]/Q
+                         net (fo=1, routed)           0.078     0.130    fma/rawFMA/cExp[1]
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[1]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X152Y99        FDRE (Hold_EFF_SLICEM_C_D)
+                                                      0.046     0.065    fma/rawFMA/cExp2_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -0.065    
+                         arrival time                           0.130    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 fma/rawFMA/mulInfInvalid2_reg/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            result_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.118ns  (logic 0.075ns (63.559%)  route 0.043ns (36.441%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.012     0.012    fma/rawFMA/clk
+    SLICE_X155Y100       FDRE                                         r  fma/rawFMA/mulInfInvalid2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X155Y100       FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.039     0.051 f  fma/rawFMA/mulInfInvalid2_reg/Q
+                         net (fo=3, routed)           0.028     0.079    fma/rawFMA/mulInfInvalid2
+    SLICE_X155Y100       LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.036     0.115 r  fma/rawFMA/result[31]_i_1/O
+                         net (fo=1, routed)           0.015     0.130    value[31]
+    SLICE_X155Y100       FDRE                                         r  result_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.018     0.018    clk
+    SLICE_X155Y100       FDRE                                         r  result_reg[31]/C
+                         clock pessimism              0.000     0.018    
+    SLICE_X155Y100       FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.046     0.064    result_reg[31]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.130    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 fma/rawFMA/cExp_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/cExp2_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.119ns  (logic 0.039ns (32.773%)  route 0.080ns (67.227%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X152Y96        FDRE                                         r  fma/rawFMA/cExp_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X152Y96        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.039     0.052 r  fma/rawFMA/cExp_reg[3]/Q
+                         net (fo=1, routed)           0.080     0.132    fma/rawFMA/cExp[3]
+    SLICE_X153Y96        FDRE                                         r  fma/rawFMA/cExp2_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X153Y96        FDRE                                         r  fma/rawFMA/cExp2_reg[3]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X153Y96        FDRE (Hold_EFF2_SLICEL_C_D)
+                                                      0.047     0.066    fma/rawFMA/cExp2_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.132    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 cr_reg[29]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/cExp_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.119ns  (logic 0.077ns (64.706%)  route 0.042ns (35.294%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    clk
+    SLICE_X152Y98        FDRE                                         r  cr_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X152Y98        FDRE (Prop_AFF_SLICEM_C_Q)
+                                                      0.038     0.051 r  cr_reg[29]/Q
+                         net (fo=9, routed)           0.036     0.087    fma/rawFMA/Q[29]
+    SLICE_X152Y98        LUT3 (Prop_H5LUT_SLICEM_I0_O)
+                                                      0.039     0.126 r  fma/rawFMA/cExp[7]_i_1/O
+                         net (fo=1, routed)           0.006     0.132    fma/rawFMA/cExp[7]_i_1_n_0
+    SLICE_X152Y98        FDRE                                         r  fma/rawFMA/cExp_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X152Y98        FDRE                                         r  fma/rawFMA/cExp_reg[7]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X152Y98        FDRE (Hold_HFF2_SLICEM_C_D)
+                                                      0.047     0.066    fma/rawFMA/cExp_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.132    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.068ns  (arrival time - required time)
+  Source:                 fma/rawFMA/bIsNaN_reg/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/hasNaN2_reg/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.120ns  (logic 0.073ns (60.833%)  route 0.047ns (39.167%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X154Y95        FDRE                                         r  fma/rawFMA/bIsNaN_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X154Y95        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.038     0.051 r  fma/rawFMA/bIsNaN_reg/Q
+                         net (fo=1, routed)           0.026     0.077    fma/rawFMA/bIsNaN
+    SLICE_X154Y95        LUT3 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.035     0.112 r  fma/rawFMA/hasNaN20/O
+                         net (fo=1, routed)           0.021     0.133    fma/rawFMA/hasNaN20__0
+    SLICE_X154Y95        FDRE                                         r  fma/rawFMA/hasNaN2_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X154Y95        FDRE                                         r  fma/rawFMA/hasNaN2_reg/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X154Y95        FDRE (Hold_BFF_SLICEM_C_D)
+                                                      0.046     0.065    fma/rawFMA/hasNaN2_reg
+  -------------------------------------------------------------------
+                         required time                         -0.065    
+                         arrival time                           0.133    
+  -------------------------------------------------------------------
+                         slack                                  0.068    
+
+Slack (MET) :             0.069ns  (arrival time - required time)
+  Source:                 fma/rawFMA/expDiff_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/expDiff2_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.122ns  (logic 0.039ns (31.967%)  route 0.083ns (68.033%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X153Y98        FDRE                                         r  fma/rawFMA/expDiff_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X153Y98        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.039     0.052 r  fma/rawFMA/expDiff_reg[6]/Q
+                         net (fo=1, routed)           0.083     0.135    fma/rawFMA/expDiff[6]
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X154Y98        FDRE                                         r  fma/rawFMA/expDiff2_reg[6]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X154Y98        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.047     0.066    fma/rawFMA/expDiff2_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.135    
+  -------------------------------------------------------------------
+                         slack                                  0.069    
+
+Slack (MET) :             0.073ns  (arrival time - required time)
+  Source:                 fma/rawFMA/cExp_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/cExp2_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.126ns  (logic 0.039ns (30.952%)  route 0.087ns (69.048%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X152Y98        FDRE                                         r  fma/rawFMA/cExp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X152Y98        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.039     0.052 r  fma/rawFMA/cExp_reg[7]/Q
+                         net (fo=1, routed)           0.087     0.139    fma/rawFMA/cExp[7]
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[7]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X152Y99        FDRE (Hold_FFF2_SLICEM_C_D)
+                                                      0.047     0.066    fma/rawFMA/cExp2_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.139    
+  -------------------------------------------------------------------
+                         slack                                  0.073    
+
+Slack (MET) :             0.075ns  (arrival time - required time)
+  Source:                 fma/rawFMA/cExp_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            fma/rawFMA/cExp2_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by arithmetic_clock  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             arithmetic_clock
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (arithmetic_clock rise@0.000ns - arithmetic_clock rise@0.000ns)
+  Data Path Delay:        0.128ns  (logic 0.038ns (29.688%)  route 0.090ns (70.312%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.019ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.013     0.013    fma/rawFMA/clk
+    SLICE_X152Y97        FDRE                                         r  fma/rawFMA/cExp_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X152Y97        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.038     0.051 r  fma/rawFMA/cExp_reg[5]/Q
+                         net (fo=1, routed)           0.090     0.141    fma/rawFMA/cExp[5]
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock arithmetic_clock rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=412, unset)          0.019     0.019    fma/rawFMA/clk
+    SLICE_X152Y99        FDRE                                         r  fma/rawFMA/cExp2_reg[5]/C
+                         clock pessimism              0.000     0.019    
+    SLICE_X152Y99        FDRE (Hold_EFF2_SLICEM_C_D)
+                                                      0.047     0.066    fma/rawFMA/cExp2_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -0.066    
+                         arrival time                           0.141    
+  -------------------------------------------------------------------
+                         slack                                  0.075    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         arithmetic_clock
+Waveform(ns):       { 0.000 3.333 }
+Period(ns):         6.667
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin         Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
+Min Period        n/a     DSP_OUTPUT/CLK  n/a            0.650         6.667       6.017      DSP48E2_X22Y31  fma/rawFMA/prodMantissa_reg/DSP_OUTPUT_INST/CLK
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X156Y86   ar_reg[0]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X161Y87   ar_reg[10]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X161Y87   ar_reg[11]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X161Y87   ar_reg[12]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X156Y87   ar_reg[13]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X156Y87   ar_reg[14]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X156Y87   ar_reg[15]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X156Y87   ar_reg[16]/C
+Min Period        n/a     FDRE/C          n/a            0.550         6.667       6.117      SLICE_X161Y87   ar_reg[17]/C
+Low Pulse Width   Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y86   ar_reg[0]/C
+Low Pulse Width   Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y86   ar_reg[0]/C
+Low Pulse Width   Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[10]/C
+Low Pulse Width   Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[10]/C
+Low Pulse Width   Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[11]/C
+Low Pulse Width   Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[11]/C
+Low Pulse Width   Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[12]/C
+Low Pulse Width   Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[12]/C
+Low Pulse Width   Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y87   ar_reg[13]/C
+Low Pulse Width   Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y87   ar_reg[13]/C
+High Pulse Width  Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y86   ar_reg[0]/C
+High Pulse Width  Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y86   ar_reg[0]/C
+High Pulse Width  Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[10]/C
+High Pulse Width  Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[10]/C
+High Pulse Width  Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[11]/C
+High Pulse Width  Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[11]/C
+High Pulse Width  Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[12]/C
+High Pulse Width  Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X161Y87   ar_reg[12]/C
+High Pulse Width  Slow    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y87   ar_reg[13]/C
+High Pulse Width  Fast    FDRE/C          n/a            0.275         3.333       3.058      SLICE_X156Y87   ar_reg[13]/C
+
+
+
