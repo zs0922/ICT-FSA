@@ -2,6 +2,8 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 PIECES=${FSA_ONLINE_EXP_PIECES:-64}
+PIPELINE=${FSA_ONLINE_INTERNAL_PIPELINE:-false}
+case "$PIPELINE" in false) FLAGS=;; true) FLAGS=-DFSA_ONLINE_INTERNAL_PIPELINE;; *) echo 'pipeline must be true or false' >&2; exit 2;; esac
 case "$PIECES" in 8|64) ;; *) echo 'FSA_ONLINE_EXP_PIECES must be 8 or 64' >&2; exit 2 ;; esac
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/fsa-online-softmax.XXXXXX")
 JAR=${FSA_TOOL_JAR:-/home/zhangsi/tmp/FSA-m1/inst-fetch-resetfix02/generator.jar}
@@ -13,6 +15,7 @@ export CHISEL_FIRTOOL_PATH=${CHISEL_FIRTOOL_PATH:-/home/zhangsi/circt/bin}
 printf 'Results: %s\n' "$OUT"
 mkdir "$OUT/classes" "$OUT/rtl"
 printf '%s\n' "$PIECES" > "$OUT/exp-pieces.txt"
+printf '%s\n' "$PIPELINE" > "$OUT/internal-pipeline.txt"
 { java -version; verilator --version; g++ --version; "$CHISEL_FIRTOOL_PATH/firtool" --version; } > "$OUT/versions.txt" 2>&1
 sha256sum "$PLUGIN" "$SCALA/scala-compiler/2.13.16/scala-compiler-2.13.16.jar" > "$OUT/compiler-sha256.txt"
 SOURCES=("$ROOT"/generators/easyfloat/src/main/scala/easyfloat/*.scala
@@ -39,9 +42,9 @@ exec "$FSA_CONST_PYTHON" "$@"
 SHIM
 chmod +x "$OUT/bin/uv"
 export PATH="$OUT/bin:$PATH"
-java -Dfsa.onlineExpPieces="$PIECES" -cp "$OUT/classes:$CP" GenerateOnlineSoftmax "$OUT/rtl" > "$OUT/generate.log" 2>&1
-verilator --assert --cc --exe --build -j 4 --top-module online_softmax \
- -CFLAGS "-fno-fast-math -ffp-contract=off -DFSA_ONLINE_EXP_PIECES=$PIECES" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
+java -Dfsa.onlinePipeline="$PIPELINE" -Dfsa.onlineExpPieces="$PIECES" -cp "$OUT/classes:$CP" GenerateOnlineSoftmax "$OUT/rtl" > "$OUT/generate.log" 2>&1
+verilator $FLAGS --assert --cc --exe --build -j 4 --top-module online_softmax \
+ -CFLAGS "-fno-fast-math -ffp-contract=off -DFSA_ONLINE_EXP_PIECES=$PIECES $FLAGS" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
  "$ROOT/prototypes/standard_attention/online_softmax.sv" \
  "$ROOT/prototypes/standard_attention/test_online_softmax.cpp" > "$OUT/build.log" 2>&1
 "$OUT/model/Vonline_softmax" | tee "$OUT/test.log"

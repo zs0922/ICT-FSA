@@ -163,7 +163,7 @@ class RawFloat_MulAddExp2
   }
 }
 
-class MulAddExp2(expWidth: Int, mantissaWidth: Int, pwlConst: Seq[(BigInt, BigInt)]) extends Module {
+class MulAddExp2(expWidth: Int, mantissaWidth: Int, pwlConst: Seq[(BigInt, BigInt)], pipeline: Boolean = false) extends Module {
   val io = IO(new Bundle {
     val in_exp2 = Input(Bool())
     val in_a = Input(UInt((1 + expWidth + mantissaWidth).W))
@@ -174,7 +174,7 @@ class MulAddExp2(expWidth: Int, mantissaWidth: Int, pwlConst: Seq[(BigInt, BigIn
   val raw = Module(new RawFloat_MulAddExp2(
     expWidth + 1, mantissaWidth + 1,
     expWidth + 1, mantissaWidth + 1,
-    Left(pwlConst)
+    Left(pwlConst), pipeline = pipeline
   ))
   raw.io.in_exp2 := io.in_exp2
   raw.io.in_a.fromIEEE(io.in_a, expWidth, mantissaWidth)

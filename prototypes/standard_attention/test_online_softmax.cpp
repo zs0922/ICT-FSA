@@ -119,7 +119,12 @@ int main(){
  begin(t,false);for(unsigned b=0;b<16;b++){d.in_valid=1;d.in_index=b;d.in_keep=t.keep[b];for(unsigned l=0;l<16;l++)d.in_bits[l]=t.score[b][l];eval();ck(d.in_ready,"capture ready");tick();}d.in_valid=0;d.out_ready=0;for(unsigned c=0;c<20000&&!d.out_valid;c++)tick();ck(d.out_valid,"stalled reset fixture timeout");reset();run(t,false);
  // Abort every arithmetic-cycle boundary, including validation and commit.
  // A non-fresh restart after reset must not inherit partial denominator/history.
- for(unsigned abort_after=0;abort_after<86;abort_after++){
+ #ifdef FSA_ONLINE_INTERNAL_PIPELINE
+ const unsigned abort_count=239;
+#else
+ const unsigned abort_count=86;
+#endif
+ for(unsigned abort_after=0;abort_after<abort_count;abort_after++){
   begin(t,false);
   for(unsigned b=0;b<16;b++){
    d.in_valid=1;d.in_index=b;d.in_keep=t.keep[b];
@@ -130,7 +135,7 @@ int main(){
   for(unsigned c=0;c<abort_after;c++)tick();
   reset();run(t,false);
  }
- std::printf("PASS: 86 arithmetic-boundary reset/restart cases\n");
+ std::printf("PASS: %u arithmetic-boundary reset/restart cases\n",abort_count);
  // Bad descriptors, sequence indices, input domain and maxima correspondence.
  Tile bad=t;bad.maximum[3]=0x7f800000;begin(bad,true);fault();
  begin(t,true);d.in_valid=1;d.in_index=1;d.in_keep=t.keep[0];for(unsigned l=0;l<16;l++)d.in_bits[l]=t.score[0][l];tick();fault();

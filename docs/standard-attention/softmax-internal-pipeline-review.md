@@ -1,0 +1,39 @@
+# Optional internal softmax arithmetic pipeline
+
+The constrained softmax-only synthesis checkpoint shows EXP2 setup slack
+-4.803ns at 6.667ns, with 11.270ns estimated data delay. External operator
+registers alone are insufficient for this path. This experiment enables the
+existing RawFloat_MulAddExp2 pipeline (one operand stage plus two FMA stages)
+through a default-false public MulAddExp2 option. Difference, log2(e) conversion
+and accumulation FMA each use two internal stages. Existing callers, PE and the
+integrated controller retain their defaults; this is not yet the board design.
+
+The standalone controller captures delta/base2/exp/sum in phases 2/5/9/12 and
+validates/commits in phase 13. Operands and row/key index are held until commit.
+EXP2 already delay-matches its integer exponent and mode by three cycles; the
+external zero/underflow policy reads stable delta/base2. No numerical constants,
+rounding order or error thresholds changed. One recurrence uses 14 clocks
+instead of five. These added cycles must enter later performance comparisons.
+
+Both modes pass the strict arithmetic recurrence checks, exponential relative
+bound 5e-5 and denominator bound 0.002. Internal pipeline results:
+377 tiles, 96512 weights, 6032 row recurrences, 3126 stalled checks, 11 rejects,
+239 arithmetic-boundary reset/restarts. Maximum exponential relative error is
+1.62536997e-5; 64-tile rising-max denominator error is 1.39525965e-4, identical
+to the control run. The control covers 224 tiles, 57344 weights, 3584 recurrences,
+4887 stalls, 11 rejects and 86 reset/restarts. Total test cycle counts include
+different numbers of reset tests and are not throughput measurements.
+
+Results: `/tmp/fsa-online-softmax.Xn8s9U` (internal pipeline enabled) and
+`/tmp/fsa-online-softmax.Xy6nET` (control), both exit 0 with post-test source hash
+verification. Archived in `evidence/softmax-internal-{on,off}`.
+
+```bash
+FSA_ONLINE_INTERNAL_PIPELINE=true bash prototypes/standard_attention/run_online_softmax.sh
+FSA_ONLINE_INTERNAL_PIPELINE=false bash prototypes/standard_attention/run_online_softmax.sh
+```
+
+This option is currently standalone-only. Integration must enable matching
+arithmetic/controller settings and retain the arithmetic clock connection (the
+old integrated combinational operator prunes it). Whole-core, real-capture and
+physical tests are required before adoption. No new bit or board timing claim.

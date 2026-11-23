@@ -17,8 +17,13 @@ module online_softmax (
  typedef enum logic [2:0] {IDLE,CAPTURE,VALIDATE,INIT,ACCUM,EMIT,FAULT} state_t;
  state_t state;
  logic [3:0] index;
- // Four arithmetic register boundaries followed by validation/commit.
- logic [2:0] phase;
+ // Optional isolated experiment: FMA latency 2, EXP2 latency 3.
+`ifdef FSA_ONLINE_INTERNAL_PIPELINE
+ localparam DELTA_PHASE=2, BASE2_PHASE=5, EXP_PHASE=9, SUM_PHASE=12, COMMIT_PHASE=13;
+`else
+ localparam DELTA_PHASE=0, BASE2_PHASE=1, EXP_PHASE=2, SUM_PHASE=3, COMMIT_PHASE=4;
+`endif
+ logic [3:0] phase;
  logic [511:0] scores[0:15],weights[0:15];
  logic [15:0] keeps[0:15];
  logic [31:0] history_max[0:15],history_den[0:15];
@@ -130,13 +135,13 @@ module online_softmax (
      if(state==INIT || state==ACCUM) begin
        // Operands, index and state remain stable until commit. No overlap is
        // allowed across dependent denominator updates; operation order is unchanged.
-       if(phase<4) begin
+       if(phase<COMMIT_PHASE) begin
          for(integer lane=0;lane<16;lane++) begin
            case(phase)
-             0: delta[lane]<=raw_delta[lane];
-             1: base2[lane]<=raw_base2[lane];
-             2: exp_value[lane]<=selected_exp[lane];
-             3: sum[lane]<=raw_sum[lane];
+             DELTA_PHASE: delta[lane]<=raw_delta[lane];
+             BASE2_PHASE: base2[lane]<=raw_base2[lane];
+             EXP_PHASE: exp_value[lane]<=selected_exp[lane];
+             SUM_PHASE: sum[lane]<=raw_sum[lane];
              default: ;
            endcase
          end

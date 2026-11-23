@@ -3,7 +3,7 @@ import _root_.circt.stage.ChiselStage
 
 /** Combinational real EasyFloat operators, shared by a serial tile controller.
   * No inference-frequency or throughput claim is made for this prototype. */
-class OnlineSoftmaxArithmetic(constants: Seq[(BigInt, BigInt)]) extends Module {
+class OnlineSoftmaxArithmetic(constants: Seq[(BigInt, BigInt)], pipeline: Boolean = false) extends Module {
   val io = IO(new Bundle {
     val x = Input(UInt(32.W)); val y = Input(UInt(32.W))
     val delta_input = Input(UInt(32.W)); val base2_input = Input(UInt(32.W))
@@ -11,19 +11,19 @@ class OnlineSoftmaxArithmetic(constants: Seq[(BigInt, BigInt)]) extends Module {
     val delta = Output(UInt(32.W)); val base2 = Output(UInt(32.W))
     val exp_result = Output(UInt(32.W)); val fma_result = Output(UInt(32.W))
   })
-  val difference = Module(new easyfloat.FMA(8,23,8,23))
+  val difference = Module(new easyfloat.FMA(8,23,8,23,nStages=if(pipeline) 2 else 0))
   difference.io.a := io.x; difference.io.b := "h3f800000".U
   difference.io.c := io.y ^ "h80000000".U
   io.delta := difference.io.out
-  val conversion = Module(new easyfloat.FMA(8,23,8,23))
+  val conversion = Module(new easyfloat.FMA(8,23,8,23,nStages=if(pipeline) 2 else 0))
   conversion.io.a := io.delta_input; conversion.io.b := "h3fb8aa3b".U; conversion.io.c := 0.U
   io.base2 := conversion.io.out
-  val exponential = Module(new easyfloat.MulAddExp2(8,23,constants))
+  val exponential = Module(new easyfloat.MulAddExp2(8,23,constants,pipeline=pipeline))
   exponential.io.in_exp2 := true.B
   exponential.io.in_a := io.base2_input
   exponential.io.in_b := 0.U; exponential.io.in_c := 0.U
   io.exp_result := exponential.io.out
-  val accumulation = Module(new easyfloat.FMA(8,23,8,23))
+  val accumulation = Module(new easyfloat.FMA(8,23,8,23,nStages=if(pipeline) 2 else 0))
   accumulation.io.a := io.a; accumulation.io.b := io.b; accumulation.io.c := io.c
   io.fma_result := accumulation.io.out
 }
@@ -41,6 +41,6 @@ object GenerateOnlineSoftmax extends App {
   require(slopes.size == pieces && intercepts.size == pieces)
   println("EXP2 slopes: " + slopes.map(_.toString(16)).mkString(","))
   println("EXP2 intercepts: " + intercepts.map(_.toString(16)).mkString(","))
-  ChiselStage.emitSystemVerilogFile(new OnlineSoftmaxArithmetic(slopes.zip(intercepts)),
+  ChiselStage.emitSystemVerilogFile(new OnlineSoftmaxArithmetic(slopes.zip(intercepts),sys.props.getOrElse("fsa.onlinePipeline", "false").toBoolean),
     Array("--target-dir",args(0)))
 }

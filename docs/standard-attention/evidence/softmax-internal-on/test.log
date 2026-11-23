@@ -1,0 +1,4 @@
+PASS: 239 arithmetic-boundary reset/restart cases
+POLICY: 64 PWL pieces, exp relative bound 5e-05, short-stream denominator bound 0.002, 64-tile denominator bound 0.002
+PASS: 64-tile rising-max stream: 16384 weights; max ideal denominator relative error 0.000139525965 (preset bound 0.002), exact PWL and recurrence checks
+PASS: online softmax state 377 tiles, 96512 weights, 6032 row recurrences, 3126 stalled checks, 11 rejected transactions, 141504 cycles; max exp relative error 1.62536997e-05, ideal denominator relative error 0.000139525965
