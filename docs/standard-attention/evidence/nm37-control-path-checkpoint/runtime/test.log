@@ -1,0 +1,1 @@
+PASS: actual generated buffer+adapter control path: 22 writes, 24 reads; AW/W orders, B/R stalls, full-address rejection, capability and descriptor-shadow roundtrip; memory stalled, no compute claim

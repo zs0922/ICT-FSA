@@ -90,8 +90,9 @@ class NM37FPGATestHarness(implicit p: Parameters) extends NM37ShellBasicOverlays
     val fsa = if (p(StandardAttentionModeKey)) {
       val standard = LazyModule(new AXI4StandardAttention)
       xbar.node := standard.memNode
+      // XDMA Lite emits single-word transactions. Do not insert a fragmenter:
+      // its response echo metadata is not part of the SA01 scalar interface.
       standard.configNode :=
-        AXI4Fragmenter() :=
         AXI4Buffer() :=
         placedXDMA.overlayOutput.masterLite
       standard

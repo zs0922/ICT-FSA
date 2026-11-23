@@ -48,10 +48,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   its real-core wrapper now passes actual AXI-Lite runtime simulation (see mmio-runtime-review.md).
 * A guarded real-core wrapper now adds fixed physical admission, automatic
   startup flush and write-response ID protection; see board-guard-review.md.
-  This is still isolated simulation, not a production NM37 configuration.
+  The wrapper is now included in the experimental NM37 standard configuration; physical acceptance remains pending.
 * Full-address AXI32-subset control adaptation now has isolated and real-core
-  simulation coverage (control-bridge-review.md). Production ID-width negotiation
-  and actual NM37 wiring are not yet implemented.
+  simulation coverage (control-bridge-review.md). Production widths and NM37 wiring now elaborate; generated control-path runtime now passes (nm37-control-path-review.md).
 * NM37 standard mode now connects separate control/memory nodes and packages
   a single namespaced real core; default legacy structure is checked against
   its parent. See nm37-integration-review.md for elaboration-only limits.

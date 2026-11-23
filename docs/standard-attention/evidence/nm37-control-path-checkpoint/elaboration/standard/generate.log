@@ -1,0 +1,8 @@
+Current source class: fsa.AXI4FSA: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: fsa.AXI4StandardAttention: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: fsa.StandardAttentionBlackBox: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: chipyard.fpga.nm37.NM37FPGATestHarness: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: chipyard.fpga.nm37.EmptyNM37Config: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: fsa.sa.SystolicArray: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Current source class: easyfloat.FMA: file:/tmp/fsa-nm37-attention-elaboration.XPGN3c/classes/
+Harness binder clock is 150.0

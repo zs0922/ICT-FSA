@@ -1,0 +1,41 @@
+{
+  "parent": "ecd20e18",
+  "accepted_results": {
+    "elaboration": "/tmp/fsa-nm37-attention-elaboration.XPGN3c",
+    "runtime": "/tmp/fsa-nm37-control-path.mdIRJT"
+  },
+  "failed_test_attempt": "/tmp/fsa-nm37-control-path.iP0lv2 (test wrote read-only submitted-job register; fixed test address)",
+  "runtime": "PASS: 22 writes and 24 reads through generated Buffer and adapter; memory stalled",
+  "old_checkpoint_rejected": "updated structural audit fails on tJ7sqw missing auto_config_in_b_valid",
+  "remaining": [
+    "HBM crossbar contention/reset runtime",
+    "vendor IP and CDC",
+    "physical implementation",
+    "board test",
+    "pretrained model"
+  ],
+  "files": {
+    "elaboration/baseline/firtool.log": "18d0bc6dbe58285716154e3f47706b65c6048d994d42a931323409a1b11dd8bc",
+    "elaboration/baseline/generate.log": "936f4ad6fade62a4986016f6d639232e9d618615e21daec0b27e6e3ead294edc",
+    "elaboration/baseline-compile.log": "dad5e44c69c568ce0351768a9c685304f655b708bb0d1d3eeada95e94fe11186",
+    "elaboration/baseline-source-sha256.txt": "0b90ffda292f902519c0538c3eebe405994a406a0d22e1e7e97c606e173f518d",
+    "elaboration/compile.log": "49a020129c9b456f5e60bf97e0661b18e46e5dc96f04e416c3a59c4b4770c7cb",
+    "elaboration/generated-rtl-sha256.json": "8990143ec21237a474d623cc9cd445f63c4d509d9a38dae2570eb23a9a627ce6",
+    "elaboration/legacy/firtool.log": "28a9b146e114c76d1d34cc2f8f5a1fa2d88cb4fe09ba805f2a316a1f0a14f837",
+    "elaboration/legacy/generate.log": "c381f304c49434d9300658443ffb50a58a7a5a9e6a7c1e0f401155e446e6428a",
+    "elaboration/source-sha256.txt": "8fbf8515192528eb6154fc05753f79c098a189d61f732eb4aa7adb9bf31da8f7",
+    "elaboration/source-verification.log": "3885e7b10ab0267973841e21fe47a29b0d4de0f1208885d3d10a9ef7e74028fa",
+    "elaboration/standard/firtool.log": "d1f09506802547488d20cbc0aa53d486196068fe9b97845d265d08deee99783f",
+    "elaboration/standard/generate.log": "8d54006ea1542022a8b9d1c607416c7b3d76e4804adc1a86115daf7b5cf4b1ab",
+    "elaboration/structural-review.json": "2c1eace074c2be0e6d85a9cdf4b1f73e53dedd6abb16021ff72e39e18569f378",
+    "elaboration/test.log": "c87f8a35513446a9b95b84190af564a9aa26bad208071c0c6668b00f928ba505",
+    "elaboration/versions.txt": "1ae406001034ac2ddfa340e19579e9ed8237477c2bbbd2762eec7be09d2177e7",
+    "runtime/build.log": "43141aa4c21b2f12242ac3003ee45263537c97b554c9d3fdf6065e98f4bce796",
+    "runtime/nm37_control_path.sv": "ae70669c2209bdf27622295f7e4a6561b93da467c9add3fd08d97a5c0595620e",
+    "runtime/source-sha256.txt": "0c7b90285419704f86f65ff1ba572b31dd7be24413b811f145734c867be88d78",
+    "runtime/source-verification.log": "051f6f7a1503bea13be5fc60796b292aa73f3ae7487028d9fca45461925053ab",
+    "runtime/structural-review.log": "e6593f72211f6c88f0435a1431420b69c7b4e4025cfa8fd506a7f33ccd7f2926",
+    "runtime/test.log": "498cd0daaf9020956a89396147a3b03a3890dc20d918044edcd55539061f7c5f",
+    "runtime/versions.txt": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a"
+  }
+}

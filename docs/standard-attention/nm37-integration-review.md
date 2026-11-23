@@ -2,6 +2,10 @@
 
 This checkpoint connects the standard-attention core to a new, explicit `StandardAttentionNM37Config`. The existing `EmptyNM37Config` remains the default. This is source/elaboration and simulated-core acceptance, not an implemented FPGA release.
 
+## Follow-up correction
+
+The initial elaboration-only checkpoint missed a missing control write-response path: the Fragmenter expects `AXI4FragLast` echo metadata, while the scalar SA01 adapter zero-initialized response metadata. The generated Fragmenter dropped all B responses. That checkpoint must not be used as a working board image. The standard configuration now removes the unnecessary Fragmenter from the single-word XDMA Lite control path, retaining AXI4Buffer. Legacy configuration is unchanged. See [control-path acceptance](nm37-control-path-review.md).
+
 ## Changes and defect caught
 
 `AXI4StandardAttention` connects the packaged `axi_control_attention` core to the existing NM37 control path and shared HBM crossbar. `StandardAttentionBlackBox` checks package metadata and the RTL SHA256 before admitting it. Packaging namespaces internal modules to avoid collisions with Chipyard modules and removes the unused generated carrier module.

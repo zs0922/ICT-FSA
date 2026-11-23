@@ -6,6 +6,8 @@ No model weights downloaded and no FPGA calls performed in this checkpoint.
 
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
+Latest integration correction: [generated NM37 control path](nm37-control-path-review.md). The initial elaboration-only checkpoint lost write acknowledgements through Fragmenter echo metadata; use the corrected standard configuration, not that intermediate checkpoint. No new board image is accepted yet.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

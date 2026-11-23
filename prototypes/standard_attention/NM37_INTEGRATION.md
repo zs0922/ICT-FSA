@@ -35,6 +35,7 @@ bash prototypes/standard_attention/run_nm37_elaboration.sh "$PACKAGE"
 # Use that runner's Results directory, not the simulation directory.
 export ELAB_RESULT=/tmp/fsa-nm37-attention-elaboration.REPLACE
 python3 prototypes/standard_attention/audit_nm37_elaboration.py "$ELAB_RESULT"
+bash prototypes/standard_attention/run_nm37_control_path.sh "$ELAB_RESULT"
 ```
 
 Never reuse an existing package output path; the packager refuses it. The runner
@@ -70,3 +71,5 @@ Control-bridge requests/responses must be included in reset quiescence; the
 exposed datapath busy alone is insufficient. Memory and bridge faults require
 explicit recovery, never hidden software fallback. No pretrained model is run
 by these commands. See [acceptance](../../docs/standard-attention/nm37-integration-review.md).
+
+The standard control path uses AXI4Buffer without AXI4Fragmenter: XDMA Lite emits single-word accesses, and the scalar response ABI does not carry Fragmenter echo metadata. The control-path test uses actual generated buffer/adapter RTL with the real core; it stalls all memory inputs and does not test HBM traffic or clock-domain converters.

@@ -65,6 +65,13 @@ def main():
     assert cfg['memory_data_bits']==256 and cfg['memory_address_bits']==34 and cfg['local_memory_id_bits']==2
     adapter=strip_comments((root/'standard/rtl/AXI4StandardAttention.sv').read_text())
     xdma=strip_comments((root/'standard/rtl/CustomXDMA.sv').read_text())
+    # A lost Fragmenter echo used to eliminate the entire control B path.
+    # Require live adapter ports, not just a correctly sized address interface.
+    for port in ('auto_config_in_b_valid', 'auto_config_in_b_ready', 'auto_config_in_b_bits_resp'):
+        assert port in adapter.split(');',1)[0], 'missing control response port: '+port
+    assert not re.search(r"\.s_b_ready\s*\(1'h1\)",adapter), 'core B ready incorrectly tied high'
+    assert not re.search(r"\.s_b_resp\s*\(\s*\)",adapter), 'core BRESP discarded'
+
     for field in ('aw','ar'):
         assert re.search(r'input\s+\[31:0\]\s+auto_config_in_'+field+'_bits_addr',adapter)
         assert re.search(r'output\s+\[31:0\]\s+auto_master_lite_out_'+field+'_bits_addr',xdma)
