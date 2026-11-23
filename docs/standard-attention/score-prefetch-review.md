@@ -67,3 +67,19 @@ hashes and structural audit: legacy RTL unchanged apart from ordering, one
 physical implementation is `/tmp/fsa-nm37-standard-implementation.yODsPs`.
 No new image or timing improvement is accepted yet. Full model schedules and
 long-context coverage for this exact package remain required.
+
+## Generated startup acceptance and complete replay launches
+
+Generated NM37 startup `/tmp/fsa-nm37-startup-path.2c43eU` passes with
+verified source hashes: independently phased 150:100 clocks, 119 blocked-before-
+completion checks, 29 tiles / 17 final jobs / 5 rejects, 227502 cycles.
+Mixed error is 2.57985208e-5 and absolute error 2.59773347e-5. Concurrent
+synthetic XDMA reads/writes complete 84831/55586 transactions; simultaneous
+AR/AW demand occurs for 550/551 cycles. This is digital simulation, not vendor
+CDC signoff or a programmed FPGA test. Evidence: `evidence/score-prefetch-startup`.
+
+This exact package now has independent long-context regression running at
+`/tmp/fsa-long-attention.PjmDDm`, complete Qwen 1792-case replay at
+`/tmp/fsa-captured-attention.GbYy1U`, and complete DeepSeek 1344-case replay at
+`/tmp/fsa-deepseek-captured-attention.1hzCLm`. These remain pending; no older
+package's pass is substituted. Whole-board implementation remains in progress.

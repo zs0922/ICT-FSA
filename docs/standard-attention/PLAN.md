@@ -89,7 +89,17 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 ## Current candidate checkpoint
 
-The current integration candidate includes the normalization publication register,
+The newest timing candidate adds registered score-memory output before online
+softmax validation; package SHA256
+`2ada09125a53a183a9ddd976d5e56ce4054b6faf586092fb80a24bcd276514bb`.
+Whole-core, original DeepSeek case 672, structural elaboration and generated
+startup/concurrent-memory regressions pass. Long-context, full Qwen/DeepSeek
+replays and whole-board implementation are running independently. See
+`score-prefetch-review.md`; the added load cycles are not a measured speedup.
+
+### Preserved normalization-publication predecessor
+
+The preceding frozen integration candidate includes the normalization publication register,
 with package SHA256
 `a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`.
 It contains PV-result FTZ, internal PV/softmax/normalization/score-finalization/QK
