@@ -1,0 +1,102 @@
+{
+  "pv-prefetch": {
+    "resources": {
+      "total_lut": 413962,
+      "logic_lut": 403171,
+      "lutram": 10106,
+      "srl": 685,
+      "ff": 266120,
+      "ramb36": 60,
+      "ramb18": 0,
+      "uram": 0,
+      "dsp": 514
+    },
+    "timing": {
+      "metrics": {
+        "wns_ns": 0.303,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_total": 588274,
+        "whs_ns": -0.891,
+        "ths_ns": -12895.108,
+        "hold_failing": 291104,
+        "hold_total": 588274,
+        "wpws_ns": -0.102,
+        "tpws_ns": -0.62,
+        "pulse_failing": 8,
+        "pulse_total": 280769
+      },
+      "timing_summary_pass": false,
+      "failures": [
+        "whs",
+        "wpws"
+      ],
+      "full_physical_acceptance": false,
+      "remaining_review": [
+        "route completion",
+        "DRC",
+        "clock periods",
+        "unconstrained endpoints",
+        "exceptions",
+        "CDC/reset"
+      ]
+    },
+    "frozen_inputs_checked": 117
+  },
+  "bank-swap": {
+    "resources": {
+      "total_lut": 384711,
+      "logic_lut": 369824,
+      "lutram": 14202,
+      "srl": 685,
+      "ff": 134995,
+      "ramb36": 60,
+      "ramb18": 0,
+      "uram": 0,
+      "dsp": 514
+    },
+    "timing": {
+      "metrics": {
+        "wns_ns": 0.303,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_total": 363190,
+        "whs_ns": -0.891,
+        "ths_ns": -9756.786,
+        "hold_failing": 190786,
+        "hold_total": 363190,
+        "wpws_ns": -0.102,
+        "tpws_ns": -0.62,
+        "pulse_failing": 8,
+        "pulse_total": 153740
+      },
+      "timing_summary_pass": false,
+      "failures": [
+        "whs",
+        "wpws"
+      ],
+      "full_physical_acceptance": false,
+      "remaining_review": [
+        "route completion",
+        "DRC",
+        "clock periods",
+        "unconstrained endpoints",
+        "exceptions",
+        "CDC/reset"
+      ]
+    },
+    "frozen_inputs_checked": 117
+  },
+  "resource_delta": {
+    "total_lut": -29251,
+    "logic_lut": -33347,
+    "lutram": 4096,
+    "srl": 0,
+    "ff": -131125,
+    "ramb36": 0,
+    "ramb18": 0,
+    "uram": 0,
+    "dsp": 0
+  },
+  "scope": "Whole-board post-synthesis only; placement/routing and full acceptance pending"
+}

@@ -111,3 +111,31 @@ listed in the reported global level5 congestion window. See
 [prefetch diagnosis](pv-prefetch-review.md#post-place-timing-and-congestion-diagnosis).
 This supports the storage-compaction experiment; it does not replace the new
 candidate's physical acceptance or prove all remaining critical paths disappear.
+
+## Whole-board synthesis comparison
+
+Both frozen input manifests were independently rechecked after the current
+run produced its post-synthesis reports. Same NM37 part, Vivado version and
+report stage; predecessor `1Itlur` versus bank-swap `PFSulk`:
+
+| Resource | PV-prefetch | Bank-swap | Change |
+|---|---:|---:|---:|
+| Total LUT | 413962 | 384711 | -29251 |
+| Logic LUT | 403171 | 369824 | -33347 |
+| LUTRAM | 10106 | 14202 | +4096 |
+| SRL | 685 | 685 | 0 |
+| FF | 266120 | 134995 | -131125 |
+| RAMB36 | 60 | 60 | 0 |
+| DSP | 514 | 514 | 0 |
+
+This confirms resource reduction at the whole-board synthesis boundary, distinct
+from the standalone PV experiment. It does not establish placement density,
+routed resource counts or Fmax. The current synthesis timing summary has
+WNS+0.303ns and zero setup failures, but WHS-0.891ns (190786 hold failures)
+and WPWS-0.102ns (8 pulse failures). Therefore its summary is **not a pass**.
+Placement/routing and final CDC/constraint/DRC reviews remain required.
+
+Evidence: `evidence/pv-bank-swap-board-synthesis` contains both frozen input
+manifests, tool versions, full utilization/timing reports, parsed comparison
+and artifact hashes. The implementation process remains running; this records
+a completed intermediate report stage, not successful process termination.
