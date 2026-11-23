@@ -24,6 +24,8 @@ Latest model-facing scheduler: [batch/GQA and per-layer KV cache](grouped-cache-
 
 Latest physical transport candidate: [explicit XDMA handles and mmap readback contract](xdma-transport-review.md). 51 software tests pass; hardware testing remains pending.
 
+Latest framework check: [Transformers 4.51.3 Llama/Qwen3 dispatch](transformers-adapter-review.md), random-weight prefill/decode with explicit numerical conversion policy. Pretrained and board acceptance remain pending.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

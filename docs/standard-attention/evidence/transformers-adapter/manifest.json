@@ -1,0 +1,17 @@
+{
+  "parent_commit": "9487b232",
+  "execution": "random-weight-framework-software-SA01-emulation",
+  "fpga_calls": 0,
+  "sources": {
+    "examples/standard_attention/transformers_adapter.py": "b651e03c503e3dc4b9ec21101700c10f9931aa8f34f36ba78fc13c9db261a40a",
+    "examples/standard_attention/check_transformers_adapter.py": "f9dbeb1c6e26b53c99bc91304724b4b87e3fd3b45f29621f1c2aa73dff793a50"
+  },
+  "artifacts": {
+    "Qwen--Qwen3-0.6B.json": "4a1d9b222a1f888b704f77f6127a65931c82b01ed2b81fbec68ff72ded30dc63",
+    "environment.txt": "96e3ce29ec87aa74229abe24037e7fe1671d17cefa3f66066cd1c319ab0e2c5d",
+    "meta-llama--Llama-3.2-1B.json": "593f9b8b0e252c0d8c4e9978ff7f2caf1e746d11695befb50350d64e59161f62",
+    "test-final.log": "ba36806ce248ae1daa039e53fe49654410a4e84ff8ad74acf5b9cc8c5638202c",
+    "test.log": "b8cd046f03aa3d368e0a50ed7fea88c8734c37416b74abcd787055e8a75d2958",
+    "torch-provenance.json": "dc205f9ccac667db253647c42cadab4f3314d1a97c65ecd25f9dd69c5a3b69c2"
+  }
+}

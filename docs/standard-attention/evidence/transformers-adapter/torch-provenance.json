@@ -1,0 +1,8 @@
+{
+  "python": "3.13.14",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "parent_environment": "/home/zhangsi/tmp/FSA-m1/a150-llm-backend/generators/fsa/python/.venv",
+  "model_environment": "/tmp/fsa-standard-model-env",
+  "reuse": "fsa-existing-torch.pth adds parent purelib"
+}

@@ -1,0 +1,37 @@
+Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+[
+  {
+    "model_class": "LlamaForCausalLM",
+    "random_weights": true,
+    "max_logit_abs_prefill_decode": [
+      6.9141387939453125e-06,
+      3.814697265625e-06
+    ],
+    "attention_dispatches": 4,
+    "completed_tiles": 8,
+    "flushed_qkv": [
+      0,
+      0,
+      0
+    ],
+    "fpga_calls": 0
+  },
+  {
+    "model_class": "Qwen3ForCausalLM",
+    "random_weights": true,
+    "max_logit_abs_prefill_decode": [
+      0.00016544759273529053,
+      0.00011426210403442383
+    ],
+    "attention_dispatches": 4,
+    "completed_tiles": 8,
+    "flushed_qkv": [
+      0,
+      0,
+      0
+    ],
+    "fpga_calls": 0
+  }
+]
+PASS: random-weight Llama/Qwen3 prefill/decode dispatch through software SA01 emulator
+PASS: padded layout rejected before SA01 submission; adapter poisoned
