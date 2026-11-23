@@ -48,3 +48,33 @@ cases rejected, maximum scaled division error 1.89689e-7, zero tolerance failure
 including the new held-result boundary. Evidence:
 `evidence/normalize-publication-unit`. Integrated model and physical acceptance
 remain pending; no 150MHz improvement is claimed from this functional test.
+
+## Isolated control-path physical comparison (running)
+
+The previous `measure_normalize.sh` measures registered arithmetic only; it does
+not cover the cross-lane validity/publication control found above. The new
+`measure_normalize_control.sh` includes the complete normalization controller,
+with identical registered I/O wrappers for both versions. Only external pad paths
+are false-pathed; internal arithmetic, fault checking, state and publication
+register paths remain timed at 6.667 ns. This is not the board constraint set.
+
+```bash
+# Arithmetic generated with reciprocal FMA stages=2 and product stages=2.
+git show fcb9f7ce:prototypes/standard_attention/normalize.sv > /tmp/normalize-before.sv
+bash prototypes/standard_attention/measure_normalize_control.sh \
+  /path/to/NormalizeArithmetic.sv /tmp/normalize-before.sv
+bash prototypes/standard_attention/measure_normalize_control.sh \
+  /path/to/NormalizeArithmetic.sv prototypes/standard_attention/normalize.sv
+```
+
+Frozen comparison outputs: before `/tmp/fsa-normalize-control-timing.6ulGxs`,
+after `/tmp/fsa-normalize-control-timing.ZaDrai`. Both are running; no improvement
+is established yet. The runner snapshots inputs and reports utilization, timing,
+route status and exceptions with post-run input hash checks.
+
+New integrated package `/tmp/fsa-package-normalize-publish-01` passes packaging,
+source hashes and lint (57 modules), bundle SHA256
+`a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`.
+Full-core regression and original DeepSeek case 672 replay are running against
+this bundle. This package contains the PV FTZ fix as well as the publication cut;
+all prior full-board runs remain frozen predecessors.
