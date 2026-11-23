@@ -1,7 +1,8 @@
 // Standalone online-softmax numerator state: n' = alpha*n + sum_key(p*V).
 // Query is lane, value feature is output beat. Does NOT divide by denominator.
 // All numerical work completes in shadow before output; history commits only
-// when the last output is accepted. No partial tile can modify history.
+// when the last output is accepted, by exchanging bank roles. No partial tile
+// can modify the active history bank; there is no parallel whole-tile copy.
 module pv_accumulate (
  input logic clk,reset,
  input logic begin_valid, output logic begin_ready,
@@ -19,7 +20,10 @@ module pv_accumulate (
  typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT,PREFETCH} state_t;
  state_t state;
  logic [2:0] phase;
- logic [511:0] history[0:127],shadow[0:127],weights[0:15];
+ logic [511:0] bank0[0:127],bank1[0:127],weights[0:15];
+ // history_bank selects the committed bank; the other bank is the work tile.
+ // Payload banks are unreset. Fresh/valid metadata prevents stale reads.
+ logic history_bank;
  logic [15:0] keeps[0:15];
  logic [511:0] alpha,v,acc;
  // Unreset payload; PREFETCH must load it before EMIT asserts validity.
@@ -51,7 +55,8 @@ module pv_accumulate (
        if(state==SCALE) begin
          // Bypass history entirely for zero alpha or fresh context.
          if(!fresh_reg && alpha[lane*32+:31]!=0) begin
-           operand_a[lane]=history[feature[6:0]][lane*32+:32];
+           operand_a[lane]=history_bank ? bank1[feature[6:0]][lane*32+:32] :
+                                         bank0[feature[6:0]][lane*32+:32];
            operand_b[lane]=alpha[lane*32+:32];
          end
        end else if(state==ACCUM) begin
@@ -71,13 +76,6 @@ module pv_accumulate (
      .io_a(fma_a[lane]),
      .io_b(fma_b[lane]),.io_c(fma_c[lane]),.io_out(raw_result[lane]),
      .underflow(raw_underflow[lane]));
- end
- // Static generated banks avoid a dynamically indexed giant reset/copy loop.
- for(genvar f=0;f<128;f++) begin: committed_history
-   always_ff @(posedge clk) begin
-     if(!reset && state==EMIT && out_valid && out_ready && emit_index==dim-1'b1 && 8'(f)<dim)
-       history[f]<=shadow[f];
-   end
  end
  always_comb begin
    bad_begin=(value_dim!=16 && value_dim!=64 && value_dim!=128) ||
@@ -99,7 +97,7 @@ module pv_accumulate (
  always_ff @(posedge clk) begin
    if(reset) begin
      state<=IDLE;phase<=0;tile_done<=0;protocol_error<=0;
-     history_present<=0;history_rows<=0;history_dim<=0;
+     history_present<=0;history_rows<=0;history_dim<=0;history_bank<=0;
      rows<=0;dim<=0;feature<=0;emit_index<=0;w_index<=0;key_index<=0;
      alpha<=0;v<=0;acc<=0;fresh_reg<=0;
    end else begin
@@ -152,18 +150,22 @@ module pv_accumulate (
          else begin
            for(integer lane=0;lane<16;lane++) acc[lane*32+:32]<=result[lane];
            if(key_index==15) begin
-             for(integer lane=0;lane<16;lane++) shadow[feature[6:0]][lane*32+:32]<=result[lane];
+             for(integer lane=0;lane<16;lane++) begin
+               if(history_bank) bank0[feature[6:0]][lane*32+:32]<=result[lane];
+               else bank1[feature[6:0]][lane*32+:32]<=result[lane];
+             end
              if(feature==dim-1'b1) begin state<=PREFETCH;emit_index<=0;end
              else begin feature<=feature+1'b1;state<=VALUES;end
            end else key_index<=key_index+1'b1;
          end
        end
        PREFETCH: begin
-         output_bits<=shadow[emit_index[6:0]];
+         output_bits<=history_bank ? bank0[emit_index[6:0]] : bank1[emit_index[6:0]];
          state<=EMIT;
        end
        EMIT: if(out_valid && out_ready) begin
          if(emit_index==dim-1'b1) begin
+           history_bank<=!history_bank;
            history_present<=1;history_dim<=dim;history_rows<=rows;
            state<=IDLE;tile_done<=1;
          end else begin emit_index<=emit_index+1'b1;state<=PREFETCH;end

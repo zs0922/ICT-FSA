@@ -25,6 +25,12 @@ frozen implementation commands. It stops short of claiming an accepted image.
 
 ## Current evidence and remaining acceptance
 
+Current source adds a [PV bank-swap experiment](pv-bank-swap-review.md) to remove
+the whole-tile history copy. Unit and package checks pass; integrated, model and
+physical acceptance are pending. The PV-prefetch physical/replay runs below use
+the preceding frozen package, not this new memory organization.
+
+
 Current source additionally includes a [PV output-register candidate](pv-prefetch-review.md),
 motivated by the normalization-publication post-place worst path. Unit numerical,
 stall and reset tests pass, along with package, whole-core, selected DeepSeek,
