@@ -10,6 +10,8 @@ Latest integration correction: [generated NM37 control path](nm37-control-path-r
 
 Latest shared-memory component check: [generated NM37 crossbar regression](nm37-xbar-review.md). Synthetic dual-master traffic is distinct from real attention running through the complete HBM path.
 
+Latest numerical integration check: [real attention through generated memory components](nm37-memory-path-review.md), with XDMA idle. Full-board/CDC/startup and active-contention acceptance remain pending.
+
 ## Target and honest support boundary
 
 First target: Llama-3.2-1B attention semantics, batch 1, head dimension 64,

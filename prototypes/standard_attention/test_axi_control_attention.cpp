@@ -1,4 +1,9 @@
+#ifdef FSA_NM37_MEMORY_PATH
+#include "Vnm37_memory_attention.h"
+using Vaxi_control_attention = Vnm37_memory_attention;
+#else
 #include "Vaxi_control_attention.h"
+#endif
 #include <array>
 #include <cstdint>
 #include <cstdio>
@@ -191,6 +196,7 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
   b.check((st&8)&&!(st&4)&&b.arCount==ar&&b.wCount==w,"physical aperture fault issued memory or DONE");
   b.check(b.read(24)==1&&b.write(12,2)==2,"physical fault not sticky");b.rejects++;
  }
+ #ifndef FSA_NM37_MEMORY_PATH
  // Final wrong BID is consumed/quarantined, never delivered as writer success.
  // This ends the run: the legitimate outstanding response has not arrived;
  // only a coordinated fabric reset or that real response can drain ownership.
@@ -200,5 +206,6 @@ int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO c
   b.check((st&8)&&b.doneW==32&&b.jobBs==3,"wrong final-BID fixture");
   b.check(b.read(24)==1&&b.write(12,2)==2,"wrong BID fault not sticky");b.rejects++;
  }
+ #endif
  std::printf("PASS: full-address AXI control attention tiles=%u final_jobs=%u rejects=%u AXIL_writes=%u AXIL_reads=%u AR=%u Rbeats=%u AW=%u Wbeats=%u B=%u WbeforeAW=%u cycles=%u true_exp_mixed_error=%.9g abs=%.9g; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR\n",b.tiles,b.jobs,b.rejects,b.writes,b.reads,b.arCount,b.rCount,b.awCount,b.wCount,b.bCount,b.wBeforeAW,b.cycle,b.worstOutputScaled,b.worstOutputAbs);
 }

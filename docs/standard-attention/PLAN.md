@@ -56,7 +56,8 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
   its parent. See nm37-integration-review.md for elaboration-only limits.
 * Generated NM37 crossbar now passes synthetic dual-master ID/data/error/echo
   routing, backpressure and coordinated queued-write reset tests; see
-  nm37-xbar-review.md. Real-core-through-memory-chain runtime remains pending.
+  nm37-xbar-review.md. Real-core-through-memory-chain runtime now passes with XDMA idle
+  (nm37-memory-path-review.md); combined contention remains pending.
 * Next: exercise production interconnect contention/startup, finish physical host
   transport, and run full-system
   legacy and standard-attention regression. One-query-block prototype tests

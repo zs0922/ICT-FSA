@@ -1,0 +1,1 @@
+PASS: default legacy RTL unchanged apart from structural declaration/instance ordering; standard has one core / one 16x16 PE array; XDMA and adapter control address32, memory256/address34/localID2
