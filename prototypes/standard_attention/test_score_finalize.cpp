@@ -40,6 +40,7 @@ int main() {
  auto reset=[&](){d.reset=1;d.begin_valid=0;d.in_valid=0;d.out_ready=0;tick();tick();d.reset=0;eval();check(!d.protocol_error,"reset must clear fault");check(!d.out_valid,"reset must flush output");};
  auto desc=[&](const Desc&p){d.head_dim=p.dim;d.query_base=p.qb;d.query_end=p.qe;d.key_base=p.kb;d.kv_length=p.kv;d.causal=p.causal;};
  auto begin=[&](const Desc&p){desc(p);d.begin_valid=1;eval();check(d.begin_ready,"begin must be ready at idle");tick();d.begin_valid=0;};
+ auto wait_input=[&](){eval();for(unsigned c=0;c<20&&!d.in_ready&&!d.protocol_error;++c)tick();check(d.in_ready,"input backpressure timeout");};
  auto expect_fault=[&](){eval();check(d.protocol_error,"invalid input not diagnosed");for(unsigned c=0;c<5;c++){d.begin_valid=1;d.in_valid=1;d.out_ready=1;eval();check(!d.begin_ready && !d.in_ready && !d.out_valid,"fault must stop transactions");tick();}rejects++;reset();};
  auto fixture=[&](const Desc&p,unsigned n){
   Tile x{};
@@ -123,7 +124,7 @@ int main() {
  // A bad final beat must not release a partial tile or valid maxima to consumer.
  begin({128,0,16,0,16,false});d.in_valid=1;d.out_ready=1;
  for(unsigned b=0;b<16;b++) {
-  d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(1.0f);
+  wait_input();d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(1.0f);
   if(b==15)d.in_bits[15]=0x7f800000u;
   eval();check(!d.out_valid,"partial invalid tile leaked before final validation");tick();
  }
@@ -131,7 +132,18 @@ int main() {
  begin({16,0,16,0,16,false});d.in_valid=1;d.in_index=2;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(1.0f);tick();expect_fault();
  // Mid-capture reset and reset with a stalled output must discard old metadata,
  // score payload and maxima, allowing a new complete transaction without leaks.
- begin({128,0,16,0,16,true});d.in_valid=1;for(unsigned b=0;b<7;b++){d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}reset();run({64,64,65,64,65,true},tiles);
- begin({16,0,16,0,16,false});d.in_valid=1;for(unsigned b=0;b<16;b++){d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}d.in_valid=0;d.out_ready=0;for(unsigned c=0;c<100&&!d.out_valid;c++)tick();check(d.out_valid,"reset fixture no output");reset();run({128,0,16,16,32,true},tiles);
+ begin({128,0,16,0,16,true});d.in_valid=1;for(unsigned b=0;b<7;b++){wait_input();d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}reset();run({64,64,65,64,65,true},tiles);
+ begin({16,0,16,0,16,false});d.in_valid=1;for(unsigned b=0;b<16;b++){wait_input();d.in_index=b;for(unsigned l=0;l<16;l++)d.in_bits[l]=bits(2.0f);tick();}d.in_valid=0;d.out_ready=0;for(unsigned c=0;c<100&&!d.out_valid;c++)tick();check(d.out_valid,"reset fixture no output");reset();run({128,0,16,16,32,true},tiles);
+ // Sweep capture/FMA/result/commit boundaries in all sixteen input beats.
+ for(unsigned age=0;age<80;++age){
+  begin({128,0,16,0,16,true});unsigned sent=0;
+  for(unsigned c=0;c<age;++c){
+   d.in_valid=sent<16;d.in_index=sent&15;for(unsigned l=0;l<16;++l)d.in_bits[l]=bits(2.f);
+   eval();bool take=d.in_valid&&d.in_ready;tick();if(take)++sent;
+  }
+  reset();for(unsigned c=0;c<10;++c){tick();check(!d.out_valid&&!d.tile_done&&!d.protocol_error,"stale score after reset");}
+  run({64,64,65,64,65,true},tiles);
+ }
+ std::printf("PASS: 80 score arithmetic-boundary reset/restarts\n");
  std::printf("PASS: %u tiles, %u scaled words, %u max checks, %u rejected transactions, %u cycles; real EasyFloat scale + absolute causal/padding mask + masked max; no softmax/PV\n",tiles,words,maxchecks,rejects,cycles);
 }

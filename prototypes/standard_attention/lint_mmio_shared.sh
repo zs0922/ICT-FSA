@@ -28,7 +28,7 @@ done
 sha256sum "${FILES[@]}" "$P/lint_mmio_shared.sh" > "$OUT/source-sha256.txt"
 verilator --version > "$OUT/versions.txt"
 verilator --assert --lint-only --top-module mmio_shared_attention \
- -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV \
+ -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV -DFSA_NORMALIZE_PRODUCT_PIPELINE \
  "${FILES[@]}" > "$OUT/lint.log" 2>&1
 sha256sum -c "$OUT/source-sha256.txt" > "$OUT/source-verification.log"
 echo 'PASS: control + real datapath structural lint only (not runtime or board acceptance)' | tee "$OUT/test.log"

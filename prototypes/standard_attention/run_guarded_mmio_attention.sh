@@ -59,7 +59,7 @@ SHIM
 chmod +x "$OUT/bin/uv"
 export PATH="$OUT/bin:$PATH"
 java -Dfsa.onlineExpPieces="$PIECES" -cp "$OUT/classes:$CP" GenerateAutonomousAttention "$OUT/rtl" > "$OUT/generate.log" 2>&1
-verilator --assert --cc --exe --build -j 4 --top-module guarded_mmio_attention -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV \
+verilator --assert --cc --exe --build -j 4 --top-module guarded_mmio_attention -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV -DFSA_NORMALIZE_PRODUCT_PIPELINE \
  -CFLAGS "-fno-fast-math -ffp-contract=off -DFSA_ONLINE_EXP_PIECES=$PIECES" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
  "$ROOT/prototypes/standard_attention/score_tile.sv" \
  "$ROOT/prototypes/standard_attention/score_capture.sv" \

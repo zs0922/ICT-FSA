@@ -23,7 +23,7 @@ HANDWRITTEN = (
 GENERATED = ("AutonomousAttentionParts.sv",)
 TOP = "axi_control_attention"
 PREFIX = "ICTStandardAttention_"
-DEFINES = ("FSA_INTEGRATED_FINALIZE", "FSA_INTEGRATED_ONLINE", "FSA_INTEGRATED_PV")
+DEFINES = ("FSA_INTEGRATED_FINALIZE", "FSA_INTEGRATED_ONLINE", "FSA_INTEGRATED_PV", "FSA_NORMALIZE_PRODUCT_PIPELINE")
 TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|[A-Za-z_$][A-Za-z0-9_$]*', re.S)
 
 def digest(path: Path) -> str:

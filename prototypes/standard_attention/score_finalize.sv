@@ -15,7 +15,7 @@ module score_finalize (
  output logic [511:0] max_bits, output logic [15:0] max_valid,
  output logic tile_done, output logic protocol_error
 );
- typedef enum logic [1:0] {IDLE, CAPTURE, EMIT, FAULT} state_t;
+ typedef enum logic [2:0] {IDLE, CAPTURE, MULTIPLY, COMMIT, EMIT, FAULT} state_t;
  state_t state;
  logic causal_reg;
  logic [31:0] qb,kb,qe,kl,scale;
@@ -25,9 +25,11 @@ module score_finalize (
  logic [15:0] keeps[0:15];
  logic [31:0] maxima[0:15];
  logic [15:0] seen;
- logic [31:0] scaled[0:15];
+ logic [31:0] scaled[0:15], scaled_hold[0:15];
+ logic [511:0] operands;
+ logic [1:0] arithmetic_age;
  logic [15:0] keep;
- logic bad_input;
+ logic bad_input,bad_result;
  logic [32:0] key_position;
  assign key_position={1'b0,kb}+{29'b0,capture_index};
  assign begin_ready=!reset && state==IDLE;
@@ -52,29 +54,29 @@ module score_finalize (
    // Unified controller elaboration supplies this uniquely named wrapper;
    // standalone tests retain their original generated FMA module.
 `ifdef FSA_INTEGRATED_FINALIZE
-   ScoreScaleFMA multiplier(
+   ScoreScaleFMA multiplier(.clock(clk),
 `else
    FMA multiplier(.clock(clk),.reset(reset),
 `endif
-     .io_a(in_bits[lane*32+:32]),
+     .io_a(operands[lane*32+:32]),
      .io_b(scale),.io_c(32'b0),.io_out(scaled[lane]));
    assign max_bits[lane*32+:32]=maxima[lane];
  end
  always_comb begin
-   bad_input=0;
+   bad_input=0;bad_result=0;
    for(integer lane=0;lane<16;lane++) begin
      // Reject NaN/Inf, subnormals, and conservative tiny normal range that
      // could underflow this scale. This avoids silent EasyFloat FTZ behavior.
      if(in_bits[lane*32+23+:8]==8'hff) bad_input=1;
      if(in_bits[lane*32+:31]!=0 &&
         in_bits[lane*32+23+:8]<=minimum_exponent) bad_input=1;
-     if(scaled[lane][30:23]==8'hff ||
-        (scaled[lane][30:23]==0 && scaled[lane][22:0]!=0)) bad_input=1;
+     if(scaled_hold[lane][30:23]==8'hff ||
+        (scaled_hold[lane][30:23]==0 && scaled_hold[lane][22:0]!=0)) bad_result=1;
    end
  end
  always_ff @(posedge clk) begin
    if(reset) begin
-     state<=IDLE; protocol_error<=0; tile_done<=0; seen<=0;
+     state<=IDLE; arithmetic_age<=0;operands<=0;protocol_error<=0; tile_done<=0; seen<=0;
      capture_index<=0; emit_index<=0;
      qb<=0;kb<=0;qe<=0;kl<=0;scale<=0;causal_reg<=0;minimum_exponent<=0;
      for(integer lane=0;lane<16;lane++) maxima[lane]<=0;
@@ -99,16 +101,29 @@ module score_finalize (
        if(in_index!=capture_index || bad_input) begin
          state<=FAULT;protocol_error<=1;
        end else begin
+         operands<=in_bits;arithmetic_age<=0;state<=MULTIPLY;
+       end
+     end
+     if(state==MULTIPLY) begin
+       if(arithmetic_age<2) arithmetic_age<=arithmetic_age+1'b1;
+       else begin
+         for(integer lane=0;lane<16;lane++) scaled_hold[lane]<=scaled[lane];
+         state<=COMMIT;
+       end
+     end
+     if(state==COMMIT) begin
+       if(bad_result) begin state<=FAULT;protocol_error<=1;end
+       else begin
          keeps[capture_index]<=keep;
          for(integer lane=0;lane<16;lane++) begin
-           scores[capture_index][lane*32+:32]<=keep[lane]?scaled[lane]:32'b0;
+           scores[capture_index][lane*32+:32]<=keep[lane]?scaled_hold[lane]:32'b0;
            if(keep[lane]) begin
-             if(!seen[lane] || greater(scaled[lane],maxima[lane])) maxima[lane]<=scaled[lane];
+             if(!seen[lane] || greater(scaled_hold[lane],maxima[lane])) maxima[lane]<=scaled_hold[lane];
              seen[lane]<=1;
            end
          end
          if(capture_index==15) state<=EMIT;
-         else capture_index<=capture_index+1'b1;
+         else begin capture_index<=capture_index+1'b1;state<=CAPTURE;end
        end
      end
      if(out_valid && out_ready) begin

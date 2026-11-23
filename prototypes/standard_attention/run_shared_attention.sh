@@ -64,7 +64,7 @@ cat > "$OUT/model/Vautonomous_attention.h" <<'HEADER'
 #include "Vshared_attention_test_shell.h"
 using Vautonomous_attention = Vshared_attention_test_shell;
 HEADER
-verilator --assert --cc --exe --build -j 4 --top-module shared_attention_test_shell -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV \
+verilator --assert --cc --exe --build -j 4 --top-module shared_attention_test_shell -DFSA_INTEGRATED_FINALIZE -DFSA_INTEGRATED_ONLINE -DFSA_INTEGRATED_PV -DFSA_NORMALIZE_PRODUCT_PIPELINE \
  -CFLAGS "-fno-fast-math -ffp-contract=off -DFSA_ONLINE_EXP_PIECES=$PIECES" --Mdir "$OUT/model" "$OUT"/rtl/*.sv \
  "$ROOT/prototypes/standard_attention/score_tile.sv" \
  "$ROOT/prototypes/standard_attention/score_capture.sv" \

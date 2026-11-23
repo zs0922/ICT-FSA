@@ -8,7 +8,7 @@ class ControllerAttentionParts(constants: Seq[(BigInt, BigInt)]) extends Module 
   val scale = Module(new ScoreScaleFMA)
   val online = Module(new OnlineSoftmaxArithmetic(constants,pipeline=true))
   val pv = Module(new PVArithmetic)
-  val normalize = Module(new NormalizeArithmetic("true"))
+  val normalize = Module(new NormalizeArithmetic("true",reciprocalFmaStages=2,productFmaStages=2))
   val controllerIO = IO(chiselTypeOf(controller.io))
   val scaleIO = IO(chiselTypeOf(scale.io))
   val onlineIO = IO(chiselTypeOf(online.io))

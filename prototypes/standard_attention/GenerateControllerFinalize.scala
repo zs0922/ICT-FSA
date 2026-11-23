@@ -12,7 +12,7 @@ class ScoreScaleFMA extends Module {
     val c = Input(UInt(32.W))
     val out = Output(UInt(32.W))
   })
-  val arithmetic = Module(new easyfloat.FMA(8, 23, 8, 23))
+  val arithmetic = Module(new easyfloat.FMA(8, 23, 8, 23,nStages=2))
   arithmetic.io <> io
 }
 
