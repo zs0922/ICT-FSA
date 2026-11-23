@@ -47,5 +47,6 @@ The file/operator assertion and SA01 capability are recorded, not a cryptographi
 readback of the loaded design. Actual model outputs now consume FPGA results;
 there is no hidden software fallback. The current scope is a short prompt and
 four generated tokens, not comprehensive language-model quality or long-context
-acceptance. Paired measurements, broader contexts and real recovery coverage
+acceptance. Both models now also completed10 measured CPU/FPGA pairs after3 warmups;
+short-prompt FPGA requests are slower. Broader contexts and real recovery coverage
 remain separate gates. Llama weight access is still outstanding.

@@ -1,0 +1,8 @@
+{
+  "logits.pt": "7d685ab0f9e5ef47b384e08613d321c92683d22125da9799835f67b1bfcdcae5",
+  "calls.json": "e4caa221c729f93b509f6326966413812fa1f46dd01226019cf9bbba7cb6ac8a",
+  "summary.json": "97efe9581ca55edf1cd2f86bdb04102de5b534c93bea9db2552d1fb7da12027f",
+  "provenance.json": "2aac95fd922fdc8bf32223ca05f5a70728d7ae461ece55bfba7a50e248954c6f",
+  "benchmark/samples.jsonl": "6c191b8810d4378a56d807a7c2da5599845d8af992ec2787ceb24131efb4ae8e",
+  "benchmark/summary.json": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+}

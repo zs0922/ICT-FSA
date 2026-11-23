@@ -1,0 +1,65 @@
+{
+  "scope": "single prompt, four generated tokens, CPU FP32 eager vs explicit mixed-precision FPGA attention; 4 CPU threads; not general quality/speedup acceptance",
+  "models": {
+    "qwen3": {
+      "native": {
+        "request_median_seconds": 0.7668113000000858,
+        "request_min_seconds": 0.7116180090001762,
+        "request_max_seconds": 0.8602611689998412,
+        "ttft_median_seconds": 0.2707458884999596,
+        "itl_pooled_median_seconds": 0.16047975749995658,
+        "aggregate_tokens_per_second": 5.275657183042514
+      },
+      "fpga": {
+        "request_median_seconds": 3.0749358384999823,
+        "request_min_seconds": 2.9768691550000312,
+        "request_max_seconds": 3.4215138849999676,
+        "ttft_median_seconds": 0.8630601705000345,
+        "itl_pooled_median_seconds": 0.7405453899999657,
+        "aggregate_tokens_per_second": 1.2741319027542635,
+        "head_stage_medians_seconds": {
+          "prepare_seconds": 0.9985198290007702,
+          "upload_seconds": 0.12987055350106402,
+          "control_submit_seconds": 0.379749161501195,
+          "control_wait_seconds": 0.32556164700349655,
+          "download_seconds": 0.12602839249655062,
+          "total_seconds": 2.0979104900009133
+        }
+      },
+      "cpu_over_fpga_median_speedup": 0.2493747317908761,
+      "samples": 28,
+      "tokens_match_all_samples": true,
+      "completed_tiles_all_fpga_requests": 25088
+    },
+    "deepseek-qwen": {
+      "native": {
+        "request_median_seconds": 1.3011139655001216,
+        "request_min_seconds": 1.2918837119998443,
+        "request_max_seconds": 1.4631016600001203,
+        "ttft_median_seconds": 0.5009726734999731,
+        "itl_pooled_median_seconds": 0.2654364470000701,
+        "aggregate_tokens_per_second": 2.9882638878497434
+      },
+      "fpga": {
+        "request_median_seconds": 3.193732195500047,
+        "request_min_seconds": 2.9591281619998426,
+        "request_max_seconds": 3.605479689000049,
+        "ttft_median_seconds": 0.9723157030000493,
+        "itl_pooled_median_seconds": 0.7117826989999685,
+        "aggregate_tokens_per_second": 1.2255907773171362,
+        "head_stage_medians_seconds": {
+          "prepare_seconds": 0.7674804580027512,
+          "upload_seconds": 0.0948317270009511,
+          "control_submit_seconds": 0.3028852795026751,
+          "control_wait_seconds": 0.2442217400040363,
+          "download_seconds": 0.0950083254982701,
+          "total_seconds": 1.61298115399984
+        }
+      },
+      "cpu_over_fpga_median_speedup": 0.40739607639406483,
+      "samples": 28,
+      "tokens_match_all_samples": true,
+      "completed_tiles_all_fpga_requests": 18816
+    }
+  }
+}
