@@ -15,13 +15,16 @@ See [the milestone plan](PLAN.md) for the final goal, acceptance gates and curre
 ## Current evidence and remaining acceptance
 
 Source now also contains a [score output-register experiment](score-prefetch-review.md)
-with unit, whole-core, selected real-input and elaboration acceptance;
-startup/model-schedule/physical validation is pending.
+with unit, whole-core, selected real-input, elaboration and generated startup
+acceptance. Its 128-tile / two-task 1024-KV long-context regression passes;
+complete Qwen/DeepSeek replays are running;
+physical validation is pending. Startup evidence does not establish hardware CDC
+acceptance.
 The frozen normalization-publication candidate described below remains the
 preceding full-board run. The score-register package now has its own physical
 run (`yODsPs`). Rebuilding current source includes the newer experiment.
 
-The current integration candidate includes [normalization result publication
+The preceding frozen candidate includes [normalization result publication
 staging](normalize-publication-review.md) and [explicit PV-result FTZ](deepseek-pv-underflow.md).
 Its bundle SHA256 is
 `a4e06158d08c5cf57cdfeaad195da1b764dabf361e29271b72d04f09885c5e92`

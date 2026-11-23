@@ -97,3 +97,14 @@ inspection is running at `/tmp/fsa-reset-chain-audit01`, using
 `NRHb7C` routed checkpoint. It enumerates all three cells, attributes and pin/net
 connections and re-reports CDC. No constraint is relaxed or checkpoint changed;
 this pending diagnosis is not CDC acceptance and does not alter live builds.
+
+## Long-context acceptance
+
+`/tmp/fsa-long-attention.PjmDDm` exits 0 with all recorded input hashes verified.
+It completes two causal d128 tasks over 1024 KV tokens: one prefill-tail query
+block and one-token decode, 128 tiles and two final writes, with no reset between
+tasks. Mixed and absolute error are both 4.90143848e-7. The fixture takes
+1799496 cycles versus 1797823 for the normalization-publication predecessor;
+this includes register-loading and polling effects, not an end-to-end speedup.
+Evidence: `evidence/score-prefetch-long-context`. Complete real-model input
+replays and physical acceptance remain pending; this is simulated RTL.
