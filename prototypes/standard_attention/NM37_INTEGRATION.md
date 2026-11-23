@@ -81,3 +81,5 @@ explicit recovery, never hidden software fallback. No pretrained model is run
 by these commands. See [acceptance](../../docs/standard-attention/nm37-integration-review.md).
 
 The standard control path uses AXI4Buffer without AXI4Fragmenter: XDMA Lite emits single-word accesses, and the scalar response ABI does not carry Fragmenter echo metadata. The control-path test uses actual generated buffer/adapter RTL with the real core; it stalls all memory inputs and does not test HBM traffic or clock-domain converters.
+
+Physical build entry: [independent NM37 implementation](../../docs/standard-attention/physical-bringup.md). It creates fresh vendor IP and does not export/program a bitstream.

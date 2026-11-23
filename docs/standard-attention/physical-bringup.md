@@ -1,0 +1,46 @@
+# Standard-attention NM37 physical bring-up
+
+The new SA01 design needs a new whole-board build. The existing A150/IFETCH
+bitstream implements a different interface and is not usable for this backend.
+
+```bash
+export FSA_VIVADO=/opt/Xilinx_2020.2/Vivado/2020.2/bin/vivado
+bash prototypes/standard_attention/run_nm37_implementation.sh "$ELAB_RESULT"
+```
+
+Use an accepted elaboration result from `NM37_INTEGRATION.md`. The runner first
+rechecks original elaboration source hashes and structural checks. It creates a
+new `/tmp/fsa-nm37-standard-implementation.*` directory, copies generated RTL,
+constraints, IP scripts and the board shell, and records SHA256 hashes. Sources
+come from both firtool file lists, deduplicated and required to be local files.
+Fresh IP is generated for `xcvu37p_CIV-fsvh2892-2L-e` at DUT150/APB100. No old
+checkpoint is read. The script runs synth/opt/place/route and emits timing,
+utilization, clocks, CDC, check_timing and exceptions. It does not export a bit
+or program any device.
+
+This first physical candidate uses the shell's placement/routing directives
+without applying the old core's separately audited reset-replication pass.
+That pass's assumptions must be checked against the new netlist before reuse.
+Failure to meet 150MHz is an experiment result, not permission to relabel the
+image or relax clock constraints. Reports and failed attempts remain intact.
+
+The runner's final guard checks expected clock periods and nonnegative global
+setup/hold slack. This is **not release acceptance**: pulse-width/min-period,
+unconstrained endpoints, exceptions, CDC/reset structure, DRC and complete
+resource reports still need inspection. A successful process alone is not an
+approved image. No release marker or bitstream is produced by this runner.
+
+## First launched candidate
+
+- RTL elaboration: `/tmp/fsa-nm37-attention-elaboration.XPGN3c`.
+- Output: `/tmp/fsa-nm37-standard-implementation.9gSApf`.
+- Source parent: `d9e2c6a4`; first runner/Tcl snapshot under the output directory.
+- Tool observed: Vivado `2020.2_AR75986`.
+- Status at checkpoint: live IP generation, no synthesis/timing result yet.
+- Inspect `implementation.log`, then `exit-code.txt` when terminal; never infer
+  process completion from a temporarily quiet log. `inputs.json` binds frozen
+  input files and the runner rechecks them after Vivado exits.
+
+Hardware testing remains blocked until a new image passes physical acceptance
+and is explicitly programmed by the operator. Software/model work can continue
+independently. No pretrained model or hardware result is claimed here.
