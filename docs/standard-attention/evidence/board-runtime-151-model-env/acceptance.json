@@ -1,0 +1,11 @@
+{
+  "online_install_exit": 2,
+  "online_install_reason": "PyPI connect timeout",
+  "offline_archive_sha256": "1b6ce617fb645a85a9a4f700676bf1c2a0e19f61eb6e4f7b55364942e7f46f45",
+  "offline_files_verified": 3373,
+  "software_tests_passed": 10,
+  "software_tests_exit": 0,
+  "hardware_access": false,
+  "qwen_snapshot_files_verified": 7,
+  "scope": "isolated dependencies and runner software tests; not board inference"
+}

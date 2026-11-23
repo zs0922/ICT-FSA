@@ -218,3 +218,32 @@ loaded-image verification. Transformers is absent from the inspected environment
 so a separate pinned model environment remains to be prepared before pretrained
 execution. The runtime directory is a source subset for execution, not a full
 RTL/source reproduction checkout. Old source/build/test directories were unchanged.
+
+### Isolated pinned dependencies on151
+
+Direct PyPI installation timed out (exit2); its attempt01 directory and log are
+preserved. An offline copy of the18 pinned distributions from the validated
+local model environment was unpacked into `model-packages-attempt02`, separately
+from the old Python environment. All3373 copied file hashes match; the bundle
+SHA256 is `1b6ce617fb645a85a9a4f700676bf1c2a0e19f61eb6e4f7b55364942e7f46f45`.
+Use the existing Python interpreter read-only with this explicit target:
+
+```bash
+export RUNTIME=/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238
+export PYTHON=/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python
+export PYTHONPATH="$RUNTIME/model-packages-attempt02"
+```
+
+Ten pretrained-runner software tests pass in that configuration, including
+no-fallback accounting and failure preservation. This copied dependency set was
+validated on these x86_64/CPython3.13 hosts; it is not a portable replacement for
+installing the pinned dependencies on arbitrary systems. Exact versions, file
+hashes and failure/success logs are in `evidence/board-runtime-151-model-env`.
+The pinned Qwen snapshot is under `$RUNTIME/model-snapshots/` with its revision
+as directory name; all seven files match the committed snapshot lock. No FPGA
+execution or programmed-image identity follows from staging these files.
+
+The real pinned Qwen3-0.6B tokenizer/model also load successfully on CPU in
+that staged environment (28layers,596049920parameters, Transformers4.51.3,
+Torch2.6.0+cu124). `qwen-cpu-load01.json` records zero FPGA calls. This proves
+CPU initialization only, not generation or hardware model acceptance.
