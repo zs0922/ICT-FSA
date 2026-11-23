@@ -342,7 +342,7 @@ Production MMIO/shared AXI, physical implementation and real-model execution
 remain pending. No board results or existing builds were modified.
 
 
-## Autonomous descriptor checkpoint (latest)
+## Autonomous descriptor checkpoint
 
 The new isolated top connects Q/K memory loading to real scratchpad and owns
 LOAD/reserve/DOT handshakes. A descriptor is validated before any memory traffic;
@@ -358,3 +358,23 @@ This replaces manual testbench preload/command injection. It is not yet the
 production frontend: separate simulated AXI ports, shared board routing/MMIO,
 host allocation lifetime and full model/physical validation remain separate gates.
 No bitstream or board performance is claimed.
+
+
+## Shared attention read-port checkpoint (latest)
+
+Q/K and V now connect through an explicit two-owner router to one AXI256 read
+interface in the isolated attention wrapper. Production DMA/IFETCH are unchanged.
+Each owner has at most one outstanding burst; response IDs select the owning
+reader, and a held AR remains committed across faults. A routing fault suppresses
+new descriptors and successful completion in the same cycle it is detected.
+
+See [reproduction](../../prototypes/standard_attention/SHARED_READ.md),
+[contract/source review](shared-read-contract.md) and
+[independent acceptance](shared-read-review.md). The full attention test retains
+real SRAM/PE and numerical checks; a separate router test exercises concurrency
+that the current sequential Q/K-then-V scheduler does not create. A compute-stub
+test checks fault-versus-completion priority without claiming arithmetic coverage.
+
+The next gate is actual board master allocation/ID remapping and MMIO completion
+integration, followed by legacy regression and implementation. This prototype
+adds no board measurement, real-model result or bitstream.

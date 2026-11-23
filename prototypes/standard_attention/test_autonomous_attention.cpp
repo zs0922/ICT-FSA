@@ -231,7 +231,13 @@ struct Bench {
   if(heldAR)check(d.ar_valid&&d.ar_address==heldARAddress&&d.ar_len==heldARLen&&d.ar_size==5&&d.ar_burst==1,"AXI AR changed stalled");heldAR=d.ar_valid&&!d.ar_ready;heldARAddress=d.ar_address;heldARLen=d.ar_len;
   if(d.ar_valid&&d.ar_ready){check(innerBegun&&tileWrites==qkData.size()/16,"V fetch before QK compute begin");check(!busOutstanding,"multiple outstanding V bursts");check(d.ar_address==valueAddress+uint64_t(busRequested)*32,"V AXI address");unsigned beats=d.ar_len+1;check(beats==std::min({16u,valueDim*2-busRequested,unsigned((4096-(d.ar_address&4095))/32)}),"V AXI burst/boundary");check(d.ar_size==5&&d.ar_burst==1,"V AXI attributes");burstAddress=d.ar_address;busBeats=beats;busPos=0;busOutstanding=true;busRequested+=beats;axiBursts++;}
   if(d.r_valid&&d.r_ready){check(busOutstanding,"unexpected accepted R");busPos++;busReturned++;axiWords+=8;busPending=false;if(d.r_last)busOutstanding=false;}
-  d.clk=1;d.eval();d.clk=0;d.eval();cycle++;
+  d.clk=1;d.eval();
+  // The memory model retires each accepted beat at this rising edge. Withdraw
+  // its VALID before evaluating post-edge combinational diagnostics: otherwise
+  // the old last beat appears as a new response after the router frees its RID.
+  // Pending (not accepted) beats keep VALID and their payload stable.
+  d.qk_r_valid=qkPending;d.r_valid=busPending;d.b_valid=bPending;
+  d.clk=0;d.eval();cycle++;
  }
  void reset(){
   // Compute faults do not cancel AXI: drain every issued transaction before reset.

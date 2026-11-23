@@ -1,0 +1,1 @@
+PASS: control-only shared wrapper fault gate checks=65 cases=4; normal completion/admission, unknown or unissued RID simultaneous inner_done/desc_valid, combinational suppression, sticky fault, reset recovery; stub core excludes arithmetic acceptance

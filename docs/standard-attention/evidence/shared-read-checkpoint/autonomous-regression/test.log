@@ -1,0 +1,3 @@
+WRITEBACK: bursts=250 words=27840 B=250 W-before-AW=485 successful_jobs=30 successful_words=27392
+MEMORY: QK bursts=580 FP16words=119344 V bursts=570 FP32words=58624
+PASS: autonomous attention tiles=109 jobs=30 values=58624 finalwords=28160 weights=28672 raw=59392 SRAM=118784 rejects=31 stalls=1515 cycles=146202 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05

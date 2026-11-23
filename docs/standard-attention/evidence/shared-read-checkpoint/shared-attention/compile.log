@@ -1,0 +1,6 @@
+[0.002s][warning][perf,memops] Cannot use file /tmp/hsperfdata_zhangsi/34 because it is locked by another process (errno = 11)
+warning: 1 deprecation (since 2.13.0)
+warning: 3 deprecations (since 2.13.2)
+warning: 4 deprecations in total; re-run with -deprecation for details
+warning: 691 feature warnings; re-run with -feature for details
+4 warnings

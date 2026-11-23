@@ -1,0 +1,5 @@
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/attention_shared_read.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/shared_autonomous_attention.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/shared_fault_gate_core_stub.sv: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/test_shared_fault_gate.cpp: OK
+/home/zhangsi/tmp/FSA-m1/a150-standard-attention/prototypes/standard_attention/run_shared_fault_gate.sh: OK

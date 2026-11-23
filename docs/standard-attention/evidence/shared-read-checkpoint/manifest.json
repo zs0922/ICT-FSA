@@ -1,0 +1,135 @@
+{
+  "baseline_commit": "30f07ce1",
+  "root_acceptance": true,
+  "runs": {
+    "router": {
+      "result_directory": "/tmp/fsa-attention-shared-read.XhAoU4",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "summary": [
+        "PASS: shared read requests=386 responses=3178 quarantined=4 faults=4 concurrent_cycles=7125 ARstalls=243 cycles=8766; independent owners, RID reorder, backpressure, reader-owned RRESP/early-late RLAST, irrevocable AR fault drain"
+      ],
+      "evidence_sha256": {
+        "test.log": "4b9ccd03264bb60cc971f419a99a22faec0750dce005ec1268b07f96d93ff599",
+        "build.log": "6372bdf8e71e36cd78afa3fc7b8d0540be615223217385e620abacd715c070e1",
+        "source-sha256.txt": "32b797a183fc34e4b9ad1c8ebf55dafbe8f4de7dafe5fa056f859f36ea3b6283",
+        "source-verification.log": "a30f94336877d40908e4602c4961eef89ded24ffc84fe9aa35bb316098cd344b",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed; tool version text unchanged"
+    },
+    "fault-gate": {
+      "result_directory": "/tmp/fsa-shared-fault-gate.yoGzjL",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "summary": [
+        "PASS: control-only shared wrapper fault gate checks=65 cases=4; normal completion/admission, unknown or unissued RID simultaneous inner_done/desc_valid, combinational suppression, sticky fault, reset recovery; stub core excludes arithmetic acceptance"
+      ],
+      "evidence_sha256": {
+        "test.log": "0229274ab31ed754ee048cbe3e3dcdbd86e65720bd2539fc5a5fbc2470659042",
+        "build.log": "7224f4c1fd83d47a5e3ee88b94333df9ad0a58185828f011b4ee0a11737ac7c9",
+        "source-sha256.txt": "259564e8d9939c5e8854d05bd2992568427c6d9950b4fcda0b05fe517a14e90e",
+        "source-verification.log": "3db6c1b8f3110b223df661975b808af8fa16d0d9bb9fa87b22091708b7e1f019",
+        "versions.txt": "859c34c8c1f3afc654b3c6cc85de7234709321fa8ca9268ad752c68f37d44882"
+      },
+      "raw_versions_sha256": "ceb6e488f57919ef2e298998db6356d8f4fab209a1a1de61eedc8d85c24b889a",
+      "archive_normalization": "versions.txt trailing empty lines trimmed; tool version text unchanged"
+    },
+    "autonomous-regression": {
+      "result_directory": "/tmp/fsa-autonomous-attention.0NLNRu",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "summary": [
+        "WRITEBACK: bursts=250 words=27840 B=250 W-before-AW=485 successful_jobs=30 successful_words=27392",
+        "MEMORY: QK bursts=580 FP16words=119344 V bursts=570 FP32words=58624",
+        "PASS: autonomous attention tiles=109 jobs=30 values=58624 finalwords=28160 weights=28672 raw=59392 SRAM=118784 rejects=31 stalls=1515 cycles=146202 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05"
+      ],
+      "evidence_sha256": {
+        "test.log": "75d9a9a24d07847aeb7ae6e3a1512f22535f0062a5faec76a8dc8a1a6fdf9917",
+        "build.log": "e836e6f26665332a8fc19f042cf959efa872b84ee26c3fa4698e665be64fab16",
+        "source-sha256.txt": "e2dd515adbe49ed2002930478eadc06c6727f71be8b90731b27532a45318bf30",
+        "source-verification.log": "ae3ef6eddf9dfce0da74dbf8735c2f183003b7ecfb4814637074c5542f336258",
+        "versions.txt": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+        "compile.log": "760dae1e434d529bf63de4208f9e0e9a674c4494fb802362fc03857a5eeb7bba",
+        "generate.log": "266bb147db68c0381b643eb922363dd9e26d70163114bdad8baf45cab7ee0c98",
+        "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+        "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+        "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+        "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291"
+      },
+      "generated_rtl_sha256": {
+        "AutonomousAttentionParts.sv": "e11f0d30db83ecff53097f0def4f1b8391d6f510bbf84a64dd59847cc8cc26a4"
+      }
+    },
+    "shared-attention": {
+      "result_directory": "/tmp/fsa-shared-attention.Ugu0sH",
+      "runner_exit": 0,
+      "source_verification": "passed",
+      "summary": [
+        "WRITEBACK: bursts=250 words=27840 B=250 W-before-AW=481 successful_jobs=30 successful_words=27392",
+        "MEMORY: QK bursts=580 FP16words=119344 V bursts=570 FP32words=58624",
+        "PASS: autonomous attention tiles=109 jobs=30 values=58624 finalwords=28160 weights=28672 raw=59392 SRAM=118784 rejects=31 stalls=1530 cycles=146760 true_exp_mixed_error=2.57985208e-05 abs=3.31233497e-05"
+      ],
+      "evidence_sha256": {
+        "test.log": "394899720c9fb13d09baf6e153ac3451c054f9294b19ca542b3b52cd107d72ae",
+        "build.log": "9e2cfe6d4adb459f167d5b5d00c1c697e827f424197824748bdadc6f8e12c451",
+        "source-sha256.txt": "48ccdc6f3f4baf588a295f40d61da73dd3be158f2c8507fd6decaf08d1a5374a",
+        "source-verification.log": "bf8e937851fd7147b9edfe8aab2294d8cc6407e5df8598a099a43a81bc29d4ea",
+        "versions.txt": "230adac0ff9acfc6d769b5a45901a9531a4765cd3a1f9499f5e4c80df17ef744",
+        "compile.log": "5ad69379de0048a0bbdb5f5d4822fc57fd32a371a11776b4d79d4804e2008b37",
+        "generate.log": "d082c90653065a10f9c56e02287f2c4bd1ca7ccde1021e932a08d197e7130a89",
+        "compiler-sha256.txt": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+        "constant-python.log": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+        "exp-pieces.txt": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+        "attention-output.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "attention-expected.bin": "e3c5ccc34568a508de36c8a648a9eb77b8b9120e2c5311f770ba3a22f38be330",
+        "python-readback.log": "4d3ec96afe811d83185780c1f0eef249bcb2a37b1534fcd356779f7adeda1291"
+      },
+      "generated_rtl_sha256": {
+        "AutonomousAttentionParts.sv": "e11f0d30db83ecff53097f0def4f1b8391d6f510bbf84a64dd59847cc8cc26a4"
+      }
+    }
+  },
+  "diagnostics_excluded": [
+    {
+      "path": "/tmp/fsa-shared-attention.EGo4ZS",
+      "reason": "first diagnostic passed numerical suite but wrapper changed during execution; source verification failed"
+    },
+    {
+      "path": "/tmp/fsa-shared-attention.FxmYe8",
+      "reason": "FAIL B fault side effect fixture cycle=140608; stale accepted response VALID in testbench, fixed and fresh-rerun"
+    }
+  ],
+  "scope": {
+    "independent_concurrent_router_test": true,
+    "stub_fault_priority_test_not_arithmetic": true,
+    "shared_single_read_interface_integration": true,
+    "real_controller_sram_pe": true,
+    "production_dma_modified": false,
+    "board_interconnect_integrated": false,
+    "mmio_integrated": false,
+    "physical_implementation": false,
+    "bitstream": false,
+    "real_model_execution": false
+  },
+  "numerics": {
+    "max_true_exp_mixed_error": 2.57985208e-05,
+    "max_true_exp_absolute_error": 3.31233497e-05,
+    "true_exp_mixed_limit": 0.002,
+    "arithmetic_oracle_mixed_limit": 5e-07,
+    "successful_kv_tiles_per_full_run": 109,
+    "successful_final_jobs_per_full_run": 30,
+    "successful_fp32_values_per_full_run": 27392,
+    "rejection_cases_per_full_run": 31,
+    "computed_values_including_failed_jobs_per_full_run": 28160,
+    "written_values_including_partial_failed_jobs_per_full_run": 27840,
+    "fixture_cycles_not_performance": true
+  },
+  "python_source_sha256": {
+    "examples/standard_attention/verify_attention_readback.py": "60e92c1b24e46b38bb5954a8ab4c6a50c91681fb5f7b939875ce955456452032",
+    "examples/standard_attention/output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  }
+}

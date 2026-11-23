@@ -1,0 +1,24 @@
+Current source class: fsa.frontend.AttentionQKFetch: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.frontend.AttentionOutputWrite: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.frontend.AttentionValueFetch: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: easyfloat.FMA: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: easyfloat.MulAddExp2: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: easyfloat.Reciprocal: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.arithmetic.FPArithmeticImpl: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.sa.PE: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.sa.CMP: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.sa.SystolicArray: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.BankedSRAM: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.InputDelayer: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.MatrixEngineController: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.MatrixControlFSM: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.ControlGen: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: fsa.LoadStationary: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: ControllerScoreParts: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: ScoreScaleFMA: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: OnlineSoftmaxArithmetic: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: PVArithmetic: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Current source class: NormalizeArithmetic: file:/tmp/fsa-shared-attention.Ugu0sH/classes/
+Online EXP2 pieces: 64; normalization reciprocal seed: true (.75)
+EXP2 slopes: 3eb268fa,3eb45a52,3eb65116,3eb84d52,3eba4f17,3ebc5675,3ebe637a,3ec07637,3ec28ebc,3ec4ad18,3ec6d15c,3ec8fb98,3ecb2bde,3ecd623d,3ecf9ec7,3ed1e18d,3ed42aa1,3ed67a13,3ed8cff7,3edb2c5d,3edd8f58,3edff8fa,3ee26955,3ee4e07e,3ee75e86,3ee9e380,3eec6f80,3eef029a,3ef19ce2,3ef43e6a,3ef6e748,3ef99791,3efc4f58,3eff0eb2,3f00eadb,3f02523b,3f03bd86,3f052cc5,3f06a004,3f08174e,3f0992ae,3f0b122f,3f0c95de,3f0e1dc6,3f0fa9f1,3f113a6e,3f12cf46,3f146888,3f16063e,3f17a875,3f194f3b,3f1afa9a,3f1caaa2,3f1e5f5d,3f2018da,3f21d726,3f239a4e,3f25625f,3f272f68,3f290176,3f2ad897,3f2cb4da,3f2e964c,3f307cfd
+EXP2 intercepts: 3f59347d,3f5a2947,3f5b1ccd,3f5c0f02,3f5cffd6,3f5def3c,3f5edd22,3f5fc97a,3f60b434,3f619d40,3f62848c,3f636a09,3f644da6,3f652f4f,3f660ef5,3f66ec85,3f67c7ed,3f68a119,3f6977f6,3f6a4c72,3f6b1e78,3f6bedf5,3f6cbad3,3f6d84fe,3f6e4c60,3f6f10e5,3f6fd275,3f7090fa,3f714c5e,3f72048a,3f72b965,3f736ad7,3f7418c9,3f74c321,3f7569c6,3f760c9e,3f76ab8e,3f77467d,3f77dd4e,3f786fe7,3f78fe2b,3f7987fe,3f7a0d42,3f7a8dda,3f7b09a8,3f7b808c,3f7bf269,3f7c5f1f,3f7cc68c,3f7d2891,3f7d850c,3f7ddbdc,3f7e2cdd,3f7e77ed,3f7ebce9,3f7efbac,3f7f3411,3f7f65f3,3f7f912b,3f7fb594,3f7fd307,3f7fe95a,3f7ff865,3f800000
