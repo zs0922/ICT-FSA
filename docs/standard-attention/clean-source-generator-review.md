@@ -44,3 +44,19 @@ the newly built JAR; package and board structural comparison; appropriate core
 regressions. Existing routed candidates remain tied to their original frozen
 inputs until those comparisons complete. Do not replace a running job's JAR or
 declare its result to have come from this new build.
+
+## Assembly experiment scheduled after dependency validation
+
+`/tmp/fsa-standard-clean-assembly01.sh` waits behind the completed dependency
+report (172 pins, expected source commit) before compiling. The separate
+launcher is `/tmp/fsa-standard-clean-assembly01-launch.log`; new output is
+`/tmp/fsa-standard-clean-assembly01`. It has a 30-minute dependency-wait timeout
+and records assembly exit status, Java version, dependency identity, source
+status before/after, and JAR hash on success. No historical JAR is an input.
+
+This experiment deliberately uses installed OpenJDK17.0.21.1 with sbt1.8.2,
+four active processors and an 8-GiB heap. It is a compatibility experiment,
+not a claim to reproduce the legacy JDK20 environment. Existing sbt boot/Ivy
+and Coursier download caches may be reused; source `target` directories and
+assembly output are new. A successful assembly alone will not establish
+RTL equivalence or physical acceptance.
