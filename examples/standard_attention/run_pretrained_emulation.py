@@ -1,4 +1,4 @@
-"""Pinned Qwen3 pretrained comparison using software SA01 protocol emulation.
+"""Pinned pretrained comparison using software SA01 protocol emulation.
 
 Never accesses FPGA. Native CPU vs host/backend emulation timings are not FPGA
 performance. No hidden fallback: adapter exceptions terminate the run.
@@ -17,32 +17,47 @@ from transformers_adapter import TransformersAttentionAdapter
 
 REVISION='c1899de289a04d12100db370d81485cdf75e47ca'
 
+MODELS={
+    'qwen3': ('qwen3_snapshot.json', {'model_type':'qwen3','num_hidden_layers':28,
+        'num_attention_heads':16,'num_key_value_heads':8,'head_dim':128}),
+    'deepseek-qwen': ('deepseek_snapshot.json', {'model_type':'qwen2','num_hidden_layers':28,
+        'num_attention_heads':12,'num_key_value_heads':2,'hidden_size':1536,
+        'use_sliding_window':False}),
+}
+
+def file_sha256(path):
+    h=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b''):h.update(chunk)
+    return h.hexdigest()
+
+def validate_snapshot(snapshot,model_name):
+    lock_name,expected=MODELS[model_name]
+    lock=json.loads(Path(__file__).with_name(lock_name).read_text())
+    if snapshot.name!=lock['revision']:raise ValueError('expected pinned snapshot directory')
+    config=json.loads((snapshot/'config.json').read_text())
+    if any(config.get(k)!=v for k,v in expected.items()):
+        raise ValueError('snapshot config differs from pinned model target')
+    files={f.name:file_sha256(f) for f in sorted(snapshot.iterdir()) if f.is_file()}
+    if files!=lock['files']:raise ValueError('model/config/tokenizer file set or SHA256 mismatch')
+    return lock,files
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--snapshot',type=Path,required=True)
+    p.add_argument('--model',choices=MODELS,default='qwen3')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--prompt',default='The capital of France is')
     p.add_argument('--new-tokens',type=int,default=4)
     p.add_argument('--threads',type=int,default=4)
     a=p.parse_args()
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
-    if a.snapshot.name!=REVISION:raise ValueError('expected pinned snapshot directory')
+    if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
+    lock,files=validate_snapshot(a.snapshot,a.model)
     a.out.mkdir(parents=True,exist_ok=False)
-    config=json.loads((a.snapshot/'config.json').read_text())
-    expected={'model_type':'qwen3','num_hidden_layers':28,'num_attention_heads':16,
-              'num_key_value_heads':8,'head_dim':128}
-    if any(config.get(k)!=v for k,v in expected.items()):
-        raise ValueError('snapshot config differs from pinned Qwen3 target')
     torch.set_num_threads(a.threads)
     torch.manual_seed(42)
-    files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(a.snapshot.iterdir()) if f.is_file()}
-    weights=list(a.snapshot.glob('*.safetensors'))
-    if not weights:raise ValueError('no completed model weight file')
-    for weight in weights:
-        blob=weight.resolve().name
-        if len(blob)!=64 or files[weight.name]!=blob:
-            raise ValueError('weight SHA256 does not match immutable hub blob identity')
-    provenance={'repo':'Qwen/Qwen3-0.6B','revision':REVISION,'files':files,
+    provenance={'repo':lock['repo'],'revision':lock['revision'],'files':files,
         'torch':torch.__version__,'transformers':transformers.__version__,
         'threads':a.threads,'model_dtype':'float32','fpga_calls':0,
         'mode':'software-SA01-protocol-emulation','prompt':a.prompt}
@@ -82,6 +97,7 @@ def main():
     t2=EmulatedTransport();b2=AttentionBackend(t2,workspace_base=0,workspace_limit=24576)
     ad2=TransformersAttentionAdapter(model,b2,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
     with ad2:free_ids,free_logits,free_times=run()
+    if len(ad2.records)!=expected:raise RuntimeError('missing free-generation attention dispatches')
     summary={**provenance,'prompt_token_ids':tokens.tolist(),'new_tokens':a.new_tokens,
         'native_token_ids':native_ids,'emulated_teacher_forced_argmax':actual_ids,'emulated_free_token_ids':free_ids,
         'native_text':tokenizer.decode(native_ids),'emulated_free_text':tokenizer.decode(free_ids),
