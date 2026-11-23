@@ -89,8 +89,8 @@ log, bitstream or old result is overwritten. Programming remains operator-driven
 
 ## Current candidate checkpoint
 
-The active package is the QK-accumulation-staged candidate, SHA256
-`7e5425eead04636df9d4ef92b090488c281c53cc6f3697cf1f3a657aa1dd52a7`.
+The active package is the QK-accumulation-staged candidate with explicit PV-result FTZ, SHA256
+`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`.
 It includes internal PV, online softmax, normalization, score finalization and QK
 accumulation staging. Legacy PE defaults are unchanged.
 
@@ -101,7 +101,8 @@ accumulation staging. Legacy PE defaults are unchanged.
   block and one-token decode, not all 1024 prefill queries (`long-context-review.md`).
 * Latest Qwen all-head replay (1792 cases) is running. DeepSeek full-head replay
   failed on case 672 due to legitimate PV arithmetic underflow being rejected;
-  see `deepseek-pv-underflow.md`. A functional repair and fresh replay are required. Their completion cannot be inherited from the accepted
+  see `deepseek-pv-underflow.md`. The FTZ repair passes unit and real-case/whole-core checks; fresh full replays and
+  physical implementation are running (`deepseek-pv-underflow.md`). Their completion cannot be inherited from the accepted
   older PV-only package's 1792-case replay.
 * Latest DeepSeek selected-head replay passes 28 real inputs, including score
   range 161.15, with mixed error 1.1282081e-5 (`deepseek-pretrained-review.md`).

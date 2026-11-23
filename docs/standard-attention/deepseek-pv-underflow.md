@@ -94,3 +94,12 @@ remain AR512/R7200/AW137/W1888/B137; source verification and independent Python
 first-tile checks pass. Cycles and maximum error match the preceding QK-staged
 fixture. Evidence: `evidence/pv-ftz-integrated`. New complete Qwen/DeepSeek replays
 and NM37 elaboration are running; no physical or board acceptance is implied.
+
+Fresh NM37 elaboration `/tmp/fsa-nm37-attention-elaboration.WdCgB7` completes
+with source hashes and structural audit passing: default legacy RTL unchanged
+apart from ordering, exactly one standard core / 16x16 array, control address32,
+memory256/address34/localID2. Evidence: `evidence/pv-ftz-elaboration`.
+Full implementation is running at `/tmp/fsa-nm37-standard-implementation.G3vGhc`;
+generated startup regression at `/tmp/fsa-nm37-startup-path.9QClJN`. Complete
+Qwen/DeepSeek replays and the 1024-KV long-context test are also pending. These
+jobs use the new FTZ bundle and do not overwrite earlier failed results.
