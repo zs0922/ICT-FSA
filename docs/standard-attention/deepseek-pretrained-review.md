@@ -101,3 +101,21 @@ not yet accepted. This dedicated runner preserves the existing frozen Qwen runs;
 its shared C++ fixture labels cases as “Qwen” (the model family), but the verified
 manifest identifies DeepSeek. No closed-loop model or board claim follows from
 captured operand replay.
+
+## Selected-head actual RTL result
+
+The 28 selected-head replay completes with exit 0 and post-run source hash checks.
+It passes 28 final jobs with max mixed error 1.1282081e-5 and max absolute error
+1.77039758e-5 in 427583 simulation cycles. Existing limits are unchanged. The
+first-layer 161.1484375 score-range capture also passes: independent FP64 dot /
+true-exp / PV reference error is 1.89703808e-12 on 2048 output values, and Python
+readback matches the C++ arithmetic oracle exactly for that first capture. This
+small error is specific to that input, not a general wide-range error guarantee.
+Evidence: `evidence/deepseek-selected-rtl`.
+
+All 12 heads in all 28 layers are now captured for one prefill plus three decode
+calls: 1344 cases, with GQA ratio six verified. Full replay is active at
+`/tmp/fsa-deepseek-captured-attention.0l73SX`, from
+`/tmp/fsa-deepseek-all-heads-decode01`. Its source manifest additionally binds the
+model lock file. This full run and closed-loop model/board execution remain
+unaccepted; selected-head success does not stand in for them.
