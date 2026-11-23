@@ -44,6 +44,51 @@ class AttentionBackend:
         finally:
             self.lock.release()
 
+    def grouped_attention(self, q, k, v, *, query_start=0, causal=True,
+                          timeout_seconds=10):
+        """BHLD GQA with explicit FP16 Q/K and FP32 V; no implicit repeat/cast.
+
+        All batches/heads are validated before submitting the first head. The
+        device workspace is serially reused under the same backend lock.
+        """
+        if not self.lock.acquire(blocking=False):
+            raise RuntimeError('backend already in use')
+        try:
+            begin=self.clock()
+            if self.poisoned or self.port.poisoned:
+                raise RuntimeError('session poisoned; coordinated recovery required')
+            if any(not isinstance(x,torch.Tensor) or x.ndim!=4 for x in (q,k,v)):
+                raise ValueError('expected BHLD tensors')
+            b,h,l,d=q.shape
+            if (min(b,h,l)<=0 or d not in (16,64,128) or k.shape[0]!=b
+                    or k.shape[1]<=0 or h%k.shape[1] or k.shape[3]!=d
+                    or v.shape[:3]!=k.shape[:3] or v.shape[3] not in (16,64,128)):
+                raise ValueError('incompatible batch/head/sequence/dimension')
+            for x,dtype in ((q,torch.float16),(k,torch.float16),(v,torch.float32)):
+                if x.device.type!='cpu' or x.dtype!=dtype:
+                    raise ValueError('explicit CPU FP16 Q/K and FP32 V required')
+                if not torch.isfinite(x).all() or ((x!=0)&(x.abs()<torch.finfo(dtype).tiny)).any():
+                    raise ValueError('nonfinite/subnormal input unsupported')
+            count=b*h*((l+15)//16)*max(1,(k.shape[2]+15)//16)
+            if self.next_id+count>=2**32:
+                raise ValueError('job identity space exhausted; no writes issued')
+            traces=[]; batches=[]
+            for batch in range(b):
+                heads=[]
+                for head in range(h):
+                    kh=head//(h//k.shape[1])
+                    result,trace=self._attention(q[batch,head],k[batch,kh],v[batch,kh],
+                                                query_start,causal,timeout_seconds)
+                    heads.append(result);traces.append(trace)
+                batches.append(torch.stack(heads))
+            result=torch.stack(batches)
+            counters={key:sum(t[key] for t in traces) for key in
+                      ('submitted_tiles','completed_tiles','output_tiles','uploaded_bytes','downloaded_bytes')}
+            return result, dict(execution=traces[0]['execution'],heads=b*h,
+                                total_seconds=self.clock()-begin,head_traces=traces,**counters)
+        finally:
+            self.lock.release()
+
     def _attention(self,q,k,v,start,causal,timeout):
         import math
         if self.poisoned or self.port.poisoned:
