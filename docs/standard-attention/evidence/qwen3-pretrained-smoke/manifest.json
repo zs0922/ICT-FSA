@@ -1,0 +1,22 @@
+{
+  "parent_commit": "9c0cbbb5",
+  "result": "/tmp/fsa-qwen3-pretrained-attempt02",
+  "fpga_calls": 0,
+  "scope": "actual pretrained Qwen3 with software protocol emulator, true-exp CPU, no hardware/PWL claim",
+  "sources": {
+    "examples/standard_attention/run_pretrained_emulation.py": "5f2b2a22c42695ce5dcc715fc35a174811b2c6cadc73128ce9d5cdfcef8fe7fa",
+    "examples/standard_attention/transformers_adapter.py": "b651e03c503e3dc4b9ec21101700c10f9931aa8f34f36ba78fc13c9db261a40a",
+    "examples/standard_attention/backend.py": "cd53e6d1fb0b95b75404b68bdb7fc32a103aade83e41a43731f24a94db039b6e",
+    "examples/standard_attention/mmio.py": "6a6050528a91e9ef25590ea97d489491b05ebf155fb406e5eee2e297dbbe4b20",
+    "examples/standard_attention/test_backend.py": "8f882d1b7e78ba7adddffa5f0403352dbb0e4922f042d85dcac88d2771252ccd"
+  },
+  "artifacts": {
+    "calls.json.gz": "c35940d54eb94227bd3733fffa9462b9d11692173b780d054513defda661fff3",
+    "http-download.log": "3b039c21b635818bad0eec0176c9bfc871f814329ff5c20080c78d410dd585ef",
+    "http-download.py": "e0ebab8028185391d5da3f6458ba1f8dd4837910e5cd4a82a0644ef1ea1429fc",
+    "logits.pt.gz": "4e207f85f2fabd3ac5ee2c2c15a7a7ccca2db5d8cd0a600d6427c1f42e234b2a",
+    "provenance.json": "c0beb3ead8b73b0f58a5e60229544f21a8c24d16f412b204260e0760965ae660",
+    "run.log": "2db9ad640a86cc572f5e2ae86c077fbb3ceb8613edfe91a8f4a38e80dfb7324a",
+    "summary.json": "2db9ad640a86cc572f5e2ae86c077fbb3ceb8613edfe91a8f4a38e80dfb7324a"
+  }
+}

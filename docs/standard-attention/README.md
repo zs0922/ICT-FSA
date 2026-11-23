@@ -2,7 +2,7 @@
 
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
-No model weights downloaded and no FPGA calls performed in this checkpoint.
+Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.
 
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
@@ -26,7 +26,7 @@ Latest physical transport candidate: [explicit XDMA handles and mmap readback co
 
 Latest framework check: [Transformers 4.51.3 Llama/Qwen3 dispatch](transformers-adapter-review.md), random-weight prefill/decode with explicit numerical conversion policy. Pretrained and board acceptance remain pending.
 
-Pretrained measurement entry: [fixed Qwen3 comparison](pretrained-comparison.md). Runner prepared; weight download and actual model results still pending.
+Pretrained measurement entry: [fixed Qwen3 comparison](pretrained-comparison.md). Fixed-weight four-token software run complete with matching native/emulated greedy tokens; hardware/PWL and broader quality acceptance remain pending.
 
 ## Target and honest support boundary
 
