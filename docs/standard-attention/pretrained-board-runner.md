@@ -71,7 +71,7 @@ Preserve these outputs:
 - `provenance.json`: fixed model hashes, versions, explicit device/workspace,
   operator-confirmed bit hash and the fact that loaded image is not authenticated.
 - `calls.json`: per-layer lengths, FTZ counts, per-head jobs, bytes and timing.
-- `summary.json`: CPU/FPGA model-call wall times, same-context logits error,
+- `summary.json`: CPU/FPGA model-call and request wall times, same-context logits error,
   teacher/free tokens, completed tile counts, or failure/recovery information.
 - `logits.pt`: successful trajectories' final-position logits at each step.
 
@@ -102,3 +102,18 @@ The DeepSeek selector passes the full 61-test software suite and a dry-run with
 the real pinned weights, an explicitly non-bitstream fixture and a transport mock
 that raises on any device open. Device opens remain zero. Evidence:
 `evidence/deepseek-board-preflight`; this is preflight only, not FPGA proof.
+
+Request timing follow-up: `summary.json/request_timings` now records native,
+teacher-forced and free trajectories separately. `request_seconds` runs from
+already-tokenized input to final greedy token selection, including host gaps and
+logit handling; `ttft_seconds` ends at first token selection. Later token
+intervals are recorded individually. Generated tokens/s uses the complete
+request interval, including prefill, not the sum of attention timings. Loading,
+tokenization and final text decoding are excluded explicitly. Teacher-forced
+rates are labelled and are not free-generation throughput. Hardware execution
+seconds remain null and `fair_benchmark` remains false: this is still a single
+smoke run without warmups/repetitions. Follow PLAN.md G7 before claiming speedup.
+
+Nine focused runner tests pass, including a deterministic clock fixture that
+separates model-call time from host gaps and checks the one-token boundary.
+Evidence: `evidence/request-timing`. No device was accessed.

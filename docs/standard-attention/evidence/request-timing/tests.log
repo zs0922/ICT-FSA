@@ -1,0 +1,15 @@
+test_accounting_rejects_emulation_and_missing_calls (test_pretrained_fpga.RunnerTests.test_accounting_rejects_emulation_and_missing_calls) ... ok
+test_accounting_requires_completions (test_pretrained_fpga.RunnerTests.test_accounting_requires_completions) ... ok
+test_accounting_times_are_not_hardware_time (test_pretrained_fpga.RunnerTests.test_accounting_times_are_not_hardware_time) ... ok
+test_deepseek_requires_its_own_lock (test_pretrained_fpga.RunnerTests.test_deepseek_requires_its_own_lock) ... ok
+test_failed_run_preserves_records_and_closes_without_fallback (test_pretrained_fpga.RunnerTests.test_failed_run_preserves_records_and_closes_without_fallback) ... Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+ok
+test_native_and_adapter_dispatch (test_pretrained_fpga.RunnerTests.test_native_and_adapter_dispatch) ... ok
+test_ownership_rejected_before_file_io (test_pretrained_fpga.RunnerTests.test_ownership_rejected_before_file_io) ... ok
+test_request_timing_includes_host_gaps_and_prefill (test_pretrained_fpga.RunnerTests.test_request_timing_includes_host_gaps_and_prefill) ... ok
+test_snapshot_config_and_tokenizer_are_pinned (test_pretrained_fpga.RunnerTests.test_snapshot_config_and_tokenizer_are_pinned) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.657s
+
+OK

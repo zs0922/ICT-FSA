@@ -87,6 +87,29 @@ class RunnerTests(unittest.TestCase):
             summary=json.loads((out/'summary.json').read_text())
             self.assertEqual(summary['status'],'failed');self.assertFalse(summary['workspace_reusable'])
             self.assertEqual(len(json.loads((out/'calls.json').read_text())['teacher_forced']),1)
+    def test_request_timing_includes_host_gaps_and_prefill(self):
+        from types import SimpleNamespace
+        def model(*args,**kwargs):
+            return SimpleNamespace(logits=torch.tensor([[[0.,1.]]]),past_key_values=None)
+        measurement={}
+        # request start, then model start/end and token selection per step.
+        with patch('run_pretrained_fpga.time.perf_counter',side_effect=[0,1,3,4,5,8,10]):
+            ids,_,times=trajectory(model,torch.tensor([[1]]),2,measurement=measurement)
+        self.assertEqual(ids,[1,1]);self.assertEqual(times,[2,3])
+        self.assertEqual(measurement['request_seconds'],10)
+        self.assertEqual(measurement['ttft_seconds'],4)
+        self.assertEqual(measurement['inter_token_seconds'],[6])
+        self.assertEqual(measurement['generated_tokens_per_second'],0.2)
+        self.assertFalse(measurement['fair_benchmark'])
+        self.assertIsNone(measurement['hardware_execution_seconds'])
+        with patch('run_pretrained_fpga.time.perf_counter',side_effect=[0,1,2,3]):
+            single={};trajectory(model,torch.tensor([[1]]),1,[0],measurement=single)
+        self.assertEqual(single['inter_token_seconds'],[])
+        self.assertTrue(single['teacher_forced'])
+        with self.assertRaises(ValueError):trajectory(model,torch.tensor([[1]]),0)
+        with self.assertRaises(ValueError):trajectory(model,torch.tensor([[1]]),2,[1])
+        with self.assertRaises(ValueError):trajectory(model,torch.tensor([[1]]),1,measurement=measurement)
+
     def test_native_and_adapter_dispatch(self):
         from transformers import Qwen3Config,Qwen3ForCausalLM
         from test_backend import EmulatedTransport

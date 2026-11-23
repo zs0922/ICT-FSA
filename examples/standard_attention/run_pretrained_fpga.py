@@ -38,16 +38,33 @@ def validate_inputs(snapshot, bitstream, confirmed_hash, exclusive, model_name="
     return files
 
 
-def trajectory(model,tokens,count,forced=None):
-    cache=None;current=tokens;ids=[];logits=[];seconds=[]
+def trajectory(model,tokens,count,forced=None,*,measurement=None):
+    if count < 1:raise ValueError('positive generation count required')
+    if forced is not None and len(forced)!=count:raise ValueError('forced trajectory length mismatch')
+    if measurement is not None and measurement:raise ValueError('measurement must be empty')
+    cache=None;current=tokens;ids=[];logits=[];seconds=[];selected_at=[]
+    request_start=time.perf_counter()
     with torch.inference_mode():
         for step in range(count):
             start=time.perf_counter();out=model(current,past_key_values=cache,use_cache=True)
             seconds.append(time.perf_counter()-start)
             last=out.logits[:,-1,:].detach().clone()
             chosen=int(last.argmax(-1));ids.append(chosen);logits.append(last)
+            selected_at.append(time.perf_counter())
             current=torch.tensor([[chosen if forced is None else forced[step]]])
             cache=out.past_key_values
+    if measurement is not None:
+        elapsed=selected_at[-1]-request_start
+        measurement.update({
+            'scope':'tokenized input to final greedy token selection; excludes model load/tokenization/text decoding',
+            'generated_tokens':count,'request_seconds':elapsed,
+            'ttft_seconds':selected_at[0]-request_start,
+            'inter_token_seconds':[b-a for a,b in zip(selected_at,selected_at[1:])],
+            'generated_tokens_per_second':count/elapsed if elapsed>0 else None,
+            'teacher_forced':forced is not None,
+            'hardware_execution_seconds':None,
+            'fair_benchmark':False,
+        })
     return ids,logits,seconds
 
 
@@ -119,20 +136,21 @@ def main():
         transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
             workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
         backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
-        native_ids,native_logits,native_times=trajectory(model,tokens,a.new_tokens)
+        request_timings={k:{} for k in ('native','teacher_forced','free')}
+        native_ids,native_logits,native_times=trajectory(model,tokens,a.new_tokens,measurement=request_timings['native'])
         adapter=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
         records['teacher_forced']=adapter.records
-        with adapter:actual_ids,actual_logits,actual_times=trajectory(model,tokens,a.new_tokens,native_ids)
+        with adapter:actual_ids,actual_logits,actual_times=trajectory(model,tokens,a.new_tokens,native_ids,measurement=request_timings['teacher_forced'])
         ad2=TransformersAttentionAdapter(model,backend,numeric_policy=provenance['numeric_policy'])
         records['free']=ad2.records
-        with ad2:free_ids,free_logits,free_times=trajectory(model,tokens,a.new_tokens)
+        with ad2:free_ids,free_logits,free_times=trajectory(model,tokens,a.new_tokens,measurement=request_timings['free'])
         metrics=[]
         for ref,out in zip(native_logits,actual_logits):
             diff=(ref-out).abs()
             metrics.append({'max_abs':float(diff.max()),'mean_abs':float(diff.mean()),
                             'argmax_match':bool(ref.argmax()==out.argmax())})
         expected=model.config.num_hidden_layers*a.new_tokens
-        summary={'status':'completed_measurement','native_ids':native_ids,'teacher_forced_ids':actual_ids,
+        summary={'status':'completed_measurement','request_timings':request_timings,'native_ids':native_ids,'teacher_forced_ids':actual_ids,
             'free_ids':free_ids,'native_text':tokenizer.decode(native_ids),'free_text':tokenizer.decode(free_ids),
             'native_model_call_seconds':native_times,'teacher_forced_model_call_seconds':actual_times,
             'free_model_call_seconds':free_times,'same_context_logit_metrics':metrics,
