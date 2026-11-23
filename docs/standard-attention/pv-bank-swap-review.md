@@ -139,3 +139,25 @@ Evidence: `evidence/pv-bank-swap-board-synthesis` contains both frozen input
 manifests, tool versions, full utilization/timing reports, parsed comparison
 and artifact hashes. The implementation process remains running; this records
 a completed intermediate report stage, not successful process termination.
+
+## Post-placement diagnostic
+
+Read-only diagnostic exits0 and the original `PFSulk/post_place.dcp` SHA256
+is unchanged. Compared with PV-prefetch's placed SLR0 CLB95.92%, this candidate
+uses60.04% (33000 sites); SLR1 uses57.53%, SLR2 uses3.53%. The placement
+congestion report says no congestion windows are found above level5. This is
+not a guarantee that routing has no congestion.
+
+Global maximum-delay summary WNS+0.166ns/TNS0 with no setup failures. The worst
+reported path is **recovery**, from `pcieResetControl/released_reg/C` to
+PCIe `as_mac_in_detect_ff1_reg/PRE`; requirement2.000ns, data0.591ns
+(logic0.170,route0.421), two LUT levels, skew-0.923ns. Do not describe this
+as the FSA arithmetic critical path.
+
+Hold remains failing: WHS-1.038ns/THS-725.067ns,5084 failing endpoints.
+Pulse checks have no violations. Thus the full timing summary is not accepted.
+Route-stage hold repair and final setup/hold/pulse/CDC/constraints/DRC checks
+remain outstanding; no bitstream is exported.
+
+Evidence: `evidence/pv-bank-swap-postplace-diagnosis`, including complete reports,
+read-only Tcl, Vivado log and pre/post-verified checkpoint hash.
