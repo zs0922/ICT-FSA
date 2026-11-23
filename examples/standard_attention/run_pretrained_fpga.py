@@ -32,10 +32,11 @@ def validate_inputs(snapshot, bitstream, confirmed_hash, exclusive):
     if any(config.get(k)!=v for k,v in expected.items()):raise ValueError('Qwen config mismatch')
     if len(confirmed_hash)!=64 or sha256(bitstream)!=confirmed_hash:
         raise ValueError('bitstream hash differs from operator-confirmed loaded image')
-    weights=list(snapshot.glob('*.safetensors'))
-    if len(weights)!=1 or sha256(weights[0])!='f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b':
-        raise ValueError('pinned pretrained weight SHA256 mismatch')
-    return {p.name:sha256(p) for p in sorted(snapshot.iterdir()) if p.is_file()}
+    lock=json.loads(Path(__file__).with_name('qwen3_snapshot.json').read_text())
+    files={p.name:sha256(p) for p in sorted(snapshot.iterdir()) if p.is_file()}
+    if lock['revision']!=REVISION or files!=lock['files']:
+        raise ValueError('pinned model/config/tokenizer file set or SHA256 mismatch')
+    return files
 
 
 def trajectory(model,tokens,count,forced=None):
@@ -96,7 +97,11 @@ def main():
         'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
-        'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run}
+        'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run,
+        'source_hashes':{name:sha256(Path(__file__).with_name(name)) for name in
+            ('run_pretrained_fpga.py','qwen3_snapshot.json','backend.py','transformers_adapter.py',
+             'xdma_transport.py','mmio.py','descriptor.py','qk_layout.py','value_layout.py','output_layout.py')},
+        'mmio_module_sha256':sha256(a.mmio_module)}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
@@ -104,6 +109,8 @@ def main():
     tokens=tokenizer(a.prompt,return_tensors='pt')['input_ids']
     if tokens.shape[1]==0:raise ValueError('empty prompt')
     if a.dry_run:
+        (a.out/'summary.json').write_text(json.dumps({'status':'dry_run_complete','device_access':False,
+            'fpga_calls':0,'loaded_image_authenticated':False},indent=2)+'\n')
         print('DRY RUN: model/artifact inputs validated; zero device access; no board acceptance');return
     transport=None;records={};summary={'status':'running','fpga_calls_confirmed':0}
     try:

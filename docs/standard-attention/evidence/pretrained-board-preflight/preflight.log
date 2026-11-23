@@ -1,0 +1,2 @@
+DRY RUN: model/artifact inputs validated; zero device access; no board acceptance
+PASS: real pinned model loaded; zero transport construction; artifact is a test fixture, not a bitstream or programming confirmation

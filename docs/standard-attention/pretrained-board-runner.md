@@ -30,7 +30,7 @@ export BIT_SHA256=$(sha256sum "$BIT" | cut -d ' ' -f1)
 `DEVICE` and `BDF` are examples: use the actual mapping after programming.
 Use the Python environment from `pretrained-comparison.md` (Transformers 4.51.3,
 CPU float32 model, explicit QK FP16/V FP32/flush-subnormal policy). Snapshot
-weights are SHA256 pinned; no model is downloaded by this runner.
+weights, full model/generation configuration and tokenizer files are SHA256 pinned; no model is downloaded by this runner.
 
 First validate the files and load the model without opening hardware:
 
@@ -75,6 +75,17 @@ this smoke measurement alone cannot establish a fair CPU speedup or TTFT claim.
 After a failure, closing file handles does not cancel DMA: retain the workspace
 reservation until coordinated quiescence is established; do not blindly retry.
 
-Software acceptance: 57 tests pass, including native/adapter prefill+decode,
+Software acceptance: 58 tests pass, including native/adapter prefill+decode,
 refusal of software-emulated records as hardware evidence, missing-completion
 checks, and persistence/close on runner failure. No board was accessed by tests.
+
+
+Preflight follow-up: the real pinned pretrained snapshot loads successfully in
+`--dry-run`, with a mocked transport constructor that would fail if called.
+There were zero transport constructions. A clearly labelled non-bitstream test
+fixture was used solely for the artifact-hash argument; this does not establish
+any loaded image or usable bitstream. Evidence is in
+`evidence/pretrained-board-preflight`. Both config and tokenizer tampering now
+fail hash validation, even when structural dimensions still match. The output
+provenance also hashes backend/adapter/transport/packing sources and the selected
+MMIO module. Dry run writes an explicit zero-device-access summary.

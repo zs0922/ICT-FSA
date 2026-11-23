@@ -21,6 +21,27 @@ class RunnerTests(unittest.TestCase):
            'uploaded_bytes':64,'downloaded_bytes':32,'head_traces':[{'timing':dict.fromkeys(keys,0.1)}]}
         s=summarize_calls([{'backend':b}],1)
         self.assertEqual(s['completed_tiles'],2);self.assertIsNone(s['hardware_execution_seconds'])
+    def test_snapshot_config_and_tokenizer_are_pinned(self):
+        import run_pretrained_fpga as runner
+        lock=json.loads(Path(runner.__file__).with_name('qwen3_snapshot.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot=Path(tmp)/lock['revision'];snapshot.mkdir()
+            for name in lock['files']:(snapshot/name).touch()
+            config={'model_type':'qwen3','num_hidden_layers':28,'num_attention_heads':16,
+                    'num_key_value_heads':8,'head_dim':128}
+            (snapshot/'config.json').write_text(json.dumps(config))
+            bit=Path(tmp)/'candidate.bit';bit.touch()
+            def digest(p):return '0'*64 if p==bit else lock['files'][p.name]
+            with patch.object(runner,'sha256',side_effect=digest):
+                self.assertEqual(validate_inputs(snapshot,bit,'0'*64,True),lock['files'])
+            def corrupt_tokenizer(p):return 'f'*64 if p.name=='tokenizer.json' else digest(p)
+            with patch.object(runner,'sha256',side_effect=corrupt_tokenizer):
+                with self.assertRaisesRegex(ValueError,'tokenizer'):
+                    validate_inputs(snapshot,bit,'0'*64,True)
+            def corrupt_config(p):return 'f'*64 if p.name=='config.json' else digest(p)
+            with patch.object(runner,'sha256',side_effect=corrupt_config):
+                with self.assertRaisesRegex(ValueError,'config'):
+                    validate_inputs(snapshot,bit,'0'*64,True)
     def test_ownership_rejected_before_file_io(self):
         with self.assertRaises(ValueError):validate_inputs(Path('/nonexistent'),Path('/nonexistent'),'0'*64,False)
     def test_failed_run_preserves_records_and_closes_without_fallback(self):
