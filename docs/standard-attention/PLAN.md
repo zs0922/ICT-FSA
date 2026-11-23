@@ -112,7 +112,8 @@ staging. Legacy PE defaults remain unchanged. See
   `43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`,
   passes two 1024-KV-token causal RTL tasks (128 tiles, mixed error
   4.90143848e-7), specifically a prefill-tail block and one-token decode.
-  Its full replays and physical implementation remain pending; those passes
+  Its DeepSeek 1344-case replay passes (see `deepseek-pv-underflow.md`);
+  its Qwen replay and physical implementation remain pending. Those passes
   cannot be attributed to the new publication package.
 * Before FTZ repair, DeepSeek case 672 failed because legitimate PV arithmetic
   underflow was rejected. The repaired case and focused unit tests pass; see

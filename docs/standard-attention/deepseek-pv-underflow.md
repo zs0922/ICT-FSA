@@ -117,3 +117,28 @@ The FTZ long-context regression also completes: 128 tiles / two d128 causal
 1024-KV tasks, 1798110 cycles, mixed error 4.90143848e-7, verified source hashes.
 See `long-context-review.md` and `evidence/pv-ftz-long-context` for exact scope.
 Full model replays and physical acceptance remain open.
+
+## Full 1344-case replay of the PV-FTZ repair completed
+
+The frozen PV-FTZ package SHA256
+`43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`
+completes `/tmp/fsa-deepseek-captured-attention.eR4wrA` with exit 0. All 1344
+original case indices occur exactly once and in order, including the former
+failure at 672. Final source/input hash checks pass, and `selection.json`
+confirms the complete original capture rather than a selected subset.
+
+Result: 1344 tiles/jobs, 20230975 simulation cycles, maximum mixed error
+1.97532387e-5 and absolute error 2.83503328e-5 against the fixture's reference.
+The capture covers all 28 layers × 12 query heads × four short-trajectory steps
+of pinned DeepSeek-R1-Distill-Qwen-1.5B. The generic C++ harness prints
+“Qwen”; model identity comes from the independently validated DeepSeek capture
+manifest and source hashes, not that label. Independent Python FP64 verification
+also checks the exported first tile only. Evidence:
+`evidence/deepseek-pv-ftz-all-heads`.
+
+This demonstrates the FTZ fix survives the complete recorded schedule, not only
+a reset-isolated reproduction. It remains captured-input RTL replay: outputs
+are not fed into subsequent model layers and no FPGA is used. This result
+does not accept the later normalization-publication package, whose own full
+replay remains running. Physical implementation and real-board/model acceptance
+remain required.
