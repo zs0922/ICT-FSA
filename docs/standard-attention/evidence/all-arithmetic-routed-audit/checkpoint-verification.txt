@@ -1,0 +1,2 @@
+PASS: checkpoint unchanged before/after read-only reports
+SHA256 8e1e9da85d6a82df06a4d4b50ddc4c67f00e3affe1031abb4ee77cd20bcb64f1

@@ -118,3 +118,30 @@ The first read-only report attempt failed before opening a checkpoint because
 a relative Tcl path was used from `/tmp`; its log is retained at
 `/tmp/fsa-all-arithmetic-routed-audit01.log`. The retry uses the absolute script
 path and a new result directory. No bitstream is exported.
+
+## Read-only routed audit completed
+
+`/tmp/fsa-all-arithmetic-routed-audit02` exits 0 after report generation; the
+checkpoint SHA256 is unchanged. This exit code means reports were generated,
+not that timing passed. The independent timing parser confirms `failures=[wns]`,
+`timing_summary_pass=false`, `full_physical_acceptance=false`.
+
+* Route: all 682673 routable nets fully routed, zero routing errors.
+* Expected 150 MHz DUT / 100 MHz APB clocks are present.
+* DRC: no Error/Critical rows; 794 DPIP-2, 369 DPOP-3, 482 DPOP-4 warnings,
+  one REQP-1852 cascaded HBM reference clock-buffer warning and one RTSTAT-10
+  no-routable-load warning. 24 advisories comprise CIVCHK-3/4 and 22 RAM
+  write-first collision advisories. These are findings, not blanket waivers.
+* CDC: CDC-7 critical 7, CDC-10 critical 2, CDC-11 critical 16; CDC-8 warning 1,
+  CDC-15 warning 172. The critical rows concern PCIe/reset circuitry and PCIe
+  PHY fanout. CDC-8 identifies the wrangler deglitch output to reset-catcher
+  chain with a missing ASYNC_REG property. Source/netlist review remains needed.
+* `check_timing`: no missing clocks or combinational loops; 30 constant-clock
+  HBM BREADY/RREADY endpoints (ports 1–15), and input `prst_n` without input
+  delay. These require endpoint-specific justification, not a global false path.
+* Exceptions include vendor CPLL-calibration invalid startpoints. No exceptions
+  were added/relaxed during reporting; their original report is preserved.
+
+Evidence: `evidence/all-arithmetic-routed-audit`. This historical candidate
+remains rejected for setup timing. Later candidates need their own physical
+reports and reset/CDC review; an old-IP label alone does not close a finding.
