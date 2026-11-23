@@ -91,3 +91,30 @@ selection with a register synchronous-reset pin. The next repair should register
 operands and use internal adder stages with valid/response alignment, preserving
 one outstanding add per lane and reset cancellation. Current full implementation
 and captured replay remain frozen and continue; no new image is accepted.
+
+## Final routed failure of all-arithmetic/pre-QK-staging candidate
+
+Frozen implementation `/tmp/fsa-nm37-standard-implementation.NRHb7C` completes
+routing and post-route optimization, writes `post_route.dcp` and reports, then
+exits 1 at the explicit global setup timing gate. The launcher verifies all
+frozen implementation inputs unchanged. This candidate precedes QK accumulator
+staging, PV FTZ and normalization publication; it does not certify those later
+packages and cannot be exported as an accepted image.
+
+Final setup WNS **-4.076 ns**, TNS **-179427.250 ns**, 148102 failing endpoints.
+Hold WHS +0.002 ns / THS 0, pulse slack 0 / total violation 0. Worst setup is
+`.../scores/scores/capture/capture/banks[4].bank/index_reg[0]/C` to
+`.../scores/scores/capture/arithmetic[4].held_reg[29]/D`, at 6.667 ns period.
+Data delay 10.586 ns comprises logic 3.389 ns and route 7.197 ns (67.986%);
+42 levels include CARRY8=16 and RAMS32=1. This confirms the QK accumulation
+selection/arithmetic chain needed a timing cut, consistent with the later QK
+pipeline work. It is not a reset-distribution worst path.
+
+Routed resources: LUT 417097 (logic 407473, LUTRAM 9162, SRL 462), FF 271197,
+DSP 482, RAMB36 60. Evidence: `evidence/all-arithmetic-routed-failure`.
+Additional read-only route/DRC/constraint/CDC reporting is running at
+`/tmp/fsa-all-arithmetic-routed-audit02`; no constraints or checkpoint are changed.
+The first read-only report attempt failed before opening a checkpoint because
+a relative Tcl path was used from `/tmp`; its log is retained at
+`/tmp/fsa-all-arithmetic-routed-audit01.log`. The retry uses the absolute script
+path and a new result directory. No bitstream is exported.
