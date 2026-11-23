@@ -1,6 +1,6 @@
 # Mesh score-extraction review and acceptance vectors
 
-This is an acceptance checklist, not a claim that the production mesh is integrated or that these vectors have run. It reviews `SystolicArray.scala`, `datapath.md`, the mask/capture prototypes and `REAL_ADDER.md`. Current real-adder tests feed synthetic FP32 score contributions directly to the capture buffer. They do not exercise Q/K loading, PE multiplication, vertical MAC traversal, pre-CMP extraction, column deskew or token identity.
+This is an acceptance checklist, not a claim that every listed vector has run. It reviews `SystolicArray.scala`, `datapath.md`, the mask/capture prototypes and `REAL_ADDER.md`. The original real-adder test feeds synthetic FP32 contributions; the separate mesh checkpoint (`973040a5`) exercises Q/K loading, PE multiplication, vertical MAC traversal, pre-CMP extraction and column deskew. Consult each checkpoint evidence record for its actual coverage; neither test alone establishes full production attention.
 
 ## 1. Establish the extraction and index contract first
 

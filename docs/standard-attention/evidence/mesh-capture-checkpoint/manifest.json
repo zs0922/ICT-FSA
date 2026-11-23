@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "runner_exit": 0,
+  "root_acceptance": true,
+  "baseline_commit": "973040a5",
+  "runner": "prototypes/standard_attention/run_mesh_capture.sh",
+  "result_directory": "/tmp/fsa-mesh-capture.jM3Aq8",
+  "completed_tiles": 7,
+  "dimensions": [
+    16,
+    64,
+    128
+  ],
+  "completed_partial_words_per_boundary": 8448,
+  "completed_final_words": 1792,
+  "completed_additions": 6656,
+  "additions_including_abort_fixtures": 6663,
+  "raw_partial_checks_including_abort_fixtures": 9171,
+  "aligned_partial_checks_including_abort_fixtures": 9072,
+  "precision_checks": 72,
+  "output_stall_cycles": 200,
+  "simulation_cycles_including_fixtures": 6344,
+  "full_controller_tested": false,
+  "full_attention_tested": false,
+  "production_bitstream_generated": false,
+  "artifacts": [
+    {
+      "file": "test.log",
+      "sha256": "3d5485241b2c78a695f84d1deb61c85d5a942eba9d35400b42ab09d16f615b3c",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/test.log"
+    },
+    {
+      "file": "generate.log",
+      "sha256": "19672f0abfd289146d471fd30df96fe972b19b16914e89e508160520c0294154",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/generate.log"
+    },
+    {
+      "file": "compile.log",
+      "sha256": "1adde1a2c1962890c87a2a0715ca06b23dda3849d68f92b99e679163fc09aee6",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/compile.log"
+    },
+    {
+      "file": "source-sha256.txt",
+      "sha256": "505abb99e97f1f48df5f48dfd1d0f68a48f4308a63aea1e0a55b344bf653fdd8",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/source-sha256.txt"
+    },
+    {
+      "file": "source-verification.log",
+      "sha256": "81d60aedd47ce8c20202b1d1d7fd8ba035eca79f86d92b8af8d59d5fe1c9bbe4",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/source-verification.log"
+    },
+    {
+      "file": "compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/compiler-sha256.txt"
+    },
+    {
+      "file": "versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/versions.txt"
+    },
+    {
+      "file": "constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-mesh-capture.jM3Aq8/constant-python.log"
+    }
+  ]
+}

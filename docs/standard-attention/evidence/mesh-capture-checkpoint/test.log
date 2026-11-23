@@ -1,0 +1,8 @@
+tile d=64 words=256 real_adds=768 cycle=1427
+tile d=128 words=256 real_adds=1792 cycle=2767
+tile d=64 words=256 real_adds=768 cycle=3454
+tile d=64 words=256 real_adds=768 cycle=4143
+tile d=128 words=256 real_adds=1792 cycle=5451
+tile d=64 words=256 real_adds=768 cycle=6150
+tile d=16 words=256 real_adds=0 cycle=6328
+PASS: real 16x16 mesh -> aligned capture -> real FP32 slice accumulation; 9171 raw partial checks, 9072 aligned partial checks, 1792 final words, 72 precision checks, 6663 accepted adds incl reset fixtures, 200 output stall cycles, 6344 cycles; d16/d64/d128, A/B/A, reset in-flight/capture/pending-FMA

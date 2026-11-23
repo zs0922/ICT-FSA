@@ -102,8 +102,9 @@ These validate building blocks; no production RTL path or real model is enabled.
 
 Integrator independently ran both `run_tests.sh` and `run_real_adder.sh` successfully.
 Selected logs and hashes are retained in [acceptance evidence](evidence/parallel-acceptance/manifest.json).
-Next production gate is dot-only issue/completion through the real controller and
-scratchpad path, followed by capture/accumulation integration and masked finalization.
+The connected mesh/capture checkpoint below establishes the direct-drive dot
+chain. Next production gate is dot-only issue/completion through the real
+controller and scratchpad path, followed by masked finalization.
 
 
 ## Real mesh checkpoint
@@ -114,3 +115,20 @@ disabled in existing builds. Direct-drive tests use actual current PE/CMP/mesh
 RTL; no controller, SRAM or full attention operation is simulated by that harness.
 `score_lane_mask.sv` separately validates the lane=query mask layout, including
 decode absolute positions; it is not yet connected to score finalization.
+
+## Connected d64/d128 dot-product checkpoint
+
+[Real mesh → FP32 accumulation](../../prototypes/standard_attention/MESH_CAPTURE.md)
+now passes a complete source rebuild and independent integrator rerun. Seven
+16×16 score tiles cover d16/d64/d128 with 1,792 final words, including precision,
+ordered rounding, per-boundary token counts, backpressure and reset/reuse checks.
+The PE pipeline is unchanged. The prototype connects actual current-source PE
+arithmetic to score capture and actual FP32 adders; C++ provides operands and an
+independent scoreboard, not substitute arithmetic responses.
+
+See [review contract](mesh-capture-review.md) and
+[accepted logs and hashes](evidence/mesh-capture-checkpoint/manifest.json).
+This is sliced QK dot-product verification, not full attention: production
+controller/SRAM integration, scale/mask/softmax/PV, timing closure, new bitstream
+and standard-model execution remain outstanding. In particular, fixed timer
+completion must not retire a new score task before its FP32 responses complete.

@@ -14,8 +14,8 @@ No claim of full-model acceleration follows from an isolated attention benchmark
 | Gate | Deliverable | Evidence required | Current state |
 |---|---|---|---|
 | G0 | Semantic contract | Explicit absolute-position mask, GQA, odd tails, empty-row behavior, SDPA comparisons | CPU oracle and tiled specification pass |
-| G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Storage/capture and bounded-domain real-adder tests pass; special-value/reference coverage pending |
-| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Direct-drive 4/16 mesh tap verified; controller/finalize integration pending |
+| G1 | FP32 dimension-slice accumulation | Actual EasyFloat RTL, retained FP32 partials, rounding and cancellation checks, delayed responses | Connected real-mesh d16/d64/d128 bounded-domain accumulation passes; special-value/reference coverage pending |
+| G2 | Production datapath | Score extraction before CMP conversion, partial accumulation, finalize, mask, value slices, matching scale paths | Direct-drive 16x16 mesh/capture/FP32 accumulation verified; controller/finalize integration pending |
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Not started |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Not started |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Not started for standard attention |
@@ -28,14 +28,14 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 
 ## Parallel ownership for this iteration
 
-* Floating-point agent: actual EasyFloat adder generation, RTL connection and
-  simulation; report JAR/source provenance and arithmetic limitations.
-* Array agent: exact physical dataflow and cycle/lane mapping audit; propose
-  production patch boundaries with verifiable assumptions.
-* Model agent: bounded per-layer KV cache and append positions, GQA/prefill/decode
-  software checks. CPU oracle remains explicitly CPU, never a hidden fallback.
-* Integrator: review interfaces, rerun tests, reject unproven readiness claims,
-  merge only relevant files and make local commits. No push or board programming.
+* Integration agent: connect current-source real mesh, score capture and real FP32
+  slice adders; compile together to avoid generated module name collisions.
+* Test agent: independent FP16-input/FP32 staged arithmetic scoreboard, exact token
+  counts, d16/d64/d128, backpressure, reset and repeated-tile tests.
+* Review agent: audit arithmetic order, reservation, alignment, completion and
+  uncovered production boundaries independently of implementation.
+* Integrator: review test discrimination, rerun the frozen runner from sources,
+  archive evidence and make local commits. No push or board programming.
 
 ## Validation policy
 

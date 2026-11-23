@@ -2,9 +2,10 @@
 
 Status: integration contracts plus a direct-drive mesh verification checkpoint.
 Full production-controller and softmax integration is not implemented.
-Baseline inspected: standard-attention branch through `01869704`; this document does
-not change production RTL, the ISA, or the existing image. Prototype capture/adder
-checks do not yet prove the mapping below against an elaborated mesh.
+The initial source audit used `01869704`; checkpoint `973040a5` subsequently
+verified lane/query, beat/key and direct-drive timing against the elaborated mesh.
+The plan-relative SRAM/controller timing below still requires a full-path test.
+The ISA and existing board image remain unchanged.
 
 ## 1. What the existing mesh actually emits
 
