@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "runner_exit": 0,
+  "root_acceptance": true,
+  "full_controller_tested": false,
+  "production_bitstream_generated": false,
+  "artifacts": [
+    {
+      "file": "test4.log",
+      "sha256": "3a7bfbbac64c9e102ecfdca0f0bbe4c4a35d8cbb8b69e465243bf27e9f3f79e9",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/test4.log"
+    },
+    {
+      "file": "test16.log",
+      "sha256": "4a948b0072a1dc0880bbdaf539c47ebc88c5b5a3182d2979e52d5564e8890b45",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/test16.log"
+    },
+    {
+      "file": "default-test.log",
+      "sha256": "e4a4442a577a61ed2851452f5a069a24c6dcf369777be226946f3152b6358bcd",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/default-test.log"
+    },
+    {
+      "file": "generate4.log",
+      "sha256": "fc0669ba03dd3fd4c4e00198530ebfe85aa13d08a077af1fd1475a2cfa3c22aa",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/generate4.log"
+    },
+    {
+      "file": "generate16.log",
+      "sha256": "fc0669ba03dd3fd4c4e00198530ebfe85aa13d08a077af1fd1475a2cfa3c22aa",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/generate16.log"
+    },
+    {
+      "file": "constant-python.log",
+      "sha256": "363c927d4e935c4a64829bf0ab34f6a0e6870f59590d2a418aeb11b4e84bcc9c",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/constant-python.log"
+    },
+    {
+      "file": "source-sha256.txt",
+      "sha256": "c1f0e1cc8d5041d87a184280e35f7b460d5703456a47ed330332aa8f260b4f84",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/source-sha256.txt"
+    },
+    {
+      "file": "compiler-sha256.txt",
+      "sha256": "f2ee7b38344cb3594d8191ebbac1aceb80826331958c0acd414c450e79c63eef",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/compiler-sha256.txt"
+    },
+    {
+      "file": "versions.txt",
+      "sha256": "ef19b41ed904b1f7bc3ee93703025d8c08f85729a32cef0a18e61b45e9518fa0",
+      "source": "/tmp/fsa-mesh-probe.NVRaTP/versions.txt"
+    },
+    {
+      "file": "lane-mask.log",
+      "sha256": "bafa5e1e2107d68b021c3588a7be4fa40a2c93e9db91b661298e1ec07e61f838"
+    }
+  ]
+}

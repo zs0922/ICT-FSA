@@ -1,0 +1,7 @@
+slice=0 mesh=16 Kbase=136 raw_first=168 aligned_first=183 words=256/256
+slice=1 mesh=16 Kbase=260 raw_first=292 aligned_first=307 words=256/256
+slice=2 mesh=16 Kbase=384 raw_first=416 aligned_first=431 words=256/256
+slice=3 mesh=16 Kbase=608 raw_first=640 aligned_first=655 words=256/256
+slice=4 mesh=16 Kbase=732 raw_first=764 aligned_first=779 words=256/256
+slice=5 mesh=16 Kbase=856 raw_first=888 aligned_first=903 words=256/256
+PASS: mesh16 real PE latency=1, 3072 raw/aligned score comparisons, 6 FP32 precision checks, 944 cycles; six slices, two continuous groups with reset/drain between

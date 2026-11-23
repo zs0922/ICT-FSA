@@ -92,7 +92,7 @@ These validate building blocks; no production RTL path or real model is enabled.
 ## Integrated parallel checkpoint
 
 - [Array integration audit](array-integration.md): capture before CMP precision
-  conversion; lane/query and beat/key mapping is source-derived, awaiting RTL traces.
+  conversion; lane/query and beat/key mapping now passes direct-drive real mesh tests.
 - [KV adapter semantics](model-adapter.md): seven CPU-only cache tests, including
   computation failure atomicity and FP16/BF16 conversion checks.
 - [Real EasyFloat accumulation](../../prototypes/standard_attention/REAL_ADDER.md):
@@ -102,5 +102,15 @@ These validate building blocks; no production RTL path or real model is enabled.
 
 Integrator independently ran both `run_tests.sh` and `run_real_adder.sh` successfully.
 Selected logs and hashes are retained in [acceptance evidence](evidence/parallel-acceptance/manifest.json).
-Next production gate is a tagged mesh harness proving raw FP32 score mapping and
-valid timing, followed by dot-only issue/completion and masked finalization.
+Next production gate is dot-only issue/completion through the real controller and
+scratchpad path, followed by capture/accumulation integration and masked finalization.
+
+
+## Real mesh checkpoint
+
+See [mesh verification](../../prototypes/standard_attention/MESH_PROBE.md) and
+[review checklist](mesh-review-checklist.md). Probe is opt-in at elaboration and
+disabled in existing builds. Direct-drive tests use actual current PE/CMP/mesh
+RTL; no controller, SRAM or full attention operation is simulated by that harness.
+`score_lane_mask.sv` separately validates the lane=query mask layout, including
+decode absolute positions; it is not yet connected to score finalization.

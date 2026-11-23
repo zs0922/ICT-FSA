@@ -1,0 +1,7 @@
+slice=0 mesh=4 Kbase=40 raw_first=48 aligned_first=51 words=16/16
+slice=1 mesh=4 Kbase=80 raw_first=88 aligned_first=91 words=16/16
+slice=2 mesh=4 Kbase=120 raw_first=128 aligned_first=131 words=16/16
+slice=3 mesh=4 Kbase=188 raw_first=196 aligned_first=199 words=16/16
+slice=4 mesh=4 Kbase=228 raw_first=236 aligned_first=239 words=16/16
+slice=5 mesh=4 Kbase=268 raw_first=276 aligned_first=279 words=16/16
+PASS: mesh4 real PE latency=1, 192 raw/aligned score comparisons, 6 FP32 precision checks, 296 cycles; six slices, two continuous groups with reset/drain between

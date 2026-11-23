@@ -8,7 +8,7 @@ import fsa.arithmetic.{Arithmetic, ArithmeticImpl}
 
 class SystolicArray[E <: Data : Arithmetic, A <: Data : Arithmetic]
 (
-  rows: Int, cols: Int
+  rows: Int, cols: Int, scoreProbe: Boolean = false
 )(implicit ev: ArithmeticImpl[E, A]) extends Module {
 
   val io = IO(new Bundle {
@@ -16,6 +16,9 @@ class SystolicArray[E <: Data : Arithmetic, A <: Data : Arithmetic]
     val pe_ctrl = Flipped(Vec(rows, Valid(new PECtrl)))
     val pe_data = Input(Vec(rows, ev.elemType))
     val acc_out = Output(Vec(cols, Valid(ev.accType)))
+    // Elaboration-only observation port. Disabled by default: legacy IO is unchanged.
+    // This is pre-CMP accumulator precision; it is not a backpressurable interface.
+    val score_probe = if (scoreProbe) Some(Output(Vec(cols, Valid(ev.accType)))) else None
   })
 
   /*
@@ -63,7 +66,7 @@ class SystolicArray[E <: Data : Arithmetic, A <: Data : Arithmetic]
   }
 
   // up <-> down
-  for ((col, cmp) <- meshT.zip(cmp_array)) {
+  for (((col, cmp), column) <- meshT.zip(cmp_array).zipWithIndex) {
     val cmp_out = pipe_no_reset(cmp.io.d_output)
     // up -> down
     col.foldLeft(cmp_out){ (in, pe) => {
@@ -81,6 +84,7 @@ class SystolicArray[E <: Data : Arithmetic, A <: Data : Arithmetic]
     }}
     val cmp_in = pipe_no_reset(col.head.io.u_output)
     cmp.io.d_input := cmp_in
+    io.score_probe.foreach(_(column) := cmp_in)
   }
 
   for ((io_out, pe) <- io.acc_out.zip(meshT.map(_.last))) {

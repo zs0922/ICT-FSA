@@ -150,3 +150,16 @@ test stimuli, not a performance estimate for production FSA.
 Run `prototypes/standard_attention/run_tests.sh` for all current checks. The real
 EasyFloat adder, score extraction from the mesh before CMP quantization, Chisel
 integration, masked online softmax and model execution are still outstanding.
+
+## Query-lane mask adapter
+
+`score_lane_mask.sv` adapts causal/tail validity to capture's lane=query,
+beat=key layout. It is distinct from `position_mask.sv` (one query, many keys).
+`query_base` is an absolute position; `query_end` is the exclusive absolute end
+of valid query positions, not the count of queries in this invocation. For a
+single decode query at position64 use base64/end65, not end1. Key positions are
+absolute from zero and bounded by `kv_length`. Extended query addition rejects
+32-bit wraparound. Descriptor latching/ownership remains the integrating caller's
+responsibility. Standalone simulation passes 245922 vectors including query/key
+tails, both causal modes, decode and UINT32_MAX boundaries. This adapter alone
+does not implement masked softmax or validate the physical mesh orientation.

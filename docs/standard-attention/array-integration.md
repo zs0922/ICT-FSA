@@ -1,6 +1,7 @@
 # Production mesh → standard-attention integration contract
 
-Status: source audit and proposed contracts, not RTL integration or measured waveforms.
+Status: integration contracts plus a direct-drive mesh verification checkpoint.
+Full production-controller and softmax integration is not implemented.
 Baseline inspected: standard-attention branch through `01869704`; this document does
 not change production RTL, the ISA, or the existing image. Prototype capture/adder
 checks do not yet prove the mapping below against an elaborated mesh.
@@ -109,8 +110,8 @@ capture output with backpressure must first reserve/rebuffer the complete replay
 never stall the legacy fixed-latency CMP/PE wave after it is launched.
 
 Invalid (causal/tail) entries must be excluded from max and exponent sum. Merely
-replacing them with the finite `minimum` and passing them through subtraction/EXP2
-is insufficient, particularly for a completely masked row. Carry validity into
+replacing them with the `minimum` (-infinity) sentinel and passing them through subtraction/EXP2
+is insufficient, particularly for a completely masked row where `-inf - (-inf)` is undefined. Carry validity into
 max, probability generation, denominator, and numerator; invalid probabilities
 must be exactly zero. Define the empty-row state explicitly to avoid inf-inf,
 zero reciprocal, or stale maxima. This is new production logic, not supplied by
@@ -169,8 +170,24 @@ and decode paths be advertised as supported.
 
 ## Audit limitations
 
-No production elaboration or mesh waveform was run for this document. U/j/c and
-query/key mappings are deductions from software read order and existing schedule,
-not fresh RTL measurements. Prototype verification demonstrates capture and bank
-protocol only. Resource cost, achievable clock, model accuracy and throughput
+The initial audit was source-only. The later checkpoint below confirms raw mesh
+query/key mapping and timing for direct controls. Full plan-relative U/j/c timing
+through the production controller and scratchpad remains a deduction, not an
+integrated RTL measurement. Capture/bank protocols are separately tested. Resource cost, achievable clock, model accuracy and throughput
 remain unmeasured for this new datapath.
+
+
+## Direct-drive mesh checkpoint
+
+The optional pre-CMP probe and `GenerateMeshProbe` now test the real current-source
+PE/CMP/mesh at 4x4 and 16x16 with peLatency=1. Direct input starts at Kbase; observed
+raw score arrival is Kbase+2R+j+c and aligned arrival is Kbase+2R+C-1+j. Six distinct
+Q/K tiles are tested in two groups separated by reset and explicit invalid-token
+drain. Intra-group jobs also have idle gaps; no minimum-spacing overlap claim.
+All expected/extra valid beats and FP32 payloads are checked. The precision vector
+(1+2^-10)^2 retains 0x3f804008, distinct from FP16-rounded output.
+
+This confirms the mapping for the tested direct-control schedule, not the complete
+plan-relative U=Ls+2R equation through SRAM, InputDelayer and controller. Those
+modules are absent from this harness. Probe-off 4x4 elaboration has no new port;
+it is a structural smoke check, not a full legacy regression/equivalence proof.
