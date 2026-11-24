@@ -28,12 +28,29 @@ broader context/quality and Llama access remain outstanding.
 | G3 | Full accelerator simulation | d16 legacy regression and d64/d128 masked tests, prefill/decode, repeated jobs; bit-accurate arithmetic oracle | Current bank-swap candidate passes whole-core, generated startup/concurrent traffic and consecutive prefill-tail/decode across 1024 KV tokens; DeepSeek1344 and Qwen1792 captured cases both pass. Actual board attention/model evidence is recorded below; physical fault recovery remains pending |
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Clean-source assembly and byte-identical PV-prefetch core/board regeneration pass. Current bank-swap candidate shows whole-board synthesis LUT384711/FF134995 versus predecessor413962/266120; PFSulk now exits0 with routed setup/hold/pulse passing; Experimental CDC/constraint review, all14 bus-skew checks and bitgen pass; production reset/retrain remains pending; actual experimental board attention/model checks now pass. Earlier QK/PV-FTZ routed setups fail at -1.781/-2.425 ns; current image is experimental, not release-approved |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Eight real FPGA cases pass, d16/d64/d128, causal prefill/decode/tails/empty KV; 24 completed tiles |
-| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap DeepSeek1344/Qwen1792 replays pass; predecessor results do not certify it. Llama access HTTP401; Qwen and DeepSeek now each pass actual FPGA smoke plus the six-case expanded baseline, with CPU-matching tokens across60 measured pairs; broad quality and full1024-query model coverage remain pending |
-| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Six frozen workloads completed10 measured CPU/FPGA pairs each after cold/3 warmups; tokens match. FPGA is slower in all baseline cases. The prepared-GQA candidate is under matched measurement; first two cases completed, four pending. See expanded-baseline.md and host-prepared-gqa.md |
+| G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap DeepSeek1344/Qwen1792 replays pass; predecessor results do not certify it. Llama access HTTP401; Qwen and DeepSeek now each pass actual FPGA smoke plus the six-case expanded baseline, with CPU-matching tokens across60 measured pairs; both models’256/512/1024-query inputs now pass saved-trajectory checks; broader quality remains pending |
+| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Six frozen workloads completed10 measured CPU/FPGA pairs each after cold/3 warmups; tokens match. FPGA is slower in all baseline cases. The prepared-GQA six-case comparison completed and is retained within tested scope. Opt-in causal-prefix repeated testing is active; the first32→4 Qwen pair is independently checked. See baseline-snapshot-20261124.md and causal-prefix-proposal.md |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
 marked passed by random QKV or a CPU-only KV adapter. Physical acceptance and
 loaded-board identity cannot be inherited from the old d16 IFETCH image.
+
+## Current remaining execution order
+
+1. Complete the same-source cb5c4d3f full/prefix repeated matrix; independently
+   verify raw samples, source hashes, saved logits, tile/byte counts and CPU drift.
+   The first Qwen32→4 pair passes; three pairs remain in progress.
+2. Execute the frozen same-source256/512/1024 paired context plan after that
+   matrix is reviewed. Existing full-grid long-context passes do not certify the
+   new prefix schedule. Then extend the already software-checked diverse prompts
+   to serial board execution with explicit accounting.
+3. Keep Llama pretrained weight access and actual integration outstanding; the
+   random two-layer topology fixture is not a substitute for Llama-3.2-1B.
+4. Extend host interruption checks without touching the live device. Physical
+   outstanding-DMA quiescence and coordinated PCIe/fabric/HBM recovery require
+   a separately verified procedure; no automatic reset/programming is authorized.
+5. Update local reproducibility and acceptance records with precise tested scope,
+   preserving all prior outputs. The overall objective remains incomplete.
 
 ## Historical integration checkpoints (superseded by the current milestone table)
 
@@ -99,7 +116,7 @@ explicit. Report CPU reference execution separately from FPGA execution.
 The source-controlled tests emit artifacts in new output directories. No build,
 log, bitstream or old result is overwritten. Programming remains operator-driven.
 
-## Current candidate checkpoint
+## Historical pre-board candidate checkpoint (superseded)
 
 The current candidate replaces the PV all-entry result copy with two alternating
 payload banks. Package SHA256:
@@ -184,7 +201,7 @@ staging. Legacy PE defaults remain unchanged. See
   and real-weight dry-run guards pass. No accepted standard-attention bitstream
   or actual standard-attention board/model run exists yet.
 
-## Remaining execution order
+## Historical pre-board execution order (completed through bounded experimental board tests)
 
 1. Finish the latest frozen all-head replays and verify final exit status, exact
    case counts and source hashes. Investigate any failures before changing RTL.
@@ -201,7 +218,7 @@ staging. Legacy PE defaults remain unchanged. See
 5. Complete G7 under the measurement protocol below. Preserve failures and
    original results; local commits only, no push.
 
-## G7 measurement protocol (runner implemented; not yet board-executed)
+## G7 measurement protocol (executed for frozen baseline and prepared-GQA candidate)
 
 Freeze model/tokenizer/framework hashes, prompt token IDs, generation length,
 CPU thread count, numeric policy, source and loaded image for each comparison.

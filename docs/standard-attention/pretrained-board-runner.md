@@ -146,7 +146,7 @@ Nine focused runner tests pass, including a deterministic clock fixture that
 separates model-call time from host gaps and checks the one-token boundary.
 Evidence: `evidence/request-timing`. No device was accessed.
 
-## Repeated request measurements (software-tested, not board-executed)
+## Repeated request measurements
 
 After the new SA01 image has passed attention correctness and the existing
 operator/image/device preflight, add these options to the documented board-run
@@ -156,6 +156,8 @@ command:
 --benchmark-pairs 10 --benchmark-warmups 3
 ```
 
+The protocol has completed on the board for the six-case frozen baseline and
+prepared-GQA candidate; see [current baseline](baseline-snapshot-20261124.md).
 The default remains disabled. This is expensive: each backend runs one first
 session request, three warmups and ten measured requests, followed by the
 existing native/teacher-forced/free correctness trajectories. Use a fresh output

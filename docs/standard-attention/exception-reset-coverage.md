@@ -107,3 +107,29 @@ still does not establish hardware quiescence. Physical coordinated recovery is
 unverified and remains required before reusing a faulted device/workspace. The
 running frozen151 context suite was not updated; this fix is for the next separately
 pinned runtime, with normal-path regression and board checks before adoption.
+
+
+## Actual POSIX SIGINT delivery in an isolated software process
+
+`test_posix_interrupt.py` starts ten independent children: five third-head
+transport boundaries (upload, shadow write, accepted START, status poll, output
+readback), with full and causal-prefix schedules. After two completed emulated
+heads the child announces a bounded pause; the parent sends actual `SIGINT` via
+`os.kill`. Default Python SIGINT handling raises `KeyboardInterrupt` inside the
+call chain. The child verifies poison, released Python lock, expected START count,
+retained in-flight job for START/poll, and zero subsequent transport operations
+when both grouped and single-head calls are attempted.
+
+All ten subcases pass with the current cb5c4d3f runtime behavior. The exact same
+test against isolated e4635294 source fails all ten at the poison assertion,
+confirming that the test detects the repaired behavior rather than merely
+observing signal delivery. [Before/after logs and source hashes](evidence/posix-interrupt01/review.json)
+are retained. No running151 source or FPGA state was changed.
+
+This closes a real-signal **software containment** gap at controlled Python
+boundaries. The transport is emulated and its pause is `time.sleep`; it is not
+signal injection into a live XDMA syscall or MMIO access. It establishes neither
+physical DMA cancellation nor safety after SIGKILL, SIGBUS, default SIGTERM,
+power loss or loss of PCIe connectivity. Those physical recovery steps remain
+unverified; closing the child or releasing a lock does not release a faulted
+board workspace for reuse.

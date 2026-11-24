@@ -1,0 +1,28 @@
+{
+  "scope": "real POSIX SIGINT to isolated emulated child; no FPGA access or physical DMA cancellation claim",
+  "current_parent": "ebfa6cd9eb5776362e03bb512adfc3a1b92e25d2",
+  "prior_runtime": "e4635294",
+  "current_runtime": "cb5c4d3f",
+  "subcases": 10,
+  "stages": [
+    "upload",
+    "shadow",
+    "start",
+    "poll",
+    "download"
+  ],
+  "schedules": [
+    "full",
+    "prefix"
+  ],
+  "before_failures": 10,
+  "after_failures": 0,
+  "command": "/tmp/fsa-standard-model-env/bin/python -m unittest discover -s examples/standard_attention -p test_posix_interrupt.py -v",
+  "sha256": {
+    "test_posix_interrupt.py": "dbd686d78cc3f73637bd95ebc029d898c1981f8c0c3a34e4a23fbde989d6d00f",
+    "backend.py": "bc828da046fb694472dda5df9105efeb9f1adad85a807a29922517fb795649e0",
+    "mmio.py": "ab4f37dcdc55aa28995d3b58c33817c1b8fd7a8d3aadfb59b1cbe4d694ca1503",
+    "qk_layout.py": "acb7871c0bacfd1daaace4c0be5c932a11d42df9b66e509f701358b7f795c627",
+    "test_backend.py": "8f882d1b7e78ba7adddffa5f0403352dbb0e4922f042d85dcac88d2771252ccd"
+  }
+}
