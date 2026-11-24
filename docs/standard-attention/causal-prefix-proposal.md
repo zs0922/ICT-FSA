@@ -273,3 +273,33 @@ results, paired comparison JSONs, `model-prefix-pairs01.log` and PID file. The
 final `model-prefix-pairs01/completed.json` exists only after all four pairs pass.
 This launch record is not a model numerical/performance pass. No existing runtime
 source, baseline output or bitstream was overwritten, and no programming occurred.
+
+## Four actual paired model cases independently checked
+
+All eight model processes exited0, four pair checks passed, and the serial parent
+terminated. Independent local review reran the pair checker, verified executed
+source/MMIO hashes againstcb5c4d3f and recomputed saved same-context mean errors.
+For Qwen3 and DeepSeek-Qwen at32 and128 inputs with four generated tokens, all
+native/teacher/free token IDs agree; full-grid/prefix saved logits are exactly
+equal. Both schedules complete112 layer attention calls per trajectory.
+
+| Model | Input→output | Full tiles | Prefix tiles | Full/prefix max logit abs vs CPU |
+|---|---:|---:|---:|---:|
+| Qwen3 |32→4|5824|5376|0.00910759|
+| Qwen3 |128→4|40768|28224|0.01264381|
+| DeepSeek-Qwen |32→4|4368|4032|0.01533413|
+| DeepSeek-Qwen |128→4|30576|21168|0.00837612|
+
+Upload totals decrease exactly with the removed tiles; output-download totals
+remain equal. No reset, programming or fallback occurred. Raw compressed
+summaries/calls/provenance and logit hashes are retained under the four
+`evidence/prefix-model-*-out4` directories, linked by
+[the complete summary](evidence/prefix-model-pairs-complete01/summary.json).
+These bounded numerical passes are not a repeated speedup measurement and do not
+certify prefix1024, broad model quality or physical recovery. Keep the flag opt-in.
+
+The new repeated benchmark validator also accepted all168 retained full-grid
+sample records from the earlier six-case255c05b1 measurements. This checks its
+compatibility with real records but is not new prefix performance evidence.
+Next collect independent paired10-repeat timing records for these four workloads,
+using the samecb5c4d3f source in both modes and preserving CPU session drift.

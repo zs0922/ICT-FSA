@@ -1,0 +1,29 @@
+{
+  "scope": "new full-grid sample validator on retained six-case measured data; not prefix performance acceptance",
+  "cases": [
+    {
+      "case": "deepseek-qwen-in128-out8",
+      "rows_checked": 28
+    },
+    {
+      "case": "deepseek-qwen-in32-out8",
+      "rows_checked": 28
+    },
+    {
+      "case": "deepseek-qwen-short-out16",
+      "rows_checked": 28
+    },
+    {
+      "case": "qwen3-in128-out8",
+      "rows_checked": 28
+    },
+    {
+      "case": "qwen3-in32-out8",
+      "rows_checked": 28
+    },
+    {
+      "case": "qwen3-short-out16",
+      "rows_checked": 28
+    }
+  ]
+}
