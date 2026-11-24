@@ -102,3 +102,23 @@ Four reporting tests cover percentiles, distinct throughput denominators, missin
 hardware completions and failed samples. The summarizer was also cross-checked
 against both completed earlier10-pair board runs. Matrix acceptance is pending
 actual completion; deployment of a helper is not a test result.
+
+## First completed expansion: Qwen short prompt,16 generated tokens
+
+Archived independently of the still-running matrix in
+[evidence/expanded-baseline-qwen16](evidence/expanded-baseline-qwen16).
+All28 cold/warm/measured requests completed; all generated token sequences match.
+Each FPGA request has448 layer attention calls and8960 completed tiles. The final
+teacher-forced run has maximum absolute logit error0.0166111.
+
+| Metric | CPU | FPGA attention path |
+|---|---:|---:|
+| Whole-request generated tokens/s |6.717643|1.170084|
+| Decode-only tokens/s |7.006252|1.167821|
+| TTFT P50 / P95, seconds |0.250380 /0.273060|0.794474 /0.952667|
+| Request P50 / P95, seconds |2.313516 /2.768195|13.691830 /14.568220|
+| Pooled ITL P50 / P95, seconds |0.137332 /0.167383|0.742557 /1.224311|
+
+Input is5 tokens. These are10 measured requests per backend; cold/warm samples
+are excluded from the table and preserved in raw evidence. Other matrix cases
+remain pending at this checkpoint and must not inherit this case's acceptance.
