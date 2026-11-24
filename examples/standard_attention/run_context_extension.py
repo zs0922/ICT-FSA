@@ -46,17 +46,28 @@ def review_case(entry):
                 scope='context trajectory consistency; not broad language quality or repeated performance acceptance')
 
 
+def check_comparison(comparison):
+    expected={(model,name):(length,outputs)
+              for model,short in [('qwen3',5),('deepseek-qwen',6)]
+              for name,length,outputs in [('short-out16',short,16),('in32-out8',32,8),('in128-out8',128,8)]}
+    cases=comparison['cases']
+    if len(cases)!=6 or {(c['model'],c['case']) for c in cases}!=set(expected):
+        raise ValueError('six distinct expected A/B cases required first')
+    for c in cases:
+        if (c['input_tokens'],c['output_tokens'])!=expected[(c['model'],c['case'])]:
+            raise ValueError('A/B workload sizes changed')
+        for label in ('baseline','candidate'):
+            r=c[label]
+            if r['status']!='completed' or not r['free_tokens_match_native'] or r['measured_token_agreement']!={'matching_pairs':10,'complete_pairs':10}:
+                raise ValueError('incomplete/divergent A/B evidence')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--plan',type=Path,required=True);p.add_argument('--comparison',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--dry-run',action='store_true')
     a=p.parse_args();plan=json.loads(a.plan.read_text());comparison=json.loads(a.comparison.read_text())
-    if len(comparison['cases'])!=6:raise ValueError('six-case A/B comparison required first')
-    for c in comparison['cases']:
-        for label in ('baseline','candidate'):
-            r=c[label]
-            if r['status']!='completed' or not r['free_tokens_match_native'] or r['measured_token_agreement']!={'matching_pairs':10,'complete_pairs':10}:
-                raise ValueError('incomplete/divergent A/B evidence')
+    check_comparison(comparison)
     entries=plan['entries']
     if len(entries)!=6 or len({e['out'] for e in entries})!=6:raise ValueError('expected six distinct output paths')
     if any(Path(e['out']).exists() for e in entries):raise ValueError('output already exists: preserve it, no retry')

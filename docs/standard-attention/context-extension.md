@@ -72,3 +72,9 @@ matching aggregate totals, wrong traffic totals, and software execution labels.
 All eight corruptions are rejected; a valid synthetic fixture is accepted. These
 are verifier tests, not hardware numerical results. The related offline source/
 logit auditor also explicitly rejects nonfinite reported metrics.
+
+The A/B prerequisite additionally requires the six distinct expected model/case
+identities and exact input/output lengths. Tests reject duplicated cases,
+missing cases, changed lengths, unfinished measurements, token divergence and
+missing measured pairs. Six repeated copies of a passing case cannot unlock
+long-context execution.

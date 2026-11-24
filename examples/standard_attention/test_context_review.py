@@ -38,4 +38,25 @@ class ContextReviewTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):review_case(e)
 
+
+class ComparisonGateTests(unittest.TestCase):
+    def fixture(self):
+        metric=dict(status='completed',free_tokens_match_native=True,measured_token_agreement=dict(matching_pairs=10,complete_pairs=10))
+        return {'cases':[dict(model=m,case=n,input_tokens=l,output_tokens=g,baseline=copy.deepcopy(metric),candidate=copy.deepcopy(metric))
+                         for m,short in [('qwen3',5),('deepseek-qwen',6)]
+                         for n,l,g in [('short-out16',short,16),('in32-out8',32,8),('in128-out8',128,8)]]}
+    def test_comparison_gate(self):
+        from run_context_extension import check_comparison
+        check_comparison(self.fixture())
+        for mutation in ('duplicate','missing','wrong_length','incomplete','divergent','missing_pair'):
+            with self.subTest(mutation=mutation):
+                c=self.fixture()
+                if mutation=='duplicate':c['cases'][5]=copy.deepcopy(c['cases'][0])
+                if mutation=='missing':c['cases'].pop()
+                if mutation=='wrong_length':c['cases'][0]['input_tokens']=6
+                if mutation=='incomplete':c['cases'][0]['candidate']['status']='running'
+                if mutation=='divergent':c['cases'][0]['candidate']['free_tokens_match_native']=False
+                if mutation=='missing_pair':c['cases'][0]['candidate']['measured_token_agreement']['complete_pairs']=9
+                with self.assertRaises(ValueError):check_comparison(c)
+
 if __name__=='__main__':unittest.main()
