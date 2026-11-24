@@ -216,3 +216,18 @@ free logits and source hashes pass independent audit. Evidence:
 [prepared-gqa-deepseek16](evidence/prepared-gqa-deepseek16). Four of six candidate
 cases are now complete; DeepSeek32/128 remain pending. No final full-matrix or
 hardware-cycle performance claim is made.
+
+## Fifth matched model case: DeepSeek32→8
+
+| Metric | Frozen baseline | Candidate |
+|---|---:|---:|
+| Request P50 (s) |14.697933|10.476858|
+| Generated tokens/s |0.536896|0.759534|
+| TTFT P50 (s) |4.047707|3.101561|
+
+Observed request-median ratio1.4029x, throughput ratio1.4147x, native CPU ratio
+0.9228x. All28 protocol records, tokens, tile/byte counts and independent saved
+logit/source checks pass. Evidence: [prepared-gqa-deepseek32](evidence/prepared-gqa-deepseek32).
+Five of six candidate cases completed; DeepSeek128 remains pending at this
+checkpoint. Session variability and slower-than-CPU end-to-end performance still
+apply; no overall optimization acceptance is inferred from a partial matrix.
