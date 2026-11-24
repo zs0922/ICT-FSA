@@ -26,8 +26,7 @@ specified by the reproduction guide.
 The opt-in prefix runtime cb5c4d3f passes eight paired attention cases and four
 paired32/128 model trajectories. All four repeated performance pairs
 pass independent review; prefix is retained opt-in for further validation. See
-[prefix performance acceptance](prefix-performance-acceptance.md). No blanket optimization or
-long-context prefix acceptance is claimed. All six planned long-context pairs now pass independent review:
+[prefix performance acceptance](prefix-performance-acceptance.md). No blanket optimization or repeated long-context performance acceptance is claimed. All six planned long-context pairs now pass independent review:
 Qwen and DeepSeek at256/512/1024 input tokens with four outputs. Saved full/prefix
 logits are exactly equal, generated tokens match CPU, and schedule-specific tile
 and upload counts pass. See [six-pair summary](evidence/prefix-context-complete01/summary.csv).
@@ -50,3 +49,12 @@ coverage, not broad model quality.
    do not infer cancellation from process exit or reset only the compute core.
 5. Publish final local evidence/README updates without pushing or replacing old
    artifacts. The full objective is not complete at this checkpoint.
+
+## Recent evidence delivery check
+
+After all six prefix-context and eight prompt pairs completed,20 checksum
+manifests covering125 files in the context/prompt evidence and driver directories
+were independently checked against file contents and Git tracking. All passed.
+This checks archival integrity, not hardware identity or additional model quality.
+The main and standard-attention READMEs now point to the completed prefix-context
+and prompt board evidence while retaining separate fixed runtime/image pins.
