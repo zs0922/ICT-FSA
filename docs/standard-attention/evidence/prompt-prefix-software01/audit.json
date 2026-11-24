@@ -1,0 +1,280 @@
+{
+  "pairs": [
+    {
+      "model": "qwen3",
+      "case": "narrative",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 8064,
+      "prefix_tiles": 7616
+    },
+    {
+      "model": "qwen3",
+      "case": "arithmetic",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 8960,
+      "prefix_tiles": 8512
+    },
+    {
+      "model": "qwen3",
+      "case": "chinese",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 8064,
+      "prefix_tiles": 7616
+    },
+    {
+      "model": "qwen3",
+      "case": "code",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 9408,
+      "prefix_tiles": 8960
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "narrative",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 6048,
+      "prefix_tiles": 5712
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "arithmetic",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 7056,
+      "prefix_tiles": 6720
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "chinese",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 6048,
+      "prefix_tiles": 5712
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "code",
+      "all_saved_logits_equal": true,
+      "max_full_prefix_logit_abs": 0.0,
+      "full_tiles": 7392,
+      "prefix_tiles": 7056
+    }
+  ],
+  "status": "software_evidence_checked",
+  "scope": "pinned pretrained numerical integration, CPU protocol emulation; no hardware/PWL/performance or language-quality claim",
+  "cases": [
+    {
+      "model": "qwen3",
+      "case": "narrative",
+      "mode": "full",
+      "input_tokens": 20,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.009166717529296875,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 8064,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "narrative",
+      "mode": "prefix",
+      "input_tokens": 20,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.009166717529296875,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 7616,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "arithmetic",
+      "mode": "full",
+      "input_tokens": 27,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.00886613130569458,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 8960,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "arithmetic",
+      "mode": "prefix",
+      "input_tokens": 27,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.00886613130569458,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 8512,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "chinese",
+      "mode": "full",
+      "input_tokens": 20,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.009342670440673828,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 8064,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "chinese",
+      "mode": "prefix",
+      "input_tokens": 20,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.009342670440673828,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 7616,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "code",
+      "mode": "full",
+      "input_tokens": 28,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.010828018188476562,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 9408,
+      "fpga_calls": 0
+    },
+    {
+      "model": "qwen3",
+      "case": "code",
+      "mode": "prefix",
+      "input_tokens": 28,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.010828018188476562,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 8960,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "narrative",
+      "mode": "full",
+      "input_tokens": 21,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.014570832252502441,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 6048,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "narrative",
+      "mode": "prefix",
+      "input_tokens": 21,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.014570832252502441,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 5712,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "arithmetic",
+      "mode": "full",
+      "input_tokens": 28,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.026432037353515625,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 7056,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "arithmetic",
+      "mode": "prefix",
+      "input_tokens": 28,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.026432037353515625,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 6720,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "chinese",
+      "mode": "full",
+      "input_tokens": 21,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.013686418533325195,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 6048,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "chinese",
+      "mode": "prefix",
+      "input_tokens": 21,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.013686418533325195,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 5712,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "code",
+      "mode": "full",
+      "input_tokens": 29,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.015794754028320312,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 7392,
+      "fpga_calls": 0
+    },
+    {
+      "model": "deepseek-qwen",
+      "case": "code",
+      "mode": "prefix",
+      "input_tokens": 29,
+      "output_tokens": 8,
+      "teacher_tokens_match": true,
+      "free_tokens_match": true,
+      "max_logit_abs": 0.015794754028320312,
+      "attention_calls_per_trajectory": 224,
+      "tiles_per_trajectory": 7056,
+      "fpga_calls": 0
+    }
+  ]
+}

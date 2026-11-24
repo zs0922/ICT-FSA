@@ -61,3 +61,37 @@ for model, variable in [('qwen3', 'QWEN_SNAPSHOT'), ('deepseek-qwen', 'DEEPSEEK_
         result.check_returncode()
 PY
 ```
+
+## Same-source full-grid versus prefix software pairs
+
+Source7d1ed122 adds an explicit `--causal-prefix` option to the software reference
+runner (default off), with the mode recorded in provenance. Both modes were then
+rerun on all eight model/prompt combinations:16 separate processes,8 generated
+tokens each. This is the same source in both modes, not a comparison that silently
+mixes the earlier runner revision with the new one.
+
+All native/teacher/free token sequences match. Every saved full/prefix native,
+teacher-forced and free logit tensor is exactly equal. Independent review also
+matches pair provenance/input IDs and verifies finite saved logits, snapshot and
+source hashes, numerical metrics,224 layer dispatches per trajectory and separate
+schedule-derived traffic budgets. Completed tiles per trajectory change as below:
+
+| Model | narrative | arithmetic | Chinese | code |
+|---|---:|---:|---:|---:|
+| Qwen3 |8064→7616|8960→8512|8064→7616|9408→8960|
+| DeepSeek-Qwen |6048→5712|7056→6720|6048→5712|7392→7056|
+
+Only prefill's masked future block is omitted for these short inputs. Cached
+decode retains all visible KV blocks; no larger speedup is inferred. All runs are
+software protocol emulation with zero FPGA calls, not the real RTL PWL arithmetic
+or board timing. [Paired evidence](evidence/prompt-prefix-software01/audit.json)
+retains raw compressed records and full-logit hashes. Full logits remain under
+`/tmp/fsa-prefix-prompt-pairs01`.
+
+To reproduce the paired experiment, run the command above twice in distinct fresh
+result roots: once as written, once adding `--causal-prefix` to each child command.
+Keep the same pinned source, environment, snapshots and prompt set. Inspect both
+saved trajectories, not only the final token text. This does not replace the
+pending same-source actual-board full/prefix gate on runtimecb5c4d3f; the new
+software-reference CLI alone was not deployed into that runtime or the active151
+context suite.
