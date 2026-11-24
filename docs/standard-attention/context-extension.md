@@ -276,3 +276,18 @@ bytes unchanged. This establishes numerical/traffic agreement for this context,
 not repeated performance or broad language quality. [Raw compressed evidence and audit](evidence/prefix-context-qwen3-in512-out4/audit.json).
 The serial suite has advanced to Qwen1024 full-grid; Qwen1024 and all three
 DeepSeek context pairs remain pending.
+
+## Qwen1024→4 prefix context pair independently accepted
+
+All three Qwen context pairs are now independently checked. At1024 inputs,
+full/prefix saved native/teacher/free logits are exactly equal, all four generated
+tokens match CPU, and maximum same-context logit absolute error is
+0.009144306182861328 in both schedules. Source/MMIO hashes and per-call/aggregate
+counts pass independent local review matching the remote comparator.
+
+Per FPGA trajectory:112 attention calls,1922368→1019200 tiles,
+31496077312→16698572800 upload bytes, and245891072 download bytes unchanged.
+This confirms the expected omission of masked future blocks through1024 input
+tokens; it does not establish repeated long-context performance or general
+model quality. [Evidence](evidence/prefix-context-qwen3-in1024-out4/audit.json).
+The serial driver has moved to DeepSeek256; its256/512/1024 pairs remain pending.
