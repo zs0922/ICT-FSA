@@ -99,3 +99,23 @@ bash prototypes/standard_attention/run_causal_prefix_attention.sh "$VERIFIED_RTL
 
 Use the same verified bank-swap package or reproduce it from its pinned physical
 source. Earlier packages or a host-only source pin do not identify the RTL used.
+
+## Explicit runner mode for the next isolated experiment
+
+`run_board_attention.py` and `run_pretrained_fpga.py` now accept
+`--causal-prefix`, default off, and retain the selected mode in provenance.
+The attention checker derives prefix task counts only when explicitly asked;
+otherwise it still requires full-grid counts. The prior prepared-GQA comparator
+must not be used to certify this changed-traffic experiment.
+
+All94 Python tests pass. New checks reject prefix counts in full-grid mode and
+exercise a random two-layer Qwen3 fixture (d128,4 Q/2 KV heads) through17-token
+prefill plus two cached decode steps. Software-emulated full/prefix logits agree,
+with64 versus56 completed tiles. This fixture is neither pretrained-model nor
+board evidence. [Regression record](evidence/causal-prefix-runner01).
+
+The deployed runtime255c05b1 remains unchanged and does not use this new flag.
+After the frozen context suite completes, stage a separate source-pinned runtime
+and run the independent eight-case attention gate with the flag, then actual
+model checks. Keep all baseline assets/results and use fresh output directories.
+No automatic programming is needed or authorized for this host-only experiment.

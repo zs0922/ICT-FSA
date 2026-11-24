@@ -100,6 +100,7 @@ def main():
     p.add_argument('--benchmark-pairs',type=int,default=0,help='optional repeated protocol, minimum 10 measured pairs; expensive')
     p.add_argument('--benchmark-warmups',type=int,default=3)
     p.add_argument('--dry-run',action='store_true',help='validate inputs/load CPU model; never open device')
+    p.add_argument('--causal-prefix',action='store_true',help='experimental visible-prefix schedule; not the frozen full-grid baseline')
     a=p.parse_args()
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
     if a.benchmark_pairs<0 or (a.benchmark_pairs and (a.benchmark_pairs<10 or a.benchmark_warmups<3)):
@@ -119,7 +120,7 @@ def main():
         'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
-        'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run,
+        'numeric_policy':'fp16-qk-fp32-v-flush-subnormals','dry_run':a.dry_run,'causal_prefix':a.causal_prefix,
         'benchmark_pairs':a.benchmark_pairs,'benchmark_warmups':a.benchmark_warmups,
         'source_hashes':{name:sha256(Path(__file__).with_name(name)) for name in
             ('run_pretrained_fpga.py','benchmark_requests.py','run_pretrained_emulation.py',MODELS[a.model][0],'backend.py','transformers_adapter.py',
@@ -140,7 +141,7 @@ def main():
         # Open once and retain the same workspace/session through both trajectories.
         transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
             workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
-        backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+        backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576,causal_prefix=a.causal_prefix)
         benchmark=None
         if a.benchmark_pairs:
             from benchmark_requests import run_pairs

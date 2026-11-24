@@ -1,0 +1,7 @@
+{
+  "status": "software_regression_pass",
+  "tests": 94,
+  "board_executed": false,
+  "mode_default": false,
+  "scope": "explicit runner mode, tile admission and random tiny Qwen cached-decode emulation"
+}

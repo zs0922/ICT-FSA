@@ -44,4 +44,32 @@ class PrefixBackendTests(unittest.TestCase):
         with self.assertRaises(ValueError):b.attention(q[0,0],k[0,0],v[0,0])
         self.assertEqual(t.uploads,before)
 
+
+class PrefixRunnerTests(unittest.TestCase):
+    def test_attention_count_gate_is_explicit(self):
+        from run_board_attention import check_result,reference
+        c=dict(q=torch.ones(17,16).half(),k=torch.ones(33,16).half(),v=torch.ones(33,16),query_start=0,causal=True)
+        trace=dict(execution='xdma-sa01-unverified-image',submitted_tiles=3,completed_tiles=3)
+        self.assertTrue(check_result(c,reference(c).float(),trace,causal_prefix=True)[1])
+        with self.assertRaises(RuntimeError):check_result(c,reference(c).float(),trace)
+
+    def test_qwen_adapter_cached_decode_with_prefix(self):
+        from transformers import Qwen3Config,Qwen3ForCausalLM
+        from transformers_adapter import TransformersAttentionAdapter
+        from run_pretrained_fpga import trajectory
+        torch.set_num_threads(2);torch.manual_seed(29)
+        model=Qwen3ForCausalLM(Qwen3Config(vocab_size=64,hidden_size=512,intermediate_size=128,
+            num_hidden_layers=2,num_attention_heads=4,num_key_value_heads=2,head_dim=128,
+            _attn_implementation='eager')).eval()
+        tokens=torch.arange(1,18)[None,:];ids,ref,_=trajectory(model,tokens,3)
+        results=[]
+        for enabled in (False,True):
+            b=AttentionBackend(EmulatedTransport(),workspace_base=0,workspace_limit=24576,causal_prefix=enabled)
+            adapter=TransformersAttentionAdapter(model,b,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
+            with adapter:actual,logits,_=trajectory(model,tokens,3,ids)
+            self.assertEqual(actual,ids)
+            self.assertEqual(sum(c['backend']['completed_tiles'] for c in adapter.records),56 if enabled else 64)
+            results.append(logits)
+        for full,prefix in zip(*results):torch.testing.assert_close(full,prefix,rtol=1e-5,atol=1e-5)
+
 if __name__=='__main__':unittest.main()

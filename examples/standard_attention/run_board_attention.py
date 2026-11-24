@@ -35,10 +35,13 @@ def reference(case):
     return torch.softmax(scores,-1)@v
 
 
-def check_result(case, output, trace):
+def check_result(case, output, trace, *, causal_prefix=False):
     if trace['execution']!='xdma-sa01-unverified-image':
         raise RuntimeError('non-XDMA evidence rejected; no fallback allowed')
     expected=((len(case['q'])+15)//16)*max(1,(len(case['k'])+15)//16)
+    if causal_prefix and case['causal']:
+        expected=sum(max(1,(min(len(case['k']),case['query_start']+qi+min(16,len(case['q'])-qi))+15)//16)
+                     for qi in range(0,len(case['q']),16))
     if trace['submitted_tiles']!=expected or trace['completed_tiles']!=expected:
         raise RuntimeError('unexpected or incomplete tile dispatches')
     ref=reference(case)
@@ -66,6 +69,7 @@ def main(argv=None):
     p.add_argument('--mmio-module',type=Path,required=True)
     p.add_argument('--workspace-base',type=lambda s:int(s,0),required=True)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--causal-prefix',action='store_true',help='experimental visible-prefix schedule; separate evidence required')
     a=p.parse_args(argv)
     if not a.exclusive_device_and_workspace:raise ValueError('exclusive ownership required')
     if len(a.confirm_loaded_bit_sha256)!=64 or digest(a.bitstream)!=a.confirm_loaded_bit_sha256:
@@ -77,7 +81,7 @@ def main(argv=None):
     torch.set_num_threads(1)
     samples=list(cases());torch.save(samples,a.out/'inputs.pt')
     provenance={'scope':'attention bring-up; not model or performance acceptance',
-        'dry_run':a.dry_run,'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
+        'dry_run':a.dry_run,'causal_prefix':a.causal_prefix,'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
         'source_hashes':{x:digest(Path(__file__).with_name(x)) for x in
@@ -93,11 +97,11 @@ def main(argv=None):
             return
         transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
             workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
-        backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+        backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576,causal_prefix=a.causal_prefix)
         for c in samples:
             output,trace=backend.attention(c['q'],c['k'],c['v'],query_start=c['query_start'],causal=c['causal'])
             outputs[c['name']]=output
-            metrics,passed=check_result(c,output,trace)
+            metrics,passed=check_result(c,output,trace,causal_prefix=a.causal_prefix)
             records.append({'name':c['name'],'trace':trace,'metrics':metrics,'passed':passed})
             print(json.dumps(records[-1]),flush=True)
             if not passed:raise RuntimeError('numerical threshold exceeded; stop without retry')
