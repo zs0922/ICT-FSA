@@ -20,6 +20,17 @@ def audit(result, repo, commit, input_tokens, output_tokens):
         if hashlib.sha256(content).hexdigest()!=expected:raise ValueError(f'source mismatch: {name}')
     s=json.loads((result/'summary.json').read_text())
     tensors=torch.load(result/'logits.pt',weights_only=True,map_location='cpu')
+    # Check all saved trajectories, including free generation, rather than only
+    # trusting summary token agreement or teacher-forced error metrics.
+    for trajectory in ('native','teacher_forced','free'):
+        logits=tensors[trajectory];ids=s[trajectory+'_ids']
+        if len(logits)!=output_tokens or len(ids)!=output_tokens:
+            raise ValueError('missing trajectory steps')
+        for logit,token in zip(logits,ids):
+            if logit.ndim!=2 or logit.shape[0]!=1 or not torch.isfinite(logit).all():
+                raise ValueError('invalid single-stream trajectory logits')
+            if int(logit.argmax())!=token:
+                raise ValueError('saved trajectory logits disagree with selected token')
     native,teacher=tensors['native'],tensors['teacher_forced']
     recorded=s['same_context_logit_metrics']
     if len(native)!=output_tokens or len(teacher)!=output_tokens or len(recorded)!=output_tokens:

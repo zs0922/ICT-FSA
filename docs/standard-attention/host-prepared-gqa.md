@@ -133,7 +133,7 @@ first Qwen case:
 For baseline use `--commit e1516238`; for other workloads provide their actual
 input/output token counts from matrix.json. The fresh output file is created
 exclusively and existing evidence is not overwritten. Saved tensors are loaded
-with `weights_only=True`; every reported logit step is recomputed and source
+with `weights_only=True`; all native, teacher-forced and free saved logits are checked against their selected token IDs, every reported logit error step is recomputed, and source
 file hashes checked against Git, followed by dispatch and measurement accounting.
 Mean-error reductions permit a small dtype-relative rounding tolerance because
 CPU thread/reduction order can differ; maximum error and argmax are checked
