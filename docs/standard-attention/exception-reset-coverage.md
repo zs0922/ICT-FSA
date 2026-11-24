@@ -15,7 +15,7 @@ standard-attention board recovery and production reset/retrain closure remain pe
 | Unexpected generated-fabric RID/BID | Exact UserYanker assertion-enabled tests detect unowned response IDs; normal traffic covers all20 negotiated IDs | Assertion is not synthesized recovery. An incorrect ID belonging to another live owner may escape this check. See `nm37-response-ownership-review.md` |
 | PV reset during arithmetic/output prefetch | Current PV unit passes121 resets, including85 arithmetic-phase and3 prefetch restarts; fresh work overwrites needed bank contents and does not expose invalid history | Local PV unit reset does not establish bus or whole-board reset safety. See `evidence/pv-bank-swap-unit` |
 | Generated independent-clock startup | Current generated fixture gates traffic until startup completes;119 blocked checks and concurrent synthetic XDMA traffic pass | Digital phase simulation does not establish metastability/analog CDC. See `evidence/pv-bank-swap-startup` |
-| Repeated calls without reset | Current whole core and128-tile,1024-KV prefill-tail/decode test retain correct recurrence across consecutive jobs | Not full1024-query prefill or a real-board model trajectory. See `evidence/pv-bank-swap-long-context` |
+| Repeated calls without reset | Current whole core and128-tile,1024-KV prefill-tail/decode test retain correct recurrence across consecutive jobs | Not full1024-query prefill. Actual short Qwen/DeepSeek model trajectories now also complete without reset; see board-results-151.md and `evidence/pv-bank-swap-long-context` |
 | Host timeout or transport failure | `test_mmio.py` verifies poison, retained in-flight task, no ACK/retry and no later submit; `test_xdma_transport.py` covers short I/O; cache/backend tests retain poisoned state | File-backed/emulated tests cannot validate real PCIe ordering, SIGBUS handling or device quiescence |
 | Coordinated reset with outstanding work | Generated UserYanker fixture resets both master metadata and behavioral slave responses, then accepts new transactions | This is a component test with coordinated reset, not proof of an NM37/HBM runtime-reset sequence |
 
@@ -33,10 +33,26 @@ standard-attention board recovery and production reset/retrain closure remain pe
    Until that exists, stop hardware submission and report the failed session;
    operator reinitialization/programming remains outside automatic runners.
 5. A fresh session after recovery must repeat capability/idle checks and a small
-   reference-checked attention task before model execution. The experimental timing-checked image now exists, but this procedure still
-   awaits manual loading and actual board evidence.
+   reference-checked attention task before model execution. The operator has loaded the candidate; the initial reference-checked board gate and actual model trajectories passed. Reinitialization after a real fault is still unverified.
 
 The software entry is documented in [pretrained-board-runner.md](pretrained-board-runner.md).
 No new reset path, RTL exception or automatic programming is introduced here.
 Historical reviews describe their checkpoint; the current candidate's numerical
 passes do not retroactively upgrade those reviews to physical recovery acceptance.
+
+## Prepared-GQA host fault coverage
+
+`test_grouped_faults.py` injects six faults on the third head, after two successful
+heads and reuse of invocation-local K/V preparations: upload failure, descriptor
+shadow write failure, timeout, sticky endpoint error, wrong completed job ID and
+short output readback. It confirms no fourth head executes, no partial grouped
+result returns, the backend is poisoned and the Python lock is released. Both
+subsequent grouped and single-head calls fail without any further transport I/O.
+Timeout/error/wrong-ID retain the in-flight third job and do not ACK it. A short
+readback occurs after successful completion ACK; software still forbids reuse.
+
+All six subcases passed using software transport emulation and a deterministic
+clock. They do not inject real PCIe faults, prove cancellation or establish board
+quiescence. No real board reset was performed. Current performance experiments
+continue on the unchanged image; coordinated HBM/fabric reset and PCIe retraining
+remain unaccepted physical steps, not silently waived.
