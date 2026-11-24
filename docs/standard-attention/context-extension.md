@@ -303,3 +303,17 @@ comparator hashes and idle XDMA nodes before starting, stops on the first failed
 run/comparison, and never resets or programs the FPGA. Source syntax was checked;
 this driver has not yet run on the board. The live DeepSeek context suite retains
 exclusive device use until its completion and review.
+
+## DeepSeek256→4 prefix context pair independently accepted
+
+Local saved-logit, source/MMIO hash, token, and per-call traffic checks match the
+remote comparison. Full/prefix native, teacher-forced, and free-running saved
+logits are exactly equal; all four generated tokens match CPU. Maximum
+same-context logit absolute error is 0.011899590492248535 in both schedules.
+
+Per FPGA trajectory, 112 attention calls complete 103152→62832 tiles;
+upload is 1690042368→1029439488 bytes and download remains 52297728 bytes.
+[Evidence](evidence/prefix-context-deepseek-qwen-in256-out4/audit.json) establishes
+numerical and traffic agreement for this case, not repeated long-context speed
+or general model quality. The serial suite has advanced to DeepSeek512 full-grid;
+its 512 and 1024 pairs still require completion and independent review.
