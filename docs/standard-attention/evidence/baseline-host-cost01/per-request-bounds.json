@@ -1,0 +1,41 @@
+{
+  "scope": "per-request counterfactual with all other costs held fixed; not predicted optimization gain",
+  "cases": [
+    {
+      "case": "short16",
+      "requests": 10,
+      "median": {
+        "total": 13.691829985000368,
+        "prep": 4.704783001370743,
+        "submit": 1.895161338534308,
+        "prep_fraction": 0.3528771036725107,
+        "ideal_remove_prep_speedup": 1.5453196181758573,
+        "ideal_remove_prep_submit_speedup": 1.9783963296877944
+      }
+    },
+    {
+      "case": "input32",
+      "requests": 10,
+      "median": {
+        "total": 14.207746637497621,
+        "prep": 5.1096522359457595,
+        "submit": 2.3998278179260524,
+        "prep_fraction": 0.3600743686761484,
+        "ideal_remove_prep_speedup": 1.5626848648026508,
+        "ideal_remove_prep_submit_speedup": 2.1274053212423447
+      }
+    },
+    {
+      "case": "input128",
+      "requests": 10,
+      "median": {
+        "total": 68.62036777249887,
+        "prep": 26.677005079063747,
+        "submit": 14.674365382150427,
+        "prep_fraction": 0.39152896634162726,
+        "ideal_remove_prep_speedup": 1.6434638833042934,
+        "ideal_remove_prep_submit_speedup": 2.5438415342321923
+      }
+    }
+  ]
+}
