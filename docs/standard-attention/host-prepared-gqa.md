@@ -187,3 +187,16 @@ per request before taking its median, not by subtracting independently computed
 medians. Whole-request time additionally includes other model operations and
 adapter work. Stage medians must not be summed as though they were one request.
 The two sessions exhibit CPU drift; full-matrix review is still pending.
+
+## Third matched model case: Qwen128→8
+
+| Metric | Frozen baseline | Candidate |
+|---|---:|---:|
+| Request P50 (s) |68.620368|37.556032|
+| Generated tokens/s |0.122925|0.211787|
+| TTFT P50 (s) |32.708293|18.831767|
+| prepare_seconds P50 (s) |26.677005|2.228489|
+| control_submit_seconds P50 (s) |14.674365|13.114708|
+| control_wait_seconds P50 (s) |10.625318|10.395894|
+
+Observed request-median speedup1.8271x, throughput ratio1.7229x; native CPU median ratio1.0627x. All28 records match protocol, token IDs and tile/byte counts across versions. Saved native/teacher/free logits and source hashes independently pass. [Evidence](evidence/prepared-gqa-qwen128). Qwen three-case measurement is complete; the DeepSeek candidate cases remain pending at this checkpoint. FPGA remains slower than native CPU; no hardware cycle/bubble improvement is claimed.
