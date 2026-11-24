@@ -1,0 +1,186 @@
+test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) ... 
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='upload') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='shadow') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='start') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='poll') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='download') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='upload') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='shadow') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='start') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='poll') ... FAIL
+  test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='download') ... FAIL
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='upload')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='shadow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='start')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='poll')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=False, stage='download')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='upload')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='shadow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='start')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='poll')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+======================================================================
+FAIL: test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) (prefix=True, stage='download')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 70, in test_external_sigint_at_each_transport_boundary
+    self.assertEqual(p.returncode,0,err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 80, in <module>
+    if len(sys.argv)>1 and sys.argv[1]=='--worker':worker(sys.argv[2],bool(int(sys.argv[3])))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fsa-posix-interrupt-before01/examples/standard_attention/test_posix_interrupt.py", line 44, in worker
+    assert caught and b.poisoned and not b.lock.locked()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+----------------------------------------------------------------------
+Ran 1 test in 13.079s
+
+FAILED (failures=10)

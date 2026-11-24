@@ -1,0 +1,6 @@
+test_external_sigint_at_each_transport_boundary (test_posix_interrupt.Tests.test_external_sigint_at_each_transport_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 12.962s
+
+OK
