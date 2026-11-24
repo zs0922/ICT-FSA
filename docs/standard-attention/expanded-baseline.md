@@ -1,0 +1,104 @@
+# Expanded pre-optimization baseline
+
+## Purpose and frozen scope
+
+The user requested a broader baseline before optimization. The existing source,
+standard-attention bitstream and model snapshots remain unchanged. Six serial
+cases run on151 `xdma0 / 0000:18:00.0` with exclusive access already confirmed.
+This adds orchestration and reporting only; no backend, RTL, programming or reset
+change. Earlier outputs remain intact. Runtime/source checkpoint: `e1516238`;
+bit SHA256 `91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43`.
+
+| Models (each) | Input workload | Generated tokens |
+|---|---|---:|
+| Qwen3-0.6B / DeepSeek-R1-Distill-Qwen-1.5B | `The capital of France is` (5 / 6 actual tokens) |16|
+| Both | Exactly32 tokenizer input tokens |8|
+| Both | Exactly128 tokenizer input tokens |8|
+
+The32/128-token inputs are synthetic repeated English text, chosen for throughput
+scaling rather than model-quality evaluation. Actual tokenized lengths are
+recorded, including model-specific special tokens. Generation uses a fixed number
+of greedy selections, including after EOS if encountered: this is not a serving
+completion-length or task-quality benchmark. Existing4-token measurements remain
+separate evidence.
+
+Each case has1 session-cold request,3 warmups per backend and10 measured CPU/FPGA
+pairs, alternating order. Model and FPGA transport are reused within the case;
+each request starts a fresh model KV cache. Four Torch CPU threads are used.
+Native CPU uses FP32 eager attention; FPGA uses the explicitly documented FP16-QK,
+FP32-V/FTZ policy. This is an application-path comparison, not identical arithmetic.
+CPU and FPGA jobs run serially; background host load is sampled every10 seconds.
+CPU affinity, power governor and NUMA are not locked, and no maximum-concurrency
+throughput claim is made.
+
+## Metrics
+
+- TTFT: tokenized input entering model to first greedy token selection.
+- Request latency: same start to final greedy token selection.
+- ITL: intervals between successive generated token selections.
+- TPOT: mean ITL per request, excluding the first token.
+- Generated tokens/s: sum of generated tokens divided by sum of measured request
+  times, including prefill. No model loading/tokenization/text decoding or queue.
+- Decode tokens/s: number of post-first-token selections divided by summed ITL.
+- Requests/s: completed measured requests divided by summed request times.
+- Mean/min/max/P50/P90/P95/P99 for latency; percentiles use linear interpolation.
+  With10 measured requests per backend, high percentiles are descriptive only,
+  not reliable tail-SLA estimates. Pooled ITLs are correlated within each request.
+- Per-head prepare, upload, submit, wait, download and total times, plus tile
+  counts, layer dispatches and transfer bytes. Stage medians need not add to the
+  total median. Polling includes host latency and is not a hardware-cycle timer.
+- Per-pair token agreement; same-context final-run logit errors and free-generation
+  agreement. Divergence is recorded, not silently treated as quality acceptance.
+- Cold request separate from warmed measurements; host load/memory/process RSS
+  samples are retained, not labeled device power or FPGA memory utilization.
+
+Unavailable: actual hardware-cycle/bubble counters, board energy, continuous
+PCIe bandwidth utilization, queueing/service latency and concurrent serving
+throughput. These are not inferred from wall time.
+
+## Run and inspect
+
+New helpers are `examples/standard_attention/run_baseline_matrix.py` and
+`summarize_baseline_matrix.py`. The matrix wrapper invokes the unchanged staged
+`run_pretrained_fpga.py`. A protocol/device failure stops the matrix with no retry,
+reset or continuation to the next case. It does not automatically optimize code.
+
+On151 the active result root is:
+
+```text
+/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238/baseline-matrix01
+```
+
+Its parent contains `baseline-matrix01.launch.log`, `.pid`, `.launch.sh` and,
+when finished, `baseline-matrix01.exit-code.txt`. The root stores exact commands
+and prompts in `matrix.json`, per-case logs and result directories,
+`progress.jsonl`, and `host-samples.jsonl`. `completed.json` appears only after all
+six child commands exit0; it is not a numerical quality stamp.
+
+A separate read-only watcher runs the summarizer after the matrix exits:
+`baseline-matrix01-report/summary.json` and `summary.csv`. Check the matrix exit
+code, all six case statuses and token/logit evidence before accepting measurements.
+Incomplete/failed samples are not reported as successful benchmark results.
+The full raw traces stay on151; preserve them for later optimized comparisons.
+
+To reproduce in a new directory using the same runtime environment:
+
+```bash
+export RUNTIME=/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238
+export PYTHONPATH="$RUNTIME/model-packages-attempt02"
+export PYTHON=/home/zhangsi/ICT-FSA/ict-fsa-a150-llm-attempt01/source/generators/fsa/python/.venv/bin/python
+# Run only when the board is free; do not overlap the active matrix.
+"$PYTHON" "$RUNTIME/run_baseline_matrix_v1.py" \
+  --runtime "$RUNTIME" --out "$RUNTIME/baseline-matrix-NEW" \
+  --device xdma0 --bdf 0000:18:00.0 \
+  --bit-sha256 91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43
+python3 "$RUNTIME/summarize_baseline_matrix_v1.py" \
+  --matrix "$RUNTIME/baseline-matrix-NEW/matrix.json" \
+  --out "$RUNTIME/baseline-matrix-NEW-report"
+```
+
+The dry run validated both tokenizers and all six commands without device access.
+Four reporting tests cover percentiles, distinct throughput denominators, missing
+hardware completions and failed samples. The summarizer was also cross-checked
+against both completed earlier10-pair board runs. Matrix acceptance is pending
+actual completion; deployment of a helper is not a test result.
