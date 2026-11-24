@@ -291,3 +291,15 @@ This confirms the expected omission of masked future blocks through1024 input
 tokens; it does not establish repeated long-context performance or general
 model quality. [Evidence](evidence/prefix-context-qwen3-in1024-out4/audit.json).
 The serial driver has moved to DeepSeek256; its256/512/1024 pairs remain pending.
+
+## Next diverse-prompt board driver prepared (not executed)
+
+The frozen [serial driver](evidence/prompt-board-driver01/driver.py) consumes the
+[16-run plan](evidence/prompt-board-plan01/plan.json): Qwen3 and DeepSeek-Qwen,
+narrative/arithmetic/Chinese/code prompts, full and prefix schedules, eight output
+tokens each. It requires all six context pairs to finish and an independent review
+whose hashes match their actual comparison files. It checks frozen runtime and
+comparator hashes and idle XDMA nodes before starting, stops on the first failed
+run/comparison, and never resets or programs the FPGA. Source syntax was checked;
+this driver has not yet run on the board. The live DeepSeek context suite retains
+exclusive device use until its completion and review.
