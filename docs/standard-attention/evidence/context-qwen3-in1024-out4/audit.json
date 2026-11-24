@@ -1,0 +1,15 @@
+{
+  "model": "qwen3",
+  "input_tokens": 1024,
+  "output_tokens": 4,
+  "tokens_match": true,
+  "max_logit_abs": 0.009144306182861328,
+  "budget": {
+    "attention_calls": 112,
+    "tiles": 1922368,
+    "upload_bytes": 31496077312,
+    "download_bytes": 245891072,
+    "note": "per FPGA trajectory, current full-grid d128 scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+  },
+  "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+}

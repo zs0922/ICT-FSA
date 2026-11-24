@@ -1,8 +1,9 @@
 # Longer-context board validation
 
-Status: **running, not yet accepted**. The six-case candidate performance matrix
-completed and was reviewed before this suite started. Qwen256 is the first case;
-see the execution record below. No concurrent test, retry or reset.
+Status: **Qwen256/512/1024 independently checked; DeepSeek cases running**.
+The six-case candidate performance matrix completed and was reviewed before this
+suite started. Historical launch checkpoints below are retained. No concurrent
+board test, retry or reset.
 
 `plan_context_extension.py` ran against the actual pinned tokenizers on151 and
 saved exact prompts/token IDs/commands without loading models or opening devices.
@@ -125,3 +126,42 @@ free354.534s. This is a one-shot context validation, not a stable performance
 benchmark; do not combine it with the10-pair A/B throughput table. Evidence:
 [context-qwen3-in512-out4](evidence/context-qwen3-in512-out4). The1024-token
 result and the three DeepSeek context extensions remain unaccepted here.
+
+## Completed Qwen1024→4 checkpoint
+
+The1024-input/four-output case exited0 and passed both the runner and independent
+saved-tensor/source/accounting review. All four native/teacher-forced/free tokens
+match. Maximum same-context logit absolute error is0.009144306182861328. Each FPGA
+trajectory completes112 layer calls and1,922,368 tiles, uploading31,496,077,312
+bytes and downloading245,891,072 bytes. Exact source hashes match255c05b1.
+[Retained evidence](evidence/context-qwen3-in1024-out4) includes raw compressed
+summaries/calls/provenance and hashes of the saved logits. The serial script has
+advanced to DeepSeek256; no reset or image change occurred.
+
+| Single request observation | Seconds |
+|---|---:|
+| Native CPU, four output tokens |14.687|
+| FPGA teacher-forced trajectory |1354.016|
+| FPGA free trajectory |1322.614|
+| FPGA free TTFT |1269.777|
+| FPGA free first/second/third decode interval |18.103 /17.482 /17.252|
+
+These are one-shot validation observations, not10-pair performance statistics.
+Request timing begins with tokenized input and ends at final token selection;
+loading/tokenization/text decoding are excluded. All model operations outside
+attention still run on CPU. The result proves the tested1024-query model path,
+not arbitrary long-context quality or long free-generation stability.
+
+The free trajectory's summed per-head host stages are preparation26.844s,
+upload197.804s, control submission590.995s, polling/wait370.907s and download4.475s.
+Their sum does not exhaust total request time: other backend work and CPU model
+operations are outside those stage timers. There is no hardware cycle measurement;
+polling/wait must not be labeled pure FPGA execution time.
+
+The measured1.92million tasks and29.33GiB upload per trajectory substantiate the
+cost of full-grid prefill and repeated per-head uploads. The pending prefix mode
+reduces theoretical tiles to1,019,200 for this workload, but no board speedup is
+yet measured. It does not remove cached-decode's visible KV blocks. Batching
+control descriptors and retaining KV on device would be separate larger changes;
+they must not be credited to this host-only candidate or started by changing the
+frozen context suite mid-run.
