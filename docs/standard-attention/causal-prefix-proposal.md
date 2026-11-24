@@ -324,3 +324,22 @@ this modest change. This is one short-context workload, not evidence of an
 all-model or long-context speedup. No hardware-cycle or bubble measurement is
 available. Keep the opt-in flag and wait for the other three repeated pairs
 before a matrix-level retention decision.
+
+
+## Two additional repeated pairs independently checked
+
+The Qwen128→4 and DeepSeek32→4 pairs each complete the same cold/3-warm/10-pair
+protocol. Local comparison recomputation exactly matches remote reports; source
+and MMIO hashes match cb5c4d3f, all measured token comparisons pass, and saved
+full/prefix native/teacher/free logits are equal.
+
+| Workload | Request P50 full→prefix s | TTFT P50 full→prefix s | Generated tokens/s full→prefix | CPU median ratio full/prefix |
+|---|---:|---:|---:|---:|
+|Qwen128→4|27.066409→20.437430|19.073784→12.089088|0.142025→0.190291|0.991863|
+|DeepSeek32→4|6.243650→5.968063|3.080200→2.933831|0.650224→0.663423|0.993756|
+
+Qwen128 request speedup is1.324x and TTFT1.578x; DeepSeek32 request speedup
+is1.046x and TTFT1.050x. These measured workloads differ in size and model;
+do not combine them into a universal speedup. Full-matrix acceptance still
+awaits DeepSeek128. Raw evidence: [Qwen128](evidence/prefix-benchmark-qwen3-in128/comparison.json),
+[DeepSeek32](evidence/prefix-benchmark-deepseek-qwen-in32/comparison.json).

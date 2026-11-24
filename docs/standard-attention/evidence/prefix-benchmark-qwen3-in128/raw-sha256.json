@@ -1,0 +1,14 @@
+{
+  "full/benchmark/samples.jsonl": "5d883f58a4080cd4e86526fdfba6e08f2f1ba1ae227c3c9009397588baca3b13",
+  "full/benchmark/summary.json": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6",
+  "full/calls.json": "8559269bf38b2e91e741f035563ddf5e928eb3c05c177dcd8889709077f3c5ea",
+  "full/logits.pt": "f7686bfe29bcbc5e066ff5f7abafae154f136c9714c26adb512a0550c6de0837",
+  "full/provenance.json": "02bd1aadc8a4d670accf37db560a44ff953b6911ca02cceb883ed93eec02c572",
+  "full/summary.json": "d2abd9537b2d7693432922337815c6f543d45c77b23589eef8b178b4c2d3c40f",
+  "prefix/benchmark/samples.jsonl": "e0357dcaa4bf54d68d186ce705359ccf586c2cc31df558ad51d9501e28978561",
+  "prefix/benchmark/summary.json": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6",
+  "prefix/calls.json": "65155820e709d937c011d486c54bde3cb435d9079614040cab5fefc12c3f0db3",
+  "prefix/logits.pt": "f7686bfe29bcbc5e066ff5f7abafae154f136c9714c26adb512a0550c6de0837",
+  "prefix/provenance.json": "b63825c78c48d62ccdd3c5b057070fc3899af3d1c2c032d85a54caadd374df68",
+  "prefix/summary.json": "c0cde2e25534fdee68f81962d1bf06d52aeefa1db3aeda7f6bbc662718c08667"
+}
