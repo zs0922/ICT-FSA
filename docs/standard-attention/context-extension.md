@@ -262,3 +262,17 @@ Per FPGA trajectory,112 attention calls complete137536 full-grid tiles versus
 69730304 bytes. This is numerical/traffic acceptance, not repeated performance
 or broad quality acceptance. [Archived evidence](evidence/prefix-context-qwen3-in256-out4/audit.json).
 The serial suite has advanced to Qwen512; other context pairs remain pending.
+
+## Qwen512→4 prefix context pair independently accepted
+
+Both schedules pass independent saved-logit, source/MMIO hash, token and traffic
+checks. Every saved full/prefix native/teacher/free logit tensor is exactly equal;
+all four generated tokens match CPU. Maximum same-context logit absolute error
+is0.009543418884277344 in both modes.
+
+Each FPGA trajectory completes112 attention calls. Full-grid503104 tiles become
+280896 prefix tiles; upload8242855936→4602200064 bytes, with128450560 download
+bytes unchanged. This establishes numerical/traffic agreement for this context,
+not repeated performance or broad language quality. [Raw compressed evidence and audit](evidence/prefix-context-qwen3-in512-out4/audit.json).
+The serial suite has advanced to Qwen1024 full-grid; Qwen1024 and all three
+DeepSeek context pairs remain pending.
