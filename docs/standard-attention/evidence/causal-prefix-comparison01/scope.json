@@ -1,0 +1,6 @@
+{
+  "status": "software_tests_pass",
+  "tests": 98,
+  "board_executed": false,
+  "scope": "read-only paired attention artifact checker; synthetic rejection tests; prefix not deployed"
+}

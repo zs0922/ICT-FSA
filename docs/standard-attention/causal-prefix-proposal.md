@@ -1,7 +1,8 @@
 # Prospective causal-prefix scheduling change
 
-Status: software contract experiment only. The running255c05b1 backend and
-bitstream are unchanged; no board speedup or RTL equivalence is claimed.
+Status: opt-in host prototype with software and bounded real-RTL checks passed.
+The running255c05b1 backend and bitstream are unchanged. Board/model acceptance
+and speedup measurement for the prefix candidate remain pending.
 
 Current `backend.py` packs/submits every Q-block × KV-block pair, then marks the
 last block using full KV length. `descriptor.py` and the RTL controller enforce
@@ -119,3 +120,25 @@ After the frozen context suite completes, stage a separate source-pinned runtime
 and run the independent eight-case attention gate with the flag, then actual
 model checks. Keep all baseline assets/results and use fresh output directories.
 No automatic programming is needed or authorized for this host-only experiment.
+
+## Independent paired board gate
+
+After the full-grid context suite releases the device, use a separate pinned
+runtime to run `run_board_attention.py` twice, first without the flag and then
+with `--causal-prefix`, keeping the same source, image, workspace and inputs.
+Use distinct output directories and stop immediately on failure; do not reset or
+retry automatically. Then run:
+
+```bash
+python examples/standard_attention/compare_prefix_attention.py \
+  --full "$FULL_ATTENTION_OUT" --prefix "$PREFIX_ATTENTION_OUT"
+```
+
+The read-only comparator checks input hashes, identical source/image/device
+provenance, all eight case identities, real-XDMA labels, each schedule's exact
+submitted/completed counts and independently recalculated numerical error. It
+requires equal full/prefix outputs. A difference fails this gate and must be
+investigated, even if both outputs individually meet the approximation limit.
+This gate does not measure speedup or certify pretrained-model trajectories.
+Synthetic corruption tests verify rejection of wrong mode/source/device,
+incomplete dispatch and changed outputs; these fixtures are not board evidence.
