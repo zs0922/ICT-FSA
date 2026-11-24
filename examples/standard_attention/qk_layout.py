@@ -44,13 +44,20 @@ def pack_qk(query: torch.Tensor, key: torch.Tensor) -> PackedQK:
     if query.shape[1] != key.shape[1]:
         raise ValueError('Q and K head dimensions must match')
     dim = query.shape[1]
-    q = torch.zeros((16, dim), dtype=torch.float16)
-    k = torch.zeros((16, dim), dtype=torch.float16)
-    q[:query.shape[0]] = query.detach()
-    k[:key.shape[0]] = key.detach()
-    packed = torch.stack([
-        torch.cat((q.flip(0)[:, start:start + 16], k[:, start:start + 16]), dim=0)
-        for start in range(0, dim, 16)
-    ]).contiguous()
-    return PackedQK(packed.numpy().astype('<f2', copy=False).tobytes(),
-                    query.shape[0], key.shape[0], dim)
+    packed = _join_packed_rows(_pack_validated_rows(query, reverse=True),
+                               _pack_validated_rows(key, reverse=False))
+    return PackedQK(packed, query.shape[0], key.shape[0], dim)
+
+
+def _pack_validated_rows(value, *, reverse):
+    """Internal only: caller already validated finite normal CPU FP16 rows <=16."""
+    dim=value.shape[1]
+    padded=torch.zeros((16,dim),dtype=torch.float16)
+    padded[:len(value)]=value.detach()
+    if reverse:padded=padded.flip(0)
+    return padded.reshape(16,dim//16,16).permute(1,0,2).contiguous()
+
+
+def _join_packed_rows(query, key):
+    """Join prepared [slice,row,lane] halves in the unchanged device format."""
+    return torch.cat((query,key),dim=1).contiguous().numpy().astype('<f2',copy=False).tobytes()

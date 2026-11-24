@@ -10,7 +10,7 @@ import time
 import torch
 from descriptor import TileDescriptor
 from mmio import DescriptorPort
-from qk_layout import pack_qk
+from qk_layout import pack_qk, _pack_validated_rows, _join_packed_rows
 from value_layout import pack_values
 from output_layout import unpack_output
 
@@ -75,10 +75,13 @@ class AttentionBackend:
             traces=[]; batches=[]
             for batch in range(b):
                 heads=[]
+                # Invocation-local: never reuse across model KV mutations or batches.
+                prepared_kv={}
                 for head in range(h):
                     kh=head//(h//k.shape[1])
                     result,trace=self._attention(q[batch,head],k[batch,kh],v[batch,kh],
-                                                query_start,causal,timeout_seconds)
+                                                query_start,causal,timeout_seconds,
+                                                _group_cache=prepared_kv,_kv_key=kh)
                     heads.append(result);traces.append(trace)
                 batches.append(torch.stack(heads))
             result=torch.stack(batches)
@@ -89,7 +92,7 @@ class AttentionBackend:
         finally:
             self.lock.release()
 
-    def _attention(self,q,k,v,start,causal,timeout):
+    def _attention(self,q,k,v,start,causal,timeout,*,_group_cache=None,_kv_key=None):
         import math
         if self.poisoned or self.port.poisoned:
             raise RuntimeError('session poisoned; retain workspace until coordinated recovery')
@@ -105,11 +108,25 @@ class AttentionBackend:
         # Pack every tile before any I/O so a late invalid value cannot leave
         # a partially submitted context. Explicit packing helpers check dtype,
         # finiteness, dimensions and unsupported subnormals.
-        values=pack_values(v)
         packed=[]
-        for qi in range(0,len(q),16):
-            for ki in range(0,max(1,len(k)),16):
-                packed.append((qi,ki,pack_qk(q[qi:qi+16],k[ki:ki+16]).payload))
+        if _group_cache is None:
+            values=pack_values(v)
+            for qi in range(0,len(q),16):
+                for ki in range(0,max(1,len(k)),16):
+                    packed.append((qi,ki,pack_qk(q[qi:qi+16],k[ki:ki+16]).payload))
+        else:
+            # grouped_attention validates every head before any I/O. Charge shared
+            # preparation to its first consumer, retaining the timing boundary.
+            if _kv_key not in _group_cache:
+                values=pack_values(v)
+                keys=[_pack_validated_rows(k[ki:ki+16],reverse=False)
+                      for ki in range(0,max(1,len(k)),16)]
+                _group_cache[_kv_key]=(values,keys)
+            values,keys=_group_cache[_kv_key]
+            for qi in range(0,len(q),16):
+                query=_pack_validated_rows(q[qi:qi+16],reverse=True)
+                for index,key in enumerate(keys):
+                    packed.append((qi,index*16,_join_packed_rows(query,key)))
         if self.next_id+len(packed)>=2**32:
             raise ValueError('job identity space exhausted; no writes issued')
         times={'prepare_seconds':self.clock()-begin,'upload_seconds':0.,
