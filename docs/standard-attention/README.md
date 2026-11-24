@@ -10,6 +10,20 @@ software history is separate from the newer actual board evidence.
 [Multi-block real-model software measurements](multiblock-model-review.md) cover
 56/57-token prefill plus eight generation steps for both pinned models.
 
+Current host/source checkpoints are separate from the physical package below:
+
+| Purpose | Pin | Evidence / status |
+|---|---|---|
+| Frozen model baseline | e1516238 | [Expanded baseline](expanded-baseline.md), six repeated workloads |
+| Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Qwen256/512/1024 and DeepSeek256 checked; remaining contexts running |
+| Opt-in prefix + interruption fix | cb5c4d3f | [Staged separately](causal-prefix-proposal.md), no board execution yet |
+| Paired diverse-prompt software runner | 7d1ed122 | [Eight paired pretrained references](prompt-diversity.md), zero FPGA calls |
+
+The [acceptance audit](acceptance-audit-current.md) and
+[exception/reset coverage](exception-reset-coverage.md) distinguish normal-path
+numerical passes, catchable Python interruption containment and unverified
+physical fault recovery. Never update a running frozen runtime in place.
+
 See [the milestone plan](PLAN.md) for the final goal, acceptance gates and current status.
 
 The [clean-source generator audit](clean-source-generator-review.md) tracks removal

@@ -1,6 +1,21 @@
 > 当前分支为 `codex/a150-standard-attention`，标准 causal attention 集成实验。
 > 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。当前标准 attention 镜像已完成实验整板时序、导出及 Qwen3/DeepSeek 真实 FPGA 短序列生成验证；结果见 [实板报告](docs/standard-attention/board-results-151.md)。[扩展基线](docs/standard-attention/expanded-baseline.md)与六组A/B测量已完成，[主机准备优化验收](docs/standard-attention/prepared-gqa-acceptance.md)记录了1.39–1.83倍请求中位耗时改善及CPU波动限制；优化后端到端仍慢于CPU。[256/512/1024-token上下文验证](docs/standard-attention/context-extension.md)正在执行。生产级故障恢复、广泛模型质量和性能目标尚未完成。下方保留历史版本说明，不能作为本分支的运行入口。
 
+
+本分支当前版本关系如下；源码版本与比特流版本分别固定，不要把最新文档提交当作已经完成板测的软件版本。
+
+| 用途 | 固定源码 | 状态 / 入口 |
+|---|---|---|
+| 标准attention板级RTL | `fa8d586c533398c2ed31a66bf5ef022d1d6d5975` | [源码到镜像复现](docs/standard-attention/source-reproduction.md)，与旧A150非因果FSA不是同一个镜像 |
+| 冻结模型性能基线 | `e1516238` | [六组原始基线](docs/standard-attention/expanded-baseline.md) |
+| 已验收的主机准备优化 | `255c05b1` | [六组A/B结果](docs/standard-attention/prepared-gqa-acceptance.md)；Qwen256/512/1024及DeepSeek256长上下文已独立核对，剩余两组进行中 |
+| 下一项裁剪候选 | `cb5c4d3f` | [独立运行目录与验收顺序](docs/standard-attention/causal-prefix-proposal.md)；已部署，尚未访问板卡，不是已验收版本 |
+| 多提示词软件参考 | `7d1ed122` | [真实权重成对参考](docs/standard-attention/prompt-diversity.md)；零FPGA调用，不替代板测 |
+
+[当前验收清单](docs/standard-attention/acceptance-audit-current.md)保留未完成项；
+[异常与复位边界](docs/standard-attention/exception-reset-coverage.md)说明中断保护、
+物理故障恢复尚未验证以及不得自动重试的条件。当前没有push或自动烧录。
+
 > 以下是此前 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）的历史入口。
 > 请先阅读 [实验入口](docs/inst-fetch/README.md)；下方既有版本表不代表本实验已通过板测。
 
