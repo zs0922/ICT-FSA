@@ -200,3 +200,19 @@ The two sessions exhibit CPU drift; full-matrix review is still pending.
 | control_wait_seconds P50 (s) |10.625318|10.395894|
 
 Observed request-median speedup1.8271x, throughput ratio1.7229x; native CPU median ratio1.0627x. All28 records match protocol, token IDs and tile/byte counts across versions. Saved native/teacher/free logits and source hashes independently pass. [Evidence](evidence/prepared-gqa-qwen128). Qwen three-case measurement is complete; the DeepSeek candidate cases remain pending at this checkpoint. FPGA remains slower than native CPU; no hardware cycle/bubble improvement is claimed.
+
+## Fourth matched model case: DeepSeek6→16
+
+| Metric | Frozen baseline | Candidate |
+|---|---:|---:|
+| Request P50 (s) |14.626352|10.441495|
+| Generated tokens/s |1.071384|1.457732|
+| TTFT P50 (s) |1.106948|0.855678|
+
+Observed request-median ratio1.4008x, throughput ratio1.3606x; native CPU ratio
+1.1108x again indicates session variation. All28 sample records match protocol,
+tokens, tiles and transferred bytes across versions. All saved native/teacher/
+free logits and source hashes pass independent audit. Evidence:
+[prepared-gqa-deepseek16](evidence/prepared-gqa-deepseek16). Four of six candidate
+cases are now complete; DeepSeek32/128 remain pending. No final full-matrix or
+hardware-cycle performance claim is made.
