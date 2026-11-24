@@ -1,0 +1,63 @@
+# Additional prompt coverage: software reference only
+
+The pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B snapshots were tested on
+four completion prompts: narrative, arithmetic, Chinese prose and Python code.
+Each run uses native CPU, teacher-forced SA01 software protocol emulation and
+independent free emulation, generating8 tokens. These are raw completion prompts,
+not chat templates or a language-quality benchmark. No FPGA is accessed.
+
+| Model | Prompt | Input tokens | Teacher/free tokens match native | Max same-context logit abs difference |
+|---|---|---:|---|---:|
+| Qwen3 | narrative |20|yes / yes|0.009167|
+| Qwen3 | arithmetic |27|yes / yes|0.008866|
+| Qwen3 | Chinese |20|yes / yes|0.009343|
+| Qwen3 | code |28|yes / yes|0.010828|
+| DeepSeek-Qwen | narrative |21|yes / yes|0.014571|
+| DeepSeek-Qwen | arithmetic |28|yes / yes|0.026432|
+| DeepSeek-Qwen | Chinese |21|yes / yes|0.013686|
+| DeepSeek-Qwen | code |29|yes / yes|0.015795|
+
+All eight processes exit0. Independent saved-artifact review verifies snapshot
+locks, executed Python hashes against source45abc26e, finite logits, every saved
+argmax, reported max/mean/RMS errors,224 attention calls per trajectory and exact
+schedule/transfer counts. Every dispatch is labeled software-protocol-emulation.
+The explicit FP16-QK/FP32-V FTZ policy differs from native FP32 and the emulation
+uses software arithmetic, so this does not establish FPGA/PWL accuracy. The
+arithmetic prompt's larger DeepSeek error is retained, not hidden by token match.
+Timing is not a CPU/FPGA performance comparison. Full-grid scheduling is used;
+this is not acceptance of the new prefix option.
+
+Evidence: [audit](evidence/prompt-diversity-software01/audit.json), raw compressed
+summaries/calls/provenance and exact commands in that directory. Full saved logits
+remain under `/tmp/fsa-prompt-emulation01`, with hashes archived. This local run
+did not interfere with the151 long-context board job. The next numerical stage
+must run the same prompts on the actual board and inspect the saved results;
+these software passes do not replace it or the missing Llama pretrained coverage.
+
+## Reproduce without device access
+
+Use the pinned Python/Torch/Transformers environment and verified snapshots from
+pretrained-board-runner.md. Set `QWEN_SNAPSHOT`, `DEEPSEEK_SNAPSHOT` and a fresh
+`RESULT_ROOT`; run from the source repository. This loads weights repeatedly,
+executes CPU-only protocol emulation and stops on process failure. Review saved
+numerical results even when exit codes are zero.
+
+```bash
+"$FSA_PYTHON" - <<'PY'
+import json, os, subprocess, sys
+from pathlib import Path
+source = Path.cwd()
+plan = json.loads((source/'examples/standard_attention/prompt_diversity.json').read_text())
+out = Path(os.environ['RESULT_ROOT']); out.mkdir(parents=True, exist_ok=False)
+for model, variable in [('qwen3', 'QWEN_SNAPSHOT'), ('deepseek-qwen', 'DEEPSEEK_SNAPSHOT')]:
+    for prompt in plan['prompts']:
+        case = out / (model+'-'+prompt['name'])
+        command = [sys.executable, '-u', str(source/'examples/standard_attention/run_pretrained_emulation.py'),
+                   '--model', model, '--snapshot', os.environ[variable], '--out', str(case),
+                   '--prompt', prompt['text'], '--new-tokens', str(plan['new_tokens']), '--threads', '4']
+        with (out/(case.name+'.log')).open('x') as log:
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+        (out/(case.name+'.exit-code.txt')).write_text(str(result.returncode)+'\n')
+        result.check_returncode()
+PY
+```

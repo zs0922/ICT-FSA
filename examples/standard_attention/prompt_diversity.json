@@ -1,0 +1,10 @@
+{
+  "scope": "Unformatted completion prompts for numerical integration coverage, not a benchmark of language quality or instruction following",
+  "new_tokens": 8,
+  "prompts": [
+    {"name": "narrative", "text": "Mira walked into the library carrying a notebook. She wanted to find a book about the stars because"},
+    {"name": "arithmetic", "text": "A shop has 12 red pencils and 7 blue pencils. It sells 5 red pencils. The number of pencils remaining is"},
+    {"name": "chinese", "text": "春天到了，公园里的树木长出了新叶。小明带着一本书来到湖边，准备"},
+    {"name": "code", "text": "def sum_even_numbers(values):\n    total = 0\n    for value in values:\n        if value % 2 == 0:\n"}
+  ]
+}

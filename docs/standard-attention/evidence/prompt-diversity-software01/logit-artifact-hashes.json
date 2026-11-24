@@ -1,0 +1,10 @@
+{
+  "/tmp/fsa-prompt-emulation01/qwen3-narrative/logits.pt": "1947f8b8d6dbe019682e9652af4a704dffd3d61a76802d19b4e543272746ad78",
+  "/tmp/fsa-prompt-emulation01/qwen3-arithmetic/logits.pt": "ca17a68cffccb04c830024780c564516de007408655e02738954fbd723f0d230",
+  "/tmp/fsa-prompt-emulation01/qwen3-chinese/logits.pt": "6f79883b16fe956c63197c7e95be01ce1d65b274a2c873a1821de87590498d0f",
+  "/tmp/fsa-prompt-emulation01/qwen3-code/logits.pt": "51a89e99d9605c8e13ea048cf5bd6b269f16e99f11edbb03c65c39975c073bf2",
+  "/tmp/fsa-prompt-emulation01/deepseek-qwen-narrative/logits.pt": "13d503191579ccf1252b9d3b4f723e0a9954b7eea98b5506eadd91fef80e7380",
+  "/tmp/fsa-prompt-emulation01/deepseek-qwen-arithmetic/logits.pt": "b317497811d5c09f4d6248c9f67d94fbba5f2668e02a40e2a5d5261003e3bbdb",
+  "/tmp/fsa-prompt-emulation01/deepseek-qwen-chinese/logits.pt": "61870be2b0d69606dd4e98eb7b240fe59bfa1b4d108f03dd4c00f1c634edd8bf",
+  "/tmp/fsa-prompt-emulation01/deepseek-qwen-code/logits.pt": "5770f73bb91d13bc88512fac5be450bd102562d50a92c8cd6fe82b100a66da75"
+}
