@@ -70,3 +70,32 @@ attention/model results. Mathematical/software agreement does not certify the
 finite-precision all-masked-tail behavior of the hardware. Do not enable this
 option in the ongoing frozen context suite or mix its lower traffic counts into
 the earlier prepared-GQA A/B comparison.
+
+## Frozen real-RTL schedule comparison
+
+The new `run_causal_prefix_attention.sh` runner executed against the unchanged
+`/tmp/fsa-package-pv-bank-swap01` package. It reuses the real AXI control/memory
+fixture, sliced arithmetic/PWL/normalization oracle, stalled response handling
+and output memory checks. Full-grid and prefix tasks execute consecutively with
+fresh contexts and identical query/key/value operands, then compare every final
+output word bit-for-bit. No reset is inserted between the paired tasks.
+
+All18 pairs pass (d16/64/128 × six shapes: early full block, one-row tail,
+nonzero offset, decode, empty KV, KV shorter than query position). There are36
+final tasks,57 full-grid tiles and36 prefix tiles,773408 cycles. Worst independent
+true-exp mixed/absolute error is3.72795083e-05. Source/package checksums passed
+before and after execution. Verilator5.020 and GCC version are recorded in the
+[evidence](evidence/causal-prefix-rtl01). Simulation exit code0.
+
+This is bounded actual RTL evidence, not a general formal equivalence proof and
+not real board/model acceptance. The host flag remains opt-in and is not deployed
+to the running full-grid context suite. Next requires separate board attention
+and model checks after that suite releases the device, with updated expected
+counts and a retained full-grid comparison.
+
+```bash
+bash prototypes/standard_attention/run_causal_prefix_attention.sh "$VERIFIED_RTL_PACKAGE"
+```
+
+Use the same verified bank-swap package or reproduce it from its pinned physical
+source. Earlier packages or a host-only source pin do not identify the RTL used.

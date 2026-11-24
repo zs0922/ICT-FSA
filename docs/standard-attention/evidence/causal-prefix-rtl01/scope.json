@@ -1,0 +1,14 @@
+{
+  "status": "simulation_pass",
+  "board_acceptance": false,
+  "result_directory": "/tmp/fsa-causal-prefix-attention.lEZvYz",
+  "rtl_package": "/tmp/fsa-package-pv-bank-swap01",
+  "pairs": 18,
+  "jobs": 36,
+  "full_tiles": 57,
+  "prefix_tiles": 36,
+  "cycles": 773408,
+  "bitwise_equal": true,
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "cxx": "13.3.0"
+}
