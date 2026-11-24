@@ -10,6 +10,7 @@ traffic. No software fallback, reset or programming is used.
 | Model/prompt | Input→output tokens | Full→prefix tiles per FPGA trajectory | Max same-context logit absolute error | Independent review |
 |---|---:|---:|---:|---|
 | Qwen3 narrative |20→8|8064→7616|0.008964896202087402|Passed|
+| Qwen3 arithmetic |27→8|8960→8512|0.008965373039245605|Passed|
 
 For the accepted narrative pair, all saved corresponding full/prefix logits are
 exactly equal and all eight generated tokens match CPU. Each FPGA trajectory
@@ -20,3 +21,11 @@ unchanged. Teacher-forced and free generation each execute a separate trajectory
 Remaining pairs are pending board completion and independent review. These are
 raw completion/numerical consistency checks, not a benchmark of instruction
 following, arithmetic correctness, general language quality or repeated speed.
+
+The independently checked arithmetic pair also has exactly equal saved
+full/prefix logits and all eight generated tokens match CPU. Source/MMIO hashes
+and traffic match the frozen schedule:224 calls per trajectory,
+146800640→139460608 upload bytes and33030144 download bytes unchanged.
+[Arithmetic evidence](evidence/prefix-prompt-board-qwen3-arithmetic/audit.json).
+This is numerical agreement on an arithmetic prompt, not proof of correct
+mathematical reasoning.
