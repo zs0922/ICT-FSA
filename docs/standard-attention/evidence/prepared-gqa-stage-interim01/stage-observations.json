@@ -1,0 +1,62 @@
+{
+  "qwen3-short-out16": {
+    "baseline": {
+      "sample_sha256": "42d4eede17a13ea2c968303fa6b1dd909291154c4a051d1d9bdba252c8b395d7",
+      "requests": 10,
+      "head_stages_p50_s": {
+        "prepare_seconds": 4.704783001370743,
+        "upload_seconds": 0.6527246339464909,
+        "control_submit_seconds": 1.895161338534308,
+        "control_wait_seconds": 1.6202634724559175,
+        "download_seconds": 0.49928738638118375,
+        "total_seconds": 10.012398910330376
+      },
+      "group_total_p50_s": 10.437695671995243,
+      "outside_heads_p50_s": 0.4262670020925725
+    },
+    "candidate": {
+      "sample_sha256": "6fd3b560e6dc0cfad896f4da375953fd454f88577dccc9e1c3daf6acc9145099",
+      "requests": 10,
+      "head_stages_p50_s": {
+        "prepare_seconds": 1.388720855138672,
+        "upload_seconds": 0.5933331661653938,
+        "control_submit_seconds": 1.945476717013662,
+        "control_wait_seconds": 1.6257822115130693,
+        "download_seconds": 0.481810162003967,
+        "total_seconds": 6.670703736077485
+      },
+      "group_total_p50_s": 7.108001742486522,
+      "outside_heads_p50_s": 0.4406343239079433
+    }
+  },
+  "qwen3-in32-out8": {
+    "baseline": {
+      "sample_sha256": "5ec43b7f9f509e7e1926f61ac7c023f0fa39c48af8743c6c4b53548c9a24fe4d",
+      "requests": 10,
+      "head_stages_p50_s": {
+        "prepare_seconds": 5.1096522359457595,
+        "upload_seconds": 0.9217800870974315,
+        "control_submit_seconds": 2.3998278179260524,
+        "control_wait_seconds": 2.0353434470307548,
+        "download_seconds": 0.2999343600113207,
+        "total_seconds": 11.414270002964258
+      },
+      "group_total_p50_s": 11.82946382649061,
+      "outside_heads_p50_s": 0.4175657165924349
+    },
+    "candidate": {
+      "sample_sha256": "61db05d2288cdc94bd3bcff6f54bca24fc77bdfaf482295e2c4be9d246f0f389",
+      "requests": 10,
+      "head_stages_p50_s": {
+        "prepare_seconds": 0.993271303437723,
+        "upload_seconds": 0.7144322150325024,
+        "control_submit_seconds": 2.4404486225375877,
+        "control_wait_seconds": 2.027621927252767,
+        "download_seconds": 0.28977283704080037,
+        "total_seconds": 7.124813086928043
+      },
+      "group_total_p50_s": 7.477777391002746,
+      "outside_heads_p50_s": 0.35296430407470325
+    }
+  }
+}

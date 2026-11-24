@@ -160,3 +160,30 @@ Native CPU baseline/candidate request ratio is0.8052x (candidate session CPU
 was slower), unlike the first case's faster CPU session. Host variability is
 therefore material; do not treat these sequential A/B ratios as a universal or
 purely causal speedup. Remaining cases and stage breakdowns must be reviewed.
+
+## Stage attribution from the first two completed cases
+
+P50 of per-request summed head timers (seconds); these are observed host times,
+not device cycle counts. See [derived data and input hashes](evidence/prepared-gqa-stage-interim01).
+
+| Case / stage | Baseline | Candidate |
+|---|---:|---:|
+| Qwen5→16 preparation |4.704783|1.388721|
+| Qwen5→16 control submission |1.895161|1.945477|
+| Qwen5→16 completion polling |1.620263|1.625782|
+| Qwen5→16 summed head total |10.012399|6.670704|
+| Qwen5→16 outside-head grouped overhead |0.426267|0.440634|
+| Qwen32→8 preparation |5.109652|0.993271|
+| Qwen32→8 control submission |2.399828|2.440449|
+| Qwen32→8 completion polling |2.035343|2.027622|
+| Qwen32→8 summed head total |11.414270|7.124813|
+| Qwen32→8 outside-head grouped overhead |0.417566|0.352964|
+
+The reduced preparation agrees with the code changes; stable submission/polling
+and equal tile/byte counts do not support a hardware arithmetic or bubble claim.
+Grouped timers include up-front all-head validation, result stacking and loop
+bookkeeping outside individual head timers. The outside-head value is calculated
+per request before taking its median, not by subtracting independently computed
+medians. Whole-request time additionally includes other model operations and
+adapter work. Stage medians must not be summed as though they were one request.
+The two sessions exhibit CPU drift; full-matrix review is still pending.
