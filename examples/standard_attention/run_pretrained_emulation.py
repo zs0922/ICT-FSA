@@ -50,6 +50,7 @@ def main():
     p.add_argument('--prompt',default='The capital of France is')
     p.add_argument('--new-tokens',type=int,default=4)
     p.add_argument('--threads',type=int,default=4)
+    p.add_argument('--causal-prefix',action='store_true',help='experimental visible-prefix schedule; software only')
     a=p.parse_args()
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
     if transformers.__version__!='4.51.3':raise ValueError('requires Transformers 4.51.3')
@@ -60,7 +61,7 @@ def main():
     provenance={'repo':lock['repo'],'revision':lock['revision'],'files':files,
         'torch':torch.__version__,'transformers':transformers.__version__,
         'threads':a.threads,'model_dtype':'float32','fpga_calls':0,
-        'mode':'software-SA01-protocol-emulation','prompt':a.prompt}
+        'mode':'software-SA01-protocol-emulation','prompt':a.prompt,'causal_prefix':a.causal_prefix}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
@@ -82,7 +83,7 @@ def main():
                 cache=output.past_key_values
         return ids,logits,durations
     native_ids,native_logits,native_times=run()
-    t=EmulatedTransport();backend=AttentionBackend(t,workspace_base=0,workspace_limit=24576)
+    t=EmulatedTransport();backend=AttentionBackend(t,workspace_base=0,workspace_limit=24576,causal_prefix=a.causal_prefix)
     adapter=TransformersAttentionAdapter(model,backend,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
     with adapter:actual_ids,actual_logits,actual_times=run(forced=native_ids)
     metrics=[]
@@ -94,7 +95,7 @@ def main():
     expected=model.config.num_hidden_layers*a.new_tokens
     if len(adapter.records)!=expected:raise RuntimeError('missing attention dispatches')
     # Independently generate without teacher forcing, with a new software cache.
-    t2=EmulatedTransport();b2=AttentionBackend(t2,workspace_base=0,workspace_limit=24576)
+    t2=EmulatedTransport();b2=AttentionBackend(t2,workspace_base=0,workspace_limit=24576,causal_prefix=a.causal_prefix)
     ad2=TransformersAttentionAdapter(model,b2,numeric_policy='fp16-qk-fp32-v-flush-subnormals')
     with ad2:free_ids,free_logits,free_times=run()
     if len(ad2.records)!=expected:raise RuntimeError('missing free-generation attention dispatches')
