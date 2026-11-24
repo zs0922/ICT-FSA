@@ -95,3 +95,22 @@ saved trajectories, not only the final token text. This does not replace the
 pending same-source actual-board full/prefix gate on runtimecb5c4d3f; the new
 software-reference CLI alone was not deployed into that runtime or the active151
 context suite.
+
+## Frozen actual-board extension plan
+
+The [sixteen-run board plan](evidence/prompt-board-plan01/plan.json) uses the exact
+four prompt texts and tokenizer IDs from the archived paired software results.
+Each pinned Qwen/DeepSeek model runs full and prefix schedules with8 generated
+tokens,224 attention calls per FPGA trajectory, and independently computed
+schedule-specific tile/byte budgets. Archived software summaries were read back,
+checked for matching native/teacher/free token sequences, and hashed; they are
+not relabeled as board evidence.
+
+Runtime remains cb5c4d3f and the currently operator-confirmed SA01 image. This
+plan is **not executed**: first finish and review the active256/512/1024 context
+suite, then confirm exclusive idle ownership and immutable sources. Run one
+process at a time, stop on errors/divergence, retain saved logits and call records,
+and use the same paired-model checker. No fallback, reset or automatic
+programming is permitted. These raw completion prompts exercise different input
+content; they do not establish instruction-following accuracy or general model
+quality, and do not substitute for unavailable pretrained Llama weights.
