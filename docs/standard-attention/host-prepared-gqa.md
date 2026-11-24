@@ -45,3 +45,34 @@ all model outputs and counters, then repeat identical CPU/FPGA workload pairs.
 Keep input/model/environment/bitstream fixed and retain both runtimes. Do not run
 candidate board work concurrently with the baseline, and do not infer hardware
 bubble reduction from faster Python packing.
+
+## Staged serial board acceptance
+
+The operator reconfirmed the original SA01 bitstream remains loaded on151.
+Candidate source is frozen at `255c05b1`, deployed under
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-255c05b1`.
+Runtime archive SHA256:
+`087e6531b5c08d388fc587d924ac1305af68573376dbce12dd9280ea6ee82149`.
+The model snapshots, package directory and bitstream directory are symlinks to
+unchanged baseline assets. Python backend source is a separate extracted copy.
+
+`candidate-after-baseline01.sh` waits for the baseline matrix exit-code file,
+verifies candidate source checksums, then runs `run_candidate_after_baseline_v1.py`.
+The source-controlled equivalent is `run_candidate_after_baseline.py`.
+It checks all six completed baseline cases,28 samples each, token consistency,
+per-layer XDMA labels and completed counts before constructing a candidate
+transport. It stops for baseline failure or token divergence instead of running
+an optimized experiment against an unaccepted comparison.
+
+After this gate, it runs the existing eight-case board attention test and only
+then the identical six-case candidate matrix, serially. Completed metrics go to
+`candidate-matrix01-report`; raw outputs go to `candidate-matrix01` and
+`candidate-acceptance01`. The terminal exit code and log are siblings
+`candidate-after-baseline01.exit-code.txt` and `candidate-after-baseline01.log`.
+No reset, automatic programming or retry is performed. The orchestration has
+three tests covering success, failed baseline exit and divergent output tokens.
+
+At deployment time the frozen Qwen128-input baseline was still running. Staging
+and queueing this script are **not** candidate board acceptance or evidence of
+speedup. Review outputs after completion, including all six numeric/provenance
+records and the paired timing distributions; do not use only the exit code.
