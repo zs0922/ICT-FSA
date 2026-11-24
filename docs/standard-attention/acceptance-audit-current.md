@@ -7,7 +7,7 @@ superseded by the actual evidence below. No new image was programmed by the agen
 | Requirement | Authoritative evidence | Current verdict and remaining scope |
 |---|---|---|
 | Standard attention semantics | Current unit/core/startup/1024-KV recurrence, complete Qwen1792/DeepSeek1344 captured-input RTL replays, independent FP64 tile checks; eight actual board cases | Verified within documented numeric/FTZ domain, causal prefill/decode, dimensions16/64/128 and tested tails. Not arbitrary mask or unrestricted numerical-domain support |
-| Exceptions and reset | `exception-reset-coverage.md`, current core and121 PV reset scenarios, generated PCIe/ResetWrangler simulations, six prepared-GQA fault injections | Digital/component and host poison behavior verified. Physical transport faults, outstanding-DMA quiescence, coordinated recovery and PCIe/HBM retraining unverified. No automatic reset authorized or performed |
+| Exceptions and reset | `exception-reset-coverage.md`, current core and121 PV reset scenarios, generated PCIe/ResetWrangler simulations, six prepared-GQA fault injections, and `evidence/posix-interrupt01` real SIGINT tests | Digital/component and host poison behavior verified, including ten real SIGINT cases with emulated transport. This does not verify interruption of actual DMA/MMIO. Physical transport faults, outstanding-DMA quiescence, coordinated recovery and PCIe/HBM retraining unverified. No automatic reset authorized or performed |
 | Whole-board implementation | `evidence/pv-bank-swap-bitstream-export`: routed setup/hold/pulse, route, DRC,14 bus-skew checks, bounded CDC review and successful bitgen | Experimental physical gate passes; the same image is operator-loaded and has actual numerical board evidence. Production CDC/reset assumptions remain explicit |
 | Actual model integration | `board-results-151.md`, `expanded-baseline.md`; pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B weights, teacher-forced saved logits and free generation | Actual FPGA outputs feed model computation, with dispatch/completion records and no hidden fallback. Llama weight access remains gated; no Llama result claimed |
 | Numerical acceptance | Six completed cases, all60 measured CPU/FPGA pairs token-matching; independently rechecked saved same-context logits and source hashes | Tested short,32 and128-token inputs with8/16 fixed generated tokens; Both models’256→4,512→4 and1024→4 also independently pass (context-extension.md). Limited workload agreement is not broad model-quality acceptance; broader prompts and longer contexts remain |
@@ -27,7 +27,12 @@ The opt-in prefix runtime cb5c4d3f passes eight paired attention cases and four
 paired32/128 model trajectories. All four repeated performance pairs
 pass independent review; prefix is retained opt-in for further validation. See
 [prefix performance acceptance](prefix-performance-acceptance.md). No blanket optimization or
-long-context prefix acceptance is claimed.
+long-context prefix acceptance is claimed. Four of six planned long-context
+pairs have now passed independent review: Qwen256/512/1024 and DeepSeek256.
+For those pairs, saved full/prefix logits are exactly equal and the expected
+reduction in tile/upload counts is verified. DeepSeek512/1024 are still running
+or pending; see [context evidence](context-extension.md). These one-shot
+trajectory checks do not establish repeated long-context performance.
 
 ## Remaining work in order
 
