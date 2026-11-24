@@ -1,0 +1,202 @@
+[
+  {
+    "name": "d16-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.00429656100095599,
+        "upload_seconds": 0.00038312100514303893,
+        "control_submit_seconds": 0.001435975998901995,
+        "control_wait_seconds": 0.00010842799747479148,
+        "download_seconds": 0.00030678099938086234,
+        "total_seconds": 0.0070529330005228985
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 4,
+      "completed_tiles": 4,
+      "output_tiles": 2,
+      "uploaded_bytes": 8192,
+      "downloaded_bytes": 2048
+    },
+    "metrics": {
+      "max_absolute_error": 5.458747603714897e-06,
+      "max_mixed_error": 4.9929212005103915e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d64-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0022451460026786663,
+        "upload_seconds": 0.00031538199982605875,
+        "control_submit_seconds": 0.0009867759981716517,
+        "control_wait_seconds": 0.0007430589976138435,
+        "download_seconds": 0.00014629200086346827,
+        "total_seconds": 0.004733788002340589
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 4,
+      "completed_tiles": 4,
+      "output_tiles": 2,
+      "uploaded_bytes": 32768,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 5.739332067357383e-06,
+      "max_mixed_error": 5.529699268329374e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d128-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0016134440011228435,
+        "upload_seconds": 0.00025247099983971566,
+        "control_submit_seconds": 0.0009077590002561919,
+        "control_wait_seconds": 0.0007006570012890734,
+        "download_seconds": 0.00014297899906523526,
+        "total_seconds": 0.003877461000229232
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 4,
+      "completed_tiles": 4,
+      "output_tiles": 2,
+      "uploaded_bytes": 65536,
+      "downloaded_bytes": 16384
+    },
+    "metrics": {
+      "max_absolute_error": 4.875821817990067e-06,
+      "max_mixed_error": 4.543905845900675e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d16-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0011140960014017764,
+        "upload_seconds": 0.00023069799863151275,
+        "control_submit_seconds": 0.0006898900028318167,
+        "control_wait_seconds": 5.191799937165342e-05,
+        "download_seconds": 6.555399886565283e-05,
+        "total_seconds": 0.0023379429985652678
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 6144,
+      "downloaded_bytes": 1024
+    },
+    "metrics": {
+      "max_absolute_error": 2.7441728400190435e-06,
+      "max_mixed_error": 2.410284562951754e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d64-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0010616720028338023,
+        "upload_seconds": 0.0001667120013735257,
+        "control_submit_seconds": 0.0005789549977635033,
+        "control_wait_seconds": 0.0005306280036165845,
+        "download_seconds": 0.00020466799833229743,
+        "total_seconds": 0.00270448000082979
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 24576,
+      "downloaded_bytes": 4096
+    },
+    "metrics": {
+      "max_absolute_error": 1.3114384408013935e-06,
+      "max_mixed_error": 1.29899110159356e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d128-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0011724950018106028,
+        "upload_seconds": 0.0002774259992293082,
+        "control_submit_seconds": 0.0006937080033821985,
+        "control_wait_seconds": 0.0005566970030486118,
+        "download_seconds": 6.68299981043674e-05,
+        "total_seconds": 0.0030034980009077117
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 49152,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 1.4934628228407965e-06,
+      "max_mixed_error": 1.4613139216297289e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "noncausal-unequal",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0008506279991706833,
+        "upload_seconds": 0.00018670200370252132,
+        "control_submit_seconds": 0.00039372600076603703,
+        "control_wait_seconds": 0.0003539829995133914,
+        "download_seconds": 6.456899791373871e-05,
+        "total_seconds": 0.0019789540019701235
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 2,
+      "completed_tiles": 2,
+      "output_tiles": 1,
+      "uploaded_bytes": 16384,
+      "downloaded_bytes": 4096
+    },
+    "metrics": {
+      "max_absolute_error": 2.151447762277492e-06,
+      "max_mixed_error": 2.009106153415008e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "empty-kv",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.000569428000744665,
+        "upload_seconds": 7.640399780939333e-05,
+        "control_submit_seconds": 0.00020442900131456554,
+        "control_wait_seconds": 0.00017917800141731277,
+        "download_seconds": 8.338900079252198e-05,
+        "total_seconds": 0.0011927120031032246
+      },
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 1,
+      "completed_tiles": 1,
+      "output_tiles": 1,
+      "uploaded_bytes": 16384,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 0.0,
+      "max_mixed_error": 0.0,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  }
+]

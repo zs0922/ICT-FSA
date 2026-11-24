@@ -1,0 +1,24 @@
+{
+  "scope": "attention bring-up; not model or performance acceptance",
+  "dry_run": false,
+  "bitstream_sha256_operator_confirmed": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "loaded_image_authenticated": false,
+  "device": "xdma0",
+  "bdf": "0000:18:00.0",
+  "workspace": [
+    0,
+    24576
+  ],
+  "source_hashes": {
+    "run_board_attention.py": "a764157d34acc7e64559fa65383a2887eceb52dab70574f8f79003742b257299",
+    "backend.py": "8c1f879ab706750af4be9e0a4d2bec3e5a84eef68ece281e1794394c0bea4927",
+    "mmio.py": "6a6050528a91e9ef25590ea97d489491b05ebf155fb406e5eee2e297dbbe4b20",
+    "descriptor.py": "d613ed341fbc3c613a482cfa2bef115030af69cfeefb3f7d6e19cf0be2f6dcb3",
+    "xdma_transport.py": "582ebd7a4081c3baadabbf35d274832734516ae52530992312864714ad97f827",
+    "qk_layout.py": "acb7871c0bacfd1daaace4c0be5c932a11d42df9b66e509f701358b7f795c627",
+    "value_layout.py": "f4540f5387c47baf7e49d87910569b23e1ab27cfe9214d296961539267c7df86",
+    "output_layout.py": "1a1d25a83f229024220703f0128f571184fcbb30d868c872b6c8f5ae0baa54f8"
+  },
+  "mmio_sha256": "a729841731a3d7e9c66636aaee816e096b0b990a2ea027dfeea0850d6cf8934b",
+  "inputs_sha256": "186a1043be3702303d3ecd33e23d02d282cb890029192f62f710b116e7a21e63"
+}

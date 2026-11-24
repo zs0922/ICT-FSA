@@ -95,3 +95,7 @@ statistics and numerical observations remain in comparison.json. Tests cover
 provenance/source mismatches and duplicate sample rejection. An actual saved
 28-request Qwen board dataset self-comparison returns exactly1 for all ratios.
 No comparison result for the optimized hardware path exists yet.
+
+## Candidate board checkpoint
+
+After all six frozen baseline cases completed, candidate255c05b1 passed eight independent attention cases on the unchanged standard-attention image (xdma0 / 0000:18:00.0). Saved outputs were independently checked against the FP64 reference and source hashes matched the candidate commit. [Retained evidence](evidence/prepared-gqa-board-attention01). This is attention correctness evidence; the six-case matched model benchmark is still running and no end-to-end speedup is accepted yet.

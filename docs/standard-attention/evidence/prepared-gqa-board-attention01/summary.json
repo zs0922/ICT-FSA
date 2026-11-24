@@ -1,0 +1,8 @@
+{
+  "status": "attention_smoke_pass",
+  "cases": 8,
+  "device_access": true,
+  "hardware_execution_seconds": null,
+  "model_acceptance": false,
+  "note": "control wait includes host polling; not a hardware cycle measurement"
+}

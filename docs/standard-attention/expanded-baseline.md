@@ -185,3 +185,20 @@ Source hashes and saved logits independently rechecked. Evidence: [expanded-base
 | ITL P50 seconds |0.290810|1.521742|
 
 Measured token agreement: {'matching_pairs': 10, 'complete_pairs': 10}. Final native/free token agreement: True. Maximum same-context logit absolute error: 0.015334129333496094.
+
+## Complete frozen six-case baseline
+
+All six cases completed before the candidate was started. Source e1516238; unchanged A150/APB100 standard-attention bitstream. Each row contains 10 measured requests/backend after three warmups; session-cold measurements are retained separately. Full statistics: [CSV](evidence/expanded-baseline-complete01/summary.csv), [JSON](evidence/expanded-baseline-complete01/summary.json).
+
+| Model | Input / output tokens | CPU tokens/s | FPGA tokens/s | CPU / FPGA TTFT P50 (s) | CPU / FPGA request P50 (s) |
+|---|---:|---:|---:|---:|---:|
+| qwen3 | 5 / 16 | 6.7176 | 1.1701 | 0.2504 / 0.7945 | 2.3135 / 13.6918 |
+| qwen3 | 32 / 8 | 4.9963 | 0.5573 | 0.6848 / 2.8041 | 1.5739 / 14.2077 |
+| qwen3 | 128 / 8 | 2.4494 | 0.1229 | 1.7660 / 32.7083 | 3.0393 / 68.6204 |
+| deepseek-qwen | 6 / 16 | 2.7063 | 1.0714 | 0.6427 / 1.1069 | 5.6599 / 14.6264 |
+| deepseek-qwen | 32 / 8 | 1.7469 | 0.5369 | 2.2948 / 4.0477 | 4.3700 / 14.6979 |
+| deepseek-qwen | 128 / 8 | 1.2467 | 0.1654 | 3.9247 / 24.8168 | 6.4241 / 48.3749 |
+
+All 60 measured CPU/FPGA pairs generated matching tokens. This is a fixed-token workload check, not a broad language-quality acceptance. Timing excludes model loading, tokenization and service queuing. FPGA replaces attention only; other model operations remain on CPU. Hardware cycle/bubble metrics are unavailable in this runtime.
+
+The final DeepSeek128 case has independently rechecked saved logits (maximum absolute difference 0.01265573501586914), source hashes and dispatch accounting: [evidence](evidence/expanded-baseline-deepseek128). The FPGA path is currently slower than CPU in every measured case. Do not combine these standard causal pretrained-model measurements with the historical noncausal attention microbenchmark.
