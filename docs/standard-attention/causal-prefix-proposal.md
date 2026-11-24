@@ -303,3 +303,24 @@ sample records from the earlier six-case255c05b1 measurements. This checks its
 compatibility with real records but is not new prefix performance evidence.
 Next collect independent paired10-repeat timing records for these four workloads,
 using the samecb5c4d3f source in both modes and preserving CPU session drift.
+
+## First repeated performance pair (remaining three pending)
+
+Qwen3 input32/output4 on cb5c4d3f completed both full/prefix schedules with
+three warmups and ten measured CPU/FPGA pairs, plus cold samples and saved-logit
+trajectories. Independent local recomputation agrees with the remote checker;
+source and MMIO hashes match the frozen commit. All measured tokens match and
+saved full/prefix logits are exactly equal. [Raw compressed records and comparison](evidence/prefix-benchmark-qwen3-in32/comparison.json).
+
+| Metric | Full grid | Causal prefix |
+|---|---:|---:|
+| Request P50 seconds |5.587071|5.221177|
+| TTFT P50 seconds |2.176920|1.855730|
+| Generated tokens/s |0.699333|0.759517|
+
+Observed request speedup1.070x, TTFT speedup1.173x, throughput ratio1.086x.
+The native CPU median ratio was1.0424, so session drift is material relative to
+this modest change. This is one short-context workload, not evidence of an
+all-model or long-context speedup. No hardware-cycle or bubble measurement is
+available. Keep the opt-in flag and wait for the other three repeated pairs
+before a matrix-level retention decision.
