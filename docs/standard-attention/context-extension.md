@@ -94,3 +94,19 @@ Per-case outputs: `context-extension01/`.
 The first case is Qwen256→4. Launch is not acceptance; inspect child exit codes,
 review progress records and saved results before claiming any context passed.
 No programming/reset was performed; old outputs remain unchanged.
+
+## Completed Qwen256→4 checkpoint
+
+The first case completed; Qwen512 subsequently started in the same serial queue.
+Independent review of saved tensors, source hashes against255c05b1, prompt IDs,
+per-call and aggregate counts agrees with the runner. All four native,
+teacher-forced and free argmax tokens match. Maximum same-context logit absolute
+error is0.009057700634002686. Each FPGA trajectory completed112 layer calls and
+137,536 tiles, uploading2,253,389,824 bytes and downloading69,730,304 bytes.
+
+Single request observations: native4.355s, FPGA teacher-forced84.427s, FPGA
+free86.635s. These are one-shot context validation observations, **not** a paired
+performance benchmark or stable throughput estimate. The source/image is the
+same as the accepted six-case A/B candidate; no hardware reset was used.
+[Retained evidence](evidence/context-qwen3-in256-out4). This result does not
+certify512/1024 contexts or broad language-model quality.
