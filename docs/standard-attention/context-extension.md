@@ -1,6 +1,6 @@
 # Longer-context board validation
 
-Status: **Qwen256/512/1024 and DeepSeek256/512 independently checked; DeepSeek1024 running**.
+Status: **all six cases completed and independently checked**.
 The six-case candidate performance matrix completed and was reviewed before this
 suite started. Historical launch checkpoints below are retained. No concurrent
 board test, retry or reset.
@@ -195,3 +195,35 @@ free273.060s. These are one-shot correctness observations, not repeated latency
 or throughput statistics. [Saved evidence](evidence/context-deepseek-qwen-in512-out4)
 retains summaries/calls/provenance plus saved-logit hashes. The serial suite has
 advanced to its last case, DeepSeek1024; that result is still unaccepted.
+
+## Complete six-case review
+
+The entire serial suite exited0 and its parent/model processes terminated.
+DeepSeek1024→4 independently passes saved-logit, source255c05b1, token and
+per-call/aggregate accounting checks: all four native/teacher/free tokens match,
+maximum same-context logit absolute error0.007588624954223633. Each FPGA trajectory
+completes112 attention calls and1,441,776 tiles, uploading23,622,057,984 bytes and
+downloading184,418,304 bytes. No fallback, reset or image change was used.
+[Final-case evidence](evidence/context-deepseek-qwen-in1024-out4).
+
+| Model | Input→output | Native request s | FPGA free request s | FPGA free TTFT s | Max logit abs |
+|---|---:|---:|---:|---:|---:|
+|qwen3|256→4|4.355|86.635|71.614|0.009058|
+|qwen3|512→4|6.728|354.534|324.803|0.009543|
+|qwen3|1024→4|14.687|1322.614|1269.777|0.009144|
+|deepseek-qwen|256→4|7.285|79.194|65.538|0.011900|
+|deepseek-qwen|512→4|13.951|273.060|247.447|0.016707|
+|deepseek-qwen|1024→4|26.614|857.796|815.836|0.007589|
+
+All rows are **single request observations** from context correctness runs,
+not repeated performance estimates. TTFT/request timing excludes model loading,
+tokenization and text decoding. Different models and sequential sessions must
+not be treated as an iso-workload hardware comparison. FPGA free throughput and
+hardware-cycle/bubble improvements are not inferred from these observations.
+
+[Suite summary CSV](evidence/context-suite-complete01/summary.csv) retains exact
+values. The six independent case audits agree with the serial runner's progress
+records; exit0 and completion marker are retained separately. The tested256/512/
+1024 input paths are covered, but four generated tokens per case do not establish
+long generation quality, arbitrary masks, physical recovery or Llama weight
+coverage. Preserve the full-grid baseline before any candidate tests.

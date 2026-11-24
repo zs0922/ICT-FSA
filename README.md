@@ -1,5 +1,5 @@
 > 当前分支为 `codex/a150-standard-attention`，标准 causal attention 集成实验。
-> 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。当前标准 attention 镜像已完成实验整板时序、导出及 Qwen3/DeepSeek 真实 FPGA 短序列生成验证；结果见 [实板报告](docs/standard-attention/board-results-151.md)。[扩展基线](docs/standard-attention/expanded-baseline.md)与六组A/B测量已完成，[主机准备优化验收](docs/standard-attention/prepared-gqa-acceptance.md)记录了1.39–1.83倍请求中位耗时改善及CPU波动限制；优化后端到端仍慢于CPU。[256/512/1024-token上下文验证](docs/standard-attention/context-extension.md)正在执行。生产级故障恢复、广泛模型质量和性能目标尚未完成。下方保留历史版本说明，不能作为本分支的运行入口。
+> 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。当前标准 attention 镜像已完成实验整板时序、导出及 Qwen3/DeepSeek 真实 FPGA 短序列生成验证；结果见 [实板报告](docs/standard-attention/board-results-151.md)。[扩展基线](docs/standard-attention/expanded-baseline.md)与六组A/B测量已完成，[主机准备优化验收](docs/standard-attention/prepared-gqa-acceptance.md)记录了1.39–1.83倍请求中位耗时改善及CPU波动限制；优化后端到端仍慢于CPU。[六组256/512/1024-token上下文验证](docs/standard-attention/context-extension.md)已完成并独立核对。生产级故障恢复、广泛模型质量和性能目标尚未完成。下方保留历史版本说明，不能作为本分支的运行入口。
 
 
 本分支当前版本关系如下；源码版本与比特流版本分别固定，不要把最新文档提交当作已经完成板测的软件版本。
@@ -8,7 +8,7 @@
 |---|---|---|
 | 标准attention板级RTL | `fa8d586c533398c2ed31a66bf5ef022d1d6d5975` | [源码到镜像复现](docs/standard-attention/source-reproduction.md)，与旧A150非因果FSA不是同一个镜像 |
 | 冻结模型性能基线 | `e1516238` | [六组原始基线](docs/standard-attention/expanded-baseline.md) |
-| 已验收的主机准备优化 | `255c05b1` | [六组A/B结果](docs/standard-attention/prepared-gqa-acceptance.md)；Qwen256/512/1024及DeepSeek256/512长上下文已独立核对，最后一组进行中 |
+| 已验收的主机准备优化 | `255c05b1` | [六组A/B结果](docs/standard-attention/prepared-gqa-acceptance.md)；两模型256/512/1024长上下文共六组已独立核对 |
 | 下一项裁剪候选 | `cb5c4d3f` | [独立运行目录与验收顺序](docs/standard-attention/causal-prefix-proposal.md)；已部署，尚未访问板卡，不是已验收版本 |
 | 多提示词软件参考 | `7d1ed122` | [真实权重成对参考](docs/standard-attention/prompt-diversity.md)；零FPGA调用，不替代板测 |
 

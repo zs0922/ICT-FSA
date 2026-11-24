@@ -1,0 +1,71 @@
+{
+  "scope": "six one-shot context correctness measurements; not repeated throughput or broad language quality acceptance",
+  "cases": [
+    {
+      "model": "qwen3",
+      "input_tokens": 256,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.009057700634002686,
+      "native_request_seconds": 4.355411135002214,
+      "fpga_free_request_seconds": 86.63503373600179,
+      "fpga_free_ttft_seconds": 71.6144679220015,
+      "tiles_per_fpga_trajectory": 137536
+    },
+    {
+      "model": "qwen3",
+      "input_tokens": 512,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.009543418884277344,
+      "native_request_seconds": 6.727548327999102,
+      "fpga_free_request_seconds": 354.5338907260011,
+      "fpga_free_ttft_seconds": 324.8031547319988,
+      "tiles_per_fpga_trajectory": 503104
+    },
+    {
+      "model": "qwen3",
+      "input_tokens": 1024,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.009144306182861328,
+      "native_request_seconds": 14.686663811000471,
+      "fpga_free_request_seconds": 1322.614020997,
+      "fpga_free_ttft_seconds": 1269.7773913769997,
+      "tiles_per_fpga_trajectory": 1922368
+    },
+    {
+      "model": "deepseek-qwen",
+      "input_tokens": 256,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.011899590492248535,
+      "native_request_seconds": 7.285492472001351,
+      "fpga_free_request_seconds": 79.19359977400018,
+      "fpga_free_ttft_seconds": 65.53838960700159,
+      "tiles_per_fpga_trajectory": 103152
+    },
+    {
+      "model": "deepseek-qwen",
+      "input_tokens": 512,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.016707420349121094,
+      "native_request_seconds": 13.950782588002767,
+      "fpga_free_request_seconds": 273.0595777210001,
+      "fpga_free_ttft_seconds": 247.44738855299875,
+      "tiles_per_fpga_trajectory": 377328
+    },
+    {
+      "model": "deepseek-qwen",
+      "input_tokens": 1024,
+      "output_tokens": 4,
+      "tokens_match": true,
+      "max_logit_abs": 0.007588624954223633,
+      "native_request_seconds": 26.613905443002295,
+      "fpga_free_request_seconds": 857.7957600480004,
+      "fpga_free_ttft_seconds": 815.8356764349992,
+      "tiles_per_fpga_trajectory": 1441776
+    }
+  ]
+}

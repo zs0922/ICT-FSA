@@ -1,6 +1,6 @@
 # Standard causal-model attention development
 
-Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). The [six-case baseline and A/B comparison](prepared-gqa-acceptance.md) completed; prepared-GQA is retained for further experimental work. [Longer-context validation](context-extension.md) is now running.
+Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). The [six-case baseline and A/B comparison](prepared-gqa-acceptance.md) completed; prepared-GQA is retained for further experimental work. [Six longer-context validations](context-extension.md) completed and were independently checked.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
 Pinned Qwen3 and DeepSeek now feed actual FPGA attention outputs back into model layers and greedy generation. The six frozen workloads match native CPU tokens across60 measured pairs per version; broader quality and recovery are not thereby accepted.
@@ -15,7 +15,7 @@ Current host/source checkpoints are separate from the physical package below:
 | Purpose | Pin | Evidence / status |
 |---|---|---|
 | Frozen model baseline | e1516238 | [Expanded baseline](expanded-baseline.md), six repeated workloads |
-| Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Qwen256/512/1024 and DeepSeek256/512 checked; DeepSeek1024 running |
+| Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Both models’256/512/1024 contexts independently checked |
 | Opt-in prefix + interruption fix | cb5c4d3f | [Staged separately](causal-prefix-proposal.md), no board execution yet |
 | Paired diverse-prompt software runner | 7d1ed122 | [Eight paired pretrained references](prompt-diversity.md), zero FPGA calls |
 
@@ -64,7 +64,7 @@ Old results and build trees remain preserved.
 
 The [board runner](pretrained-board-runner.md) now provides optional paired
 request measurements (`--benchmark-pairs 10 --benchmark-warmups 3`) with raw
-CPU/FPGA samples and failure preservation. All six workloads completed ten measured pairs/backend for each version; longer-context numerical checks continue. It does not turn MMIO wait time into a
+CPU/FPGA samples and failure preservation. All six workloads completed ten measured pairs/backend for each version; six longer-context numerical checks also complete. It does not turn MMIO wait time into a
 hardware cycle count or establish a speedup without measurement review.
 
 Current host optimization: [prepared-GQA retention decision](prepared-gqa-acceptance.md); frozen measurement matrix: [expanded baseline](expanded-baseline.md); active work: [longer-context validation](context-extension.md).
