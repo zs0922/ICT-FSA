@@ -245,3 +245,6 @@ recompute numerical and per-call traffic evidence and compare saved logits.
 The experiment stops on errors/divergence and never resets, retries or programs
 the board automatically. It does not replace repeated performance or physical
 fault/recovery acceptance.
+
+
+The frozen paired context driver has now started after complete benchmark acceptance (`cb17f6b4`). First case: Qwen256 full-grid; parent391359 and child391370 were observed live. See [launch record](evidence/prefix-context-driver01/launch.json). This is running status, not numerical acceptance. No new image, reset or concurrent board workload was introduced.

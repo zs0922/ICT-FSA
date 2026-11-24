@@ -1,0 +1,13 @@
+{
+  "status": "running_not_accepted",
+  "observed_utc": "2026-11-24T08:34:09.550086+00:00",
+  "host": "zhangsi@10.128.157.151:2222",
+  "pid": 391359,
+  "first_child": 391370,
+  "first_case": "qwen3-in256-out4-full",
+  "log": "/home/zhangsi/ICT-FSA/standard-attention-runtime-cb5c4d3f/context-prefix-pairs01.log",
+  "out": "/home/zhangsi/ICT-FSA/standard-attention-runtime-cb5c4d3f/context-prefix-pairs01",
+  "prerequisite_acceptance_commit": "cb17f6b4",
+  "source_commit": "cb5c4d3f83d62717ed7e54c4893ad44bea823a0e",
+  "no_reset_or_programming": true
+}
