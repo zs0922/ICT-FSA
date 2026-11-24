@@ -1,0 +1,6 @@
+{
+  "status": "software_regression_pass",
+  "tests": 100,
+  "board_executed": false,
+  "scope": "schedule-aware model evidence checker and workload budgets; corruption fixtures are synthetic"
+}

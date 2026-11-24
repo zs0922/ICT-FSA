@@ -142,3 +142,35 @@ investigated, even if both outputs individually meet the approximation limit.
 This gate does not measure speedup or certify pretrained-model trajectories.
 Synthetic corruption tests verify rejection of wrong mode/source/device,
 incomplete dispatch and changed outputs; these fixtures are not board evidence.
+
+## Paired pretrained-model trajectory gate
+
+Once the paired attention gate passes, run each pinned pretrained model first
+without and then with `--causal-prefix` using the same isolated source revision,
+model snapshot, prompt, thread count and device. Preserve teacher-forced and free
+trajectories and their logits in separate fresh result directories. Then run:
+
+```bash
+python examples/standard_attention/compare_prefix_model.py \
+  --full "$FULL_MODEL_OUT" --prefix "$PREFIX_MODEL_OUT"
+```
+
+The comparator requires identical complete provenance except the explicitly
+selected schedule, known Qwen3/DeepSeek-Qwen revision, the same prompt token IDs,
+complete real-XDMA dispatches and schedule-derived counts/bytes. Both trajectories
+must independently match native CPU token IDs. Full and prefix saved native,
+teacher-forced and free logits must also be exactly equal for this initial gate;
+any difference stops acceptance and requires numerical investigation. It does not
+silently relax tolerances or equate matching token IDs with unchanged logits.
+
+`prefix_budget` accounts for triangular prefill blocks and all subsequent cached
+decode blocks, including nonmultiple-of16 prompts. Downloads stay unchanged.
+The budget is specific to the current28-layer d128 target configurations, not a
+universal model estimator. Tests cover known256/512/1024 predictions,17-token
+prefill, malformed sizes and corrupt schedule/source/model/token/count/logit
+artifacts. Synthetic fixtures provide checker tests only, not model evidence.
+
+This is a correctness gate with `performance_acceptance=false`. Repeated timing
+acceptance still requires cold/warm/measured protocol and matching workload;
+existing prepared-GQA equal-traffic comparisons cannot certify this experiment.
+The frozen ongoing context suite is not modified by these local additions.
