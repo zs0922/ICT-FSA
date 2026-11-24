@@ -317,3 +317,17 @@ upload is 1690042368→1029439488 bytes and download remains 52297728 bytes.
 numerical and traffic agreement for this case, not repeated long-context speed
 or general model quality. The serial suite has advanced to DeepSeek512 full-grid;
 its 512 and 1024 pairs still require completion and independent review.
+
+## DeepSeek512→4 prefix context pair independently accepted
+
+The fifth pair passes independent saved-logit, source/MMIO hash, token and traffic
+review, matching the remote comparator. Full/prefix native, teacher-forced and
+free-running saved logits are exactly equal; all four generated tokens match CPU.
+Maximum same-context logit absolute error is 0.016707420349121094 in both modes.
+
+Per FPGA trajectory: 112 attention calls, 377328→210672 tiles,
+6182141952→3451650048 upload bytes, and 96337920 download bytes unchanged.
+[Archived evidence](evidence/prefix-context-deepseek-qwen-in512-out4/audit.json)
+proves numerical/traffic agreement for this case, not repeated performance or
+broad language quality. DeepSeek1024 full-grid has started; the sixth pair remains
+pending completion and independent review.
