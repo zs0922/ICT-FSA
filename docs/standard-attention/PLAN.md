@@ -232,3 +232,19 @@ Teacher-forced runs compare identical token contexts and logits. Free-generation
 runs measure the actual trajectory and retain token differences; matching short
 outputs is not a general quality guarantee. An eight-token software smoke or
 single run during synthesis cannot be substituted for these measurements.
+
+## Llama dispatch coverage while pretrained access remains unavailable
+
+`test_llama_dispatch.py` exercises the actual Transformers4.51.3 Llama attention
+implementation through the same adapter/backend, using a deterministic random
+model with32 Q heads,8 KV heads,d64 and2048 hidden size. Layer count(2),MLP(256)
+and vocabulary(64) are reduced; this is explicitly **not** Llama-3.2-1B weights
+or model-quality acceptance. A17-token prefill tail followed by two cached decode
+steps completes512 software-emulated tiles across6 attention calls. Cache lengths
+17/18/19 and generated argmax match the native fixture; logits pass the fixture's
+FP16-conversion tolerance (rtol0.01,atol0.02). The board-accounting verifier rejects
+these software execution labels. Test passed locally; no FPGA access occurred.
+
+This closes an adapter dispatch test gap but does not close the target Llama
+weight/access or pretrained FPGA inference requirement. Those remain explicit
+in the current acceptance audit.
