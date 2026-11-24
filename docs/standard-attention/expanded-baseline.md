@@ -122,3 +122,21 @@ teacher-forced run has maximum absolute logit error0.0166111.
 Input is5 tokens. These are10 measured requests per backend; cold/warm samples
 are excluded from the table and preserved in raw evidence. Other matrix cases
 remain pending at this checkpoint and must not inherit this case's acceptance.
+
+## Second completed expansion: Qwen32 input tokens,8 generated
+
+Evidence: [expanded-baseline-qwen32](evidence/expanded-baseline-qwen32). Both source
+hashes and saved teacher-forced logits were independently checked.
+
+| Metric | CPU | FPGA attention path |
+|---|---:|---:|
+| Whole-request generated tokens/s |4.996256|0.557325|
+| Decode-only tokens/s |7.753182|0.607555|
+| TTFT P50 / P95, seconds |0.684773 /0.762821|2.804109 /2.923280|
+| Request P50 / P95, seconds |1.573930 /1.704473|14.207747 /14.793400|
+| Pooled ITL P50 / P95, seconds |0.126529 /0.134391|1.618225 /1.860196|
+
+The128-token Qwen and three expanded DeepSeek cases were still running/pending
+at this checkpoint. No optimization was deployed to their runtime.
+
+Numerical observations: final native/free token agreement = True; maximum same-context logit absolute error = 0.009700775146484375; measured matching token pairs = {'matching_pairs': 10, 'complete_pairs': 10}.
