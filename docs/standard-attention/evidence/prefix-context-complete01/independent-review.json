@@ -1,0 +1,11 @@
+{
+  "status": "six_context_pairs_independently_checked",
+  "comparison_sha256": {
+    "qwen3-in256": "ef61cd6a82f2062eb6765bd1716551a7da7328185e39e84ce76bfae3480bf729",
+    "qwen3-in512": "5914a06bdb316ecc6e87aa8603ed07c4fde1bec21f1f56ccd6c712f30fc4534f",
+    "qwen3-in1024": "5ae2388265ad9afb7f72ab04cf1dfc40acfcdf0b080d98014a3fd8e49734691f",
+    "deepseek-qwen-in256": "00a59e857d9cc998723ffe448658823c35228d17491ff7955b622c1a546d76d7",
+    "deepseek-qwen-in512": "f6a42d623398cdab9ea84aac254f496b12c20097a30326f282061bef72aecb27",
+    "deepseek-qwen-in1024": "dff0c170ad6ce179b4661d52026706fff8f05ef213dcecddff7a99caeea2c9ac"
+  }
+}

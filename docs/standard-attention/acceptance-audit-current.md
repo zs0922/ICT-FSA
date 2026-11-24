@@ -27,12 +27,12 @@ The opt-in prefix runtime cb5c4d3f passes eight paired attention cases and four
 paired32/128 model trajectories. All four repeated performance pairs
 pass independent review; prefix is retained opt-in for further validation. See
 [prefix performance acceptance](prefix-performance-acceptance.md). No blanket optimization or
-long-context prefix acceptance is claimed. Five of six planned long-context
-pairs have now passed independent review: Qwen256/512/1024 and DeepSeek256/512.
-For those pairs, saved full/prefix logits are exactly equal and the expected
-reduction in tile/upload counts is verified. DeepSeek1024 is still running
-or pending; see [context evidence](context-extension.md). These one-shot
-trajectory checks do not establish repeated long-context performance.
+long-context prefix acceptance is claimed. All six planned long-context pairs now pass independent review:
+Qwen and DeepSeek at256/512/1024 input tokens with four outputs. Saved full/prefix
+logits are exactly equal, generated tokens match CPU, and schedule-specific tile
+and upload counts pass. See [six-pair summary](evidence/prefix-context-complete01/summary.csv).
+These one-shot trajectories do not establish repeated long-context performance.
+Diverse-prompt board coverage remains pending.
 
 ## Remaining work in order
 

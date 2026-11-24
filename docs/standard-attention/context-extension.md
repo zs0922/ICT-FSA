@@ -331,3 +331,21 @@ Per FPGA trajectory: 112 attention calls, 377328→210672 tiles,
 proves numerical/traffic agreement for this case, not repeated performance or
 broad language quality. DeepSeek1024 full-grid has started; the sixth pair remains
 pending completion and independent review.
+
+
+## Six paired long-context trajectories independently accepted
+
+DeepSeek1024 completes the matrix. Both modes match CPU's four generated tokens;
+all saved full/prefix native, teacher-forced and free-running logits are exactly
+equal. Its maximum same-context logit absolute error is0.007588624954223633.
+Per FPGA trajectory:112 calls,1441776→764400 tiles,
+23622057984→12523929600 upload bytes,184418304 download bytes unchanged.
+
+The [six-pair summary](evidence/prefix-context-complete01/summary.csv) records
+all independent local checks matching remote comparisons. The serial parent and
+last child have exited and the final marker records12 runs/6 pairs. Source/MMIO
+hashes and saved tensors were independently checked for every pair. Raw results
+remain under runtime-cb5c4d3f/context-prefix-pairs01 on151; compressed evidence
+and raw tensor hashes are retained per case. This establishes numerical and
+traffic agreement for these prompts, not broad quality or repeated long-context
+performance. No reset/programming was performed.
