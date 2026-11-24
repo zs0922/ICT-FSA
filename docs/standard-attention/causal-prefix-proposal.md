@@ -174,3 +174,29 @@ This is a correctness gate with `performance_acceptance=false`. Repeated timing
 acceptance still requires cold/warm/measured protocol and matching workload;
 existing prepared-GQA equal-traffic comparisons cannot certify this experiment.
 The frozen ongoing context suite is not modified by these local additions.
+
+## Isolated151 candidate staged, not board-tested
+
+Host source `cb5c4d3f83d62717ed7e54c4893ad44bea823a0e` is staged at
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-cb5c4d3f`. The65 archived source
+files match their source manifest; archive SHA256 is
+`72166cf24b6ca1b7cd49ec3e87c3c9ad3de70a178e90841d85948d567e74e768`.
+[Staging evidence](evidence/causal-prefix-staging01) records no device access and
+no hardware test started. Pinned model/package/image assets are read through
+symlinks to the existinge1516238 runtime, not downloaded or overwritten.
+The active255c05b1 long-context process and its results remain unchanged.
+
+This candidate also includes the catchable-interruption fix documented in
+exception-reset-coverage.md. For the next paired gate, both the full-grid and
+prefix runs must use this samecb5c4d3f source. Old255c05b1 results are preserved as
+historical baseline but cannot satisfy the same-source prefix comparator.
+Neither a successful archive transfer nor the local105-test software regression
+constitutes acceptance of this candidate on the board.
+
+After the context suite finishes and its results are reviewed, run the eight
+attention cases in full-grid mode, then prefix mode, then their read-only paired
+comparison. Stop on any failure. Only after that gate passes proceed to actual
+Qwen3 and DeepSeek-Qwen paired trajectories with identical prompts of at least32
+input tokens to exercise omitted future blocks. Retain per-step logits and
+complete counts. Repeated timing comparisons follow numerical acceptance; no
+inferred speedup from the task-count reduction is reported.

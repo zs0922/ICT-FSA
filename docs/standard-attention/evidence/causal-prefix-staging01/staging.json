@@ -1,0 +1,9 @@
+{
+  "status": "source_staged_and_verified",
+  "source_commit": "cb5c4d3f83d62717ed7e54c4893ad44bea823a0e",
+  "archive_sha256": "72166cf24b6ca1b7cd49ec3e87c3c9ad3de70a178e90841d85948d567e74e768",
+  "files_verified": 65,
+  "device_access": false,
+  "hardware_tests_started": false,
+  "active_runtime_modified": false
+}
