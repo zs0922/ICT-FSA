@@ -17,12 +17,15 @@ from output_layout import unpack_output
 
 class AttentionBackend:
     def __init__(self, transport, *, workspace_base, workspace_limit,
-                 control_base=0x9000, clock=time.monotonic):
+                 control_base=0x9000, clock=time.monotonic, causal_prefix=False):
         if (type(workspace_base) is not int or type(workspace_limit) is not int
                 or workspace_base < 0 or workspace_base % 32
                 or workspace_limit > 256*1024*1024
                 or workspace_limit-workspace_base < 3*8192):
             raise ValueError('need exclusive aligned 24KiB workspace within physical 256MiB')
+        if type(causal_prefix) is not bool:
+            raise ValueError('causal_prefix must be an explicit bool')
+        self.causal_prefix = causal_prefix
         self.transport, self.clock = transport, clock
         self.base, self.limit = workspace_base, workspace_limit
         self.port = DescriptorPort(transport, base=control_base)
@@ -127,11 +130,20 @@ class AttentionBackend:
                 query=_pack_validated_rows(q[qi:qi+16],reverse=True)
                 for index,key in enumerate(keys):
                     packed.append((qi,index*16,_join_packed_rows(query,key)))
+        # Experimental opt-in: validate/prepack ALL inputs before filtering so
+        # invalid masked-future data cannot bypass the established public contract.
+        lengths={qi:(min(len(k),start+qi+min(16,len(q)-qi))
+                     if self.causal_prefix and causal else len(k))
+                 for qi in range(0,len(q),16)}
+        if self.causal_prefix and causal:
+            packed=[(qi,ki,payload) for qi,ki,payload in packed
+                    if ki < max(1,lengths[qi])]
         if self.next_id+len(packed)>=2**32:
             raise ValueError('job identity space exhausted; no writes issued')
         times={'prepare_seconds':self.clock()-begin,'upload_seconds':0.,
                'control_submit_seconds':0.,'control_wait_seconds':0.,'download_seconds':0.}
-        trace={'execution':getattr(self.transport,'execution_backend','unverified-transport'),
+        trace={'schedule':'causal-prefix-experimental' if self.causal_prefix and causal else 'full-grid',
+               'execution':getattr(self.transport,'execution_backend','unverified-transport'),
                'submitted_tiles':0,'completed_tiles':0,'output_tiles':0,
                'uploaded_bytes':0,'downloaded_bytes':0}
         out=[]; context=0
@@ -139,9 +151,9 @@ class AttentionBackend:
             for qi,ki,payload in packed:
                 job=self.next_id;self.next_id+=1
                 if ki==0:context=job
-                last=ki+16>=len(k)
+                last=ki+16>=lengths[qi]
                 desc=TileDescriptor(job,context,context,q.shape[1],v.shape[1],
-                    start+qi,start+len(q),ki,len(k),ki==0,last,causal,
+                    start+qi,start+len(q),ki,lengths[qi],ki==0,last,causal,
                     self.base,self.base+8192,self.base+16384,self.base,self.limit)
                 # Both validation and prepacking precede each DMA operation.
                 desc.validate(self.port.previous)

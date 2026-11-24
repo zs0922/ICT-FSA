@@ -45,3 +45,28 @@ strict A/B comparator that requires equal traffic for the prepared-GQA change.
 Keep baseline results and report the changed workload separately. If removing
 all-masked tail tiles changes finite-precision outputs, investigate it before
 acceptance rather than assuming mathematical equality proves RTL equality.
+
+## Local opt-in prototype, not deployed
+
+`AttentionBackend(..., causal_prefix=True)` now selects the candidate schedule;
+the default isFalse. The current151 runtime remains frozen at255c05b1 and is not
+changed. This first prototype still validates and pre-packs all input tiles, then
+filters the submission list. It therefore preserves rejection of invalid values
+in masked-future inputs; it primarily targets dispatch/DMA/compute count, not
+all possible packing savings. Each Q context uses a fixed effective KV length
+and a matching final descriptor. Noncausal calls retain the full grid. Grouped
+job-ID admission remains conservatively based on the original full-grid count.
+
+All92 standard-attention Python tests pass, including new comparisons over30
+single-head schedules (three dimensions, five length/offset cases, both causal
+modes), GQA with two batches/shared KV heads, input mutation across calls and
+invalid values in omitted future data. Existing fault-poison checks also pass.
+The captured log includes the existing Transformers eager sliding-window warning
+from software fixtures; no sliding-window support is claimed.
+[Software evidence](evidence/causal-prefix-software01).
+
+Required next gates remain actual RTL recurrence equivalence and separate board
+attention/model results. Mathematical/software agreement does not certify the
+finite-precision all-masked-tail behavior of the hardware. Do not enable this
+option in the ongoing frozen context suite or mix its lower traffic counts into
+the earlier prepared-GQA A/B comparison.

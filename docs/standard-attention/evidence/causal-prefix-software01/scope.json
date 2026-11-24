@@ -1,0 +1,12 @@
+{
+  "scope": "local software regression only; no RTL or board evidence",
+  "tests": 92,
+  "status": "passed",
+  "default_enabled": false,
+  "running_board_source": "255c05b1 unchanged",
+  "source_sha256": {
+    "backend.py": "1b711cae50a5cfbdd62a4a954a7925a79dcf4933adaf7ae05e24e542ef1e0c88",
+    "test_causal_prefix_backend.py": "65a60256c6d6d826c960ad0cfff58a87c02f1deb2171ff79c432accbcd57b869",
+    "test_causal_prefix_contract.py": "dc4e82539370784a565cbb711e6a55bc6570b0f9a6fac281a25821130c262886"
+  }
+}
