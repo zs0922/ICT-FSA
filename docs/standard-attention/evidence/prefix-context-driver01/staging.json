@@ -1,0 +1,18 @@
+{
+  "status": "staged_not_executed",
+  "runtime": "/home/zhangsi/ICT-FSA/standard-attention-runtime-cb5c4d3f",
+  "driver_sha256": "ec4bbff26fe42ac5cc2d0ad12d1d9dbc71509e8f34235b70624cfe2a5e144b49",
+  "plan_sha256": "ddd796730a6bce66b6711a0a7c6f952ddfaf25b87235f5f4910eee24be67cd20",
+  "checks": [
+    "benchmark complete four paired checks",
+    "prior driver absent",
+    "runtime source hashes unchanged",
+    "checker source hashes unchanged",
+    "no device owners observed",
+    "fresh output directories",
+    "serial execution and stop on failure"
+  ],
+  "validation": "Python syntax compiled; hardware execution deferred until benchmark reviewed",
+  "reset": false,
+  "programming": false
+}
