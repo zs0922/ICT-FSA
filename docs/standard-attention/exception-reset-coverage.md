@@ -56,3 +56,27 @@ clock. They do not inject real PCIe faults, prove cancellation or establish boar
 quiescence. No real board reset was performed. Current performance experiments
 continue on the unchanged image; coordinated HBM/fabric reset and PCIe retraining
 remain unaccepted physical steps, not silently waived.
+
+## Model adapter fail-closed checks
+
+`test_adapter_rejection.py` verifies12 unsupported cases before backend dispatch:
+padding, visible future positions, additive bias, NaN mask, missing explicit mask,
+nonstandard scale, sliding window, dropout, requested attention weights, FP16
+conversion overflow, training mode and enabled autograd. Every rejection poisons
+the adapter and a later valid call is rejected without invoking the backend.
+
+A separate injected backend I/O error confirms propagation, no retry/fallback,
+poison retention across re-entry, and cleanup of the temporary Transformers
+attention registry entry/configuration when the context exits through an error.
+No model KV-cache rollback is claimed; callers must discard a failed generation
+session. Restoring dispatch configuration does not make its cache safe to reuse.
+
+Verified locally with Transformers4.51.3:
+
+```bash
+PYTHONPATH=examples/standard_attention "$FSA_PYTHON" -m unittest test_adapter_rejection -v
+```
+
+Two tests passed (12 semantic-rejection subcases plus transport-failure lifecycle).
+This is software fault injection with a counting backend, not physical recovery
+or model accuracy acceptance. It does not modify the frozen running candidate.
