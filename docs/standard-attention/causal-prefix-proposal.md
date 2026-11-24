@@ -1,0 +1,47 @@
+# Prospective causal-prefix scheduling change
+
+Status: software contract experiment only. The running255c05b1 backend and
+bitstream are unchanged; no board speedup or RTL equivalence is claimed.
+
+Current `backend.py` packs/submits every Q-block × KV-block pair, then marks the
+last block using full KV length. `descriptor.py` and the RTL controller enforce
+`last_tile == (key_base +16 >= kv_length)` and stable kv_length within a context.
+Simply skipping masked-future descriptors would therefore fail completion or
+violate the accepted protocol.
+
+For a causal Q block beginning at local row qi with r valid rows, all query
+positions are at most `query_start + qi + r -1`. A candidate may describe only
+`effective_kv_length = min(full_kv_length, query_start + qi + r)` for that block,
+start a fresh context at key0 and end at that effective length. Causal mask
+checks within the final partial block remain necessary. The context's length
+must stay constant until its final successful completion. Noncausal execution
+must retain full KV length. Empty KV still needs the defined zero-output task.
+
+The standalone `test_causal_prefix_contract.py` passed15 shape/dimension cases:
+d16/64/128, prefill tails, nonzero query offsets, query positions beyond available
+KV,1024-KV decode and empty KV. Independently computed FP64 full-mask results
+match prefix-trimmed block results at1e-12; every constructed descriptor sequence
+passes current host protocol validation. This does not exercise RTL PWL softmax,
+finite-precision recurrence or real MMIO. Those remain required before adoption.
+
+Predicted task counts for Qwen28 layers ×16 Q heads, four generated tokens:
+
+| Input tokens | Current tiles/trajectory | Prefix candidate tiles/trajectory | Reduction |
+|---|---:|---:|---:|
+|256|137,536|83,776|39.09%|
+|512|503,104|280,896|44.17%|
+|1024|1,922,368|1,019,200|46.98%|
+
+These are schedule counts, not speedup predictions. Decode at the end of the KV
+cache has no future blocks to omit. The current work still uploads data per head,
+so persistent on-device KV and batched descriptors are separate larger changes.
+
+After the frozen full-grid context suite completes, implement this as a distinct
+host candidate, preserving full-input validation before I/O and per-invocation
+cache lifetime. Compare emulated protocol/results first, then captured RTL
+recurrence with full-grid outputs, then serial board attention and actual model
+trajectories. Update expected counts deliberately; do not loosen the existing
+strict A/B comparator that requires equal traffic for the prepared-GQA change.
+Keep baseline results and report the changed workload separately. If removing
+all-masked tail tiles changes finite-precision outputs, investigate it before
+acceptance rather than assuming mathematical equality proves RTL equality.
