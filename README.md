@@ -1,5 +1,5 @@
 > 当前分支为 `codex/a150-standard-attention`，标准 causal attention 集成实验。
-> 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。独立源码构建和生成硬件一致性已验证；尚未完成整板、真实模型 FPGA 闭环或新 bitstream 验收。下方保留历史版本说明，不代表本分支已完成板测。
+> 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。当前标准 attention 镜像已完成实验整板时序、导出及 Qwen3/DeepSeek 真实 FPGA 短序列生成验证；结果见 [实板报告](docs/standard-attention/board-results-151.md)。[扩展基线](docs/standard-attention/expanded-baseline.md)仍在测量，[主机优化候选](docs/standard-attention/host-prepared-gqa.md)另行验收。生产级故障恢复、广泛模型质量和性能目标尚未完成。下方保留历史版本说明，不能作为本分支的运行入口。
 
 > 以下是此前 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）的历史入口。
 > 请先阅读 [实验入口](docs/inst-fetch/README.md)；下方既有版本表不代表本实验已通过板测。

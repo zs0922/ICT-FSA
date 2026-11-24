@@ -193,13 +193,13 @@ separate implementation directory. Preserve both. In the implementation output,
 review `design/obj/audit/{timing,route_status,drc,clocks,cdc,check_timing,exceptions}.txt`
 and resource reports. Run `check_physical_timing.py` against `timing.txt` for
 setup/hold/pulse summary checks; that parser explicitly does not claim complete
-physical acceptance. **No accepted standard-attention bitstream exists yet.**
+physical acceptance. The current bank-swap image has passed experimental routed/export checks and bounded board tests; a new reproduction still needs its own reports, not inherited acceptance.
 Do not use an old A150/IFETCH bitstream for these commands' model backend.
 
 After a suitable image is physically accepted and manually programmed, follow
 [the pinned-model board runner](pretrained-board-runner.md), including actual
 FPGA participation accounting, numerical comparisons, teacher-forced and free
-generation, then paired CPU/FPGA request measurements. Those remain outstanding.
+generation, then paired CPU/FPGA request measurements. Existing bounded results are in [board-results-151.md](board-results-151.md); they do not automatically certify a newly generated bitstream.
 
 ## 7. Export an experimental image from the completed routed checkpoint
 
@@ -235,3 +235,35 @@ with these artifacts. The standard backend uses its SA01 descriptor ABI at
 0x9000; do not run the old `fsa.py`/legacy attention runner against this image.
 Manual loading and actual device/workspace confirmation precede the linked
 pretrained board runner. No new board result is claimed by this section.
+
+## 8. Keep hardware and host-runtime source pins explicit
+
+The hardware build above pins `fa8d586c533398c2ed31a66bf5ef022d1d6d5975`.
+The actual151 baseline host runtime uses `e1516238`, which adds the dedicated
+attention gate. The prepared-GQA candidate uses `255c05b1`. These are different
+source milestones; do not assume all later host entry points exist in the hardware
+checkout. Do not use the default branch's legacy runner on SA01.
+
+Create a separate host checkout from the same local repository (commits remain
+local-only), preserving the hardware source/build:
+
+```bash
+export HOST_SRC="$WORK/host-baseline-source"
+git clone --no-hardlinks --no-checkout --no-recurse-submodules "$REPO" "$HOST_SRC"
+git -C "$HOST_SRC" checkout --detach e1516238
+# In the board-runner instructions, use this HOST_SRC as SRC.
+# Python/model environment: pretrained-board-runner.md and pinned snapshot locks.
+```
+
+The actual frozen151 baseline runtime directory is
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238`. Its eight-case attention
+runner and model runner are exercised, with model/dependency hashes and exact
+bitstream provenance retained. It is a staged runtime subset, not a hardware
+build tree. The optimization candidate is independently staged at
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-255c05b1`; do not overwrite the
+baseline directory or switch its source while a test is running.
+
+[Expanded baseline protocol](expanded-baseline.md) defines metrics and the six
+workloads. [Candidate acceptance](host-prepared-gqa.md) describes the serial
+gate and remaining A/B review. Only host packing/GQA preparation differs; neither
+flow automatically programs or resets the FPGA.

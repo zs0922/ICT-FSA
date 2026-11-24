@@ -1,4 +1,4 @@
-# Pinned-model board execution entry (hardware acceptance pending)
+# Pinned-model board execution entry
 
 `examples/standard_attention/run_pretrained_fpga.py` connects the pinned
 Transformers adapter to the persistent XDMA transport. It never programs the
@@ -9,7 +9,7 @@ separate reference trajectory; it is not substituted for failing FPGA calls.
 Do not run this against the historical d16 A150/IFETCH image. The new standard
 attention image requires successful physical acceptance and operator programming.
 The experimental SA01 image and its bounded review are now available via
-[the151 handoff](board-handoff-151.md); production/board acceptance is still pending. The script checks
+[the151 handoff](board-handoff-151.md); bounded actual attention/model board results are recorded in [board-results-151.md](board-results-151.md); production recovery and broader quality remain pending. The script checks
 SA01 capability/version/idle before DMA, but those registers identify the ABI,
 not the exact loaded bitstream. A matching file hash also cannot authenticate
 what is loaded; the operator must confirm the actual programmed image and
@@ -19,7 +19,7 @@ The default is `--model qwen3`. The explicit `--model deepseek-qwen` selects
 [the independently pinned DeepSeek snapshot](deepseek-pretrained-review.md),
 revision `ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562`. For that experiment, replace
 SNAPSHOT and OUT below and add `--model deepseek-qwen` to both dry-run and hardware
-commands. Both models remain pending actual board acceptance; the selector does
+commands. Both models have actual short-trajectory FPGA evidence; the selector does
 not relax image, exclusive-workspace, file-hash, numerical-policy or no-fallback
 requirements. Llama pretrained access/acceptance remains outstanding.
 

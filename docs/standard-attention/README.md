@@ -1,12 +1,12 @@
 # Standard causal-model attention development
 
-Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. Software tests pass; an experimental standard-attention image is exported, with board/model acceptance pending.
+Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). Expanded baseline and candidate A/B work remain active.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
-Fixed Qwen3 weights now pass the documented software-protocol smoke; no FPGA calls have been performed for the standard-attention design.
+Pinned Qwen3 and DeepSeek now feed actual FPGA attention outputs back into model layers and greedy generation. The four-token trajectories match native CPU tokens; broader quality and recovery are not thereby accepted.
 
 A [pinned DeepSeek software smoke](deepseek-pretrained-review.md) now also completes;
-this does not establish complete DeepSeek RTL or board acceptance.
+software history is separate from the newer actual board evidence.
 [Multi-block real-model software measurements](multiblock-model-review.md) cover
 56/57-token prefill plus eight generation steps for both pinned models.
 
@@ -21,7 +21,7 @@ to prevent edits to a long-running Bash source from corrupting its completion st
 
 The [source-to-RTL reproduction guide](source-reproduction.md) gives explicit
 checkout, dependencies, tool environments, assembly, generation, simulation and
-frozen implementation commands. It stops short of claiming an accepted image.
+frozen implementation commands. Each reproduction needs its own physical and numerical evidence.
 
 Concrete staged-server commands: [151 board handoff](board-handoff-151.md).
 
@@ -40,20 +40,20 @@ All results below belong to this package; earlier candidates are separate histor
 | Qwen captured inputs | All1792 cases pass; mixed error5.75202911e-5 | Captured-input replay, not model feedback |
 | Whole-board routed timing | PFSulk exit0; setup WNS+0.012ns, hold+0.010ns, pulse0ns; zero failures | CDC/constraint review remains separate |
 | Routed resources | LUT380924, FF133849, DSP514, RAMB36=60 | These are full-board resources, not just attention |
-| CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) in progress | Vendor reset/calibration assumptions retained explicitly |
-| Image and board model | Experimental image exported; not board-tested | No standard-model FPGA throughput or speedup claim |
+| CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) supports experimental bring-up | Vendor reset/calibration assumptions retained explicitly |
+| Image and board model | Eight actual attention cases pass; Qwen/DeepSeek four-token FPGA trajectories and paired measurements complete | Short-prompt FPGA path is slower than CPU; broad quality/recovery remain open |
 
 The preceding normalization-publication physical run completed with setup
 WNS-1.305ns (hold/pulse pass); it is no longer a running acceptance candidate.
-Both PV-prefetch predecessor model replays complete. The bank-swap design must
-pass its own complete replay and review before these gates can be closed.
+Both PV-prefetch predecessor model replays complete. The bank-swap design has its own complete captured replays and bounded physical review; remaining production gates cannot be inherited from earlier designs.
 Old results and build trees remain preserved.
 
 The [board runner](pretrained-board-runner.md) now provides optional paired
 request measurements (`--benchmark-pairs 10 --benchmark-warmups 3`) with raw
-CPU/FPGA samples and failure preservation. Software tests pass; this protocol
-has not yet run on the new hardware. It does not turn MMIO wait time into a
+CPU/FPGA samples and failure preservation. Both models completed ten measured pairs on the new hardware; expanded workloads continue. It does not turn MMIO wait time into a
 hardware cycle count or establish a speedup without measurement review.
+
+Current host optimization: [prepared GQA](host-prepared-gqa.md); current measurement matrix: [expanded baseline](expanded-baseline.md).
 
 Earlier checkpoints below are development history, not interchangeable accepted
 releases. Numerical evidence applies only to the frozen RTL package that ran it.
