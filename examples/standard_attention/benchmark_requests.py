@@ -25,7 +25,7 @@ def run_pairs(native, fpga, out, *, warmups=3, repetitions=10):
                 try:
                     row['result']=(native if name=='native' else fpga)()
                     row['status']='completed'
-                except Exception as exc:
+                except BaseException as exc:
                     row.update(status='failed',error=repr(exc))
                     stream.write(json.dumps(row)+'\n');stream.flush()
                     raise

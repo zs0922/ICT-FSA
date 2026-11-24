@@ -39,7 +39,7 @@ class XDMATransport:
             fcntl.flock(self.mmio.fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
             self.read_fd=os.open(f'/dev/{device}_c2h_0',os.O_RDWR)
             self.write_fd=os.open(f'/dev/{device}_h2c_0',os.O_RDWR)
-        except Exception:
+        except BaseException:
             self.close();raise
 
     def _healthy(self):
@@ -49,7 +49,7 @@ class XDMATransport:
         if type(address) is not int or address%4 or not 0x9000<=address<0x9100:
             raise ValueError('outside SA01 control page')
         try:return self.mmio.dev_mmio_read(address,'w')
-        except Exception:self.poisoned=True;raise
+        except BaseException:self.poisoned=True;raise
     def write32(self,address,value):
         self._healthy()
         if (type(address) is not int or address%4 or not
@@ -57,7 +57,7 @@ class XDMATransport:
                 or type(value) is not int or not 0<=value<=0xffffffff):
             raise ValueError('invalid SA01 write')
         try:self.mmio.dev_mmio_write(address,value,'w')
-        except Exception:self.poisoned=True;raise
+        except BaseException:self.poisoned=True;raise
     def _span(self,address,size):
         self._healthy()
         if (type(address) is not int or type(size) is not int or address%32 or size<=0
@@ -69,14 +69,14 @@ class XDMATransport:
         try:
             written=os.pwrite(self.write_fd,payload,address)
             if written!=len(payload):raise OSError(f'short DMA write {written}/{len(payload)}; no retry')
-        except Exception:self.poisoned=True;raise
+        except BaseException:self.poisoned=True;raise
     def download(self,address,size):
         self._span(address,size)
         try:
             data=os.pread(self.read_fd,size,address)
             if len(data)!=size:raise OSError(f'short DMA read {len(data)}/{size}; no retry')
             return data
-        except Exception:self.poisoned=True;raise
+        except BaseException:self.poisoned=True;raise
     def close(self):
         # Closing file handles does NOT cancel attention or free/reassign device
         # workspace. Caller must retain its reservation after an execution fault.

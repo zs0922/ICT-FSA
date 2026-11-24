@@ -1,0 +1,8 @@
+{
+  "before_source": "e4635294",
+  "before_exit": 1,
+  "after_tests": 105,
+  "after_exit": 0,
+  "board_executed": false,
+  "scope": "catchable KeyboardInterrupt/SystemExit injection in host I/O; no POSIX signals, cancellation or physical recovery tested"
+}

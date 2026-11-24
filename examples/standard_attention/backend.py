@@ -172,7 +172,7 @@ class AttentionBackend:
                     times['download_seconds']+=self.clock()-t
                     out.append(result[:min(16,len(q)-qi)])
                     trace['output_tiles']+=1;trace['downloaded_bytes']+=len(data)
-        except Exception:
+        except BaseException:
             self.poisoned=True
             raise
         result=torch.cat(out)

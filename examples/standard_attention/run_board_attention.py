@@ -108,7 +108,7 @@ def main(argv=None):
         summary={'status':'attention_smoke_pass','cases':len(records),'device_access':True,
                  'hardware_execution_seconds':None,'model_acceptance':False,
                  'note':'control wait includes host polling; not a hardware cycle measurement'}
-    except Exception as exc:
+    except BaseException as exc:
         summary={'status':'failed','error':repr(exc),'workspace_reusable':False,
                  'recovery':'retain workspace; establish quiescence before another run; no automatic reset/retry'}
         raise

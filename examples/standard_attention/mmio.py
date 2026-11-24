@@ -85,7 +85,8 @@ class DescriptorPort:
             if not getattr(self.transport, 'observable_write_response', True):
                 if not self._read(STATUS) & (BUSY | PENDING | DONE | ERROR):
                     raise RuntimeError('START has no observable endpoint state')
-        except Exception:
+        except BaseException:
+            # Catchable cancellation must not permit reuse of outstanding DMA.
             self.poisoned = True
             raise
         return {'control_submit_seconds': self.clock() - start}
@@ -120,6 +121,7 @@ class DescriptorPort:
                 if elapsed >= timeout_seconds:
                     raise TimeoutError('attention wait timed out; task not canceled, retain allocations')
                 self.sleep(min(poll_seconds, timeout_seconds - elapsed))
-        except Exception:
+        except BaseException:
+            # Catchable cancellation must not permit reuse of outstanding DMA.
             self.poisoned = True
             raise

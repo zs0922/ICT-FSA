@@ -80,3 +80,30 @@ PYTHONPATH=examples/standard_attention "$FSA_PYTHON" -m unittest test_adapter_re
 Two tests passed (12 semantic-rejection subcases plus transport-failure lifecycle).
 This is software fault injection with a counting backend, not physical recovery
 or model accuracy acceptance. It does not modify the frozen running candidate.
+
+## Catchable Python interruptions
+
+A local audit found that `except Exception` did not contain `KeyboardInterrupt`
+or `SystemExit`. If a caller caught one of these after partial DMA/START and
+reused the object, the software poison contract could be bypassed. I/O, descriptor,
+backend and model-adapter guards now catch `BaseException`, poison the session
+and immediately re-raise the same interruption. Runners/benchmark records also
+retain failure status instead of leaving a `running` summary. No signal handler,
+reset, retry, cancellation, or fallback is added.
+
+Fault injection covers the third GQA head after two successful heads: upload,
+shadow write, accepted START, status polling and output readback, with both
+KeyboardInterrupt and SystemExit. Subsequent grouped/single calls issue no I/O;
+in-flight identities survive START/poll interruptions; adapter registry cleanup
+does not unpoison the model session. File-backed read/write interruptions poison
+the transport. The board runner saves failure and the benchmark stops at the
+interrupted sample. The regression fails against pre-fix sourcee4635294 and all105
+current software tests pass; see [before/after evidence](evidence/host-interruption01).
+
+This is synchronous software fault injection, not a real-signal timing proof.
+SIGKILL, default SIGTERM, SIGBUS, power loss and process termination can prevent
+Python cleanup/log writing entirely. An interrupted process or closed descriptor
+still does not establish hardware quiescence. Physical coordinated recovery is
+unverified and remains required before reusing a faulted device/workspace. The
+running frozen151 context suite was not updated; this fix is for the next separately
+pinned runtime, with normal-path regression and board checks before adoption.

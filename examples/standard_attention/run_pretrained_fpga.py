@@ -157,7 +157,7 @@ def main():
                     else:
                         ids,_,times=trajectory(model,tokens,a.new_tokens,measurement=measurement)
                         accounting={'attention_dispatches':0,'hardware_execution_seconds':None}
-                except Exception:
+                except BaseException:
                     # Keep partial device evidence even when a request fails.
                     (a.out/'benchmark-failed-calls.json').write_text(json.dumps(dispatch,indent=2)+'\n')
                     raise
@@ -186,7 +186,7 @@ def main():
             'teacher_forced':summarize_calls(adapter.records,expected),'free':summarize_calls(ad2.records,expected),
             'prompt_token_ids':tokens.tolist(),'acceptance':'measurement, not model quality or speedup acceptance'}
         torch.save({'native':native_logits,'teacher_forced':actual_logits,'free':free_logits},a.out/'logits.pt')
-    except Exception as exc:
+    except BaseException as exc:
         summary={'status':'failed','error':repr(exc),'workspace_reusable':False,
                  'recovery':'retain reservation; no automatic retry/reset; establish hardware quiescence'}
         raise

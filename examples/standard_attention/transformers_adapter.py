@@ -65,7 +65,7 @@ class TransformersAttentionAdapter:
             self.records.append({'layer':module.layer_idx,'query_length':l,'kv_length':n,
                 'query_start':start,'flushed_qkv':flushed,'backend':trace})
             return result.transpose(1,2).contiguous().to(query.dtype),None
-        except Exception:
+        except BaseException:
             # HF cache may already have appended before dispatch. Do not retry
             # with that cache; no hardware or model-cache rollback is claimed.
             self.poisoned=True
