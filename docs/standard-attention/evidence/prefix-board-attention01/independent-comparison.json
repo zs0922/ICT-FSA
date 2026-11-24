@@ -1,0 +1,55 @@
+{
+  "status": "paired_attention_pass",
+  "cases": [
+    {
+      "name": "d16-prefill-tail",
+      "full_tiles": 4,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "d64-prefill-tail",
+      "full_tiles": 4,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "d128-prefill-tail",
+      "full_tiles": 4,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "d16-decode",
+      "full_tiles": 3,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "d64-decode",
+      "full_tiles": 3,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "d128-decode",
+      "full_tiles": 3,
+      "prefix_tiles": 3,
+      "outputs_equal": true
+    },
+    {
+      "name": "noncausal-unequal",
+      "full_tiles": 2,
+      "prefix_tiles": 2,
+      "outputs_equal": true
+    },
+    {
+      "name": "empty-kv",
+      "full_tiles": 1,
+      "prefix_tiles": 1,
+      "outputs_equal": true
+    }
+  ],
+  "performance_acceptance": false,
+  "scope": "same-source explicit schedule comparison; not pretrained-model acceptance"
+}

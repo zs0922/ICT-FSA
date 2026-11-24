@@ -234,3 +234,26 @@ All106 software tests pass, including synthetic corruptions for missing rows,
 nonfinite/inconsistent times, token count/divergence, wrong byte accounting,
 software labels and unexpected native backend calls. [Test evidence](evidence/prefix-benchmark-checker01).
 No prefix board timing run has been performed at this checkpoint.
+
+## Actual paired attention board gate completed
+
+After the full six-case context suite exited0, its old processes were confirmed
+absent. Candidatecb5c4d3f's65 source hashes, bit file SHA and explicitxdma0/BDF mapping
+were checked again; the operator's loaded-image assertion remains the basis for
+image identity, not a cryptographic readback. Both eight-case suites then completed
+on the unchanged image, full-grid first and prefix second, with no reset/retry.
+
+Full-grid24 tiles and prefix21 tiles all complete. Every corresponding saved output
+is equal. Worst independent FP64 mixed error is5.529699268329374e-06 in both modes.
+Each d16/64/128 prefill-tail case drops4→3 tiles; decode, noncausal unequal lengths
+and empty KV retain3/2/1 tiles as appropriate. The local independent comparison
+matches the remote report, and executed source/MMIO hashes matchcb5c4d3f.
+[Raw paired evidence](evidence/prefix-board-attention01) includes inputs, outputs,
+records, source provenance, commands and preflight checks.
+
+This establishes the eight-case normal board attention gate for the staged host
+candidate, including the interruption-fix revision's normal path. It is not real
+physical-fault recovery, pretrained-model or performance acceptance. Next run
+same-source Qwen3/DeepSeek32/128-token paired model trajectories and retain saved
+logits before repeated timing. The historical staging-only notes above describe
+that earlier checkpoint and do not override this measured result.

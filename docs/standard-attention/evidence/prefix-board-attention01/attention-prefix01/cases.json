@@ -1,0 +1,210 @@
+[
+  {
+    "name": "d16-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.004097959001228446,
+        "upload_seconds": 0.00031745299565955065,
+        "control_submit_seconds": 0.0011204189977433998,
+        "control_wait_seconds": 8.292100392282009e-05,
+        "download_seconds": 0.0003113489983661566,
+        "total_seconds": 0.006387483001162764
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 2,
+      "uploaded_bytes": 6144,
+      "downloaded_bytes": 2048
+    },
+    "metrics": {
+      "max_absolute_error": 5.458747603714897e-06,
+      "max_mixed_error": 4.9929212005103915e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d64-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0022569180000573397,
+        "upload_seconds": 0.00026578499819152057,
+        "control_submit_seconds": 0.0008193030043912586,
+        "control_wait_seconds": 0.0005540470010600984,
+        "download_seconds": 0.00015290100054698996,
+        "total_seconds": 0.004284363996703178
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 2,
+      "uploaded_bytes": 24576,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 5.739332067357383e-06,
+      "max_mixed_error": 5.529699268329374e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d128-prefill-tail",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0016263040015473962,
+        "upload_seconds": 0.00029863800227758475,
+        "control_submit_seconds": 0.0010387979964434635,
+        "control_wait_seconds": 0.0006048319992260076,
+        "download_seconds": 0.0002153269997506868,
+        "total_seconds": 0.004071413000929169
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 2,
+      "uploaded_bytes": 49152,
+      "downloaded_bytes": 16384
+    },
+    "metrics": {
+      "max_absolute_error": 4.875821817990067e-06,
+      "max_mixed_error": 4.543905845900675e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d16-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0011621359990385827,
+        "upload_seconds": 0.0002463410055497661,
+        "control_submit_seconds": 0.0007248190013342537,
+        "control_wait_seconds": 5.264399806037545e-05,
+        "download_seconds": 8.18170010461472e-05,
+        "total_seconds": 0.0024459879969072063
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 6144,
+      "downloaded_bytes": 1024
+    },
+    "metrics": {
+      "max_absolute_error": 2.7441728400190435e-06,
+      "max_mixed_error": 2.410284562951754e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d64-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0012056049999955576,
+        "upload_seconds": 0.00024563899933127686,
+        "control_submit_seconds": 0.0006345289984892588,
+        "control_wait_seconds": 0.0005391420017986093,
+        "download_seconds": 6.546300210175104e-05,
+        "total_seconds": 0.0028715230000671
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 24576,
+      "downloaded_bytes": 4096
+    },
+    "metrics": {
+      "max_absolute_error": 1.3114384408013935e-06,
+      "max_mixed_error": 1.29899110159356e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "d128-decode",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.00120932299978449,
+        "upload_seconds": 0.00025437500153202564,
+        "control_submit_seconds": 0.0006381879975378979,
+        "control_wait_seconds": 0.0005526960012502968,
+        "download_seconds": 8.071300180745311e-05,
+        "total_seconds": 0.002902986998378765
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 3,
+      "completed_tiles": 3,
+      "output_tiles": 1,
+      "uploaded_bytes": 49152,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 1.4934628228407965e-06,
+      "max_mixed_error": 1.4613139216297289e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "noncausal-unequal",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0009280580015911255,
+        "upload_seconds": 0.00012311599857639521,
+        "control_submit_seconds": 0.00043205099791521206,
+        "control_wait_seconds": 0.0003193909979017917,
+        "download_seconds": 7.903799996711314e-05,
+        "total_seconds": 0.0020104069990338758
+      },
+      "schedule": "full-grid",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 2,
+      "completed_tiles": 2,
+      "output_tiles": 1,
+      "uploaded_bytes": 16384,
+      "downloaded_bytes": 4096
+    },
+    "metrics": {
+      "max_absolute_error": 2.151447762277492e-06,
+      "max_mixed_error": 2.009106153415008e-06,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  },
+  {
+    "name": "empty-kv",
+    "trace": {
+      "timing": {
+        "prepare_seconds": 0.0005872319998161402,
+        "upload_seconds": 0.00013215999933890998,
+        "control_submit_seconds": 0.00022273900322034024,
+        "control_wait_seconds": 0.00018189699767390266,
+        "download_seconds": 8.322099893121049e-05,
+        "total_seconds": 0.0012918430002173409
+      },
+      "schedule": "causal-prefix-experimental",
+      "execution": "xdma-sa01-unverified-image",
+      "submitted_tiles": 1,
+      "completed_tiles": 1,
+      "output_tiles": 1,
+      "uploaded_bytes": 16384,
+      "downloaded_bytes": 8192
+    },
+    "metrics": {
+      "max_absolute_error": 0.0,
+      "max_mixed_error": 0.0,
+      "mixed_limit": 0.002
+    },
+    "passed": true
+  }
+]

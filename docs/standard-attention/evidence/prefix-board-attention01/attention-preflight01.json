@@ -1,0 +1,11 @@
+{
+  "source_files_verified": 65,
+  "source_commit": "cb5c4d3f83d62717ed7e54c4893ad44bea823a0e",
+  "bit_sha256": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "device": "xdma0",
+  "bdf": "0000:18:00.0",
+  "prior_suite_completed": true,
+  "prior_processes_absent": true,
+  "fuser_returncode": 1,
+  "scope": "file/map/process checks; operator assertion retained; not image readback authentication"
+}

@@ -16,7 +16,7 @@ Current host/source checkpoints are separate from the physical package below:
 |---|---|---|
 | Frozen model baseline | e1516238 | [Expanded baseline](expanded-baseline.md), six repeated workloads |
 | Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Both models’256/512/1024 contexts independently checked |
-| Opt-in prefix + interruption fix | cb5c4d3f | [Staged separately](causal-prefix-proposal.md), no board execution yet |
+| Opt-in prefix + interruption fix | cb5c4d3f | [Eight paired attention board cases pass](causal-prefix-proposal.md); model/performance pending |
 | Paired diverse-prompt software runner | 7d1ed122 | [Eight paired pretrained references](prompt-diversity.md), zero FPGA calls |
 
 The [acceptance audit](acceptance-audit-current.md) and
