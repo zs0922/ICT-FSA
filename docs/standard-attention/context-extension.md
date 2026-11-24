@@ -78,3 +78,19 @@ identities and exact input/output lengths. Tests reject duplicated cases,
 missing cases, changed lengths, unfinished measurements, token divergence and
 missing measured pairs. Six repeated copies of a passing case cannot unlock
 long-context execution.
+
+## Execution started after six-case review
+
+The complete A/B comparator exited0; all six candidate saved trajectories and
+source hashes were independently checked. Retention decision is recorded in
+`prepared-gqa-acceptance.md` (commite8636205). No old model process remained.
+Runtime source-file checksums and the context runner dry-run both passed before
+launching the serial context suite on151.
+
+Runtime: `/home/zhangsi/ICT-FSA/standard-attention-runtime-255c05b1`.
+Tools: `context-tools-5d940448/`; orchestration outputs: `context-check01/`,
+`context-check01.log`, terminal `context-check01.exit-code.txt`.
+Per-case outputs: `context-extension01/`.
+The first case is Qwen256→4. Launch is not acceptance; inspect child exit codes,
+review progress records and saved results before claiming any context passed.
+No programming/reset was performed; old outputs remain unchanged.
