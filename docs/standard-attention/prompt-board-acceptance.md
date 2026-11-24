@@ -13,6 +13,7 @@ traffic. No software fallback, reset or programming is used.
 | Qwen3 arithmetic |27→8|8960→8512|0.008965373039245605|Passed|
 | Qwen3 Chinese |20→8|8064→7616|0.009006619453430176|Passed|
 | Qwen3 code |28→8|9408→8960|0.01139211654663086|Passed|
+| DeepSeek-Qwen narrative |21→8|6048→5712|0.011656761169433594|Passed|
 
 For the accepted narrative pair, all saved corresponding full/prefix logits are
 exactly equal and all eight generated tokens match CPU. Each FPGA trajectory
@@ -45,3 +46,10 @@ with33030144 download bytes unchanged. Source/MMIO hashes and per-call counts
 match. [Code evidence](evidence/prefix-prompt-board-qwen3-code/audit.json).
 This is numerical consistency, not execution or correctness of generated code.
 DeepSeek prompt pairs remain pending independent acceptance.
+
+DeepSeek narrative independently passes source/MMIO, saved-logit, token and
+per-call traffic checks, matching the remote comparison. Corresponding full/prefix
+logits are exactly equal and all eight tokens match CPU;224 calls per trajectory,
+99090432→93585408 upload bytes,24772608 download bytes unchanged.
+[Evidence](evidence/prefix-prompt-board-deepseek-qwen-narrative/audit.json).
+Five of eight pairs are independently accepted; remaining DeepSeek prompts are pending.
