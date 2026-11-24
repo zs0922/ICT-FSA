@@ -200,3 +200,37 @@ Qwen3 and DeepSeek-Qwen paired trajectories with identical prompts of at least32
 input tokens to exercise omitted future blocks. Retain per-step logits and
 complete counts. Repeated timing comparisons follow numerical acceptance; no
 inferred speedup from the task-count reduction is reported.
+
+## Repeated timing acceptance after numerical gates
+
+`compare_prefix_benchmark.py` is a read-only checker for the new schedule's
+performance experiment. It does not weaken or replace the earlier prepared-GQA
+comparator. After board attention and model numerical gates, collect both modes
+from the same source with `--benchmark-pairs 10 --benchmark-warmups 3`, unchanged
+prompt/model/device/thread/numeric policy, and separate output directories.
+Then use a tools checkout containing this checker (it need not replace the
+frozen execution runtime):
+
+```bash
+"$FSA_PYTHON" "$TOOLS/examples/standard_attention/compare_prefix_benchmark.py" \
+  --full "$FULL_MODEL_BENCHMARK" --prefix "$PREFIX_MODEL_BENCHMARK"
+```
+
+It first requires the saved full/prefix numerical trajectory gate. For all28
+sample rows per mode it verifies exact cold/warm/measured ordering, complete
+tokens and timing intervals, finite positive times and matching TTFT+ITL/request
+boundaries. Every FPGA sample must meet its own expected full-grid or triangular
+schedule and summed per-call byte counts; each call must be real XDMA and complete.
+Native samples must contain no backend calls. Both within-pair and cross-mode
+token IDs must match. Missing, failed or divergent rows are rejected.
+
+The report retains cold timings and all measured latency/throughput statistics,
+median request/TTFT ratios and native-CPU session drift. It explicitly reports
+no hardware-cycle/bubble measurement. Ten-pair tail percentiles are descriptive,
+not tail-SLA evidence. The checker does not assert the candidate is faster: a
+valid ratio below1 must be reported as a regression.
+
+All106 software tests pass, including synthetic corruptions for missing rows,
+nonfinite/inconsistent times, token count/divergence, wrong byte accounting,
+software labels and unexpected native backend calls. [Test evidence](evidence/prefix-benchmark-checker01).
+No prefix board timing run has been performed at this checkpoint.

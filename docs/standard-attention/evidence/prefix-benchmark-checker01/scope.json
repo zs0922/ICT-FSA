@@ -1,0 +1,6 @@
+{
+  "status": "software_tests_pass",
+  "tests": 106,
+  "board_executed": false,
+  "scope": "schedule-specific repeated benchmark checker; synthetic examples do not measure speedup"
+}
