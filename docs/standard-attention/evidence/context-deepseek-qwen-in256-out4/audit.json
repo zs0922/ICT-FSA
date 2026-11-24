@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-qwen",
+  "input_tokens": 256,
+  "output_tokens": 4,
+  "tokens_match": true,
+  "max_logit_abs": 0.011899590492248535,
+  "budget": {
+    "attention_calls": 112,
+    "tiles": 103152,
+    "upload_bytes": 1690042368,
+    "download_bytes": 52297728,
+    "note": "per FPGA trajectory, current full-grid d128 scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+  },
+  "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+}
