@@ -170,3 +170,18 @@ Source hashes and saved logits independently rechecked. Evidence: [expanded-base
 | ITL P50 seconds |0.334070|0.844525|
 
 Measured token agreement: {'matching_pairs': 10, 'complete_pairs': 10}. Final native/free token agreement: True. Maximum same-context logit absolute error: 0.020809650421142578.
+
+## Fifth completed expansion: DeepSeek32 input tokens,8 generated
+
+Source hashes and saved logits independently rechecked. Evidence: [expanded-baseline-deepseek32](evidence/expanded-baseline-deepseek32).
+
+| Metric | CPU | FPGA attention path |
+|---|---:|---:|
+| Generated tokens/s |1.746939|0.536896|
+| Decode tokens/s |3.019776|0.641350|
+| TTFT P50 seconds |2.294832|4.047707|
+| TTFT P95 seconds |2.373420|4.288429|
+| Request P50 seconds |4.369961|14.697933|
+| ITL P50 seconds |0.290810|1.521742|
+
+Measured token agreement: {'matching_pairs': 10, 'complete_pairs': 10}. Final native/free token agreement: True. Maximum same-context logit absolute error: 0.015334129333496094.
