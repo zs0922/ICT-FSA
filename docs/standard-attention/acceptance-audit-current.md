@@ -1,52 +1,40 @@
 # Current acceptance audit: goal remains incomplete
 
-Historical source checkpoint before the pre-board audit: `a0ef9c3e`. Candidate package:
-`f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`.
-This audit checks the full objective, not only the passing simulation subset.
-The11 evidence groups listed below have74 archived files whose SHA256 values
-were independently rechecked. Hash integrity alone is not functional acceptance;
-the scope and missing physical evidence are recorded separately.
+Updated after the complete frozen six-case board baseline and candidate attention
+check, recorded in commit `8dc6fc82`. Historical pre-board absence claims are
+superseded by the actual evidence below. No new image was programmed by the agent.
 
-| Requirement | Evidence inspected | Verdict and missing work |
+| Requirement | Authoritative evidence | Current verdict and remaining scope |
 |---|---|---|
-| Standard attention numerical/semantic datapath | Current unit/core/startup/1024-KV recurrence and complete Qwen1792/DeepSeek1344 captured-input RTL replays; independent FP64 tile checks | Pass within documented input/FTZ domain and tested schedules. Captured operands do not feed RTL outputs back into the model; no closed-loop FPGA inference claim |
-| Exceptions and reset | Sticky-fault/ownership/timeout coverage map; generated PCIe reset and ResetWrangler tests; current core and121 PV reset scenarios | Digital/component behaviors verified. Real transport failure, outstanding-DMA quiescence, coordinated board recovery and PCIe/HBM retraining remain unverified |
-| Whole-board implementation | Current routed setup/hold/pulse, route, DRC,14 bus-skew constraints; actual-source and routed CDC inspection; successful bitgen exit0 | Experimental physical/image gate passes. Production CDC/reset assumptions remain explicit; not a release-approved or board-tested image |
-| Model software integration |151 pinned model files, isolated dependency hashes, both actual models loaded; four-token native/teacher/free software trajectories,112 calls per trajectory, saved-logit checks | Qwen and DeepSeek software deployment verified. Zero FPGA calls; concurrent software times are not a fair hardware comparison. Llama weight access remains gated |
-| FPGA backend integration | Persistent transport/backend, SA01 checking, eight-case attention runner, model runner and software failure tests | Code and software tests ready; new image has not been confirmed loaded. No board attention output, layer logits or generated tokens obtained from this image |
-| Numerical and performance evidence | Captured RTL and deployed software numerical evidence; paired request protocol | Actual FPGA error metrics, same-context model logits, free generation, CPU/FPGA paired TTFT/ITL/request wall time and throughput still absent. Polling time must not become a hardware-cycle claim |
-| Reproduction and delivery | Local source pin, clean generator audit, source-to-image guide, image/manifest/qualification checksums on151 and versioned handoff | Experimental reproduction and test entry documented. No claim that unexecuted board commands passed or all production recovery cases are closed |
-| Preserve artifacts / local commits | Worktree clean at audit start; new151 runtime/outputs; old directories left intact | No push, no automatic programming, no old-source/build/result replacement |
+| Standard attention semantics | Current unit/core/startup/1024-KV recurrence, complete Qwen1792/DeepSeek1344 captured-input RTL replays, independent FP64 tile checks; eight actual board cases | Verified within documented numeric/FTZ domain, causal prefill/decode, dimensions16/64/128 and tested tails. Not arbitrary mask or unrestricted numerical-domain support |
+| Exceptions and reset | `exception-reset-coverage.md`, current core and121 PV reset scenarios, generated PCIe/ResetWrangler simulations, six prepared-GQA fault injections | Digital/component and host poison behavior verified. Physical transport faults, outstanding-DMA quiescence, coordinated recovery and PCIe/HBM retraining unverified. No automatic reset authorized or performed |
+| Whole-board implementation | `evidence/pv-bank-swap-bitstream-export`: routed setup/hold/pulse, route, DRC,14 bus-skew checks, bounded CDC review and successful bitgen | Experimental physical gate passes; the same image is operator-loaded and has actual numerical board evidence. Production CDC/reset assumptions remain explicit |
+| Actual model integration | `board-results-151.md`, `expanded-baseline.md`; pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B weights, teacher-forced saved logits and free generation | Actual FPGA outputs feed model computation, with dispatch/completion records and no hidden fallback. Llama weight access remains gated; no Llama result claimed |
+| Numerical acceptance | Six completed cases, all60 measured CPU/FPGA pairs token-matching; independently rechecked saved same-context logits and source hashes | Tested short,32 and128-token inputs with8/16 fixed generated tokens. Limited workload agreement is not broad model-quality acceptance; broader prompts and longer contexts remain |
+| Performance baseline | `evidence/expanded-baseline-complete01/summary.csv` and per-case raw compressed samples | Complete frozen baseline with10 measured requests/backend,3 warmups and separate cold requests. FPGA path slower than CPU in all six cases. TTFT,ITL,TPOT,request latency,throughput and stage costs retained; no hardware cycle/bubble measurement |
+| Host optimization acceptance | Candidate255c05b1 vectorized layout and invocation-local GQA preparation reuse; `evidence/prepared-gqa-board-attention01` | Eight actual attention cases pass; matched six-case candidate model measurement running. End-to-end benefit remains unaccepted until strict comparison and CPU timing-drift review finish |
+| Reproduction and delivery | `source-reproduction.md`, `pretrained-board-runner.md`, frozen runtime/source/image hashes and retained evidence | Experimental source-to-image/model test entries available. Reproduction documentation must be updated with final candidate decision; no claim of production recovery acceptance |
+| Preservation and publishing | Separate baseline/candidate runtimes and output directories; local commits | Existing source/build/results retained; no push, no automatic programming |
 
-Rechecked evidence groups: `pv-bank-swap-unit`, `pv-bank-swap-core`,
-`pv-bank-swap-startup`, `pv-bank-swap-long-context`, `pv-bank-swap-pcie-reset`,
-`pv-bank-swap-reset-wrangler`, `pv-bank-swap-qwen-all`,
-`pv-bank-swap-deepseek-all`, `pv-bank-swap-bitstream-export`,
-`board-runtime-151-model-env`, `board-runtime-151-trajectories`.
-See [exception coverage](exception-reset-coverage.md),
-[CDC scope](bank-swap-cdc-review.md) and [151 handoff](board-handoff-151.md).
-
-## Actual board update: operator confirmation received
-
-The operator confirmed that the image below was programmed on151 and that
-`xdma0 → 0000:18:00.0` and its workspace are exclusively available. File hashes
-and all three device mappings were checked. The operator granted group access
-on the three device nodes; no programming/reset was performed by the agent.
-
-Eight actual FPGA attention cases now pass (24 tiles). Qwen3-0.6B and
-DeepSeek-R1-Distill-Qwen-1.5B each completed native CPU, FPGA teacher-forced and
-FPGA free-generation trajectories. Each FPGA trajectory has112 layer attention
-calls, with1792/1344 completed tiles respectively; all four generated tokens
-match the native CPU trajectory. Saved tensors/logits and exact source hashes
-were independently rechecked. See [board results](board-results-151.md).
-These results supersede the pre-board “not started/absent” entries above.
-
-The image SHA256 remains
+Image SHA256:
 `91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43`.
-The file/operator assertion and SA01 capability are recorded, not a cryptographic
-readback of the loaded design. Actual model outputs now consume FPGA results;
-there is no hidden software fallback. The current scope is a short prompt and
-four generated tokens, not comprehensive language-model quality or long-context
-acceptance. Both models now also completed10 measured CPU/FPGA pairs after3 warmups;
-short-prompt FPGA requests are slower. Broader contexts and real recovery coverage
-remain separate gates. Llama weight access is still outstanding.
+Operator confirmed exclusive `xdma0 → 0000:18:00.0`; mappings/file hashes and SA01
+capability were checked. These are not cryptographic readback authentication of
+the running design. Physical source pin and host runtime pin are separate, as
+specified by the reproduction guide.
+
+## Remaining work in order
+
+1. Finish the running serial candidate matrix. Compare identical prompts, pinned
+   weights, source differences, token trajectories, tile/byte counts and timing
+   protocol; review CPU drift before retaining any performance conclusion.
+2. Extend model numerical/quality and context coverage with explicit scope and
+   cost budgeting. Current128-token tests do not establish full1024-query model
+   acceptance; the1024-KV RTL recurrence test is also not that evidence.
+3. Close target-model access and integration where possible; Llama remains a
+   separate missing-weight requirement, not substituted by a different model.
+4. Develop and verify a coordinated recovery procedure before any real physical
+   fault/reset experiment. Preserve the explicit unverified boundary meanwhile;
+   do not infer cancellation from process exit or reset only the compute core.
+5. Publish final local evidence/README updates without pushing or replacing old
+   artifacts. The full objective is not complete at this checkpoint.

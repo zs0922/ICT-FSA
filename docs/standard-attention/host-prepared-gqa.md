@@ -99,3 +99,17 @@ No comparison result for the optimized hardware path exists yet.
 ## Candidate board checkpoint
 
 After all six frozen baseline cases completed, candidate255c05b1 passed eight independent attention cases on the unchanged standard-attention image (xdma0 / 0000:18:00.0). Saved outputs were independently checked against the FP64 reference and source hashes matched the candidate commit. [Retained evidence](evidence/prepared-gqa-board-attention01). This is attention correctness evidence; the six-case matched model benchmark is still running and no end-to-end speedup is accepted yet.
+
+## First matched model case: provisional observation
+
+Qwen3,5 input tokens and16 fixed generated tokens,10 measured requests/backend:
+
+| Metric | Frozen baseline | Prepared-GQA candidate |
+|---|---:|---:|
+| FPGA request P50 (s) |13.691830|9.841828|
+| FPGA generated tokens/s |1.170084|1.591224|
+| FPGA TTFT P50 (s) |0.794474|0.623068|
+
+Observed request-median speedup is1.3912x; throughput ratio is1.3599x. Native CPU request-median ratio is1.0971x, so temporal host variation is present. This is not an isolated causal estimate or acceptance of the full optimization matrix. The candidate remains slower than CPU for this case.
+
+Strict matching checked all28 sample records (including warm/cold), source differences limited to backend.py/qk_layout.py, weights and software versions, prompts, tokens, dispatch counts and transferred bytes. Saved teacher-forced logits were independently recomputed; source hashes match255c05b1. [Evidence](evidence/prepared-gqa-qwen16). The other five cases remain pending at this checkpoint.
