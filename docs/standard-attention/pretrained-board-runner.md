@@ -274,3 +274,58 @@ summaries, calls, hashes and scope are archived in
 for board attention and model validation is manual loading/confirmation of the
 new SA01 image and exclusive device/workspace ownership. Do not infer that from
 successful software tests or from the staged file hashes.
+
+## Reproduce the retained host optimization separately
+
+The complete six-case decision is in [prepared-gqa-acceptance.md](prepared-gqa-acceptance.md).
+Use host source `255c05b1` for this comparison. It does not require rebuilding or
+programming the standard-attention image. The physical source/image pins in the
+source-to-image guide remain unchanged. Tools added later do not change this
+frozen backend source. Baseline host source is `e1516238`.
+
+The commands below reuse **already verified** pinned model/package/image assets
+from the established151 runtime; they are not a fresh-machine dependency install.
+For a new machine complete the environment/model asset setup earlier in this
+page first. Use an absolute path for each variable. Preserve existing results and
+choose a new runtime directory. Run this in a subshell so failure handling does
+not change the interactive login shell:
+
+```bash
+export SOURCE_REPO=/absolute/path/to/local/ICT-FSA
+export ASSETS=/home/zhangsi/ICT-FSA/standard-attention-runtime-e1516238
+export NEW_RUNTIME=/home/zhangsi/ICT-FSA/standard-attention-runtime-255c05b1-reproduce01
+# FSA_PYTHON must be the verified model Python environment from this guide.
+(
+  set -euo pipefail
+  test ! -e "$NEW_RUNTIME"
+  mkdir "$NEW_RUNTIME"
+  git -C "$SOURCE_REPO" archive 255c05b1 \
+    examples/standard_attention generators/fsa/python/fsa/xdma_mmio.py \
+    | tar -xf - -C "$NEW_RUNTIME"
+  for name in model-snapshots model-packages-attempt02 bits-experimental01; do
+    test -d "$ASSETS/$name"
+    ln -s "$ASSETS/$name" "$NEW_RUNTIME/$name"
+  done
+  git -C "$SOURCE_REPO" rev-parse 255c05b1 > "$NEW_RUNTIME/source-commit.txt"
+)
+export PYTHONPATH="$NEW_RUNTIME/model-packages-attempt02"
+```
+
+Only when no other process owns the board and the operator-confirmed image/device
+mapping remains valid, run the eight-case attention gate using the command earlier
+in this guide with `NEW_RUNTIME` as its source and a fresh result directory. After
+reviewing its saved outputs, run the same six-case performance matrix:
+
+```bash
+"$FSA_PYTHON" -u "$NEW_RUNTIME/examples/standard_attention/run_baseline_matrix.py" \
+  --runtime "$NEW_RUNTIME" --out "$NEW_RUNTIME/candidate-matrix01" \
+  --device xdma0 --bdf 0000:18:00.0 \
+  --bit-sha256 91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43
+```
+
+Do not run this command concurrently with the active context suite on151. It
+executes real hardware work; a manifest/dry-run does not acquire a device lock or
+prove exclusivity. Use the separately documented read-only comparison tool with
+both complete matrix manifests. The expected result is measured improvement in
+host preparation under matching workloads, not a guaranteed speedup on a new
+machine. Per-case logs, saved logits, provenance and counts must be retained.
