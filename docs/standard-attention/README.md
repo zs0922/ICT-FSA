@@ -1,6 +1,6 @@
 # Standard causal-model attention development
 
-[当前性能基线与指标口径（2026-11-24）](baseline-snapshot-20261124.md)。
+[当前性能基线与指标口径（2026-11-24）](baseline-snapshot-20261124.md)。[Prefix 成对复现命令](prefix-reproduction.md)。
 
 Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). The [six-case baseline and A/B comparison](prepared-gqa-acceptance.md) completed; prepared-GQA is retained for further experimental work. [Six longer-context validations](context-extension.md) completed and were independently checked.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
