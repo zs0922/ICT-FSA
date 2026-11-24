@@ -1,6 +1,6 @@
 # Candidate: vector Q/K packing and invocation-local GQA preparation
 
-The expanded baseline continues using the frozen151 runtime at `e1516238`.
+The expanded baseline completed using the frozen151 runtime at `e1516238`.
 This local candidate does not alter RTL, bitstream, MMIO descriptors, task order,
 DMA payload lengths, workspace layout or completion checks. It is not deployed
 into the running baseline and no board speedup is claimed.
@@ -94,7 +94,7 @@ only for that measured quantity and workload. Full baseline/candidate stage
 statistics and numerical observations remain in comparison.json. Tests cover
 provenance/source mismatches and duplicate sample rejection. An actual saved
 28-request Qwen board dataset self-comparison returns exactly1 for all ratios.
-No comparison result for the optimized hardware path exists yet.
+The first matched host-path result is retained below; full-matrix acceptance is pending.
 
 ## Candidate board checkpoint
 
@@ -113,3 +113,33 @@ Qwen3,5 input tokens and16 fixed generated tokens,10 measured requests/backend:
 Observed request-median speedup is1.3912x; throughput ratio is1.3599x. Native CPU request-median ratio is1.0971x, so temporal host variation is present. This is not an isolated causal estimate or acceptance of the full optimization matrix. The candidate remains slower than CPU for this case.
 
 Strict matching checked all28 sample records (including warm/cold), source differences limited to backend.py/qk_layout.py, weights and software versions, prompts, tokens, dispatch counts and transferred bytes. Saved teacher-forced logits were independently recomputed; source hashes match255c05b1. [Evidence](evidence/prepared-gqa-qwen16). The other five cases remain pending at this checkpoint.
+
+## Independently audit saved logits
+
+Use a tools checkout containing `audit_saved_model_result.py` and a Python
+with Torch. This is a read-only offline check and can run while board testing
+continues; it does not instantiate a transport. Set `RESULT` to a **completed**
+case directory, `TOOLS` to the tools checkout, and `SOURCE_REPO` to a local Git
+repository containing the original source commit. Example for the candidate's
+first Qwen case:
+
+```bash
+"$FSA_PYTHON" "$TOOLS/examples/standard_attention/audit_saved_model_result.py" \
+  --result "$RESULT" --repo "$SOURCE_REPO" --commit 255c05b1 \
+  --input-tokens 5 --output-tokens 16 \
+  --out "$RESULT-independent-audit01.json"
+```
+
+For baseline use `--commit e1516238`; for other workloads provide their actual
+input/output token counts from matrix.json. The fresh output file is created
+exclusively and existing evidence is not overwritten. Saved tensors are loaded
+with `weights_only=True`; every reported logit step is recomputed and source
+file hashes checked against Git, followed by dispatch and measurement accounting.
+Mean-error reductions permit a small dtype-relative rounding tolerance because
+CPU thread/reduction order can differ; maximum error and argmax are checked
+separately. This verifies consistency, not a new language-quality threshold.
+
+The tool was checked against actual candidate Qwen5→16 and baseline DeepSeek128→8
+saved results. Negative checks reject a corrupted reported maximum error and
+an incorrect source pin. Existing source/results and the live candidate are not
+modified to add this tool.
