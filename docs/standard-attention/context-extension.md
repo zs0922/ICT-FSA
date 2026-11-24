@@ -64,3 +64,11 @@ reset, change the frozen runtime, or interpret a short correctness run as a
 throughput benchmark. The result-review function was validated against saved
 actual Qwen32→8 board outputs and rejects an altered expected tile count.
 This runner has not yet launched the planned longer-context cases.
+
+Corrupted-result regression (`test_context_review.py`) covers missing selected
+tokens, NaN reported errors, NaN saved logits, incompatible vocabulary shapes,
+logits inconsistent with selected IDs, incomplete individual calls hidden by
+matching aggregate totals, wrong traffic totals, and software execution labels.
+All eight corruptions are rejected; a valid synthetic fixture is accepted. These
+are verifier tests, not hardware numerical results. The related offline source/
+logit auditor also explicitly rejects nonfinite reported metrics.

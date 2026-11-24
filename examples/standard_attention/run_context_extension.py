@@ -1,6 +1,7 @@
 """Serial context-validation runner; requires completed A/B evidence, never resets or retries."""
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 import torch
@@ -23,6 +24,8 @@ def review_case(entry):
             if x.ndim!=2 or x.shape[0]!=1 or not torch.isfinite(x).all() or int(x.argmax())!=token:raise ValueError('invalid saved logits/tokens')
     errors=[]
     for a,b,m in zip(tensors['native'],tensors['teacher_forced'],s['same_context_logit_metrics']):
+        if a.shape!=b.shape:raise ValueError('logit vocabulary shape mismatch')
+        if not math.isfinite(m['max_abs']):raise ValueError('nonfinite reported logit metric')
         error=float((a-b).abs().max())
         if abs(error-m['max_abs'])>1e-10:raise ValueError('logit error evidence mismatch')
         errors.append(error)
@@ -35,6 +38,8 @@ def review_case(entry):
         for key,want in [('submitted_tiles',budget['tiles']),('completed_tiles',budget['tiles']),
                          ('uploaded_bytes',budget['upload_bytes']),('downloaded_bytes',budget['download_bytes'])]:
             if a[key]!=want or sum(c['backend'][key] for c in calls[kind])!=want:raise ValueError('traffic/count mismatch')
+        if any(c['backend']['submitted_tiles']!=c['backend']['completed_tiles'] for c in calls[kind]):
+            raise ValueError('incomplete individual attention dispatch')
         if any(c['backend']['execution']!='xdma-sa01-unverified-image' for c in calls[kind]):raise ValueError('non-FPGA execution')
     return dict(model=entry['model'],input_tokens=entry['input_tokens'],output_tokens=entry['output_tokens'],
                 tokens_match=True,max_logit_abs=max(errors),budget=budget,

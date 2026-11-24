@@ -39,6 +39,8 @@ def audit(result, repo, commit, input_tokens, output_tokens):
     for a,b,m in zip(native,teacher,recorded):
         if a.shape!=b.shape or not torch.isfinite(a).all() or not torch.isfinite(b).all():
             raise ValueError('invalid saved logits')
+        if not math.isfinite(m['max_abs']) or not math.isfinite(m['mean_abs']):
+            raise ValueError('nonfinite reported logit metric')
         diff=(a-b).abs()
         maximum=float(diff.max());mean=float(diff.mean())
         match=bool(torch.equal(a.argmax(-1),b.argmax(-1)))
