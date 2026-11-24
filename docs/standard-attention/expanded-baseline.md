@@ -140,3 +140,18 @@ The128-token Qwen and three expanded DeepSeek cases were still running/pending
 at this checkpoint. No optimization was deployed to their runtime.
 
 Numerical observations: final native/free token agreement = True; maximum same-context logit absolute error = 0.009700775146484375; measured matching token pairs = {'matching_pairs': 10, 'complete_pairs': 10}.
+
+## Third completed expansion: Qwen128 input tokens,8 generated
+
+Source hashes and saved logits independently rechecked. Evidence: [expanded-baseline-qwen128](evidence/expanded-baseline-qwen128).
+
+| Metric | CPU | FPGA attention path |
+|---|---:|---:|
+| Generated tokens/s |2.449388|0.122925|
+| Decode tokens/s |5.185426|0.208886|
+| TTFT P50 seconds |1.766032|32.708293|
+| TTFT P95 seconds |2.620235|34.223463|
+| Request P50 seconds |3.039306|68.620368|
+| ITL P50 seconds |0.167757|4.819059|
+
+Measured token agreement: {'matching_pairs': 10, 'complete_pairs': 10}. Final native/free token agreement: True. Maximum same-context logit absolute error: 0.012643814086914062.
