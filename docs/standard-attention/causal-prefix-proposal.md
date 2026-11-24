@@ -343,3 +343,8 @@ is1.046x and TTFT1.050x. These measured workloads differ in size and model;
 do not combine them into a universal speedup. Full-matrix acceptance still
 awaits DeepSeek128. Raw evidence: [Qwen128](evidence/prefix-benchmark-qwen3-in128/comparison.json),
 [DeepSeek32](evidence/prefix-benchmark-deepseek-qwen-in32/comparison.json).
+
+
+## Complete repeated matrix accepted
+
+All four pairs now pass independent review. The staged partial results above are superseded by the [complete acceptance report](prefix-performance-acceptance.md). Prefix remains opt-in; long-context and diverse-prompt board coverage are separate next steps.

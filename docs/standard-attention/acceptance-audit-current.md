@@ -1,7 +1,7 @@
 # Current acceptance audit: goal remains incomplete
 
 Updated after the six-case prepared-GQA comparison, six full-grid long-context
-checks, and first independently checked causal-prefix repeated performance pair. Historical pre-board absence claims are
+checks, and four independently checked causal-prefix repeated performance pairs. Historical pre-board absence claims are
 superseded by the actual evidence below. No new image was programmed by the agent.
 
 | Requirement | Authoritative evidence | Current verdict and remaining scope |
@@ -24,9 +24,9 @@ the running design. Physical source pin and host runtime pin are separate, as
 specified by the reproduction guide.
 
 The opt-in prefix runtime cb5c4d3f passes eight paired attention cases and four
-paired32/128 model trajectories. Its first Qwen32→4 repeated performance pair
-also passes independent review; three repeated pairs remain active. See
-[causal-prefix scope](causal-prefix-proposal.md). No blanket optimization or
+paired32/128 model trajectories. All four repeated performance pairs
+pass independent review; prefix is retained opt-in for further validation. See
+[prefix performance acceptance](prefix-performance-acceptance.md). No blanket optimization or
 long-context prefix acceptance is claimed.
 
 ## Remaining work in order

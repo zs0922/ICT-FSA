@@ -29,7 +29,7 @@ broader context/quality and Llama access remain outstanding.
 | G4 | Routed board implementation | New source/JAR provenance, full setup/hold checks, resource comparison, exported image hashes | Clean-source assembly and byte-identical PV-prefetch core/board regeneration pass. Current bank-swap candidate shows whole-board synthesis LUT384711/FF134995 versus predecessor413962/266120; PFSulk now exits0 with routed setup/hold/pulse passing; Experimental CDC/constraint review, all14 bus-skew checks and bitgen pass; production reset/retrain remains pending; actual experimental board attention/model checks now pass. Earlier QK/PV-FTZ routed setups fail at -1.781/-2.425 ns; current image is experimental, not release-approved |
 | G5 | Board attention | Loaded image/device confirmation, reference checks, task counters, transfer/API/hardware times | Eight real FPGA cases pass, d16/d64/d128, causal prefill/decode/tails/empty KV; 24 completed tiles |
 | G6 | Real model integration | Single-layer outputs then prefill logits then generation; explicit FPGA call accounting and no hidden fallback | Pinned Qwen3 and DeepSeek pass short and multi-block software trajectory checks; selected real-input RTL replay passes for both. FTZ and normalization-publication complete both model all-head RTL replays; score-prefetch also passes both complete model capture sets. Current bank-swap DeepSeek1344/Qwen1792 replays pass; predecessor results do not certify it. Llama access HTTP401; Qwen and DeepSeek now each pass actual FPGA smoke plus the six-case expanded baseline, with CPU-matching tokens across60 measured pairs; both models’256/512/1024-query inputs now pass saved-trajectory checks; broader quality remains pending |
-| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Six frozen workloads completed10 measured CPU/FPGA pairs each after cold/3 warmups; tokens match. FPGA is slower in all baseline cases. The prepared-GQA six-case comparison completed and is retained within tested scope. Opt-in causal-prefix repeated testing is active; the first32→4 Qwen pair is independently checked. See baseline-snapshot-20261124.md and causal-prefix-proposal.md |
+| G7 | Fair performance report | Same inputs and dtype policy, CPU baseline, cold/warm calls, TTFT, decode per-token time, end-to-end generated tokens/s | Six frozen workloads completed10 measured CPU/FPGA pairs each after cold/3 warmups; tokens match. FPGA is slower in all baseline cases. The prepared-GQA six-case comparison completed and is retained within tested scope. All four opt-in causal-prefix repeated pairs are independently checked; see prefix-performance-acceptance.md. See baseline-snapshot-20261124.md and causal-prefix-proposal.md |
 
 G2 cannot be marked passed by standalone SystemVerilog prototypes. G6 cannot be
 marked passed by random QKV or a CPU-only KV adapter. Physical acceptance and
@@ -37,9 +37,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 
 ## Current remaining execution order
 
-1. Complete the same-source cb5c4d3f full/prefix repeated matrix; independently
-   verify raw samples, source hashes, saved logits, tile/byte counts and CPU drift.
-   The first Qwen32→4 pair passes; three pairs remain in progress.
+1. Preserve the completed same-source cb5c4d3f full/prefix repeated matrix and
+   independent raw-sample/source/logit/traffic reviews. Retain prefix opt-in
+   within tested scope; see prefix-performance-acceptance.md.
 2. Execute the frozen same-source256/512/1024 paired context plan after that
    matrix is reviewed. Existing full-grid long-context passes do not certify the
    new prefix schedule. Then extend the already software-checked diverse prompts
