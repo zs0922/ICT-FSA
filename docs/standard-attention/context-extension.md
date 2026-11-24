@@ -1,8 +1,8 @@
-# Planned longer-context board validation
+# Longer-context board validation
 
-Status: **planned, not executed**. The current six-case candidate performance
-matrix owns the board. This plan must run only after that matrix ends and its
-numerical/accounting evidence is reviewed; no concurrent test, retry or reset.
+Status: **running, not yet accepted**. The six-case candidate performance matrix
+completed and was reviewed before this suite started. Qwen256 is the first case;
+see the execution record below. No concurrent test, retry or reset.
 
 `plan_context_extension.py` ran against the actual pinned tokenizers on151 and
 saved exact prompts/token IDs/commands without loading models or opening devices.
@@ -63,7 +63,7 @@ XDMA execution labels. A failure stops before the next case. It does not retry,
 reset, change the frozen runtime, or interpret a short correctness run as a
 throughput benchmark. The result-review function was validated against saved
 actual Qwen32→8 board outputs and rejects an altered expected tile count.
-This runner has not yet launched the planned longer-context cases.
+The subsequent execution record below supersedes this pre-launch checkpoint.
 
 Corrupted-result regression (`test_context_review.py`) covers missing selected
 tokens, NaN reported errors, NaN saved logits, incompatible vocabulary shapes,

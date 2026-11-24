@@ -1,9 +1,9 @@
 # Standard causal-model attention development
 
-Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). Expanded baseline and candidate A/B work remain active.
+Current board-model entry: [pinned Qwen3 / DeepSeek experimental runner](pretrained-board-runner.md), with explicit device/image prerequisites and per-layer accounting. The experimental image now passes bounded actual attention and Qwen3/DeepSeek FPGA generation tests; see [board results](board-results-151.md). The [six-case baseline and A/B comparison](prepared-gqa-acceptance.md) completed; prepared-GQA is retained for further experimental work. [Longer-context validation](context-extension.md) is now running.
 Branch: `codex/a150-standard-attention`. Base: `a9f17468` (A150 IFETCH work).
 No existing bitstream, PE pipeline, source checkout, or board results are modified.
-Pinned Qwen3 and DeepSeek now feed actual FPGA attention outputs back into model layers and greedy generation. The four-token trajectories match native CPU tokens; broader quality and recovery are not thereby accepted.
+Pinned Qwen3 and DeepSeek now feed actual FPGA attention outputs back into model layers and greedy generation. The six frozen workloads match native CPU tokens across60 measured pairs per version; broader quality and recovery are not thereby accepted.
 
 A [pinned DeepSeek software smoke](deepseek-pretrained-review.md) now also completes;
 software history is separate from the newer actual board evidence.
@@ -41,7 +41,7 @@ All results below belong to this package; earlier candidates are separate histor
 | Whole-board routed timing | PFSulk exit0; setup WNS+0.012ns, hold+0.010ns, pulse0ns; zero failures | CDC/constraint review remains separate |
 | Routed resources | LUT380924, FF133849, DSP514, RAMB36=60 | These are full-board resources, not just attention |
 | CDC and constraints | [Actual checkpoint/source review](bank-swap-cdc-review.md) supports experimental bring-up | Vendor reset/calibration assumptions retained explicitly |
-| Image and board model | Eight actual attention cases pass; Qwen/DeepSeek four-token FPGA trajectories and paired measurements complete | Short-prompt FPGA path is slower than CPU; broad quality/recovery remain open |
+| Image and board model | Eight actual attention cases and six baseline/candidate model workloads complete | Short-prompt FPGA path is slower than CPU; broad quality/recovery remain open |
 
 The preceding normalization-publication physical run completed with setup
 WNS-1.305ns (hold/pulse pass); it is no longer a running acceptance candidate.
@@ -50,10 +50,10 @@ Old results and build trees remain preserved.
 
 The [board runner](pretrained-board-runner.md) now provides optional paired
 request measurements (`--benchmark-pairs 10 --benchmark-warmups 3`) with raw
-CPU/FPGA samples and failure preservation. Both models completed ten measured pairs on the new hardware; expanded workloads continue. It does not turn MMIO wait time into a
+CPU/FPGA samples and failure preservation. All six workloads completed ten measured pairs/backend for each version; longer-context numerical checks continue. It does not turn MMIO wait time into a
 hardware cycle count or establish a speedup without measurement review.
 
-Current host optimization: [prepared GQA](host-prepared-gqa.md); current measurement matrix: [expanded baseline](expanded-baseline.md).
+Current host optimization: [prepared-GQA retention decision](prepared-gqa-acceptance.md); frozen measurement matrix: [expanded baseline](expanded-baseline.md); active work: [longer-context validation](context-extension.md).
 
 Earlier checkpoints below are development history, not interchangeable accepted
 releases. Numerical evidence applies only to the frozen RTL package that ran it.
