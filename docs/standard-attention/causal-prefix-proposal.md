@@ -257,3 +257,19 @@ physical-fault recovery, pretrained-model or performance acceptance. Next run
 same-source Qwen3/DeepSeek32/128-token paired model trajectories and retain saved
 logits before repeated timing. The historical staging-only notes above describe
 that earlier checkpoint and do not override this measured result.
+
+## Paired model trajectories started after board attention review
+
+The eight attention cases were independently rechecked locally before launch.
+The frozen [model plan/driver](evidence/prefix-model-plan01) now runs on151 under
+runtimecb5c4d3f: Qwen3 and DeepSeek-Qwen,32 and128 exact input tokens, four output
+tokens, full-grid then prefix for each pair. There are eight model processes
+executed serially. No repeated timing protocol is enabled yet. Each pair must
+pass `compare_prefix_model.py` before the next workload starts; child failure,
+wrong input length or comparison failure stops execution without retry/reset.
+
+Runtime records: `model-prefix-pairs01/plan.json`, per-run logs/exit codes and
+results, paired comparison JSONs, `model-prefix-pairs01.log` and PID file. The
+final `model-prefix-pairs01/completed.json` exists only after all four pairs pass.
+This launch record is not a model numerical/performance pass. No existing runtime
+source, baseline output or bitstream was overwritten, and no programming occurred.
