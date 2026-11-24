@@ -248,3 +248,17 @@ fault/recovery acceptance.
 
 
 The frozen paired context driver has now started after complete benchmark acceptance (`cb17f6b4`). First case: Qwen256 full-grid; parent391359 and child391370 were observed live. See [launch record](evidence/prefix-context-driver01/launch.json). This is running status, not numerical acceptance. No new image, reset or concurrent board workload was introduced.
+
+## First prefix context pair independently accepted: Qwen256→4
+
+Both cb5c4d3f schedules completed. Local review reproduces the remote paired
+result, verifies source/MMIO hashes and saved-logit errors, and confirms all
+native/teacher/free full/prefix logits are exactly equal. All four generated
+tokens match CPU. Maximum same-context logit absolute error is0.009057700634002686
+in both modes.
+
+Per FPGA trajectory,112 attention calls complete137536 full-grid tiles versus
+83776 prefix tiles. Upload changes2253389824→1372585984 bytes; download remains
+69730304 bytes. This is numerical/traffic acceptance, not repeated performance
+or broad quality acceptance. [Archived evidence](evidence/prefix-context-qwen3-in256-out4/audit.json).
+The serial suite has advanced to Qwen512; other context pairs remain pending.

@@ -1,0 +1,38 @@
+{
+  "status": "paired_model_trajectory_pass",
+  "model": "qwen3",
+  "input_tokens": 256,
+  "output_tokens": 4,
+  "full_grid": {
+    "model": "qwen3",
+    "input_tokens": 256,
+    "output_tokens": 4,
+    "tokens_match": true,
+    "max_logit_abs": 0.009057700634002686,
+    "budget": {
+      "attention_calls": 112,
+      "tiles": 137536,
+      "upload_bytes": 2253389824,
+      "download_bytes": 69730304,
+      "note": "per FPGA trajectory, current full-grid d128 scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+    },
+    "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+  },
+  "causal_prefix": {
+    "model": "qwen3",
+    "input_tokens": 256,
+    "output_tokens": 4,
+    "tokens_match": true,
+    "max_logit_abs": 0.009057700634002686,
+    "budget": {
+      "attention_calls": 112,
+      "tiles": 83776,
+      "upload_bytes": 1372585984,
+      "download_bytes": 69730304,
+      "note": "per FPGA trajectory, causal-prefix d128 prefill plus cached decode; not KV-cache allocation"
+    },
+    "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+  },
+  "performance_acceptance": false,
+  "scope": "equal saved full/prefix trajectories with schedule-specific traffic; not broad model quality"
+}
