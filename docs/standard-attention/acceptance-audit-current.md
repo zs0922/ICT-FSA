@@ -32,7 +32,9 @@ Qwen and DeepSeek at256/512/1024 input tokens with four outputs. Saved full/pref
 logits are exactly equal, generated tokens match CPU, and schedule-specific tile
 and upload counts pass. See [six-pair summary](evidence/prefix-context-complete01/summary.csv).
 These one-shot trajectories do not establish repeated long-context performance.
-Diverse-prompt board coverage remains pending.
+All eight diverse-prompt board pairs now independently pass; see
+[prompt acceptance](prompt-board-acceptance.md). This remains limited numerical
+coverage, not broad model quality.
 
 ## Remaining work in order
 
@@ -40,7 +42,7 @@ Diverse-prompt board coverage remains pending.
    to the tested experimental scope. Preserve both versions and the full report.
 2. Extend model numerical/quality and context coverage with explicit scope and
    cost budgeting. Both models’256/512/1024 saved trajectories now pass independent review; diverse-prompt software passes remain separate
-   from pending board prompt coverage. Neither replaces broad model-quality tests.
+   from the now completed eight-pair board prompt coverage. Neither replaces broad model-quality tests.
 3. Close target-model access and integration where possible; Llama remains a
    separate missing-weight requirement, not substituted by a different model.
 4. Develop and verify a coordinated recovery procedure before any real physical

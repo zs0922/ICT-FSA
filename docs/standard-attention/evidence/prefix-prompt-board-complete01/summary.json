@@ -1,0 +1,90 @@
+[
+  {
+    "model": "qwen3",
+    "prompt": "narrative",
+    "input_tokens": 20,
+    "output_tokens": 8,
+    "full_tiles": 8064,
+    "prefix_tiles": 7616,
+    "max_logit_abs": 0.008964896202087402,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "qwen3",
+    "prompt": "arithmetic",
+    "input_tokens": 27,
+    "output_tokens": 8,
+    "full_tiles": 8960,
+    "prefix_tiles": 8512,
+    "max_logit_abs": 0.008965373039245605,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "qwen3",
+    "prompt": "chinese",
+    "input_tokens": 20,
+    "output_tokens": 8,
+    "full_tiles": 8064,
+    "prefix_tiles": 7616,
+    "max_logit_abs": 0.009006619453430176,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "qwen3",
+    "prompt": "code",
+    "input_tokens": 28,
+    "output_tokens": 8,
+    "full_tiles": 9408,
+    "prefix_tiles": 8960,
+    "max_logit_abs": 0.01139211654663086,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "deepseek-qwen",
+    "prompt": "narrative",
+    "input_tokens": 21,
+    "output_tokens": 8,
+    "full_tiles": 6048,
+    "prefix_tiles": 5712,
+    "max_logit_abs": 0.011656761169433594,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "deepseek-qwen",
+    "prompt": "arithmetic",
+    "input_tokens": 28,
+    "output_tokens": 8,
+    "full_tiles": 7056,
+    "prefix_tiles": 6720,
+    "max_logit_abs": 0.025495529174804688,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "deepseek-qwen",
+    "prompt": "chinese",
+    "input_tokens": 21,
+    "output_tokens": 8,
+    "full_tiles": 6048,
+    "prefix_tiles": 5712,
+    "max_logit_abs": 0.012708425521850586,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  },
+  {
+    "model": "deepseek-qwen",
+    "prompt": "code",
+    "input_tokens": 29,
+    "output_tokens": 8,
+    "full_tiles": 7392,
+    "prefix_tiles": 7056,
+    "max_logit_abs": 0.01676034927368164,
+    "tokens_match": true,
+    "saved_full_prefix_logits_equal": true
+  }
+]

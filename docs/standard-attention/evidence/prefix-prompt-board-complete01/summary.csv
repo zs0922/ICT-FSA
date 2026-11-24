@@ -1,0 +1,9 @@
+model,prompt,input_tokens,output_tokens,full_tiles,prefix_tiles,max_logit_abs,tokens_match,saved_full_prefix_logits_equal
+qwen3,narrative,20,8,8064,7616,0.008964896202087402,True,True
+qwen3,arithmetic,27,8,8960,8512,0.008965373039245605,True,True
+qwen3,chinese,20,8,8064,7616,0.009006619453430176,True,True
+qwen3,code,28,8,9408,8960,0.01139211654663086,True,True
+deepseek-qwen,narrative,21,8,6048,5712,0.011656761169433594,True,True
+deepseek-qwen,arithmetic,28,8,7056,6720,0.025495529174804688,True,True
+deepseek-qwen,chinese,21,8,6048,5712,0.012708425521850586,True,True
+deepseek-qwen,code,29,8,7392,7056,0.01676034927368164,True,True
