@@ -349,3 +349,14 @@ remain under runtime-cb5c4d3f/context-prefix-pairs01 on151; compressed evidence
 and raw tensor hashes are retained per case. This establishes numerical and
 traffic agreement for these prompts, not broad quality or repeated long-context
 performance. No reset/programming was performed.
+
+## Diverse-prompt board suite started after six-pair review
+
+Following the complete independent context review, the frozen driver and plan
+were copied as new runtime files and launched on151. Parent536874 and child536882
+were confirmed live with `START qwen3-narrative-full`, establishing that context
+review, source/checker hashes and idle-device prerequisites passed. The suite
+runs16 serial cases (two models × four prompts × two schedules), eight outputs
+each, with pairwise saved-logit comparisons. [Launch record](evidence/prompt-board-launch01/launch.json).
+This supersedes the earlier not-executed driver status only; prompt correctness
+is pending actual completion and independent review. No programming or reset.
