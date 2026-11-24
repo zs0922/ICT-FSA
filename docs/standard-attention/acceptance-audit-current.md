@@ -12,7 +12,7 @@ superseded by the actual evidence below. No new image was programmed by the agen
 | Actual model integration | `board-results-151.md`, `expanded-baseline.md`; pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B weights, teacher-forced saved logits and free generation | Actual FPGA outputs feed model computation, with dispatch/completion records and no hidden fallback. Llama weight access remains gated; no Llama result claimed |
 | Numerical acceptance | Six completed cases, all60 measured CPU/FPGA pairs token-matching; independently rechecked saved same-context logits and source hashes | Tested short,32 and128-token inputs with8/16 fixed generated tokens. Limited workload agreement is not broad model-quality acceptance; broader prompts and longer contexts remain |
 | Performance baseline | `evidence/expanded-baseline-complete01/summary.csv` and per-case raw compressed samples | Complete frozen baseline with10 measured requests/backend,3 warmups and separate cold requests. FPGA path slower than CPU in all six cases. TTFT,ITL,TPOT,request latency,throughput and stage costs retained; no hardware cycle/bubble measurement |
-| Host optimization acceptance | Candidate255c05b1 vectorized layout and invocation-local GQA preparation reuse; `evidence/prepared-gqa-board-attention01` | Eight actual attention cases pass; matched six-case candidate model measurement running. End-to-end benefit remains unaccepted until strict comparison and CPU timing-drift review finish |
+| Host optimization acceptance | Candidate255c05b1 vectorized layout and invocation-local GQA preparation reuse; `evidence/prepared-gqa-board-attention01` | Eight actual attention cases pass; matched six-case candidate model measurement completed and retained for further experimental use; see prepared-gqa-acceptance.md. All observed request medians improve, with explicit CPU drift and slower-than-CPU limits |
 | Reproduction and delivery | `source-reproduction.md`, `pretrained-board-runner.md`, frozen runtime/source/image hashes and retained evidence | Experimental source-to-image/model test entries available. Reproduction documentation must be updated with final candidate decision; no claim of production recovery acceptance |
 | Preservation and publishing | Separate baseline/candidate runtimes and output directories; local commits | Existing source/build/results retained; no push, no automatic programming |
 
@@ -25,9 +25,8 @@ specified by the reproduction guide.
 
 ## Remaining work in order
 
-1. Finish the running serial candidate matrix. Compare identical prompts, pinned
-   weights, source differences, token trajectories, tile/byte counts and timing
-   protocol; review CPU drift before retaining any performance conclusion.
+1. Six-case candidate matrix and strict comparison completed; retention is limited
+   to the tested experimental scope. Preserve both versions and the full report.
 2. Extend model numerical/quality and context coverage with explicit scope and
    cost budgeting. Current128-token tests do not establish full1024-query model
    acceptance; the1024-KV RTL recurrence test is also not that evidence.

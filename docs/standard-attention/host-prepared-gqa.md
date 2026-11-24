@@ -1,3 +1,6 @@
+Current result: [six-case acceptance and retention decision](prepared-gqa-acceptance.md).
+Earlier checkpoint sections below preserve their historical status.
+
 # Candidate: vector Q/K packing and invocation-local GQA preparation
 
 The expanded baseline completed using the frozen151 runtime at `e1516238`.
