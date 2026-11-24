@@ -227,3 +227,21 @@ records; exit0 and completion marker are retained separately. The tested256/512/
 1024 input paths are covered, but four generated tokens per case do not establish
 long generation quality, arbitrary masks, physical recovery or Llama weight
 coverage. Preserve the full-grid baseline before any candidate tests.
+
+## Frozen next experiment: same-source causal-prefix context pairs
+
+The [12-run plan](evidence/prefix-long-context-plan01/plan.json) reuses the exact
+256/512/1024 prompts and token IDs from the accepted six cases, but executes both
+full and prefix schedules on cb5c4d3f. Previous full-grid records are independently
+reviewed again and hashed in [prior reviews](evidence/prefix-long-context-plan01/prior-reviews.json).
+This is a plan, not new board evidence. Start only after the current repeated
+benchmark finishes and is reviewed; the board remains serial and exclusive.
+
+For Qwen1024→4, expected tiles per trajectory are1,922,368→1,019,200;
+DeepSeek1024→4 is1,441,776→764,400. Uploads follow16KiB/tile, download bytes remain
+unchanged. These are schedule budgets, not measured time reductions. Each run
+includes native, teacher-forced and free generation, and paired acceptance must
+recompute numerical and per-call traffic evidence and compare saved logits.
+The experiment stops on errors/divergence and never resets, retries or programs
+the board automatically. It does not replace repeated performance or physical
+fault/recovery acceptance.
