@@ -110,3 +110,18 @@ performance benchmark or stable throughput estimate. The source/image is the
 same as the accepted six-case A/B candidate; no hardware reset was used.
 [Retained evidence](evidence/context-qwen3-in256-out4). This result does not
 certify512/1024 contexts or broad language-model quality.
+
+## Completed Qwen512→4 checkpoint
+
+The512-token case completed normally; the serial queue then started Qwen1024.
+Independent saved-tensor, prompt, source255c05b1 hash and per-call accounting
+checks pass. All four native/teacher-forced/free selected tokens match. Maximum
+same-context logit absolute error:0.009543418884277344. Per FPGA trajectory:
+112 attention calls,503,104 completed tiles,8,242,855,936 uploaded bytes and
+128,450,560 downloaded bytes. No fallback/reset/reprogramming occurred.
+
+Single request observations: native6.728s, FPGA teacher-forced352.626s, FPGA
+free354.534s. This is a one-shot context validation, not a stable performance
+benchmark; do not combine it with the10-pair A/B throughput table. Evidence:
+[context-qwen3-in512-out4](evidence/context-qwen3-in512-out4). The1024-token
+result and the three DeepSeek context extensions remain unaccepted here.
