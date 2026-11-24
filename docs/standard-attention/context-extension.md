@@ -37,3 +37,30 @@ it or execute the next case on a failed session. Preserve saved logits, calls,
 provenance and all logs. Four generated tokens exercise cache growth but cannot
 prove extended free-generation quality. Physical fault recovery remains a
 separate unmet requirement; this plan does not reset or reprogram the board.
+
+## Serial execution entry
+
+`run_context_extension.py` requires the completed strict six-case A/B comparison
+before any subprocess is started. It refuses existing case outputs and creates a
+new orchestration directory. First inspect the saved plan's runtime/interpreter,
+image hash, device/BDF and command paths. Only after current board ownership is
+released and the A/B evidence reviewed:
+
+```bash
+"$FSA_PYTHON" "$TOOLS/examples/standard_attention/run_context_extension.py" \
+  --plan "$PLAN_JSON" --comparison "$COMPARISON_JSON" \
+  --out "$NEW_CONTEXT_CHECK_DIR-dry" --dry-run
+"$FSA_PYTHON" "$TOOLS/examples/standard_attention/run_context_extension.py" \
+  --plan "$PLAN_JSON" --comparison "$COMPARISON_JSON" \
+  --out "$NEW_CONTEXT_CHECK_DIR"
+```
+
+Dry-run does not reserve hardware or establish that no other process uses it.
+The live runner preserves separate child logs/exit codes, then checks actual
+prompt IDs, native/teacher/free token equality, saved finite logits and argmax,
+recomputed maximum logit error, both trajectories' attention/tile/byte totals and
+XDMA execution labels. A failure stops before the next case. It does not retry,
+reset, change the frozen runtime, or interpret a short correctness run as a
+throughput benchmark. The result-review function was validated against saved
+actual Qwen32→8 board outputs and rejects an altered expected tile count.
+This runner has not yet launched the planned longer-context cases.
