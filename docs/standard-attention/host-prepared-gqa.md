@@ -143,3 +143,20 @@ The tool was checked against actual candidate Qwen5→16 and baseline DeepSeek12
 saved results. Negative checks reject a corrupted reported maximum error and
 an incorrect source pin. Existing source/results and the live candidate are not
 modified to add this tool.
+
+## Second matched model case: Qwen32→8
+
+| Metric | Frozen baseline | Prepared-GQA candidate |
+|---|---:|---:|
+| FPGA request P50 (s) |14.207747|10.238436|
+| FPGA generated tokens/s |0.557325|0.782408|
+| FPGA TTFT P50 (s) |2.804109|2.103417|
+
+The observed request-median ratio is1.3877x and throughput ratio1.4039x.
+All measured tokens and tile/byte counts match across versions; saved logits
+and candidate source hashes independently pass the offline audit. Evidence:
+[prepared-gqa-qwen32](evidence/prepared-gqa-qwen32).
+Native CPU baseline/candidate request ratio is0.8052x (candidate session CPU
+was slower), unlike the first case's faster CPU session. Host variability is
+therefore material; do not treat these sequential A/B ratios as a universal or
+purely causal speedup. Remaining cases and stage breakdowns must be reviewed.
