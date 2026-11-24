@@ -1,6 +1,6 @@
 # Longer-context board validation
 
-Status: **Qwen256/512/1024 and DeepSeek256 independently checked; DeepSeek512/1024 pending**.
+Status: **Qwen256/512/1024 and DeepSeek256/512 independently checked; DeepSeek1024 running**.
 The six-case candidate performance matrix completed and was reviewed before this
 suite started. Historical launch checkpoints below are retained. No concurrent
 board test, retry or reset.
@@ -180,3 +180,18 @@ These are context-validation observations, not repeated performance statistics.
 [Retained evidence](evidence/context-deepseek-qwen-in256-out4) includes raw
 compressed results and saved-logit hashes. The serial suite advanced to
 DeepSeek512 without reset/reprogramming;512 and1024 are not yet accepted.
+
+## Completed DeepSeek512→4 checkpoint
+
+The512-input/four-output case exited0; independent saved-source/logit/prompt and
+per-call accounting review passes. All four native/teacher-forced/free selected
+tokens match. Maximum same-context logit absolute error:0.016707420349121094.
+Each FPGA trajectory completed112 attention calls and377,328 tiles, uploaded
+6,182,141,952 bytes and downloaded96,337,920 bytes. Source hashes match255c05b1;
+all execution records are XDMA, with no reset or fallback.
+
+Single request observations: native13.951s, teacher-forced275.376s and
+free273.060s. These are one-shot correctness observations, not repeated latency
+or throughput statistics. [Saved evidence](evidence/context-deepseek-qwen-in512-out4)
+retains summaries/calls/provenance plus saved-logit hashes. The serial suite has
+advanced to its last case, DeepSeek1024; that result is still unaccepted.

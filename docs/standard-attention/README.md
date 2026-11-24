@@ -15,7 +15,7 @@ Current host/source checkpoints are separate from the physical package below:
 | Purpose | Pin | Evidence / status |
 |---|---|---|
 | Frozen model baseline | e1516238 | [Expanded baseline](expanded-baseline.md), six repeated workloads |
-| Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Qwen256/512/1024 and DeepSeek256 checked; remaining contexts running |
+| Retained prepared-GQA host | 255c05b1 | [Matched A/B](prepared-gqa-acceptance.md); Qwen256/512/1024 and DeepSeek256/512 checked; DeepSeek1024 running |
 | Opt-in prefix + interruption fix | cb5c4d3f | [Staged separately](causal-prefix-proposal.md), no board execution yet |
 | Paired diverse-prompt software runner | 7d1ed122 | [Eight paired pretrained references](prompt-diversity.md), zero FPGA calls |
 
