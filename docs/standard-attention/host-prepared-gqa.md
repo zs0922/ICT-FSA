@@ -76,3 +76,22 @@ At deployment time the frozen Qwen128-input baseline was still running. Staging
 and queueing this script are **not** candidate board acceptance or evidence of
 speedup. Review outputs after completion, including all six numeric/provenance
 records and the paired timing distributions; do not use only the exit code.
+
+## Matched A/B report
+
+After both complete matrices exist, use the read-only
+`examples/standard_attention/compare_baseline_matrix.py` with `--baseline` and
+`--candidate` pointing to their `matrix.json`, and a fresh `--out` directory.
+It rejects incomplete, duplicate or reordered28-request protocols; mismatched
+models, input/output lengths, prompts, bit hashes, dtype policy, thread count,
+workspace and model-file hashes; and source changes outside `backend.py` and
+`qk_layout.py`. Generated tokens, tile counts and transferred bytes must match
+between versions. A rejected comparison requires review, not relabeling.
+
+It reports old/new FPGA request and TTFT median ratios, generated-throughput ratio,
+and native CPU median drift. Each ratio greater than1 means improved performance
+only for that measured quantity and workload. Full baseline/candidate stage
+statistics and numerical observations remain in comparison.json. Tests cover
+provenance/source mismatches and duplicate sample rejection. An actual saved
+28-request Qwen board dataset self-comparison returns exactly1 for all ratios.
+No comparison result for the optimized hardware path exists yet.
