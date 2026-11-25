@@ -195,3 +195,11 @@ with process1318677 observed in actual16-output software decode.
 Matrix results are pending. Use the live process, log and per-case result
 files when observing progress; an in-flight review JSON is not terminal proof.
 The frozen tools and model runtime sources remain unchanged.
+
+## First longer generation pair accepted
+
+32-input/16-output CPU, software and FPGA trajectories now independently pass;
+256 actual layer calls per trajectory, full/prefix logits bitwise equal, maximum
+FPGA/CPU logit error0.00874329.
+[Finite extension results](llama-extension-results.md). The driver continues
+serially with fixed-date chat software then board verification.
