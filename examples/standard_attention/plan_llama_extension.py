@@ -51,7 +51,8 @@ def main():
     if h.hexdigest()!=a.bit_sha256:raise ValueError('bitstream file hash mismatch')
     from transformers import AutoTokenizer
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
-    entries=make_entries(a.runtime.resolve(),a.snapshot.resolve(),a.bitstream.resolve(),a.python.resolve(),
+    # Resolving a venv's Python symlink would bypass its site-packages.
+    entries=make_entries(a.runtime.resolve(),a.snapshot.resolve(),a.bitstream.resolve(),a.python.absolute(),
         tokenizer,a.results_root.resolve(),a.device,a.bdf,a.bit_sha256)
     source_hashes={str(f.relative_to(a.runtime)):hashlib.sha256(f.read_bytes()).hexdigest()
         for f in sorted((a.runtime/'examples/standard_attention').glob('*.py'))}

@@ -158,3 +158,8 @@ full/prefix pair must pass saved-logit comparison before the next pair starts.
 Any error/interrupt records failed status and stops without reset, retry or
 software fallback. Executor admission/failure tests use mocked comparisons and
 model subprocesses; they do not establish real board failure recovery.
+
+The planner preserves the absolute virtual-environment Python entrypoint; it
+does not resolve its interpreter symlink to base Python. Resolving that symlink
+would bypass the venv site-packages. A focused regression checks this with a
+real filesystem symlink; planner/executor checks remain software-only.
