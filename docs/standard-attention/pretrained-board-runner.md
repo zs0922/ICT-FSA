@@ -21,7 +21,23 @@ revision `ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562`. For that experiment, replac
 SNAPSHOT and OUT below and add `--model deepseek-qwen` to both dry-run and hardware
 commands. Both models have actual short-trajectory FPGA evidence; the selector does
 not relax image, exclusive-workspace, file-hash, numerical-policy or no-fallback
-requirements. Llama pretrained access/acceptance remains outstanding.
+requirements. User-provided Llama Instruct now has its own pinned selector and
+actual software/FPGA acceptance; it is distinct from the inaccessible base
+checkpoint. Use `--model llama-instruct`, the Instruct snapshot and
+[concrete Llama commands](llama-instruct-reproduction.md).
+
+| Selector | Pinned model | Layers | Q/KV heads | Head dimension | Four-output attention calls per FPGA trajectory |
+|---|---|---:|---:|---:|---:|
+| `qwen3` | Qwen3-0.6B | 28 | 16/8 | 128 | 112 |
+| `deepseek-qwen` | DeepSeek-R1-Distill-Qwen-1.5B | 28 | 12/2 | 128 | 112 |
+| `llama-instruct` | Llama-3.2-1B-Instruct | 16 | 32/8 | 64 | 64 |
+
+Expected layer calls are layers × generated tokens;16-output Llama requires256
+calls, not448. Head/tile/byte counts additionally depend on actual input length
+and schedule. [Llama results](llama-instruct-acceptance.md) and
+[performance](llama-instruct-performance.md) preserve this model's evidence.
+These fixed-token trajectories do not establish EOS-aware serving, broad
+instruction-following quality, padding or arbitrary-mask support.
 
 After those prerequisites, set the explicit paths on the board server:
 

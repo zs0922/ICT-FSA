@@ -1,5 +1,10 @@
 # Model adapter: CPU semantic cache contract
 
+This is the historical CPU-cache reference stage. For the actual model-owned
+Transformers cache and FPGA dispatch path, see [Transformers adapter](transformers-adapter-review.md),
+[board runner](pretrained-board-runner.md) and [current acceptance](acceptance-audit-current.md).
+The CPU reference below remains a reference, not a fallback.
+
 This stage adds `examples/standard_attention/kv_cache.py`. It is a **CPU-only semantic reference**, not an FPGA backend, model inference benchmark, or automatic fallback. `execution_backend` explicitly reports `cpu-semantic-reference`, and `fpga_calls` is zero. No model weights were downloaded and no board was accessed.
 
 ## Interface and ownership

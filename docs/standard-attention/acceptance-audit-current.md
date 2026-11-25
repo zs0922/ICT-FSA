@@ -1,7 +1,9 @@
 # Current acceptance audit: goal remains incomplete
 
 Updated after the six-case prepared-GQA comparison, six full-grid long-context
-checks, and four independently checked causal-prefix repeated performance pairs. Historical pre-board absence claims are
+checks, four Qwen/DeepSeek causal-prefix repeated pairs and both Llama Instruct
+repeated pairs. The first32-input/16-output Llama generation pair also passes;
+chat16-output and256/512/1024 contexts are running/queued. Historical pre-board absence claims are
 superseded by the actual evidence below. No new image was programmed by the agent.
 
 | Requirement | Authoritative evidence | Current verdict and remaining scope |
