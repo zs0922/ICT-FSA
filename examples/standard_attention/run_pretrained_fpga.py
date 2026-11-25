@@ -13,7 +13,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from backend import AttentionBackend
 from transformers_adapter import TransformersAttentionAdapter
 from xdma_transport import XDMATransport
-from run_pretrained_emulation import MODELS
+from run_pretrained_emulation import MODELS, prompt_tokens
 
 
 def sha256(path):
@@ -96,6 +96,7 @@ def main():
     p.add_argument('--mmio-module',type=Path,required=True)
     p.add_argument('--workspace-base',type=lambda s:int(s,0),required=True)
     p.add_argument('--prompt',default='The capital of France is')
+    p.add_argument('--chat-template',action='store_true',help='pinned tokenizer user-message template with generation prompt')
     p.add_argument('--new-tokens',type=int,default=4);p.add_argument('--threads',type=int,default=4)
     p.add_argument('--benchmark-pairs',type=int,default=0,help='optional repeated protocol, minimum 10 measured pairs; expensive')
     p.add_argument('--benchmark-warmups',type=int,default=3)
@@ -116,7 +117,7 @@ def main():
     import transformers
     model_lock=json.loads(Path(__file__).with_name(MODELS[a.model][0]).read_text())
     provenance={'model':a.model,'repo':model_lock['repo'],'revision':model_lock['revision'],'model_files':files,'torch':torch.__version__,
-        'transformers':transformers.__version__,'threads':a.threads,'prompt':a.prompt,
+        'transformers':transformers.__version__,'threads':a.threads,'prompt':a.prompt,'chat_template':a.chat_template,
         'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],
@@ -130,7 +131,7 @@ def main():
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
         torch_dtype=torch.float32,attn_implementation='eager').eval()
-    tokens=tokenizer(a.prompt,return_tensors='pt')['input_ids']
+    tokens=prompt_tokens(tokenizer,a.prompt,chat_template=a.chat_template)
     if tokens.shape[1]==0:raise ValueError('empty prompt')
     if a.dry_run:
         (a.out/'summary.json').write_text(json.dumps({'status':'dry_run_complete','device_access':False,

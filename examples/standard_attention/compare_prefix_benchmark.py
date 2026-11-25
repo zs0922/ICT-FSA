@@ -9,10 +9,10 @@ from plan_context_extension import budget, REVISIONS
 from summarize_baseline_matrix import summarize
 
 
-def check_samples(root, *, length, outputs, heads, prefix):
+def check_samples(root, *, length, outputs, heads, prefix, layers=28, head_dim=128):
     root=Path(root)
     protocol=read_protocol(root)  # exact cold +3 warm +10 measured alternating pairs
-    want=(prefix_budget if prefix else budget)(length,outputs,heads)
+    want=(prefix_budget if prefix else budget)(length,outputs,heads,layers=layers,head_dim=head_dim)
     with (root/'benchmark/samples.jsonl').open() as f:
         rows=[json.loads(line) for line in f]
     for row in rows:
@@ -55,7 +55,8 @@ def compare(full,prefix):
         p=json.loads((root/'provenance.json').read_text())
         if p['benchmark_pairs']!=10 or p['benchmark_warmups']!=3:
             raise ValueError('requires exact 10 pairs and 3 warmups')
-        protocols.append(check_samples(root,length=length,outputs=outputs,heads=REVISIONS[model][1],prefix=mode))
+        dimensions=dict(heads=32,layers=16,head_dim=64) if model=='llama-instruct' else dict(heads=REVISIONS[model][1])
+        protocols.append(check_samples(root,length=length,outputs=outputs,prefix=mode,**dimensions))
         report=summarize(dict(out=str(root),input_tokens=length,output_tokens=outputs))
         if report['status']!='completed':raise ValueError('incomplete benchmark')
         reports.append(report)

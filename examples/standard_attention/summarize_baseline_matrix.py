@@ -17,6 +17,13 @@ def stats(values):
 def summarize(case):
     p=Path(case['out']);samples=p/'benchmark/samples.jsonl'
     if not samples.is_file():return {'status':'not_started'}
+    layers=28
+    if (p/'provenance.json').is_file():
+        provenance=json.loads((p/'provenance.json').read_text())
+        if provenance.get('model')=='llama-instruct':
+            if provenance.get('revision')!='9213176726f574b556790deb65791e0c5aa438b6':
+                raise ValueError('unsupported Llama revision')
+            layers=16
     rows=[]
     with samples.open() as f:
         for line in f:
@@ -25,7 +32,7 @@ def summarize(case):
             if r['status']!='completed':return {'status':'failed_sample','row':{k:v for k,v in r.items() if k!='result'}}
             v=r['result'];acc=v['accounting']
             if r['backend']=='fpga':
-                if acc['attention_dispatches']!=28*case['output_tokens']:raise ValueError('missing model attention calls')
+                if acc['attention_dispatches']!=layers*case['output_tokens']:raise ValueError('missing model attention calls')
                 if acc['submitted_tiles']!=acc['completed_tiles']:raise ValueError('incomplete tiles')
                 if len(v['calls'])!=acc['attention_dispatches'] or sum(c['backend']['completed_tiles'] for c in v['calls'])!=acc['completed_tiles']:raise ValueError('accounting mismatch')
                 if any(c['backend']['execution']!='xdma-sa01-unverified-image' or c['backend']['submitted_tiles']!=c['backend']['completed_tiles'] for c in v['calls']):raise ValueError('invalid FPGA evidence')

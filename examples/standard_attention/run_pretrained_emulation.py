@@ -34,6 +34,18 @@ def file_sha256(path):
         for chunk in iter(lambda:stream.read(1024*1024),b''):h.update(chunk)
     return h.hexdigest()
 
+def prompt_tokens(tokenizer, prompt, *, chat_template=False):
+    if not isinstance(prompt,str) or not prompt.strip():raise ValueError('nonempty prompt required')
+    if chat_template:
+        # Let the pinned template insert BOS/role markers exactly once.
+        tokens=tokenizer.apply_chat_template([{'role':'user','content':prompt}],
+            tokenize=True,add_generation_prompt=True,return_tensors='pt')
+    else:
+        tokens=tokenizer(prompt,return_tensors='pt')['input_ids']
+    if tokens.ndim!=2 or tokens.shape[0]!=1 or tokens.shape[1]==0:
+        raise ValueError('single nonempty token sequence required')
+    return tokens
+
 def validate_snapshot(snapshot,model_name):
     lock_name,expected=MODELS[model_name]
     lock=json.loads(Path(__file__).with_name(lock_name).read_text())
@@ -51,6 +63,7 @@ def main():
     p.add_argument('--model',choices=MODELS,default='qwen3')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--prompt',default='The capital of France is')
+    p.add_argument('--chat-template',action='store_true',help='pinned tokenizer user-message template with generation prompt')
     p.add_argument('--new-tokens',type=int,default=4)
     p.add_argument('--threads',type=int,default=4)
     p.add_argument('--causal-prefix',action='store_true',help='experimental visible-prefix schedule; software only')
@@ -64,12 +77,13 @@ def main():
     provenance={'repo':lock['repo'],'revision':lock['revision'],'files':files,
         'torch':torch.__version__,'transformers':transformers.__version__,
         'threads':a.threads,'model_dtype':'float32','fpga_calls':0,
-        'mode':'software-SA01-protocol-emulation','prompt':a.prompt,'causal_prefix':a.causal_prefix}
+        'mode':'software-SA01-protocol-emulation','prompt':a.prompt,'causal_prefix':a.causal_prefix,
+        'chat_template':a.chat_template}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
                                              torch_dtype=torch.float32,attn_implementation='eager').eval()
-    tokens=tokenizer(a.prompt,return_tensors='pt')['input_ids']
+    tokens=prompt_tokens(tokenizer,a.prompt,chat_template=a.chat_template)
     if tokens.shape[1]==0:raise ValueError('empty token input')
     def run(forced=None):
         cache=None;current=tokens;ids=[];logits=[];durations=[]

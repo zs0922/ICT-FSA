@@ -30,6 +30,8 @@ def compare(full, prefix):
     for field in (*MATCH_FIELDS, 'source_hashes'):
         if field not in prov[0] or prov[0][field] != prov[1].get(field):
             raise ValueError('unmatched provenance: '+field)
+    if prov[0].get('chat_template',False) != prov[1].get('chat_template',False):
+        raise ValueError('unmatched chat template mode')
     model = prov[0]['model']
     targets = {**REVISIONS, 'llama-instruct': ('9213176726f574b556790deb65791e0c5aa438b6',32)}
     if model not in targets or prov[0]['revision'] != targets[model][0]:

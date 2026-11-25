@@ -36,6 +36,17 @@ class BaselineMetricsTests(unittest.TestCase):
             (p/'benchmark/samples.jsonl').write_text(json.dumps(r)+'\n')
             with self.assertRaisesRegex(ValueError,'accounting mismatch'):summarize(dict(out=t,output_tokens=4))
 
+    def test_llama_dispatch_count_from_pinned_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);(p/"benchmark").mkdir()
+            (p/"provenance.json").write_text(json.dumps(dict(model="llama-instruct",revision="9213176726f574b556790deb65791e0c5aa438b6")))
+            row=self.row("fpga");row["result"]["calls"]=row["result"]["calls"][:64]
+            row["result"]["accounting"].update(attention_dispatches=64,submitted_tiles=64,completed_tiles=64)
+            (p/"benchmark/samples.jsonl").write_text(json.dumps(row)+"\n")
+            self.assertEqual(summarize(dict(out=tmp,output_tokens=4))["sample_count"],1)
+            (p/"provenance.json").write_text(json.dumps(dict(model="llama-instruct",revision="wrong")))
+            with self.assertRaises(ValueError):summarize(dict(out=tmp,output_tokens=4))
+
     def test_failed_sample_is_not_throughput(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t);(p/'benchmark').mkdir()

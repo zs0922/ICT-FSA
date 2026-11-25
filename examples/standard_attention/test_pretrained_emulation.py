@@ -1,5 +1,7 @@
 """Snapshot identity checks only; no device or pretrained model execution."""
 import json
+import torch
+from unittest.mock import Mock
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,6 +9,16 @@ from unittest.mock import patch
 import run_pretrained_emulation as runner
 
 class SnapshotTests(unittest.TestCase):
+    def test_chat_template_tokens_are_used_without_retokenization(self):
+        tok=Mock();tok.apply_chat_template.return_value=torch.tensor([[128000,128006,1,128007]])
+        actual=runner.prompt_tokens(tok,"Hello",chat_template=True)
+        tok.apply_chat_template.assert_called_once_with([{ "role":"user","content":"Hello"}],tokenize=True,add_generation_prompt=True,return_tensors="pt")
+        tok.assert_not_called()
+        self.assertEqual(actual.tolist(),[[128000,128006,1,128007]])
+        with self.assertRaises(ValueError):runner.prompt_tokens(tok," ",chat_template=True)
+        tok.apply_chat_template.return_value=torch.empty((1,0),dtype=torch.long)
+        with self.assertRaises(ValueError):runner.prompt_tokens(tok,"Hello",chat_template=True)
+
     def test_each_model_requires_exact_locked_files(self):
         for name,(lock_name,config) in runner.MODELS.items():
             with self.subTest(model=name), tempfile.TemporaryDirectory() as tmp:
