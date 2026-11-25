@@ -199,3 +199,41 @@ Current observation: worker `waiting_for_matrix`, possible device access false;
 that new client directory. Creating `after-matrix-generate01.cancel` stops
 before the next board call (a running model call is allowed to finish); it
 does not cancel outstanding DMA. The driver source is frozen while running.
+
+## Recheck saved generation evidence
+
+`audit_generated_result.py` is a read-only auditor in the current source tools;
+it was added after the frozena5374b15 model archive. Use a separate checkout
+containing it (`AUDIT_TOOLS`). `REPO` must contain the local Git object for
+`a5374b15`; archive-only runtimes do not have Git history. Audit on the control
+checkout or transfer a Git bundle rather than expecting an unpushed commit on
+GitHub. Copy the result's provenance/summary/calls JSON and raw `logits.pt` into
+a new local directory. For FPGA audits also copy the software reference's
+provenance/summary/logits files without changing them.
+
+```bash
+"$PY" "$AUDIT_TOOLS/examples/standard_attention/audit_generated_result.py" \
+  --result "$MODEL_RESULT" --repo "$REPO" --commit a5374b15 \
+  --out "$WORK/software-generate-audit-FRESH-NAME.json"
+# FPGA result additionally requires the preserved local software reference copy:
+"$PY" "$AUDIT_TOOLS/examples/standard_attention/audit_generated_result.py" \
+  --result "$FPGA_RESULT" --repo "$REPO" --commit a5374b15 \
+  --reference-result "$NATIVE_REFERENCE_COPY" \
+  --out "$WORK/fpga-generate-audit-FRESH-NAME.json"
+```
+
+The auditor verifies runtime/model/MMIO source identities against Git, raw
+finite logits/argmax, exact native repeats, EOS or configured output-bound
+termination, per-layer query/cache progression and every head's schedule,
+tiles/output blocks/upload/download bytes. Equal aggregate counts cannot hide
+unbalanced heads. It recomputes logit errors (mean-reduction comparison allows
+8 float32 ULP relative for audit-thread reduction order only). This is not an
+FPGA arithmetic tolerance change. FPGA audit independently reloads the local
+reference copy and compares all three file fingerprints to the run's record.
+
+Three test methods cover saved-record corruption/head imbalance and mocked
+Git/reference/MMIO wrapper branches. The real software reference passes the
+auditor:45 inputs,8 EOS-terminated outputs,128 layer calls,17,408 emulated
+tiles,5120 output blocks. [Evidence](evidence/generated-result-audit01/review.json).
+No hardware image authentication, physical recovery or broad model-quality
+claim follows from this evidence audit.

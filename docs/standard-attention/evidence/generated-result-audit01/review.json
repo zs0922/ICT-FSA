@@ -1,0 +1,9 @@
+{
+  "status": "auditor_tests_and_real_software_evidence_pass",
+  "tests": 3,
+  "scope": "synthetic mode/corruption/head-balance checks plus mocked-Git FPGA-reference/MMIO branches; real a5374b15 software evidence audited; no actual FPGA generate acceptance claimed",
+  "sources": {
+    "audit_generated_result.py": "37afd4f4f537145ba3e853db2d508e4d45847b7945d70e371eb589ed5a9db8dd",
+    "test_generated_result_audit.py": "2973e2ff1d4200ad27b157a656f9143a825c20e346d84bdb9cd6f852598a9a95"
+  }
+}
