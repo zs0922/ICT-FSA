@@ -578,8 +578,8 @@ Concrete commands: [Llama Instruct reproduction](llama-instruct-reproduction.md)
 [Llama repeated performance](llama-instruct-performance.md):both32/128-token pairs independently accepted; FPGA remains slower than CPU.
 
 [Llama finite numerical extension](llama-extension-results.md): both16-output decode/chat
-pairs and256/512-input pairs independently accepted.1024 full-only source,
-logit and traffic audit passes; its prefix trajectory is running. This is
+pairs and256/512/1024-input pairs independently accepted. All five planned
+fixed-token pairs pass independent source/logit/traffic audits. This is
 numerical coverage, not repeated long-context performance acceptance.
 
 [EOS-aware generate client](standard-generate-review.md) passes real-weight Llama software EOS stopping; FPGA acceptance remains pending.

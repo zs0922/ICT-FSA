@@ -45,8 +45,8 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 3. User-provided Llama Instruct now passes actual6/32/128 input and fixed-date
    chat paired trajectories. Both32/128 repeated performance pairs independently
    pass, as do16-output decode/chat and256/512-input numerical pairs.1024 full
-   has passed its independent source/logit/traffic review; its prefix process is
-   active. Finish that pair, then independently audit the queued EOS-aware
+   and prefix now pass independent source/logit/traffic review. All five finite
+   extension pairs are complete. Independently audit the running EOS-aware
    framework-generation full/prefix results. See llama-extension-results.md
    and standard-generate-review.md. The base checkpoint
    remains a distinct model identity, not silently replaced.

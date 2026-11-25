@@ -1,0 +1,38 @@
+{
+  "status": "paired_model_trajectory_pass",
+  "model": "llama-instruct",
+  "input_tokens": 1024,
+  "output_tokens": 4,
+  "full_grid": {
+    "model": "llama-instruct",
+    "input_tokens": 1024,
+    "output_tokens": 4,
+    "tokens_match": true,
+    "max_logit_abs": 0.006310224533081055,
+    "budget": {
+      "attention_calls": 64,
+      "tiles": 2196992,
+      "upload_bytes": 17997758464,
+      "download_bytes": 140509184,
+      "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+    },
+    "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+  },
+  "causal_prefix": {
+    "model": "llama-instruct",
+    "input_tokens": 1024,
+    "output_tokens": 4,
+    "tokens_match": true,
+    "max_logit_abs": 0.006310224533081055,
+    "budget": {
+      "attention_calls": 64,
+      "tiles": 1164800,
+      "upload_bytes": 9542041600,
+      "download_bytes": 140509184,
+      "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+    },
+    "scope": "context trajectory consistency; not broad language quality or repeated performance acceptance"
+  },
+  "performance_acceptance": false,
+  "scope": "equal saved full/prefix trajectories with schedule-specific traffic; not broad model quality"
+}

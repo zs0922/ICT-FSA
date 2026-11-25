@@ -78,13 +78,20 @@ upload4,710,203,392→2,629,828,608 bytes; download73,400,320 bytes unchanged.
 [Paired evidence](evidence/llama-extension-context512-pair01/comparison.json).
 These one-shot trajectories do not establish repeated512-token performance.
 
-Four of the five planned pairs are independently accepted. The final1024-input
-full-grid run has finished under the same frozen parent1318677; its prefix
-child is active. Independent full-only source/logit/argmax/traffic review passes:
-64 calls and2,196,992 completed tiles per trajectory, upload17,997,758,464
-bytes and download140,509,184 bytes; all four CPU/FPGA tokens match, maximum
-logit error0.00631022. [Full-only evidence](evidence/llama-extension-context1024-full01/review.json).
-This is not yet paired acceptance or repeated performance evidence. The separate
-EOS-aware client CPU-reference investigation is documented in
-[standard generation review](standard-generate-review.md); it does not replace
-or upgrade any result in this fixed-source matrix.
+## 1024-input/4-output context
+
+All five finite extension pairs now pass independent review. For1024 input,
+source hashes match frozene8ff17ed, all four CPU/FPGA tokens match and saved
+corresponding native/teacher/free full/prefix logits are bitwise equal.
+Maximum FPGA/CPU logit error0.00631022. Each trajectory completes64 layer calls.
+Full2,196,992→prefix1,164,800 tiles; upload17,997,758,464→9,542,041,600
+bytes; download140,509,184 bytes unchanged.
+[Paired evidence](evidence/llama-extension-context1024-pair01/comparison.json).
+The earlier [full-only record](evidence/llama-extension-context1024-full01/review.json)
+is retained. These are one-shot numerical/traffic checks, not repeated
+long-context performance acceptance or broad language-quality measurement.
+
+The matrix parent1318677 has exited; the separately frozen EOS-aware client
+worker has checked all five pairs and begun actual FPGA full-mode generation.
+Its acceptance remains separate from this completed fixed-token matrix;
+see [standard generation review](standard-generate-review.md).
