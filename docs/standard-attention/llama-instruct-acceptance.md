@@ -179,3 +179,19 @@ throughput0.107939→0.162411tokens/s; CPU request P504.371389→4.384288s.
 The original serial driver and its final child are absent and its terminal
 record is retained. This supersedes earlier running/pending performance notes.
 Larger context/longer generation remains a separate numerical gate.
+
+## Finite extension launched
+
+Frozen tools7104ff5e were transferred into a separate directory, archive SHA
+checked, and the actual plan generated with all model-file/image hashes
+validated. Real preflight recomputed both repeated pairs and verified runtime/
+MMIO hashes with no device access. Operator-confirmed xdma0 still maps18:00.0
+and was idle. The initial background command omitted `--execute` and performed
+only another zero-device preflight; that record is retained, not overwritten.
+The corrected execution uses `llama-extension-execution-attempt02.json/.log`,
+with process1318677 observed in actual16-output software decode.
+[Launch evidence](evidence/llama-extension-launch01/launch.json).
+
+Matrix results are pending. Use the live process, log and per-case result
+files when observing progress; an in-flight review JSON is not terminal proof.
+The frozen tools and model runtime sources remain unchanged.

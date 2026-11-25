@@ -1,0 +1,11 @@
+{
+  "status": "running_not_accepted",
+  "tools_source": "7104ff5e",
+  "host_runtime": "e8ff17ed",
+  "pid_observed": 1318677,
+  "observed_phase": "software decode32-out16",
+  "execution_review": "/home/zhangsi/ICT-FSA/standard-attention-runtime-e8ff17ed/llama-extension-execution-attempt02.json",
+  "execution_log": "/home/zhangsi/ICT-FSA/standard-attention-runtime-e8ff17ed/llama-extension-execution-attempt02.log",
+  "initial_launch_note": "attempt01 omitted execute flag; only prerequisite check ran with device_access false; preserved; attempt02 explicitly passes execute",
+  "scope": "five planned pairs; software16-output first, then actual board; no new bitstream or programming"
+}
