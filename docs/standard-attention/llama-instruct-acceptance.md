@@ -213,3 +213,10 @@ generated token8, while the fixed-count benchmark continues to16. Keep this
 numerical baseline distinct from EOS-aware generation; add framework-level
 stop validation before claiming that client behavior.256-input verification
 is now running, larger cases remain queued.
+
+## 512-input pair accepted
+
+The512-input/4-output actual FPGA full/prefix pair independently passes;
+maximum logit error0.00885010 and all corresponding saved logits exactly equal.
+Four planned longer-generation/context pairs are now checked;1024-input
+verification is running. [Extension results](llama-extension-results.md).

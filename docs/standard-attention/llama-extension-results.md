@@ -10,8 +10,8 @@ performance or EOS-aware model-quality benchmarks.
 | 32-input/16-output decode | Independently accepted | 25,088→24,576 | 0.00874329 |
 | Fixed-date45-input/16-output chat | Independently accepted | 33,792→32,256 | 0.01970196 |
 | 256-input/4-output | Independently accepted | 157,184→95,744 | 0.00913334 |
-| 512-input/4-output | Full-grid running | Pending | Pending |
-| 1024-input/4-output | Queued | Pending | Pending |
+| 512-input/4-output | Independently accepted | 574,976→321,024 | 0.00885010 |
+| 1024-input/4-output | Full-grid running | Pending | Pending |
 
 ## 32-input/16-output decode
 
@@ -67,3 +67,19 @@ upload1,287,651,328→784,334,848 bytes; download39,845,888 bytes unchanged.
 [Paired evidence](evidence/llama-extension-context256-pair01/comparison.json).
 This is a one-shot numerical/traffic result, not a repeated performance claim.
 The existing frozen matrix has entered512-token full-grid verification.
+
+## 512-input/4-output context
+
+Independent source/saved-logit/argmax/traffic review passes. All four CPU/FPGA
+tokens match and corresponding full/prefix native/teacher/free logits are
+bitwise equal. Maximum same-context logit error0.00885010;64 actual layer
+calls per trajectory. Full574,976→prefix321,024 tiles;
+upload4,710,203,392→2,629,828,608 bytes; download73,400,320 bytes unchanged.
+[Paired evidence](evidence/llama-extension-context512-pair01/comparison.json).
+These one-shot trajectories do not establish repeated512-token performance.
+
+Four of the five planned pairs are independently accepted. The final1024-input
+full-grid run is active under the same frozen parent1318677. The separate
+EOS-aware client CPU-reference investigation is documented in
+[standard generation review](standard-generate-review.md); it does not replace
+or upgrade any result in this fixed-source matrix.
