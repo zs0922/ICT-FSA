@@ -227,7 +227,7 @@ finite logits/argmax, exact native repeats, EOS or configured output-bound
 termination, per-layer query/cache progression and every head's schedule,
 tiles/output blocks/upload/download bytes. Equal aggregate counts cannot hide
 unbalanced heads. It recomputes logit errors (mean-reduction comparison allows
-8 float32 ULP relative for audit-thread reduction order only). This is not an
+8×float32 machine epsilon relative for audit-thread reduction order only). This is not an
 FPGA arithmetic tolerance change. FPGA audit independently reloads the local
 reference copy and compares all three file fingerprints to the run's record.
 
