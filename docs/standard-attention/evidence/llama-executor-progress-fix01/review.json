@@ -1,0 +1,12 @@
+{
+  "status": "targeted_tests_pass",
+  "tests": 4,
+  "old_frozen_source": "7104ff5e",
+  "regression_check": "new running-phase test fails old executor at prerequisites_checked != running; passes corrected source",
+  "scope": "mocked launch/progress and failure retention; no new board fault experiment",
+  "currently_running_executor": "7104ff5e unchanged; use live process/log until a pair finishes",
+  "source_hashes": {
+    "run_llama_extension.py": "4771abbe879ccee263a86e603e191e57727f9ae72043dc4639eabd205abb4247",
+    "test_llama_extension.py": "76ea3252a9dafcbcc8be35a20aa7c4476106eddb0e6ada4d98187b533df79f07"
+  }
+}

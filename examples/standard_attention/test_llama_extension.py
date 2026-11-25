@@ -38,6 +38,28 @@ class Tests(unittest.TestCase):
                 with patch.object(sys,'argv',['runner','--plan',str(path),'--benchmark-root',tmp,'--review-out',str(root/'review.json'),'--execute']),patch.object(runner,'compare_benchmark',side_effect=ValueError('missing prerequisite')),patch.object(runner.subprocess,'run') as launch:
                     with self.assertRaises(ValueError):runner.main()
                     launch.assert_not_called()
+    def test_running_phase_saved_before_software_and_board_launch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);plan=self.fixture(root);p=root/'plan.json';p.write_text(json.dumps(plan));review=root/'review.json'
+            observed=[]
+            def child(command,**kwargs):
+                state=json.loads(review.read_text());observed.append(state)
+                self.assertEqual(state['status'],'running')
+                if 'run_pretrained_emulation.py' in command[2]:
+                    self.assertFalse(state['device_access'])
+                    self.assertEqual(state['active_phase']['kind'],'software')
+                    out=Path(command[command.index('--out')+1]);out.mkdir()
+                    (out/'summary.json').write_text(json.dumps(dict(native_token_ids=[0]*16,emulated_teacher_forced_argmax=[0]*16,emulated_free_token_ids=[0]*16,prompt_token_ids=[list(range(32))])))
+                else:
+                    self.assertTrue(state['device_access'])
+                    self.assertEqual(state['active_phase'],dict(kind='board',case='decode32-out16',mode='full'))
+                    raise subprocess.CalledProcessError(1,command)
+            args=['runner','--plan',str(p),'--benchmark-root',tmp,'--review-out',str(review),'--execute']
+            with patch.object(sys,'argv',args),patch.object(runner,'compare_benchmark',return_value={'status':'mocked_prerequisite'}),patch.object(runner.subprocess,'run',side_effect=child):
+                with self.assertRaises(subprocess.CalledProcessError):runner.main()
+            self.assertEqual(len(observed),2)
+            state=json.loads(review.read_text());self.assertEqual(state['status'],'failed');self.assertTrue(state['device_access'])
+
     def test_dry_run_and_failed_software_do_not_touch_board(self):
         for execute in (False,True):
             with self.subTest(execute=execute),tempfile.TemporaryDirectory() as tmp:

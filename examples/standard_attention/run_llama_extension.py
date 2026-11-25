@@ -77,6 +77,9 @@ def main():
     with a.review_out.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
     if not a.execute:
         print('CHECKED: frozen plan and repeated prerequisites; zero board access');return
+    report.update(status='running',active_phase=None,
+        device_access_scope='conservative possible access once board subprocess starts; participation requires per-case traces')
+    a.review_out.write_text(json.dumps(report,indent=2)+'\n')
     try:
         for i in range(0,len(entries),2):
             pair=entries[i:i+2]
@@ -87,6 +90,8 @@ def main():
                     '--model','llama-instruct','--snapshot',cmd[cmd.index('--snapshot')+1],
                     '--out',out,'--prompt',e['prompt'],'--new-tokens','16','--threads','4']
                 if '--chat-template' in cmd:software.append('--chat-template')
+                report['active_phase']=dict(kind='software',case=e['name'])
+                a.review_out.write_text(json.dumps(report,indent=2)+'\n')
                 print('START software',e['name'],flush=True);verify_sources(plan);execute(software,out)
                 s=json.loads((Path(out)/'summary.json').read_text())
                 if not s['native_token_ids']==s['emulated_teacher_forced_argmax']==s['emulated_free_token_ids']:
@@ -94,9 +99,13 @@ def main():
                 if s['prompt_token_ids']!=[e['prompt_token_ids']]:raise ValueError('software prompt changed')
             for e in pair:
                 print('START board',e['name'],e['mode'],flush=True)
-                verify_sources(plan);report['device_access']=True;execute(e['command'],e['out'])
+                verify_sources(plan);report['device_access']=True
+                report['active_phase']=dict(kind='board',case=e['name'],mode=e['mode'])
+                a.review_out.write_text(json.dumps(report,indent=2)+'\n')
+                execute(e['command'],e['out'])
                 review_case(e)
             report['pairs'].append(compare(pair[0]['out'],pair[1]['out']))
+            report['active_phase']=None
             print('CHECKED pair',pair[0]['name'],flush=True)
             a.review_out.write_text(json.dumps(report,indent=2)+'\n')
         report['status']='five_pairs_checked_pending_independent_audit'

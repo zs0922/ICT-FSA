@@ -183,3 +183,20 @@ never extract over the running runtime. [Per-file manifest](evidence/llama-exten
 The full host suite at this source pin passes114 tests;
 [record](evidence/llama-extension-delivery01/review.json). Physical fault/reset
 recovery is still a separate unverified boundary.
+
+### Progress-record correction for future tool versions
+
+The currently running frozen7104ff5e executor writes its aggregate review after
+a complete pair, so before the first pair finishes it can still show
+`prerequisites_checked`/`device_access=false` while its board child is running.
+Treat that as stale progress, not proof of no device use. Inspect actual parent/
+child processes, console phase logs and per-case files. Its terminal/pair checks
+remain separate from this recording delay.
+
+The corrected current source writes `running` and the active software/board
+phase before each subprocess; possible device access is recorded before board
+launch and retained after failure. This conservative flag does not prove FPGA
+completion; per-case traces do. Focused tests pass and the new progress test
+fails the old version for the intended reason.
+[Review](evidence/llama-executor-progress-fix01/review.json).
+This fix is local only and has not been applied over the running frozen tools.
