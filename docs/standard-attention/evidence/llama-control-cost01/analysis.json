@@ -1,0 +1,44 @@
+{
+  "source_commit": "e8ff17ed",
+  "input_tokens": 128,
+  "output_tokens": 4,
+  "samples": 10,
+  "request_mean_seconds": 37.0580098425984,
+  "parts": {
+    "prepare_seconds": {
+      "mean_seconds": 1.3624841302109416,
+      "fraction_pct": 3.676625204639991
+    },
+    "upload_seconds": {
+      "mean_seconds": 4.1079455965897065,
+      "fraction_pct": 11.08517595531425
+    },
+    "control_submit_seconds": {
+      "mean_seconds": 13.01621453834232,
+      "fraction_pct": 35.123889797719535
+    },
+    "control_wait_seconds": {
+      "mean_seconds": 8.805341337429127,
+      "fraction_pct": 23.760966589488394
+    },
+    "download_seconds": {
+      "mean_seconds": 0.5866966997185955,
+      "fraction_pct": 1.583184586032961
+    },
+    "head_other_seconds": {
+      "mean_seconds": 2.5257447769879917,
+      "fraction_pct": 6.815651427898952
+    },
+    "outside_head_seconds": {
+      "mean_seconds": 6.653582763319719,
+      "fraction_pct": 17.954506438905916
+    }
+  },
+  "tiles_per_request": 46592,
+  "submit_api_operations_per_tile": 56,
+  "submit_api_operations_per_request": 2609152,
+  "submit_mean_us_per_tile": 279.36586835384446,
+  "wait_mean_us_per_tile": 188.98826702929958,
+  "method": "means over identical10 measured requests; residuals computed by subtraction; not summing medians",
+  "scope": "host API timing/operation count; not pure hardware cycles, syscall count or PCIe TLP count"
+}

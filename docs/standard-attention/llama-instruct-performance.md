@@ -64,3 +64,45 @@ remains pending. No predicted improvement is presented as measured.
 
 Commands: [Llama reproduction](llama-instruct-reproduction.md).
 Numerical scope and fixed-date chat: [Llama acceptance](llama-instruct-acceptance.md).
+
+## Measured control-path costs (full-grid128→4)
+
+The following are **means of the same ten requests**, so additive residuals
+are valid; sums of independent medians would not give this decomposition.
+
+| Host timing region | Mean seconds | Share of request |
+|---|---:|---:|
+| Head preparation | 1.3625 | 3.68% |
+| DMA upload calls | 4.1079 | 11.09% |
+| Descriptor submit | 13.0162 | 35.12% |
+| Completion wait/poll | 8.8053 | 23.76% |
+| Output download calls | 0.5867 | 1.58% |
+| Other time inside single-head region | 2.5257 | 6.82% |
+| Outside single-head regions | 6.6536 | 17.95% |
+| Request | 37.0580 | 100% |
+
+The last two rows before total are residuals, not newly instrumented stages.
+Outside-head time includes model operations, conversion, grouped validation,
+stacking and framework work; it cannot all be assigned to MLP or Python packing.
+Completion wait includes hardware progress plus polling/MMIO/scheduling; it
+is not an FPGA execution counter. No cycles/bubble claim follows.
+
+`mmio.py::DescriptorPort.submit`, frozen `e8ff17ed`, writes26 descriptor words
+and reads each back because `XDMATransport.observable_write_response=False`.
+Together with idle/START/submitted-job/post-START-state checks, each healthy
+submit makes27 writes and29 reads =56 MMIO API operations. At46,592 tiles, that
+is2,609,152 submit operations/request, excluding completion/ACK operations,
+initial capability checks and polling retries. Average submit279.37us/tile;
+wait188.99us/tile. These are software API operation counts, not syscall or
+PCIe TLP counts. Two upload calls/tile additionally produce93,184 DMA writes;
+5632 output blocks produce5632 download calls.
+
+This supports prioritizing control granularity and submission overhead after
+the baseline matrix completes. Preserve shadow/readback/start validation in
+any same-bitstream optimization; do not remove checks or cache shadow state
+across unobserved reset epochs. A native ordered batch helper could reduce
+Python crossings while retaining the exact checked protocol; it still performs
+PCIe readbacks and needs fault/interrupt validation. A hardware descriptor
+queue/fetcher is a separate RTL/image stage and must be validated independently.
+Neither optimization is implemented or assigned a projected speedup here.
+[Derived data](evidence/llama-control-cost01/analysis.json).
