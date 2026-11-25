@@ -106,3 +106,30 @@ No automatic reset/retry/fallback is implemented. Process exit or closing a file
 descriptor does not establish outstanding AXI/DMA cancellation. See
 [exception/reset coverage](exception-reset-coverage.md) for the physical recovery
 boundary and [current Llama acceptance](llama-instruct-acceptance.md) for results.
+
+## Plan the remaining finite numerical matrix
+
+`plan_llama_extension.py` generates ten explicit full/prefix commands:32-input
+16-output decode,45-input16-output fixed-date chat, and256/512/1024-input
+four-output contexts. It reads/validates model and image files and tokenizer;
+it never opens the device or executes a command. The planner itself was added
+after the frozen runtime pin; use its current checked-out source path with the
+frozen `--runtime` below. Do not modify the runtime in place.
+
+```bash
+# TOOLS is a separate checkout containing plan_llama_extension.py.
+"$PY" "$TOOLS/examples/standard_attention/plan_llama_extension.py" \
+  --runtime "$R" --snapshot "$SNAP" --bitstream "$BIT" \
+  --python "$PY" --results-root "$R/extension-results-FRESH-NAME" \
+  --device xdma0 --bdf 0000:18:00.0 \
+  --bit-sha256 91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43 \
+  --out "$R/extension-plan-FRESH-NAME.json"
+```
+
+Before execution finish and independently audit the current32/128 repeated
+performance runs. Verify planned runtime source hashes, token IDs and budgets.
+Execute generated command lists serially without shell interpolation, stop on
+failure/divergence, then review both modes with `compare_prefix_model.py`.
+All budgets are per trajectory; teacher-forced plus free doubles transfers.
+The largest paired context requires approximately51.3GiB upload. Do not
+substitute a smaller workload and claim the1024-input gate has passed.

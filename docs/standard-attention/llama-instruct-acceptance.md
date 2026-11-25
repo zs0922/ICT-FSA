@@ -138,3 +138,13 @@ change is subject to session drift; it does not establish robust speedup.
 remains running. Remaining numerical coverage is explicitly budgeted in
 [the finite extension plan](llama-remaining-numerical-plan.json); it has not
 been launched and does not count as acceptance.
+
+## Finite extension planner
+
+`plan_llama_extension.py` now emits the ten planned commands without device
+access. Its explicit model dimensions and tokenized workloads were checked
+locally using the actual SHA-pinned tokenizer files (not weights): all requested
+32/45/256/512/1024 input counts, one BOS, output counts and full/prefix/chat
+flags match. [Planner review](evidence/llama-extension-planner01/review.json).
+This is a planning/tokenization check only. The current128-token repeated
+benchmark must finish and be independently accepted before those jobs launch.
