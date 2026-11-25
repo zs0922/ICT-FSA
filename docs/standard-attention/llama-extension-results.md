@@ -8,8 +8,8 @@ performance or EOS-aware model-quality benchmarks.
 | Case | State | Full→prefix tiles per trajectory | Maximum FPGA/CPU logit error |
 |---|---|---:|---:|
 | 32-input/16-output decode | Independently accepted | 25,088→24,576 | 0.00874329 |
-| Fixed-date45-input/16-output chat | Software running | Pending | Pending |
-| 256-input/4-output | Queued | Pending | Pending |
+| Fixed-date45-input/16-output chat | Independently accepted | 33,792→32,256 | 0.01970196 |
+| 256-input/4-output | Full-grid running | Pending | Pending |
 | 512-input/4-output | Queued | Pending | Pending |
 | 1024-input/4-output | Queued | Pending | Pending |
 
@@ -35,3 +35,24 @@ per-case files establish progress; frozen7104ff5e aggregate JSON updates only
 after pairs and can retain stale progress labels while running. Its future
 progress-record correction is separately committed73774764 and has not been
 applied over the running tools. No board reset/programming occurred.
+
+## 45-input/16-output fixed-date chat
+
+Software and actual FPGA trajectories independently pass, with256 layer calls
+per FPGA trajectory, all16 CPU/emulated/FPGA tokens matching, finite saved
+logits and source hashes checked. Full/prefix native/teacher/free corresponding
+logits are bitwise equal; maximum FPGA/CPU logit difference0.01970196.
+Full33,792→prefix32,256 tiles; upload276,824,064→264,241,152 bytes;
+download37,748,736 bytes unchanged.
+[Paired evidence](evidence/llama-extension-chat45-pair01/comparison.json).
+
+The first seven generated tokens decode as `The capital of France is Paris.`;
+token8 is128009 (`<|eot_id|>`), included in the pinned generation-config EOS
+list. The fixed16-token numerical benchmark deliberately continues afterward:
+`<|start_header_id|>assistant<|end_header_id|>\n\nThat's correct.`
+This continuation is not a new user conversation or a complete-answer quality
+measurement. Preserve these original fixed-count results and timing boundaries.
+Standard framework generation stopping at EOS remains a separate client-level
+acceptance item; the attention arithmetic and mask tests do not prove it.
+
+The serialized board matrix has now entered256-input full-grid verification.

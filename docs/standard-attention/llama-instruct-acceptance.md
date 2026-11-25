@@ -203,3 +203,13 @@ The frozen tools and model runtime sources remain unchanged.
 FPGA/CPU logit error0.00874329.
 [Finite extension results](llama-extension-results.md). The driver continues
 serially with fixed-date chat software then board verification.
+
+## Chat16-output pair accepted and EOS boundary observed
+
+The second longer-generation pair passes independent software/FPGA source,
+logit and exact-traffic review. All16 tokens match; maximum logit error0.01970196.
+[Chat details](llama-extension-results.md). The pinned model emits EOT at
+generated token8, while the fixed-count benchmark continues to16. Keep this
+numerical baseline distinct from EOS-aware generation; add framework-level
+stop validation before claiming that client behavior.256-input verification
+is now running, larger cases remain queued.
