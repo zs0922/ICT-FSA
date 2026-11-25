@@ -1,0 +1,13 @@
+{
+  "status": "same_source_repeat_matches_old_reference",
+  "source": "55db7490",
+  "run": "software-chat-generate-attempt02",
+  "native_and_backend_logits_equal_old_86146a10": true,
+  "generated_tokens": 8,
+  "eos_token": 128009,
+  "attention_dispatches": 128,
+  "emulated_tiles": 17408,
+  "fpga_calls": 0,
+  "outlier": "55db7490/software-chat-generate-attempt01 retained; cause unresolved",
+  "next_gate": "strict native-reference consistency before new FPGA generate client opens device; no tolerance relaxation"
+}

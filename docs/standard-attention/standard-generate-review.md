@@ -129,3 +129,15 @@ explain the observed larger discrepancy.
 The same frozen55db7490 client is now rerun into `software-chat-generate-attempt02`.
 Cause and cross-process native reproducibility remain unverified. This does
 not change the archived fixed-token measurements or certify a new FPGA client.
+
+## Same-source repeat result
+
+`55db7490/software-chat-generate-attempt02` completed with eight EOS-terminated
+tokens,128 software dispatches and17,408 emulated tiles. Both native and
+backend saved logits are bitwise equal to the earlier86146a10 run.
+[Independent review](evidence/standard-generate-native-repeat02/review.json).
+The first55db7490 run's CPU difference remains retained and unexplained;
+this repeat does not establish universal cross-process determinism. No
+tolerance was relaxed and no record was replaced. Before actual FPGA
+`generate()` acceptance, add a strict CPU reference-consistency gate that
+can stop before device open if this discrepancy recurs.
