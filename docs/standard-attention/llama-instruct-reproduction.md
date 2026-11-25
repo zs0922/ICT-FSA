@@ -133,3 +133,28 @@ failure/divergence, then review both modes with `compare_prefix_model.py`.
 All budgets are per trajectory; teacher-forced plus free doubles transfers.
 The largest paired context requires approximately51.3GiB upload. Do not
 substitute a smaller workload and claim the1024-input gate has passed.
+
+## Execute a reviewed extension plan
+
+The separate tool `run_llama_extension.py` checks the finite matrix, fresh output
+paths and source hashes, then recomputes the32/128 repeated prerequisite reviews
+from raw samples/logits. Without `--execute` it never starts a subprocess or
+opens the device. This check will fail while the128-token results are incomplete.
+
+```bash
+"$PY" "$TOOLS/examples/standard_attention/run_llama_extension.py" \
+  --plan "$R/extension-plan-FRESH-NAME.json" --benchmark-root "$R" \
+  --review-out "$R/extension-preflight-FRESH-NAME.json"
+# Only after preflight succeeds and the current board worker has exited:
+"$PY" -u "$TOOLS/examples/standard_attention/run_llama_extension.py" \
+  --plan "$R/extension-plan-FRESH-NAME.json" --benchmark-root "$R" \
+  --review-out "$R/extension-execution-FRESH-NAME.json" --execute
+```
+
+Use distinct fresh preflight/execution review names. New16-token decode/chat
+trajectories first pass software emulation. Each board case is then checked
+against its prompt IDs and exact dispatch/tile/byte budget; each completed
+full/prefix pair must pass saved-logit comparison before the next pair starts.
+Any error/interrupt records failed status and stops without reset, retry or
+software fallback. Executor admission/failure tests use mocked comparisons and
+model subprocesses; they do not establish real board failure recovery.

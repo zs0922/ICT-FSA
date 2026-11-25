@@ -148,3 +148,14 @@ locally using the actual SHA-pinned tokenizer files (not weights): all requested
 flags match. [Planner review](evidence/llama-extension-planner01/review.json).
 This is a planning/tokenization check only. The current128-token repeated
 benchmark must finish and be independently accepted before those jobs launch.
+
+## Serial extension executor prepared
+
+`run_llama_extension.py` recomputes32/128 repeated prerequisite reviews from
+raw evidence, verifies frozen runtime/MMIO hashes, refuses existing outputs,
+checks expected workload/budget/mode before launch, and stops on first failure.
+New16-output cases pass software emulation first. Both modes are reviewed using
+exact prompt/traffic/logit checks before proceeding. Two mocked tests pass
+(five admission rejection subcases plus dry-run/first-software-failure checks).
+[Evidence](evidence/llama-extension-executor01/review.json). Actual extension
+execution has not started; this does not certify physical fault recovery.

@@ -1,0 +1,10 @@
+{
+  "status": "mocked_admission_and_failure_tests_pass",
+  "tests": 2,
+  "scope": "five rejection subcases plus dry run and failed first software subprocess; zero physical device access",
+  "sources": {
+    "run_llama_extension.py": "c51d63f8dfa9fc6d04c66b9ea5bd66cd6c0cdb1f4470b9ebbbdf2ed84cabcc1f",
+    "test_llama_extension.py": "1c93b48f21754e6989d1e4e590bde74ac4f4560a7342bdfe5b88d91247cdc83b"
+  },
+  "actual_matrix_execution": "not_started; current performance prerequisite still running"
+}
