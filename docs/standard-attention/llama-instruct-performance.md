@@ -45,11 +45,22 @@ remain on151 under `standard-attention-runtime-e8ff17ed` and are hash-indexed.
 No hardware cycle or bubble measurement is available. Control wait includes
 host polling and latency and must not be reported as pure hardware time.
 
-## Pending128-input/4-output pair
+## Completed128-input/4-output full-grid mode; prefix pending
 
-The same frozen serial driver started `benchmark-in128-out4-full-attempt01` after
-the32-token pair passed its on-server checker. Full/prefix independent acceptance
-remains pending; no projected numbers are presented as measurements.
+The full-grid run completed all28 protocol samples and final trajectories.
+Independent raw protocol, finite timing/boundary, exact64-dispatch/46,592-tile/
+381,681,664-upload-byte/23,068,672-download-byte checks pass for each FPGA
+trajectory. All10 measured CPU/FPGA pairs match tokens, and saved-logit/source
+audit passes. Maximum logit error0.00912571.
+
+| Backend | Request P50 s | TTFT P50 s | Generated tokens/s |
+|---|---:|---:|---:|
+| CPU | 4.371389 | 3.395606 | 0.893049 |
+| FPGA attention + host model | 38.042542 | 26.519945 | 0.107939 |
+
+[Raw evidence and audit](evidence/llama-benchmark128-full01/audit.json).
+The prefix run has started under the same serial driver; full/prefix comparison
+remains pending. No predicted improvement is presented as measured.
 
 Commands: [Llama reproduction](llama-instruct-reproduction.md).
 Numerical scope and fixed-date chat: [Llama acceptance](llama-instruct-acceptance.md).

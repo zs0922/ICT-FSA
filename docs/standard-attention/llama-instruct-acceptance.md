@@ -159,3 +159,11 @@ exact prompt/traffic/logit checks before proceeding. Two mocked tests pass
 (five admission rejection subcases plus dry-run/first-software-failure checks).
 [Evidence](evidence/llama-extension-executor01/review.json). Actual extension
 execution has not started; this does not certify physical fault recovery.
+
+## 128-input repeated full-grid result
+
+The full-grid128→4 mode is now independently accepted:10 measured token pairs
+match CPU, all28 protocol rows and final logits/source/traffic checks pass.
+CPU request P504.371389s versus FPGA38.042542s; FPGA throughput0.107939tokens/s.
+[Evidence](evidence/llama-benchmark128-full01/audit.json). Prefix mode is running;
+no paired performance decision is made yet.
