@@ -111,3 +111,21 @@ After the cleanup correction, the complete host software suite passes120 tests
 in14.924s. The final suite also checks the conservative workspace-reuse marker
 after an artifact error with possible device access. This software result does
 not certify physical quiescence or upgrade the earlier86146a10 model run.
+
+## Native reference discrepancy retained for investigation
+
+After the cleanup-only55db7490 change, a fresh real-weight software run retained
+the same eight selected tokens/EOS and bitwise-equal emulated-backend logits,
+but its native eager reference differs from86146a10 by up to0.00242805.
+Common provenance/model files/prompt tokens match; only the client source
+hash differs (cleanup code). A proposed cross-run bitwise check failed; no
+tolerance was relaxed and the result was not replaced.
+
+A separate same-model CPU probe performed three4-thread calls (including after
+a1-thread call): all three reproduce the old native logits bitwise. The1-thread
+call differs by at most0.00002861, so changing thread count alone does not
+explain the observed larger discrepancy.
+[Raw records, probe and review](evidence/standard-generate-native-difference01/review.json).
+The same frozen55db7490 client is now rerun into `software-chat-generate-attempt02`.
+Cause and cross-process native reproducibility remain unverified. This does
+not change the archived fixed-token measurements or certify a new FPGA client.

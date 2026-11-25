@@ -1,0 +1,35 @@
+{
+  "status": "native_cross_run_bitwise_difference_under_investigation",
+  "old_source": "86146a10",
+  "new_source": "55db7490",
+  "new_run": "software-chat-generate-attempt01",
+  "output_token_ids_and_eos_match": true,
+  "native_cross_run_max_abs": [
+    0.0020236968994140625,
+    0.0018796026706695557,
+    0.0024280548095703125,
+    0.0013473033905029297,
+    0.0020608901977539062,
+    0.001811981201171875,
+    0.002115786075592041,
+    0.0018742680549621582
+  ],
+  "backend_cross_run_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "probe_vs_old_native": {
+    "four-a": 0.0,
+    "four-b": 0.0,
+    "one": 2.86102294921875e-05,
+    "four-c": 0.0
+  },
+  "conclusion": "three4-thread probe calls reproduce old native exactly; thread1 differs2.86e-5, insufficient to explain new run2.43e-3; cause unresolved; same-source rerun launched; no tolerance relaxation or replaced result",
+  "scope": "CPU software reference investigation; no FPGA failure asserted"
+}

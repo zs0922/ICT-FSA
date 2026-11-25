@@ -1,0 +1,107 @@
+{
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "attention": "eager",
+  "matmul_precision": "highest",
+  "mkldnn_enabled": true,
+  "deterministic_algorithms": false,
+  "cpu_capability": "AVX512",
+  "records": [
+    {
+      "name": "four-a",
+      "threads": 4,
+      "seconds": 5.219832672999473,
+      "token_ids": [
+        791,
+        6864,
+        315,
+        9822,
+        374,
+        12366,
+        13,
+        128009
+      ],
+      "stop_reason": "eos",
+      "eos_token_ids": [
+        128001,
+        128008,
+        128009
+      ],
+      "max_new_tokens": 16,
+      "input_tokens": 45,
+      "attention_mask_explicit": true
+    },
+    {
+      "name": "four-b",
+      "threads": 4,
+      "seconds": 4.821309602994006,
+      "token_ids": [
+        791,
+        6864,
+        315,
+        9822,
+        374,
+        12366,
+        13,
+        128009
+      ],
+      "stop_reason": "eos",
+      "eos_token_ids": [
+        128001,
+        128008,
+        128009
+      ],
+      "max_new_tokens": 16,
+      "input_tokens": 45,
+      "attention_mask_explicit": true
+    },
+    {
+      "name": "one",
+      "threads": 1,
+      "seconds": 10.840059912996367,
+      "token_ids": [
+        791,
+        6864,
+        315,
+        9822,
+        374,
+        12366,
+        13,
+        128009
+      ],
+      "stop_reason": "eos",
+      "eos_token_ids": [
+        128001,
+        128008,
+        128009
+      ],
+      "max_new_tokens": 16,
+      "input_tokens": 45,
+      "attention_mask_explicit": true
+    },
+    {
+      "name": "four-c",
+      "threads": 4,
+      "seconds": 4.827473157987697,
+      "token_ids": [
+        791,
+        6864,
+        315,
+        9822,
+        374,
+        12366,
+        13,
+        128009
+      ],
+      "stop_reason": "eos",
+      "eos_token_ids": [
+        128001,
+        128008,
+        128009
+      ],
+      "max_new_tokens": 16,
+      "input_tokens": 45,
+      "attention_mask_explicit": true
+    }
+  ]
+}
