@@ -1,20 +1,24 @@
 # Current acceptance audit: goal remains incomplete
 
-Updated after the six-case prepared-GQA comparison, six full-grid long-context
-checks, four Qwen/DeepSeek causal-prefix repeated pairs and both Llama Instruct
-repeated pairs. The first32-input/16-output Llama generation pair also passes;
-chat16-output and256/512/1024 contexts are running/queued. Historical pre-board absence claims are
-superseded by the actual evidence below. No new image was programmed by the agent.
+The Qwen/DeepSeek prepared-GQA comparison, six paired long contexts, eight
+diverse-prompt board pairs and four prefix repeated performance pairs are complete.
+Llama Instruct also passes both repeated32/128 pairs, both16-output decode/chat
+pairs and256/512-input pairs. Its1024-input pair remains active.
+EOS-aware `generate()` passes repeated-native software validation; deferred
+FPGA full/prefix calls wait for the current matrix to exit and pass rechecks.
+No new image was programmed by the agent.
 
 | Requirement | Authoritative evidence | Current verdict and remaining scope |
 |---|---|---|
 | Standard attention semantics | Current unit/core/startup/1024-KV recurrence, complete Qwen1792/DeepSeek1344 captured-input RTL replays, independent FP64 tile checks; eight actual board cases | Verified within documented numeric/FTZ domain, causal prefill/decode, dimensions16/64/128 and tested tails. Not arbitrary mask or unrestricted numerical-domain support |
 | Exceptions and reset | `exception-reset-coverage.md`, current core and121 PV reset scenarios, generated PCIe/ResetWrangler simulations, six prepared-GQA fault injections, and `evidence/posix-interrupt01` real SIGINT tests | Digital/component and host poison behavior verified, including ten real SIGINT cases with emulated transport. This does not verify interruption of actual DMA/MMIO. Physical transport faults, outstanding-DMA quiescence, coordinated recovery and PCIe/HBM retraining unverified. No automatic reset authorized or performed |
 | Whole-board implementation | `evidence/pv-bank-swap-bitstream-export`: routed setup/hold/pulse, route, DRC,14 bus-skew checks, bounded CDC review and successful bitgen | Experimental physical gate passes; the same image is operator-loaded and has actual numerical board evidence. Production CDC/reset assumptions remain explicit |
-| Actual model integration | `board-results-151.md`, `expanded-baseline.md`; pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B weights, teacher-forced saved logits and free generation | Actual FPGA outputs feed model computation, with dispatch/completion records and no hidden fallback. User-provided Llama-3.2-1B-Instruct passes6/32/128 input and fixed-date chat full/prefix trajectories; both32/128 repeated Llama performance pairs pass independent review |
+| Actual model integration | `board-results-151.md`, `expanded-baseline.md`; pinned Qwen3-0.6B and DeepSeek-R1-Distill-Qwen-1.5B weights, teacher-forced saved logits and free generation | Actual FPGA outputs feed model computation, with dispatch/completion records and no hidden fallback. User-provided Llama-3.2-1B-Instruct passes6/32/128 input and fixed-date chat full/prefix trajectories; both32/128 repeated Llama performance pairs pass independent review;16-output decode/chat and256/512-input pairs also pass |
 | Numerical acceptance | Six completed cases, all60 measured CPU/FPGA pairs token-matching; independently rechecked saved same-context logits and source hashes | Tested short,32 and128-token inputs with8/16 fixed generated tokens; Both models’256→4,512→4 and1024→4 also independently pass (context-extension.md). Limited workload agreement is not broad model-quality acceptance; broader prompts and longer contexts remain |
 | Performance baseline | `evidence/expanded-baseline-complete01/summary.csv` and per-case raw compressed samples | Complete frozen baseline with10 measured requests/backend,3 warmups and separate cold requests. FPGA path slower than CPU in all six cases. TTFT,ITL,TPOT,request latency,throughput and stage costs retained; no hardware cycle/bubble measurement |
 | Host optimization acceptance | Candidate255c05b1 vectorized layout and invocation-local GQA preparation reuse; `evidence/prepared-gqa-board-attention01` | Eight actual attention cases pass; matched six-case candidate model measurement completed and retained for further experimental use; see prepared-gqa-acceptance.md. All observed request medians improve, with explicit CPU drift and slower-than-CPU limits |
+| EOS-aware framework client | [Standard generation](standard-generate-review.md), [strict reference](evidence/generate-native-reference01/review.json) | Actual Llama weights stop at token8 EOT in CPU/software mode,128 attention calls; current FPGA generate worker is waiting, so no FPGA EOS acceptance yet |
+| CPU reference integrity | Retained [native discrepancy](evidence/standard-generate-native-difference01/review.json), [matching repeat](evidence/standard-generate-native-repeat02/review.json), strict double-native and pinned-reference gates | One CPU reference outlier remains unexplained; no tolerance relaxed or record replaced. New gate verifies exact current repeats/reference before device open.124 host tests pass; independent result-auditor tests and real software evidence pass separately |
 | Reproduction and delivery | `source-reproduction.md`, `pretrained-board-runner.md`, frozen runtime/source/image hashes and retained evidence | Experimental source-to-image/model test entries available. Reproduction documentation links the final candidate decision and separate frozen-host setup; no claim of production recovery acceptance |
 | Preservation and publishing | Separate baseline/candidate runtimes and output directories; local commits | Existing source/build/results retained; no push, no automatic programming |
 
@@ -39,19 +43,40 @@ coverage, not broad model quality.
 
 ## Remaining work in order
 
-1. Six-case candidate matrix and strict comparison completed; retention is limited
-   to the tested experimental scope. Preserve both versions and the full report.
-2. Extend model numerical/quality and context coverage with explicit scope and
-   cost budgeting. Both models’256/512/1024 saved trajectories now pass independent review; diverse-prompt software passes remain separate
-   from the now completed eight-pair board prompt coverage. Neither replaces broad model-quality tests.
-3. User provided Llama-3.2-1B-Instruct (distinct from the original base target).
-   First actual6/32/128-input FPGA pairs pass; see [Llama acceptance](llama-instruct-acceptance.md).
-   Fixed-date chat now passes; both32/128 repeated performance pairs pass; longer decode and larger contexts remain to validate.
-4. Develop and verify a coordinated recovery procedure before any real physical
-   fault/reset experiment. Preserve the explicit unverified boundary meanwhile;
-   do not infer cancellation from process exit or reset only the compute core.
-5. Publish final local evidence/README updates without pushing or replacing old
-   artifacts. The full objective is not complete at this checkpoint.
+1. Complete the actual Llama1024-input full/prefix processes and independently
+   audit their saved trajectories, source hashes and exact traffic. Four of five
+   finite extension pairs pass; preserve any failure rather than replacing the
+   planned workload. See [extension results](llama-extension-results.md).
+2. After that matrix exits successfully, the frozen deferred worker rechecks
+   every pair, source/reference hashes, same boot and idle device mapping. Its
+   two EOS-aware FPGA calls must pass the CPU gate, actual dispatch/traffic/
+   saved-logit checks and independent [generation auditor](standard-generate-review.md).
+   Queued work is not acceptance.
+3. Consolidate final local evidence/README/checksums and preserve all original
+   measurements. Native CPU outlier cause remains unverified; the gate prevents
+   silent use of a drifting reference. No push or production release is implied.
+4. Physical fault/quiescence, coordinated recovery and PCIe/HBM retraining remain
+   explicitly unexecuted. No reset/programming is authorized. Closing a process
+   is not proof of cancellation. Retain [the boundary](exception-reset-coverage.md);
+   software/component tests cannot certify these physical steps.
+
+The full objective remains incomplete while the matrix and FPGA EOS checks run.
+
+## Rechecked foundation records
+
+The archived current-package PV log reports121 resets (including85 arithmetic
+phase and3 output-prefetch reset/restart cases). Generated startup log reports
+150:100 independently phased clocks,119 blocked-before-ready checks and
+concurrent synthetic XDMA traffic. These are digital tests. The export
+qualification records package`f91a08048b77b3cb80e990ae33dea1c6dc8cbb936591f8a363c4fb45f30b2e49`,
+Qwen1792/DeepSeek1344 captured replays, routed setup/hold/pulse pass and14
+bus-skew passes. Actual files were re-read at this checkpoint.
+
+`qualification.json` and `experiment.json` retain `board_tested=false` from
+the export/pre-board stage. Later actual board/model evidence is separate;
+those historical records are not rewritten to claim later acceptance.
+Physical source`fa8d586c533398c2ed31a66bf5ef022d1d6d5975`, model host
+runtimes`e8ff17ed`/`a5374b15` and current audit tools are distinct pins.
 
 ## Recent evidence delivery check
 
