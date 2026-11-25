@@ -9,8 +9,8 @@ performance or EOS-aware model-quality benchmarks.
 |---|---|---:|---:|
 | 32-input/16-output decode | Independently accepted | 25,088→24,576 | 0.00874329 |
 | Fixed-date45-input/16-output chat | Independently accepted | 33,792→32,256 | 0.01970196 |
-| 256-input/4-output | Full-grid running | Pending | Pending |
-| 512-input/4-output | Queued | Pending | Pending |
+| 256-input/4-output | Independently accepted | 157,184→95,744 | 0.00913334 |
+| 512-input/4-output | Full-grid running | Pending | Pending |
 | 1024-input/4-output | Queued | Pending | Pending |
 
 ## 32-input/16-output decode
@@ -56,3 +56,14 @@ Standard framework generation stopping at EOS remains a separate client-level
 acceptance item; the attention arithmetic and mask tests do not prove it.
 
 The serialized board matrix has now entered256-input full-grid verification.
+
+## 256-input/4-output context
+
+Independent saved-logit, source-hash and exact-traffic review passes. All four
+CPU/FPGA tokens match; corresponding full/prefix native/teacher/free logits
+are bitwise equal. Maximum same-context logit error0.00913334. Each trajectory
+contains64 actual layer calls. Full157,184→prefix95,744 tiles;
+upload1,287,651,328→784,334,848 bytes; download39,845,888 bytes unchanged.
+[Paired evidence](evidence/llama-extension-context256-pair01/comparison.json).
+This is a one-shot numerical/traffic result, not a repeated performance claim.
+The existing frozen matrix has entered512-token full-grid verification.
