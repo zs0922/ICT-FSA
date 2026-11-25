@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "full_tests": 124,
+  "seconds": 14.786,
+  "scope": "native repeat/reference corruption rejection, missing FPGA reference rejection, mismatch before any backend constructor; full host regression; no physical fault test",
+  "source_parent": "ea3d954a",
+  "sources": {
+    "generation_reference.py": "078c085a5a5a3dda0fe606f15eb3ac9d1ee1f59f3ba378ffba4582ed42dbf110",
+    "run_pretrained_generate.py": "2f5e8af53bc9b6aec30fecf5bd4398b7503920d6b4ec47c9ee615e88b8bcd439",
+    "test_generation_reference.py": "46afbca2991775e2efad5529c2c886469a04f114551dc9c05567c99d41fd582d"
+  }
+}

@@ -53,6 +53,7 @@ For actual FPGA, use another fresh output:
   --mode fpga --model llama-instruct --snapshot "$SNAP" \
   --chat-template --max-new-tokens 16 --threads 4 \
   --out "$GEN_SOURCE/fpga-generate-chat-FRESH-NAME" \
+  --reference-result "$GEN_SOURCE/software-generate-chat-FRESH-NAME" \
   --bitstream "$BIT" \
   --confirm-loaded-bit-sha256 91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43 \
   --exclusive-device-and-workspace --device xdma0 --bdf 0000:18:00.0 \
@@ -141,3 +142,33 @@ this repeat does not establish universal cross-process determinism. No
 tolerance was relaxed and no record was replaced. Before actual FPGA
 `generate()` acceptance, add a strict CPU reference-consistency gate that
 can stop before device open if this discrepancy recurs.
+
+## Strict native reference gate
+
+The updated client now executes two fresh-cache native CPU generations before
+any backend constructor. It records both logits, exact token/stop metadata and
+per-step bitwise comparison. Any mismatch fails with `device_access_possible=false`
+and retains both results; it does not choose the better run or retry.
+
+FPGA mode additionally requires `--reference-result` pointing to a completed
+software-mode result from the new client. The reference must itself have
+matching saved native repeats and matching emulated output. Current model files,
+framework versions, threads/CPU flags, prompt/template/date, numeric policy and
+shared computation source hashes must match. Actual current native logits must
+be bitwise equal to that reference before device open. No tolerance is used.
+The three reference-file SHA256 values are retained on a successful check.
+
+Older86146a10/55db7490 results remain historical evidence, but lack the new
+repeat-validation fields. Generate a new reference with the current software
+command; never add success fields to an old JSON file. CPU execution metadata
+now records actual intra/inter-op threads, float32 matmul precision, mkldnn,
+deterministic-algorithm setting and CPU capability. These do not claim a cause
+for the retained earlier outlier; the gate prevents its silent attribution
+to FPGA arithmetic if it recurs.
+
+Four new test methods cover exact-delta/dtype/shape/NaN rejection, metadata and
+saved-reference corruption, stopping before all backend constructors on repeat
+drift, and requiring a reference before FPGA input/device loading. The complete
+host suite passes124 tests in14.786s.
+[Review](evidence/generate-native-guard01/review.json). Real-weight acceptance
+of this new gate and actual FPGA generate() remain pending.

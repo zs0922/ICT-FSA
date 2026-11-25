@@ -4,6 +4,7 @@ from pathlib import Path
 import torch,transformers
 from transformers import AutoTokenizer,AutoModelForCausalLM
 from standard_generate import generate
+from generation_reference import native_consistency,validate_reference
 from run_pretrained_emulation import MODELS,validate_snapshot,prompt_tokens
 from run_pretrained_fpga import validate_inputs,summarize_calls
 from backend import AttentionBackend
@@ -46,23 +47,29 @@ def main():
     p.add_argument('--bitstream',type=Path);p.add_argument('--confirm-loaded-bit-sha256')
     p.add_argument('--exclusive-device-and-workspace',action='store_true')
     p.add_argument('--device');p.add_argument('--bdf');p.add_argument('--mmio-module',type=Path)
+    p.add_argument('--reference-result',type=Path,help='validated software result; required before FPGA access')
     a=p.parse_args()
     if transformers.__version__!='4.51.3':raise ValueError('requires Transformers4.51.3')
     if a.max_new_tokens<1 or a.threads<1:raise ValueError('positive token/thread limits required')
     if a.mode=='fpga':
-        if any(x is None for x in (a.bitstream,a.confirm_loaded_bit_sha256,a.device,a.bdf,a.mmio_module)):
-            raise ValueError('explicit image/device/BDF/MMIO arguments required')
+        if any(x is None for x in (a.bitstream,a.confirm_loaded_bit_sha256,a.device,a.bdf,a.mmio_module,a.reference_result)):
+            raise ValueError('explicit image/device/BDF/MMIO/reference-result arguments required')
         files=validate_inputs(a.snapshot,a.bitstream,a.confirm_loaded_bit_sha256,a.exclusive_device_and_workspace,a.model)
         lock=json.loads(Path(__file__).with_name(MODELS[a.model][0]).read_text())
     else:lock,files=validate_snapshot(a.snapshot,a.model)
     a.out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(a.threads);torch.manual_seed(42)
-    names=('run_pretrained_generate.py','standard_generate.py','run_pretrained_emulation.py',
+    names=('run_pretrained_generate.py','standard_generate.py','generation_reference.py','test_backend.py','run_pretrained_emulation.py',
         'run_pretrained_fpga.py','backend.py','transformers_adapter.py','xdma_transport.py',
         'mmio.py','descriptor.py','qk_layout.py','value_layout.py','output_layout.py',MODELS[a.model][0])
     provenance=dict(model=a.model,repo=lock['repo'],revision=lock['revision'],model_files=files,
         mode=a.mode,torch=torch.__version__,transformers=transformers.__version__,threads=a.threads,
+        model_dtype='float32',native_attention='eager',rng_seed=42,
+        cpu_execution=dict(intraop_threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),
+            matmul_precision=torch.get_float32_matmul_precision(),mkldnn_enabled=torch.backends.mkldnn.enabled,
+            deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),cpu_capability=torch.backends.cpu.get_cpu_capability()),
         prompt=a.prompt,chat_template=a.chat_template,chat_template_date='26 Jul 2024' if a.chat_template else None,
+        reference_result=str(a.reference_result.resolve()) if a.reference_result else None,
         causal_prefix=a.causal_prefix,numeric_policy='fp16-qk-fp32-v-flush-subnormals',max_new_tokens=a.max_new_tokens,
         device=a.device,bdf=a.bdf,workspace=[0,24576],loaded_image_authenticated=False,
         bitstream_sha256_operator_confirmed=a.confirm_loaded_bit_sha256,
@@ -80,6 +87,16 @@ def main():
         begin=time.perf_counter();native=generate(model,tokens,max_new_tokens=a.max_new_tokens)
         native_seconds=time.perf_counter()-begin;saved['native']=native.pop('logits')
         summary.update(phase='native_complete',native=native,prompt_token_ids=tokens.tolist())
+        (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+        begin=time.perf_counter();repeat=generate(model,tokens,max_new_tokens=a.max_new_tokens)
+        summary['native_repeat_api_wall_seconds']=time.perf_counter()-begin
+        saved['native_repeat']=repeat.pop('logits');summary['native_repeat']=repeat
+        consistency=native_consistency(native,repeat,saved['native'],saved['native_repeat'])
+        summary.update(native_repeat_check=consistency,native_repeat_consistent=consistency['passed'])
+        if not consistency['passed']:raise RuntimeError('native CPU repeat mismatch; no device access')
+        if a.reference_result:
+            summary['reference_check']=validate_reference(a.reference_result,provenance,native,saved['native'],tokens.tolist())
+        summary['phase']='native_checks_passed'
         (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         if a.mode=='software':
             from test_backend import EmulatedTransport
@@ -120,7 +137,7 @@ def main():
         if not same:raise RuntimeError('generation token divergence; preserve evidence and stop')
     except BaseException as exc:
         primary_error=exc
-        summary.update(status='failed',error=repr(exc),workspace_reusable=False if a.mode=='fpga' else None)
+        summary.update(status='failed',error=repr(exc),workspace_reusable=False if summary['device_access_possible'] else None)
         if backend is not None:summary['backend_failure_state']=dict(poisoned=backend.poisoned,port_poisoned=backend.port.poisoned,inflight=repr(backend.port.inflight))
         raise
     finally:
