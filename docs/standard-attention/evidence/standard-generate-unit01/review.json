@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tests": 5,
+  "scope": "real GenerationMixin on reduced software model: EOS stop, max output count, explicit visible input mask and cache dispatch; plus adapter rejection/random Llama fixture; no real weights or FPGA generation claim",
+  "sources": {
+    "standard_generate.py": "b65450b5d6aee6665dbff95fd5b5b89d6f48a2a521794625b81ddd2d319ee24e",
+    "run_pretrained_generate.py": "538bd01c9c4a8136c0ec2fac08f56a102092c9a1f539b15ba4337ca3ba6b5fe3",
+    "test_standard_generate.py": "18ed674780b30841b6c56ee0e83eac18d2f752a0a8d82ead5fc75c8c3a87cd46"
+  }
+}

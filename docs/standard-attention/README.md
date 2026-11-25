@@ -578,3 +578,5 @@ Concrete commands: [Llama Instruct reproduction](llama-instruct-reproduction.md)
 [Llama repeated performance](llama-instruct-performance.md):both32/128-token pairs independently accepted; FPGA remains slower than CPU.
 
 [Llama finite numerical extension](llama-extension-results.md): first16-token generation pair independently accepted; remaining cases running/queued.
+
+[EOS-aware generate client](standard-generate-review.md) has software fixture coverage; real-weight and FPGA acceptance are tracked separately.
