@@ -87,6 +87,11 @@ This checks archival integrity, not hardware identity or additional model qualit
 The main and standard-attention READMEs now point to the completed prefix-context
 and prompt board evidence while retaining separate fixed runtime/image pins.
 
+The subsequent Llama/generation archive check validates32 checksum manifests,
+178 file contents and their Git tracking. [Check record](evidence/llama-generate-integrity01/review.json).
+This includes the new1024 full-only evidence; it does not turn that result into
+a paired pass or provide any additional model/physical validation.
+
 ## Llama host regression
 
 After the Llama model lock, explicit layer/dimension budgets and fixed-date chat

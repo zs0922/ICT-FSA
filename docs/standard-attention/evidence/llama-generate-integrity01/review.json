@@ -1,0 +1,136 @@
+{
+  "status": "archived_manifest_contents_and_tracking_checked",
+  "directories": 32,
+  "files": 178,
+  "entries": [
+    {
+      "directory": "docs/standard-attention/evidence/generate-after-matrix-driver01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generate-native-guard01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generate-native-reference01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generated-result-audit01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark-complete01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark128-full01",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark128-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark32-full01",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark32-pair01",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-control-cost01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-executor-progress-fix01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-chat45-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context1024-full01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context256-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context512-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-decode32-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-delivery01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-executor01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-launch01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-planner01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-host-regression01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-chat-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-context128-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-context32-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-first01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-prefix-first01",
+      "files": 6
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-next-driver01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-cleanup01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-llama-software01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-native-difference01",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-native-repeat02",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-unit01",
+      "files": 2
+    }
+  ],
+  "scope": "archival integrity only; does not add model, timing or physical evidence"
+}

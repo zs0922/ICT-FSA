@@ -193,8 +193,8 @@ Each model call still performs its own double-native and pinned-reference gate
 before device open. Any error stops without retry/reset/programming.
 [Driver and launch evidence](evidence/generate-after-matrix-driver01/launch.json).
 
-Current observation: worker `waiting_for_matrix`, possible device access false;
-1024-token matrix child1347262 is live. This is scheduled work, not FPGA
+Checkpoint observation: worker `waiting_for_matrix`, possible device access false;
+1024-token full-grid child1347262 has completed and prefix child1379408 is live. This is scheduled work, not FPGA
 `generate()` acceptance. Report/log are `after-matrix-generate01.json/.log` in
 that new client directory. Creating `after-matrix-generate01.cancel` stops
 before the next board call (a running model call is allowed to finish); it
