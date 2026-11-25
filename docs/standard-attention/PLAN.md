@@ -16,7 +16,7 @@ real tests: eight attention cases/24 tiles pass; both Qwen3 and DeepSeek complet
 four-token teacher-forced/free FPGA generation with matching native CPU tokens.
 The complete frozen six-case baseline is retained in [expanded-baseline.md](expanded-baseline.md); the active host candidate is documented in [host-prepared-gqa.md](host-prepared-gqa.md). See [actual board evidence](board-results-151.md). This supersedes historical
 “board pending/no FPGA run” checkpoint notes below. Production recovery,
-broader quality and physical recovery remain outstanding. Llama Instruct user-provided weights now pass first software/FPGA and32/128 full-prefix pairs; see [Llama acceptance](llama-instruct-acceptance.md).
+broader quality and physical recovery remain outstanding. Llama Instruct user-provided weights now pass first software/FPGA,32/128 full-prefix and fixed-date chat pairs; see [Llama acceptance](llama-instruct-acceptance.md).
 
 ## Milestones
 

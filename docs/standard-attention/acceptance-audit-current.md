@@ -44,7 +44,7 @@ coverage, not broad model quality.
    from the now completed eight-pair board prompt coverage. Neither replaces broad model-quality tests.
 3. User provided Llama-3.2-1B-Instruct (distinct from the original base target).
    First actual6/32/128-input FPGA pairs pass; see [Llama acceptance](llama-instruct-acceptance.md).
-   Fixed-date chat, repeated performance and larger contexts remain to validate.
+   Fixed-date chat now passes; repeated performance is running and larger contexts remain to validate.
 4. Develop and verify a coordinated recovery procedure before any real physical
    fault/reset experiment. Preserve the explicit unverified boundary meanwhile;
    do not infer cancellation from process exit or reset only the compute core.

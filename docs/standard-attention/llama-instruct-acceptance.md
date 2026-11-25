@@ -16,8 +16,7 @@ the same checkpoint; earlier Qwen/DeepSeek acceptance does not cover this model.
 
 Current status: actual pretrained software and FPGA raw-completion cases pass,
 including 6/32/128 input tokens and four outputs. Full/prefix corresponding
-logits are exactly equal. Repeated performance and fixed-date chat acceptance
-remain pending. Physical recovery remains unverified. Old results are retained.
+logits are exactly equal. Fixed-date chat acceptance also passes; repeated performance remains pending. Physical recovery remains unverified. Old results are retained.
 
 ## First actual pretrained acceptance (2026-11-25)
 
@@ -84,3 +83,26 @@ template mode and date, and paired checks require matching values.
 The exploratory `standard-attention-runtime-7d2e7a38/software-chat-out4-attempt01`
 used the template's default date. Four CPU/emulated tokens matched, but it is
 preserved as exploratory evidence and is superseded by fixed-date validation.
+
+## Fixed-date chat gate passed
+
+Frozen host `e8ff17ed` completed software and actual FPGA chat full/prefix cases
+under `standard-attention-runtime-e8ff17ed`. User prompt:
+`What is the capital of France? Answer briefly.` Template input45 tokens
+(includes pinned system date/role markers and one BOS); four outputs
+`[791, 6864, 315, 9822]` (`The capital of France`) match CPU, emulation and both
+FPGA trajectories. This intentionally truncated output is a numerical dispatch
+case, not a complete-answer or instruction-following quality pass.
+
+All saved corresponding full/prefix logits are bitwise equal; maximum FPGA/CPU
+logit error0.00988889 (software0.01008606). Each trajectory has64 attention
+dispatches; full9216→prefix7680 tiles, upload75,497,472→62,914,560 bytes;
+download12,582,912 bytes unchanged. Source/model/mode/date, single BOS, finite
+saved logits and exact traffic were independently checked.
+[Chat paired evidence](evidence/llama-instruct-chat-pair01/comparison.json).
+
+The frozen serial driver then entered32/128-token full/prefix repeated
+benchmarks: one cold pair,3 warmups,10 measured CPU/FPGA pairs per mode. Driver
+PID1294006 was observed live with its actual benchmark child. Results remain
+pending independent review. [Reproduction commands](llama-instruct-reproduction.md)
+cover software, actual board and paired performance invocation.
