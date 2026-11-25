@@ -49,3 +49,17 @@ first-case audit covers numerical/participation evidence only.
 Next: correct model-specific traffic budgets, full/prefix paired Llama cases,
 longer contexts, chat-template cases and repeated CPU/FPGA measurements.
 Instruction-following quality and physical fault recovery remain unverified.
+
+## Paired scheduler and context extension
+
+Checker change `d7c7aa3f` computes explicit 16-layer, d64 budgets; three
+focused tests pass, including earlier Qwen fixture/corruption checks. The first
+6-input/4-output FPGA full/prefix pair passes independent saved-tensor and exact
+traffic review: all corresponding logits are bitwise equal. Both have 2048
+tiles because this input fits one query tile; no traffic improvement claimed.
+[Paired evidence](evidence/llama-instruct-prefix-first01/comparison.json).
+
+Four serialized 32/128-input, 4-output board runs have been launched under
+`standard-attention-runtime-cd1b5753/context32-128-driver.py`. The driver stops
+on command failure or token disagreement. They remain pending independent
+review; launch is not acceptance. Frozen driver is archived with paired evidence.
