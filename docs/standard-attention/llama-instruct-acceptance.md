@@ -106,3 +106,25 @@ benchmarks: one cold pair,3 warmups,10 measured CPU/FPGA pairs per mode. Driver
 PID1294006 was observed live with its actual benchmark child. Results remain
 pending independent review. [Reproduction commands](llama-instruct-reproduction.md)
 cover software, actual board and paired performance invocation.
+
+## First repeated performance case (full-grid32→4)
+
+`standard-attention-runtime-e8ff17ed/benchmark-in32-out4-full-attempt01` completed
+all28 protocol samples (cold pair,3 warmup pairs,10 measured pairs), then saved
+reference/teacher/free logits. Independent `check_samples` with explicit Llama
+dimensions and `audit_saved_model_result` both pass. All10 measured CPU/FPGA
+outputs match; exact dispatches/tiles/bytes, finite timings and timing-boundary
+sums pass. Raw samples and audit are retained in
+`evidence/llama-benchmark32-full01`.
+
+| Backend | Request P50 seconds | TTFT P50 seconds | Generated tokens/s |
+|---|---:|---:|---:|
+| CPU eager FP32 | 2.866438 | 2.026169 | 1.394160 |
+| FPGA attention + host model | 7.367393 | 3.453697 | 0.527571 |
+
+Rates divide all40 measured generated tokens by total measured request time.
+The full model path remains slower than CPU. Prefix comparison and128-token
+performance are still running; this case alone cannot establish optimization
+speedup. Host observation during the next prefix launch:32 logical CPUs,
+load averages3.179/2.506/1.468; this is one observation, not proof of idle-host
+isolation throughout the measurement. No CPU affinity was imposed.
