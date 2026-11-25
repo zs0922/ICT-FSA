@@ -16,7 +16,7 @@ the same checkpoint; earlier Qwen/DeepSeek acceptance does not cover this model.
 
 Current status: actual pretrained software and FPGA raw-completion cases pass,
 including 6/32/128 input tokens and four outputs. Full/prefix corresponding
-logits are exactly equal. Fixed-date chat acceptance also passes; repeated performance remains pending. Physical recovery remains unverified. Old results are retained.
+logits are exactly equal. Fixed-date chat acceptance also passes; both32/128 repeated performance pairs pass. Physical recovery remains unverified. Old results are retained.
 
 ## First actual pretrained acceptance (2026-11-25)
 
@@ -167,3 +167,15 @@ match CPU, all28 protocol rows and final logits/source/traffic checks pass.
 CPU request P504.371389s versus FPGA38.042542s; FPGA throughput0.107939tokens/s.
 [Evidence](evidence/llama-benchmark128-full01/audit.json). Prefix mode is running;
 no paired performance decision is made yet.
+
+## Repeated matrix complete
+
+Both32/128-input repeated full/prefix pairs now pass independent raw-protocol,
+source/MMIO, finite-timing, token, traffic and saved-logit review. Total40 measured
+CPU/FPGA pairs (80 measured requests),112 protocol rows including cold/warmup.
+128-input FPGA request P5038.042542→24.061210s, TTFT26.519945→14.732242s,
+throughput0.107939→0.162411tokens/s; CPU request P504.371389→4.384288s.
+[Summary](evidence/llama-benchmark-complete01/summary.csv).
+The original serial driver and its final child are absent and its terminal
+record is retained. This supersedes earlier running/pending performance notes.
+Larger context/longer generation remains a separate numerical gate.

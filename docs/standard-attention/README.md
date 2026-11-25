@@ -575,4 +575,4 @@ User-provided [Llama Instruct acceptance](llama-instruct-acceptance.md) is track
 
 Concrete commands: [Llama Instruct reproduction](llama-instruct-reproduction.md).
 
-[Llama repeated performance](llama-instruct-performance.md):32-token pair accepted;128-token pair running.
+[Llama repeated performance](llama-instruct-performance.md):both32/128-token pairs independently accepted; FPGA remains slower than CPU.

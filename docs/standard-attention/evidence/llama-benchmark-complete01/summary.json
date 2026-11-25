@@ -1,0 +1,81 @@
+{
+  "status": "two_repeated_pairs_independently_checked",
+  "host_source": "e8ff17ed",
+  "measured_cpu_fpga_pairs": 40,
+  "raw_protocol_rows": 112,
+  "rows": [
+    {
+      "input_tokens": 32,
+      "output_tokens": 4,
+      "mode": "full",
+      "backend": "native",
+      "request_p50_s": 2.8664379685069434,
+      "ttft_p50_s": 2.026168771997618,
+      "tokens_per_s": 1.3941599033812009
+    },
+    {
+      "input_tokens": 32,
+      "output_tokens": 4,
+      "mode": "full",
+      "backend": "fpga",
+      "request_p50_s": 7.367392781496164,
+      "ttft_p50_s": 3.453696786004002,
+      "tokens_per_s": 0.5275714791988838
+    },
+    {
+      "input_tokens": 32,
+      "output_tokens": 4,
+      "mode": "prefix",
+      "backend": "native",
+      "request_p50_s": 2.934364282002207,
+      "ttft_p50_s": 2.047863364503428,
+      "tokens_per_s": 1.3600569099894149
+    },
+    {
+      "input_tokens": 32,
+      "output_tokens": 4,
+      "mode": "prefix",
+      "backend": "fpga",
+      "request_p50_s": 7.246200457004306,
+      "ttft_p50_s": 3.2322222599977977,
+      "tokens_per_s": 0.5531897860143622
+    },
+    {
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "mode": "full",
+      "backend": "native",
+      "request_p50_s": 4.371389000501949,
+      "ttft_p50_s": 3.395605647994671,
+      "tokens_per_s": 0.8930488540734125
+    },
+    {
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "mode": "full",
+      "backend": "fpga",
+      "request_p50_s": 38.042541873997834,
+      "ttft_p50_s": 26.5199452014931,
+      "tokens_per_s": 0.10793887791032901
+    },
+    {
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "mode": "prefix",
+      "backend": "native",
+      "request_p50_s": 4.3842875135014765,
+      "ttft_p50_s": 3.3695984494988807,
+      "tokens_per_s": 0.9007643557364242
+    },
+    {
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "mode": "prefix",
+      "backend": "fpga",
+      "request_p50_s": 24.061209665000206,
+      "ttft_p50_s": 14.732241738500306,
+      "tokens_per_s": 0.16241119861454917
+    }
+  ],
+  "scope": "fixed-token single-stream tested workloads; FPGA remains slower than CPU; no cycle/bubble or broad quality claim"
+}

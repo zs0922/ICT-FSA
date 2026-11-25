@@ -45,7 +45,7 @@ remain on151 under `standard-attention-runtime-e8ff17ed` and are hash-indexed.
 No hardware cycle or bubble measurement is available. Control wait includes
 host polling and latency and must not be reported as pure hardware time.
 
-## Completed128-input/4-output full-grid mode; prefix pending
+## Completed128-input/4-output pair
 
 The full-grid run completed all28 protocol samples and final trajectories.
 Independent raw protocol, finite timing/boundary, exact64-dispatch/46,592-tile/
@@ -59,8 +59,25 @@ audit passes. Maximum logit error0.00912571.
 | FPGA attention + host model | 38.042542 | 26.519945 | 0.107939 |
 
 [Raw evidence and audit](evidence/llama-benchmark128-full01/audit.json).
-The prefix run has started under the same serial driver; full/prefix comparison
-remains pending. No predicted improvement is presented as measured.
+The prefix run also completed and independently passed source/logit/raw-sample/
+traffic review.
+
+| Mode | Backend | Request P50 s | TTFT P50 s | Generated tokens/s |
+|---|---|---:|---:|---:|
+| Prefix | CPU | 4.384288 | 3.369598 | 0.900764 |
+| Prefix | FPGA attention + host model | 24.061210 | 14.732242 | 0.162411 |
+
+Request median ratio full/prefix1.581074, TTFT ratio1.800130, throughput
+ratio1.504659. CPU request median ratio0.997058; CPU drift is small in this
+comparison. Both modes'20 measured CPU/FPGA pairs match all output tokens;
+corresponding saved full/prefix native/teacher/free logits are bitwise equal.
+Prefix exact traffic:32,256 tiles,264,241,152 upload bytes,23,068,672 download
+bytes per trajectory. [Paired evidence](evidence/llama-benchmark128-pair01/comparison.json).
+
+The longer input shows a substantial measured schedule benefit in this tested
+session, while32-token request changes remain inconclusive. Retain prefix
+opt-in for further numerical validation. FPGA remains slower than native CPU;
+no full-model acceleration claim follows. [Both-pair summary](evidence/llama-benchmark-complete01/summary.csv).
 
 Commands: [Llama reproduction](llama-instruct-reproduction.md).
 Numerical scope and fixed-date chat: [Llama acceptance](llama-instruct-acceptance.md).
