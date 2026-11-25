@@ -19,3 +19,33 @@ software validation is next. No pretrained FPGA or performance pass claimed.
 The legacy context/prefix budget tools assume 28 layers and d128 and must not
 be used to accept this d64, 16-layer model until generalized and tested.
 Old runtime directories, bitstreams and results remain unchanged.
+
+## First actual pretrained acceptance (2026-11-25)
+
+Frozen source `cd1b5753`, runtime on 151:
+`/home/zhangsi/ICT-FSA/standard-attention-runtime-cd1b5753`.
+Software result `software-raw-out4-attempt01`; board result
+`board-raw-out4-attempt01`. Both use raw prompt `The capital of France is`,
+6 input tokens including BOS, 4 generated tokens, 4 CPU threads.
+
+CPU, emulation and actual FPGA teacher-forced/free trajectories select
+`[12366, 13, 578, 469]` (` Paris. The E`). Software maximum logit error
+0.00426960; FPGA maximum logit error 0.00521660. Saved finite logits, argmax,
+source hashes, actual XDMA execution and exact traffic independently checked.
+Each FPGA trajectory: 64 layer calls, 2048 submitted/completed tiles,
+16,777,216 upload bytes and 8,388,608 download bytes.
+
+Single-run CPU request 1.36804s (TTFT 0.54954s, 2.92389 tokens/s); FPGA free
+request 3.71161s (TTFT 1.60306s, 1.07770 tokens/s). These exclude model
+loading/tokenization and are not repeated performance acceptance. No hardware
+cycle counter or bubble measurement is available from this run.
+
+[Archived evidence](evidence/llama-instruct-first01/audit.json) includes compressed
+summaries/provenance/calls and logits hashes. Raw tensors remain on 151.
+The existing generic saved-result audit requires repeated benchmark evidence
+and rejected this single run as measurement incomplete; the independent
+first-case audit covers numerical/participation evidence only.
+
+Next: correct model-specific traffic budgets, full/prefix paired Llama cases,
+longer contexts, chat-template cases and repeated CPU/FPGA measurements.
+Instruction-following quality and physical fault recovery remain unverified.

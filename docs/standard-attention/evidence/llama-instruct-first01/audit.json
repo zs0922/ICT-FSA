@@ -1,0 +1,12 @@
+{
+  "status": "saved_logits_source_and_dispatch_checked",
+  "source_commit": "cd1b5753",
+  "model": "llama-instruct",
+  "input_tokens": 6,
+  "output_tokens": 4,
+  "attention_calls_per_trajectory": 64,
+  "tiles_per_trajectory": 2048,
+  "max_abs_logit_error": 0.0052165985107421875,
+  "performance_acceptance": false,
+  "scope": "single raw-completion numerical and FPGA participation case; not broad instruction quality"
+}
