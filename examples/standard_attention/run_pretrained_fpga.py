@@ -118,6 +118,7 @@ def main():
     model_lock=json.loads(Path(__file__).with_name(MODELS[a.model][0]).read_text())
     provenance={'model':a.model,'repo':model_lock['repo'],'revision':model_lock['revision'],'model_files':files,'torch':torch.__version__,
         'transformers':transformers.__version__,'threads':a.threads,'prompt':a.prompt,'chat_template':a.chat_template,
+        'chat_template_date':'26 Jul 2024' if a.chat_template else None,
         'bitstream_sha256_operator_confirmed':a.confirm_loaded_bit_sha256,
         'loaded_image_authenticated':False,'device':a.device,'bdf':a.bdf,
         'workspace':[a.workspace_base,a.workspace_base+24576],

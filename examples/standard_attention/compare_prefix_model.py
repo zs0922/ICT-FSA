@@ -32,6 +32,8 @@ def compare(full, prefix):
             raise ValueError('unmatched provenance: '+field)
     if prov[0].get('chat_template',False) != prov[1].get('chat_template',False):
         raise ValueError('unmatched chat template mode')
+    if prov[0].get('chat_template_date') != prov[1].get('chat_template_date'):
+        raise ValueError('unmatched chat template date')
     model = prov[0]['model']
     targets = {**REVISIONS, 'llama-instruct': ('9213176726f574b556790deb65791e0c5aa438b6',32)}
     if model not in targets or prov[0]['revision'] != targets[model][0]:

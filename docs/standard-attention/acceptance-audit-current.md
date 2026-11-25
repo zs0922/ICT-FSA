@@ -42,8 +42,9 @@ coverage, not broad model quality.
 2. Extend model numerical/quality and context coverage with explicit scope and
    cost budgeting. Both models’256/512/1024 saved trajectories now pass independent review; diverse-prompt software passes remain separate
    from the now completed eight-pair board prompt coverage. Neither replaces broad model-quality tests.
-3. Close target-model access and integration where possible; Llama remains a
-   separate missing-weight requirement, not substituted by a different model.
+3. User provided Llama-3.2-1B-Instruct (distinct from the original base target).
+   First actual6/32/128-input FPGA pairs pass; see [Llama acceptance](llama-instruct-acceptance.md).
+   Fixed-date chat, repeated performance and larger contexts remain to validate.
 4. Develop and verify a coordinated recovery procedure before any real physical
    fault/reset experiment. Preserve the explicit unverified boundary meanwhile;
    do not infer cancellation from process exit or reset only the compute core.

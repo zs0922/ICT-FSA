@@ -14,11 +14,10 @@ the same checkpoint; earlier Qwen/DeepSeek acceptance does not cover this model.
 - First gate uses raw completion, not a chat template. It is a dispatch and
   numerical test, not an instruction-following quality evaluation.
 
-Status: reduced random-weight Llama dispatch fixture passed; actual pretrained
-software validation is next. No pretrained FPGA or performance pass claimed.
-The legacy context/prefix budget tools assume 28 layers and d128 and must not
-be used to accept this d64, 16-layer model until generalized and tested.
-Old runtime directories, bitstreams and results remain unchanged.
+Current status: actual pretrained software and FPGA raw-completion cases pass,
+including 6/32/128 input tokens and four outputs. Full/prefix corresponding
+logits are exactly equal. Repeated performance and fixed-date chat acceptance
+remain pending. Physical recovery remains unverified. Old results are retained.
 
 ## First actual pretrained acceptance (2026-11-25)
 
@@ -46,8 +45,7 @@ The existing generic saved-result audit requires repeated benchmark evidence
 and rejected this single run as measurement incomplete; the independent
 first-case audit covers numerical/participation evidence only.
 
-Next: correct model-specific traffic budgets, full/prefix paired Llama cases,
-longer contexts, chat-template cases and repeated CPU/FPGA measurements.
+Next: longer contexts, fixed-date chat-template cases and repeated CPU/FPGA measurements.
 Instruction-following quality and physical fault recovery remain unverified.
 
 ## Paired scheduler and context extension
@@ -61,5 +59,28 @@ tiles because this input fits one query tile; no traffic improvement claimed.
 
 Four serialized 32/128-input, 4-output board runs have been launched under
 `standard-attention-runtime-cd1b5753/context32-128-driver.py`. The driver stops
-on command failure or token disagreement. They remain pending independent
-review; launch is not acceptance. Frozen driver is archived with paired evidence.
+on command failure or token disagreement. All four runs completed, and both pairs passed independent saved-logit, source
+hash and exact-traffic review. Frozen driver is archived with paired evidence.
+
+| Input→output tokens | Full→prefix tiles | Full→prefix upload bytes | Maximum logit error vs CPU |
+|---|---:|---:|---:|
+| 32→4 | 6656→6144 | 54,525,952→50,331,648 | 0.00657845 |
+| 128→4 | 46,592→32,256 | 381,681,664→264,241,152 | 0.00912571 |
+
+Evidence: [32-token pair](evidence/llama-instruct-context32-pair01/comparison.json),
+[128-token pair](evidence/llama-instruct-context128-pair01/comparison.json).
+Counts/bytes are per teacher-forced or free trajectory. All four outputs match
+native CPU; this is numerical/traffic evidence, not repeated performance.
+
+## Chat reproducibility
+
+`--chat-template` calls the pinned tokenizer template directly with one user
+message and the assistant generation prefix; tokenization does not add a second
+BOS. Template `date_string` is explicitly fixed to `26 Jul 2024` (the template's
+historical fallback), rather than evaluating today's date. This is a reproducible
+synthetic system date, not a statement about current time. Provenance records
+template mode and date, and paired checks require matching values.
+
+The exploratory `standard-attention-runtime-7d2e7a38/software-chat-out4-attempt01`
+used the template's default date. Four CPU/emulated tokens matched, but it is
+preserved as exploratory evidence and is superseded by fixed-date validation.

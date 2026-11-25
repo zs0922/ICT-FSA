@@ -12,7 +12,7 @@ class SnapshotTests(unittest.TestCase):
     def test_chat_template_tokens_are_used_without_retokenization(self):
         tok=Mock();tok.apply_chat_template.return_value=torch.tensor([[128000,128006,1,128007]])
         actual=runner.prompt_tokens(tok,"Hello",chat_template=True)
-        tok.apply_chat_template.assert_called_once_with([{ "role":"user","content":"Hello"}],tokenize=True,add_generation_prompt=True,return_tensors="pt")
+        tok.apply_chat_template.assert_called_once_with([{ "role":"user","content":"Hello"}],tokenize=True,add_generation_prompt=True,return_tensors="pt",date_string="26 Jul 2024")
         tok.assert_not_called()
         self.assertEqual(actual.tolist(),[[128000,128006,1,128007]])
         with self.assertRaises(ValueError):runner.prompt_tokens(tok," ",chat_template=True)

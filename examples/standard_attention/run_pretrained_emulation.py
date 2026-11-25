@@ -39,7 +39,7 @@ def prompt_tokens(tokenizer, prompt, *, chat_template=False):
     if chat_template:
         # Let the pinned template insert BOS/role markers exactly once.
         tokens=tokenizer.apply_chat_template([{'role':'user','content':prompt}],
-            tokenize=True,add_generation_prompt=True,return_tensors='pt')
+            tokenize=True,add_generation_prompt=True,return_tensors='pt',date_string='26 Jul 2024')
     else:
         tokens=tokenizer(prompt,return_tensors='pt')['input_ids']
     if tokens.ndim!=2 or tokens.shape[0]!=1 or tokens.shape[1]==0:
@@ -78,7 +78,7 @@ def main():
         'torch':torch.__version__,'transformers':transformers.__version__,
         'threads':a.threads,'model_dtype':'float32','fpga_calls':0,
         'mode':'software-SA01-protocol-emulation','prompt':a.prompt,'causal_prefix':a.causal_prefix,
-        'chat_template':a.chat_template}
+        'chat_template':a.chat_template,'chat_template_date':'26 Jul 2024' if a.chat_template else None}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
