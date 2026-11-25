@@ -64,3 +64,27 @@ idle ownership before any FPGA launch. One-shot wall timing includes helper
 configuration and retained-logit validation, excludes model load/tokenization,
 and is not comparable to the fixed-token repeated request timer. No hardware
 cycles/bubble, TTFT/ITL or repeated performance claim is made by this client.
+
+## Actual Llama software acceptance
+
+Frozen source86146a10 is deployed separately at
+`/home/zhangsi/ICT-FSA/standard-attention-generate-86146a10`.
+`software-chat-generate-attempt01` uses the pinned Instruct weights, fixed-date
+chat template, output upper bound16 and actual GenerationMixin. Native CPU
+and protocol-emulated backend both emit
+`[791,6864,315,9822,374,12366,13,128009]` and stop at token8 with reason `eos`.
+The text is `The capital of France is Paris.` followed by EOT. No subsequent
+assistant-header continuation occurs in this EOS-aware call.
+
+All raw logits/argmax/EOS/source hashes were independently checked.128 model
+attention dispatches and17,408 completed emulated tiles match8 generated tokens;
+FPGA calls are zero. Maximum native/backend logit difference0.01149654.
+[Evidence](evidence/standard-generate-llama-software01/review.json).
+Actual tensors remain on151; compressed records and tensor hashes are archived.
+The complete source archive and emulated-transport file hash were also checked
+after completion against the frozen source.
+
+This software run overlapped the separate512-token board numerical matrix
+after repeated performance measurement had completed. Its wall times are not
+a fair performance comparison and cannot be substituted into fixed-token tables.
+Actual FPGA `generate()` remains pending until that matrix releases the device.

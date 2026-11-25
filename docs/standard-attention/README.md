@@ -579,4 +579,4 @@ Concrete commands: [Llama Instruct reproduction](llama-instruct-reproduction.md)
 
 [Llama finite numerical extension](llama-extension-results.md): first16-token generation pair independently accepted; remaining cases running/queued.
 
-[EOS-aware generate client](standard-generate-review.md) has software fixture coverage; real-weight and FPGA acceptance are tracked separately.
+[EOS-aware generate client](standard-generate-review.md) passes real-weight Llama software EOS stopping; FPGA acceptance remains pending.

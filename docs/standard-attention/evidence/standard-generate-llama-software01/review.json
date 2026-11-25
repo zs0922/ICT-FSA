@@ -1,0 +1,15 @@
+{
+  "status": "actual_pretrained_generate_software_eos_checked",
+  "source": "86146a10",
+  "generated_tokens": 8,
+  "max_new_tokens": 16,
+  "eos_token": 128009,
+  "attention_dispatches": 128,
+  "emulated_tiles": 17408,
+  "fpga_calls": 0,
+  "max_logit_abs": 0.011496543884277344,
+  "scope": "source/saved-logit/EOS/cache-dispatch software acceptance; no FPGA or fair performance claim",
+  "archive_sha256": "f22216003880e5d047e5b1c73fab79668413d40f5a6f8b81dd12c4483a6ee1e0",
+  "emulator_source_sha256": "8f882d1b7e78ba7adddffa5f0403352dbb0e4922f042d85dcac88d2771252ccd",
+  "additional_source_scope": "emulator file and source archive checked after completion against frozen source; not a hardware identity attestation"
+}
