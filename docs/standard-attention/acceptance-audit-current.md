@@ -1,4 +1,4 @@
-# Current acceptance audit: goal remains incomplete
+# Current acceptance audit: experimental integration delivered
 
 The Qwen/DeepSeek prepared-GQA comparison, six paired long contexts, eight
 diverse-prompt board pairs and four prefix repeated performance pairs are complete.
@@ -41,23 +41,23 @@ All eight diverse-prompt board pairs now independently pass; see
 [prompt acceptance](prompt-board-acceptance.md). This remains limited numerical
 coverage, not broad model quality.
 
-## Remaining work in order
+## Delivery decision and retained boundaries
 
-1. All five Llama finite extension pairs now pass independent saved-trajectory,
-   source-hash and exact-traffic review. Preserve these completed one-shot
-   numerical results; see [extension results](llama-extension-results.md).
-2. Both EOS-aware FPGA calls now pass CPU/reference gates and independent
-   source/model/MMIO/saved-logit/EOS/per-head traffic audit. All corresponding
-   full/prefix logits are bitwise equal. [Actual EOS evidence](evidence/llama-eos-fpga-pair01/comparison.json).
-3. Consolidate final local evidence/README/checksums and preserve all original
-   measurements. Native CPU outlier cause remains unverified; the gate prevents
-   silent use of a drifting reference. No push or production release is implied.
-4. Physical fault/quiescence, coordinated recovery and PCIe/HBM retraining remain
-   explicitly unexecuted. No reset/programming is authorized. Closing a process
-   is not proof of cancellation. Retain [the boundary](exception-reset-coverage.md);
-   software/component tests cannot certify these physical steps.
+The planned Llama five-pair finite matrix and both EOS-aware FPGA modes are
+complete and independently audited. Qwen/DeepSeek numerical, repeated
+performance and broader-prompt planned matrices are also complete. No worker
+or model child remains running. See the requirement-by-requirement
+[final delivery review](final-delivery-review.md) for source pins, evidence and
+performance conclusions. This is bounded experimental integration delivery,
+not a production release or CPU speedup claim.
 
-The planned model executions and EOS audits are complete. Final requirement-by-requirement delivery review remains; physical steps below retain explicit unverified status.
+Physical outstanding-DMA quiescence, coordinated fault recovery and PCIe/HBM
+retraining remain explicitly unexecuted. No reset/programming is authorized.
+Closing a process is not proof of cancellation; the
+[exception boundary](exception-reset-coverage.md) remains in force.
+The native CPU outlier remains unexplained and retained; the current gate
+rejects repeat/reference drift before device open. Broad model quality and
+unsupported semantic domains are not certified by these finite measurements.
 
 ## Rechecked foundation records
 

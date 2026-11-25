@@ -9,6 +9,14 @@ configuration and dtype conversions must be pinned before claiming model support
 Keep projection, RoPE/model-specific QK processing, MLP and sampling on host first.
 No claim of full-model acceleration follows from an isolated attention benchmark.
 
+## Delivery checkpoint
+
+The planned model/board executions and independent numerical/performance audits
+are complete. [Final requirement review](final-delivery-review.md) records
+experimental delivery and explicit unexecuted physical recovery boundaries.
+Historical checkpoint text below does not imply running jobs. No production
+release, broad quality or CPU speedup claim is made.
+
 ## Actual FPGA update
 
 Operator-confirmed programming and exclusive151 `xdma0` access now allowed

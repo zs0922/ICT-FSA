@@ -10,10 +10,12 @@
 | 冻结模型性能基线 | `e1516238` | [六组原始基线](docs/standard-attention/expanded-baseline.md) |
 | 已验收的主机准备优化 | `255c05b1` | [六组A/B结果](docs/standard-attention/prepared-gqa-acceptance.md)；两模型256/512/1024长上下文共六组已独立核对 |
 | 已验收范围内的可选因果裁剪 | `cb5c4d3f` | [独立运行目录与验收顺序](docs/standard-attention/causal-prefix-proposal.md)；8组attention及两模型32/128成对数值板测通过，四组重复性能、六组长上下文及[八组多提示词板测](docs/standard-attention/prompt-board-acceptance.md)已独立验收；[成对复现命令](docs/standard-attention/prefix-reproduction.md) |
-| Llama Instruct 集成 | `e8ff17ed` | [固定日期聊天与6/32/128-token板测](docs/standard-attention/llama-instruct-acceptance.md)；[复现命令](docs/standard-attention/llama-instruct-reproduction.md)，[32/128重复性能已验收](docs/standard-attention/llama-instruct-performance.md)，长解码与长上下文验证运行中 |
+| Llama Instruct 集成 | `e8ff17ed` | [固定日期聊天与6/32/128-token板测](docs/standard-attention/llama-instruct-acceptance.md)；[复现命令](docs/standard-attention/llama-instruct-reproduction.md)，[32/128重复性能已验收](docs/standard-attention/llama-instruct-performance.md)，[16-token解码/聊天及256/512/1024-token成对验证完成](docs/standard-attention/llama-extension-results.md) |
+| EOS-aware Llama 生成 | `a5374b15` | [真实FPGA full/prefix 在第8个EOT正确停止](docs/standard-attention/standard-generate-review.md#actual-fpga-eos-acceptance)，[独立原始证据审计](docs/standard-attention/evidence/llama-eos-fpga-pair01/comparison.json) |
 | 多提示词软件参考 | `7d1ed122` | [真实权重成对参考](docs/standard-attention/prompt-diversity.md)；零FPGA调用，不替代板测 |
 
-[当前验收清单](docs/standard-attention/acceptance-audit-current.md)保留未完成项；
+[实验集成交付总结](docs/standard-attention/final-delivery-review.md)汇总范围、结果与限制；
+[当前验收清单](docs/standard-attention/acceptance-audit-current.md)保留逐项证据；
 [异常与复位边界](docs/standard-attention/exception-reset-coverage.md)说明中断保护、
 物理故障恢复尚未验证以及不得自动重试的条件。当前没有push或自动烧录。
 

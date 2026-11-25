@@ -219,7 +219,7 @@ export BIT="$BITS/STANDARD-ATTENTION-A150-APB100_EXPERIMENTAL.bit"
   mkdir "$BITS"  # fails if an old result directory already exists
   sha256sum "$DCP" > "$BITS/checkpoint.sha256"
   cp "$SRC/scripts/ict/export.tcl" "$BITS/export.tcl"
-  vivado -mode batch -log "$BITS/vivado.log" -journal "$BITS/vivado.jou" \
+  "$FSA_VIVADO" -mode batch -log "$BITS/vivado.log" -journal "$BITS/vivado.jou" \
     -source "$BITS/export.tcl" -tclargs "$DCP" "$BITS" 150 "$BIT"
   sha256sum --check "$BITS/checkpoint.sha256"
   test -s "$BIT"

@@ -1,0 +1,413 @@
+{
+  "status": "checked",
+  "source_commit": "0f2bfb434bab636edf38228300b17e5f04027a57",
+  "manifest_count": 101,
+  "files": 714,
+  "records": [
+    {
+      "directory": "docs/standard-attention/evidence/generate-after-matrix-driver01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generate-manifest-completeness01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generate-native-guard01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generate-native-reference01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/generated-result-audit01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/host-regression-9482357c",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark-complete01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark128-full01",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark128-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark32-full01",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-benchmark32-pair01",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-control-cost01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-eos-fpga-pair01",
+      "files": 12
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-executor-progress-fix01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-chat45-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context1024-full01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context1024-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context256-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-context512-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-decode32-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-delivery01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-executor01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-launch01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-extension-planner01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-generate-integrity01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-host-regression01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-chat-pair01",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-context128-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-context32-pair01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-first01",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-instruct-prefix-first01",
+      "files": 6
+    },
+    {
+      "directory": "docs/standard-attention/evidence/llama-next-driver01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/posix-interrupt01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-checker01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-complete01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-deepseek-qwen-in128",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-deepseek-qwen-in32",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-plan01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-qwen3-in128",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-benchmark-qwen3-in32",
+      "files": 13
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-board-attention01",
+      "files": 14
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-complete01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-deepseek-qwen-in1024-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-deepseek-qwen-in256-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-deepseek-qwen-in512-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-driver01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-qwen3-in1024-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-qwen3-in256-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-context-qwen3-in512-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-long-context-plan01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-deepseek-qwen-in128-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-deepseek-qwen-in32-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-pairs-complete01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-plan01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-qwen3-in128-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-model-qwen3-in32-out4",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-complete01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-deepseek-qwen-arithmetic",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-deepseek-qwen-chinese",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-deepseek-qwen-code",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-deepseek-qwen-narrative",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-qwen3-arithmetic",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-qwen3-chinese",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-qwen3-code",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prefix-prompt-board-qwen3-narrative",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-board-attention01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-complete01",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-deepseek128",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-deepseek16",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-deepseek32",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-qwen128",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-qwen16",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-qwen32",
+      "files": 7
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prepared-gqa-stage-interim01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prompt-board-driver01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prompt-board-launch01",
+      "files": 1
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prompt-board-plan01",
+      "files": 2
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prompt-diversity-software01",
+      "files": 29
+    },
+    {
+      "directory": "docs/standard-attention/evidence/prompt-prefix-software01",
+      "files": 53
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-bitstream-export",
+      "files": 14
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-board-synthesis",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-core",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-deepseek-all",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-elaboration",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-hbm-reset-review",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-long-context",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-package",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-pcie-reset",
+      "files": 6
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-postplace-diagnosis",
+      "files": 9
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-qwen-all",
+      "files": 6
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-reset-wrangler",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-routed-timing",
+      "files": 20
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-startup",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-synthesis",
+      "files": 15
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-unit",
+      "files": 4
+    },
+    {
+      "directory": "docs/standard-attention/evidence/pv-bank-swap-vendor-cdc",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-cleanup01",
+      "files": 3
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-llama-software01",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-native-difference01",
+      "files": 8
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-native-repeat02",
+      "files": 5
+    },
+    {
+      "directory": "docs/standard-attention/evidence/standard-generate-unit01",
+      "files": 2
+    }
+  ],
+  "scope": "listed archived file bytes and Git tracking; not a rerun of models or physical tools"
+}
