@@ -163,3 +163,23 @@ The planner preserves the absolute virtual-environment Python entrypoint; it
 does not resolve its interpreter symlink to base Python. Resolving that symlink
 would bypass the venv site-packages. A focused regression checks this with a
 real filesystem symlink; planner/executor checks remain software-only.
+
+## Frozen extension tools transfer
+
+The planner/executor are frozen at `7104ff5e` (separate from measured model
+runtime `e8ff17ed`). The source-only archive was inspected for75 safe entries,
+without symlinks, weights or build results. Recreate it from the local repository:
+
+```bash
+git archive --format=tar --output=/tmp/llama-extension-tools-7104ff5e.tar \
+  7104ff5e examples/standard_attention
+sha256sum /tmp/llama-extension-tools-7104ff5e.tar
+```
+
+Expected archive SHA256:
+`d22bb033ef6f2b4f56656a9020afa91e84edf1280fad9fe6707fdb6fecfc0030`.
+Transfer/extract into a new tools directory, set `TOOLS` to that directory;
+never extract over the running runtime. [Per-file manifest](evidence/llama-extension-delivery01/package.json).
+The full host suite at this source pin passes114 tests;
+[record](evidence/llama-extension-delivery01/review.json). Physical fault/reset
+recovery is still a separate unverified boundary.

@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "tests": 114,
+  "seconds": 14.632,
+  "source_commit": "7104ff5eb687c6ec565d971ec30ef0c175bf1e28",
+  "scope": "complete host software suite including mocked execution admission; no new physical fault or reset test"
+}
