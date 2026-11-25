@@ -572,3 +572,5 @@ Full Qwen/DeepSeek replay and fresh physical acceptance remain pending. Older
 physical runs use the pre-repair guard and do not certify this candidate.
 
 User-provided [Llama Instruct acceptance](llama-instruct-acceptance.md) is tracked separately from the original base-model target.
+
+Concrete commands: [Llama Instruct reproduction](llama-instruct-reproduction.md).
