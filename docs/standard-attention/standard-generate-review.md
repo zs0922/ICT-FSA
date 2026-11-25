@@ -248,3 +248,26 @@ software reference still passes. The complete host suite passes127 tests
 in13.989s. [Review](evidence/generate-manifest-completeness01/review.json).
 This updates only the independent local auditor, not the frozen live model
 client, its source hashes or any historical result.
+
+## Actual FPGA EOS acceptance
+
+The deferred worker completed both modes and exited successfully. Independent
+local source/model/MMIO/reference fingerprints, saved native repeats, EOS,
+per-layer/head traffic and raw logits audits pass for both results.
+[Pair evidence](evidence/llama-eos-fpga-pair01/comparison.json).
+Sourcea5374b15, pinned45-token Llama Instruct chat input, maximum16 new tokens:
+CPU and FPGA both emit `[791,6864,315,9822,374,12366,13,128009]` and stop at
+new token8 EOT. Each mode completes128 layer attention calls and5120 output
+blocks. Corresponding full/prefix native/native-repeat/backend logits are
+bitwise equal. Maximum FPGA/native logit error0.01172972.
+
+| Mode | Completed tiles | Upload bytes | Download bytes |
+|---|---:|---:|---:|
+| Full | 17,408 | 142,606,336 | 20,971,520 |
+| Prefix | 15,872 | 130,023,424 | 20,971,520 |
+
+These are actual FPGA outputs fed back into model.generate(), with no fallback.
+The worker and all model children have exited. This is one-prompt numerical/EOS
+acceptance; it does not establish repeated generate performance, broad answer
+quality or physical reset/quiescence. Historical pending observations and
+software-only records above retain their original checkpoint scope.

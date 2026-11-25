@@ -1,0 +1,19 @@
+{
+  "status": "fpga_generate_evidence_checked",
+  "source_commit": "a5374b15cda217f5a57a1bfc5f1165892b69b78c",
+  "mode": "fpga",
+  "input_tokens": 45,
+  "generated_tokens": 8,
+  "stop_reason": "eos",
+  "attention_dispatches": 128,
+  "output_tiles": 5120,
+  "traffic": {
+    "attention_calls": 128,
+    "tiles": 17408,
+    "upload_bytes": 142606336,
+    "download_bytes": 20971520,
+    "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+  },
+  "max_logit_abs": 0.011729717254638672,
+  "scope": "saved source/model/EOS/cache/traffic audit; no physical image attestation, recovery or broad language-quality claim"
+}

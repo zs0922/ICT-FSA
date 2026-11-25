@@ -46,8 +46,9 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
    chat paired trajectories. Both32/128 repeated performance pairs independently
    pass, as do16-output decode/chat and256/512-input numerical pairs.1024 full
    and prefix now pass independent source/logit/traffic review. All five finite
-   extension pairs are complete. Independently audit the running EOS-aware
-   framework-generation full/prefix results. See llama-extension-results.md
+   extension pairs are complete. EOS-aware framework-generation full/prefix
+   results now independently pass source/reference/logit/traffic audits and
+   stop at token8 EOT. See llama-extension-results.md
    and standard-generate-review.md. The base checkpoint
    remains a distinct model identity, not silently replaced.
 4. Extend host interruption checks without touching the live device. Physical

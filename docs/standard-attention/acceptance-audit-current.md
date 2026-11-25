@@ -5,7 +5,7 @@ diverse-prompt board pairs and four prefix repeated performance pairs are comple
 Llama Instruct also passes both repeated32/128 pairs, both16-output decode/chat
 pairs and256/512/1024-input pairs. All five extension pairs pass independent review.
 EOS-aware `generate()` passes repeated-native software validation; deferred
-The matrix has exited; the deferred FPGA worker passed its rechecks and is running full-mode generation.
+The matrix and deferred FPGA worker have exited successfully. Both FPGA EOS modes pass independent audits.
 No new image was programmed by the agent.
 
 | Requirement | Authoritative evidence | Current verdict and remaining scope |
@@ -17,7 +17,7 @@ No new image was programmed by the agent.
 | Numerical acceptance | Six completed cases, all60 measured CPU/FPGA pairs token-matching; independently rechecked saved same-context logits and source hashes | Tested short,32 and128-token inputs with8/16 fixed generated tokens; Both models’256→4,512→4 and1024→4 also independently pass (context-extension.md). Limited workload agreement is not broad model-quality acceptance; broader prompts and longer contexts remain |
 | Performance baseline | `evidence/expanded-baseline-complete01/summary.csv` and per-case raw compressed samples | Complete frozen baseline with10 measured requests/backend,3 warmups and separate cold requests. FPGA path slower than CPU in all six cases. TTFT,ITL,TPOT,request latency,throughput and stage costs retained; no hardware cycle/bubble measurement |
 | Host optimization acceptance | Candidate255c05b1 vectorized layout and invocation-local GQA preparation reuse; `evidence/prepared-gqa-board-attention01` | Eight actual attention cases pass; matched six-case candidate model measurement completed and retained for further experimental use; see prepared-gqa-acceptance.md. All observed request medians improve, with explicit CPU drift and slower-than-CPU limits |
-| EOS-aware framework client | [Standard generation](standard-generate-review.md), [strict reference](evidence/generate-native-reference01/review.json) | Actual Llama weights stop at token8 EOT in CPU/software mode,128 attention calls; current FPGA generate worker is running full mode, so no FPGA EOS acceptance yet |
+| EOS-aware framework client | [Standard generation](standard-generate-review.md), [strict reference](evidence/generate-native-reference01/review.json) | Actual Llama weights stop at token8 EOT in CPU/software mode,128 attention calls; actual FPGA full/prefix modes independently pass EOS at token8,128 calls each; one-prompt scope |
 | CPU reference integrity | Retained [native discrepancy](evidence/standard-generate-native-difference01/review.json), [matching repeat](evidence/standard-generate-native-repeat02/review.json), strict double-native and pinned-reference gates | One CPU reference outlier remains unexplained; no tolerance relaxed or record replaced. New gate verifies exact current repeats/reference before device open.124 host tests pass; independent result-auditor tests and real software evidence pass separately |
 | Reproduction and delivery | `source-reproduction.md`, `pretrained-board-runner.md`, frozen runtime/source/image hashes and retained evidence | Experimental source-to-image/model test entries available. Reproduction documentation links the final candidate decision and separate frozen-host setup; no claim of production recovery acceptance |
 | Preservation and publishing | Separate baseline/candidate runtimes and output directories; local commits | Existing source/build/results retained; no push, no automatic programming |
@@ -46,11 +46,9 @@ coverage, not broad model quality.
 1. All five Llama finite extension pairs now pass independent saved-trajectory,
    source-hash and exact-traffic review. Preserve these completed one-shot
    numerical results; see [extension results](llama-extension-results.md).
-2. After that matrix exits successfully, the frozen deferred worker rechecks
-   every pair, source/reference hashes, same boot and idle device mapping. Its
-   two EOS-aware FPGA calls must pass the CPU gate, actual dispatch/traffic/
-   saved-logit checks and independent [generation auditor](standard-generate-review.md).
-   Queued work is not acceptance.
+2. Both EOS-aware FPGA calls now pass CPU/reference gates and independent
+   source/model/MMIO/saved-logit/EOS/per-head traffic audit. All corresponding
+   full/prefix logits are bitwise equal. [Actual EOS evidence](evidence/llama-eos-fpga-pair01/comparison.json).
 3. Consolidate final local evidence/README/checksums and preserve all original
    measurements. Native CPU outlier cause remains unverified; the gate prevents
    silent use of a drifting reference. No push or production release is implied.
@@ -59,7 +57,7 @@ coverage, not broad model quality.
    is not proof of cancellation. Retain [the boundary](exception-reset-coverage.md);
    software/component tests cannot certify these physical steps.
 
-The full objective remains incomplete while FPGA EOS checks and their independent audits remain pending.
+The planned model executions and EOS audits are complete. Final requirement-by-requirement delivery review remains; physical steps below retain explicit unverified status.
 
 ## Rechecked foundation records
 

@@ -582,4 +582,7 @@ pairs and256/512/1024-input pairs independently accepted. All five planned
 fixed-token pairs pass independent source/logit/traffic audits. This is
 numerical coverage, not repeated long-context performance acceptance.
 
-[EOS-aware generate client](standard-generate-review.md) passes real-weight Llama software EOS stopping; FPGA acceptance remains pending.
+[EOS-aware generate client](standard-generate-review.md) passes real-weight Llama
+software and actual FPGA full/prefix EOS stopping at token8, with independent
+source/reference/logit/per-head traffic audits. One chat prompt is accepted;
+broad quality and physical fault recovery remain unverified.

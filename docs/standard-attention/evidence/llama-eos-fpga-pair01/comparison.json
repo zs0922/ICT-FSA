@@ -1,0 +1,23 @@
+{
+  "status": "actual_fpga_eos_pair_independently_checked",
+  "model_source": "a5374b15",
+  "audit_source_parent": "3e63afb4393f79ce79a7bbf20f0f900b2aa0cd53",
+  "input_tokens": 45,
+  "generated_tokens": 8,
+  "token_ids": [
+    791,
+    6864,
+    315,
+    9822,
+    374,
+    12366,
+    13,
+    128009
+  ],
+  "stop_reason": "eos",
+  "eos": 128009,
+  "corresponding_full_prefix_logits_bitwise_equal": true,
+  "attention_dispatches_per_mode": 128,
+  "max_logit_abs": 0.011729717254638672,
+  "scope": "one pinned Llama Instruct chat prompt, greedy batch1, actual FPGA attention; not broad quality, fair repeated performance or physical recovery"
+}
