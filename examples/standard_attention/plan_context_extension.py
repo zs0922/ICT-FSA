@@ -19,14 +19,17 @@ def exact_prompt(tokenizer,length):
     raise ValueError('cannot form requested exact-token input')
 
 
-def budget(length,outputs,heads):
+def budget(length,outputs,heads,*,layers=28,head_dim=128):
+    if any(type(v) is not int or v <= 0 for v in (length,outputs,heads,layers,head_dim)):
+        raise ValueError('positive integer workload dimensions required')
+    if head_dim not in (16,64,128):raise ValueError('unsupported head dimension')
     qblocks=math.ceil(length/16)
     per_head=qblocks*qblocks+sum(math.ceil((length+i)/16) for i in range(1,outputs))
-    tiles=28*heads*per_head
-    output_tiles=28*heads*(qblocks+outputs-1)
-    return dict(attention_calls=28*outputs,tiles=tiles,upload_bytes=tiles*16384,
-                download_bytes=output_tiles*8192,
-                note='per FPGA trajectory, current full-grid d128 scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation')
+    tiles=layers*heads*per_head
+    output_tiles=layers*heads*(qblocks+outputs-1)
+    return dict(attention_calls=layers*outputs,tiles=tiles,upload_bytes=tiles*head_dim*128,
+                download_bytes=output_tiles*head_dim*64,
+                note='per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation')
 
 
 def main():

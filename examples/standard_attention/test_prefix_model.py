@@ -19,6 +19,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(prefix_budget(17,1,16)['tiles'],28*16*3)
         for bad in (0,-1,True,1.5):
             with self.assertRaises(ValueError):prefix_budget(bad,4,16)
+    def test_llama_budget(self):
+        b=budget(6,4,32,layers=16,head_dim=64)
+        self.assertEqual((b["attention_calls"],b["tiles"],b["upload_bytes"],b["download_bytes"]),(64,2048,16777216,8388608))
+        self.assertEqual(prefix_budget(17,1,32,layers=16,head_dim=64)["tiles"],1536)
+        self.assertEqual(budget(17,1,32,layers=16,head_dim=64)["tiles"],2048)
+        for kw in ({"layers":0},{"head_dim":32},{"head_dim":True}):
+            with self.assertRaises(ValueError):budget(6,4,32,**kw)
+
     def fixture(self,root):
         paths=[root/x for x in ('full','prefix')]
         for path,mode in zip(paths,(False,True)):

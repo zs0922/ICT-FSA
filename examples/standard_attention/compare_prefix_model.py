@@ -9,14 +9,14 @@ from plan_context_extension import REVISIONS, budget
 from run_context_extension import review_case
 
 
-def prefix_budget(length, outputs, heads):
+def prefix_budget(length, outputs, heads, *, layers=28, head_dim=128):
     if any(type(v) is not int or v <= 0 for v in (length, outputs, heads)):
         raise ValueError('positive integer workload sizes required')
-    result = budget(length, outputs, heads)
+    result = budget(length, outputs, heads, layers=layers, head_dim=head_dim)
     blocks = math.ceil(length/16)
-    tiles = 28*heads*(blocks*(blocks+1)//2 + sum(math.ceil((length+i)/16) for i in range(1,outputs)))
-    result.update(tiles=tiles, upload_bytes=tiles*16384,
-                  note='per FPGA trajectory, causal-prefix d128 prefill plus cached decode; not KV-cache allocation')
+    tiles = layers*heads*(blocks*(blocks+1)//2 + sum(math.ceil((length+i)/16) for i in range(1,outputs)))
+    result.update(tiles=tiles, upload_bytes=tiles*head_dim*128,
+                  note='per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation')
     return result
 
 
@@ -31,7 +31,8 @@ def compare(full, prefix):
         if field not in prov[0] or prov[0][field] != prov[1].get(field):
             raise ValueError('unmatched provenance: '+field)
     model = prov[0]['model']
-    if model not in REVISIONS or prov[0]['revision'] != REVISIONS[model][0]:
+    targets = {**REVISIONS, 'llama-instruct': ('9213176726f574b556790deb65791e0c5aa438b6',32)}
+    if model not in targets or prov[0]['revision'] != targets[model][0]:
         raise ValueError('unsupported model/revision')
     ids = summaries[0]['prompt_token_ids']
     if len(ids) != 1 or not ids[0] or summaries[1]['prompt_token_ids'] != ids:
@@ -39,10 +40,11 @@ def compare(full, prefix):
     outputs = len(summaries[0]['native_ids'])
     if outputs < 1:
         raise ValueError('empty generation')
-    length = len(ids[0]); heads = REVISIONS[model][1]
+    length = len(ids[0]); heads = targets[model][1]
+    dimensions = dict(layers=16,head_dim=64) if model == 'llama-instruct' else {}
     reviews = []
     for index, root in enumerate(roots):
-        traffic = prefix_budget(length,outputs,heads) if index else budget(length,outputs,heads)
+        traffic = prefix_budget(length,outputs,heads,**dimensions) if index else budget(length,outputs,heads,**dimensions)
         entry = dict(out=str(root),model=model,prompt=prov[0]['prompt'],input_tokens=length,
                      output_tokens=outputs,prompt_token_ids=ids[0],per_trajectory_budget=traffic)
         reviews.append(review_case(entry))
