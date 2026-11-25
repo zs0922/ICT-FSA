@@ -1,0 +1,125 @@
+{
+  "status": "planned_not_launched",
+  "host_source": "e8ff17ed",
+  "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "device_access": false,
+  "prerequisite": "finish and independently audit current32/128 repeated performance; execute serially, stop on fault/token divergence",
+  "cases": [
+    {
+      "name": "decode32-out16",
+      "input_tokens": 32,
+      "output_tokens": 16,
+      "chat_template": false,
+      "per_trajectory": {
+        "full": {
+          "attention_calls": 256,
+          "tiles": 25088,
+          "upload_bytes": 205520896,
+          "download_bytes": 35651584,
+          "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+        },
+        "prefix": {
+          "attention_calls": 256,
+          "tiles": 24576,
+          "upload_bytes": 201326592,
+          "download_bytes": 35651584,
+          "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+        }
+      },
+      "combined_upload_bytes_two_modes_teacher_and_free": 813694976
+    },
+    {
+      "name": "chat45-out16",
+      "input_tokens": 45,
+      "output_tokens": 16,
+      "chat_template": true,
+      "per_trajectory": {
+        "full": {
+          "attention_calls": 256,
+          "tiles": 33792,
+          "upload_bytes": 276824064,
+          "download_bytes": 37748736,
+          "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+        },
+        "prefix": {
+          "attention_calls": 256,
+          "tiles": 32256,
+          "upload_bytes": 264241152,
+          "download_bytes": 37748736,
+          "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+        }
+      },
+      "combined_upload_bytes_two_modes_teacher_and_free": 1082130432
+    },
+    {
+      "name": "context256-out4",
+      "input_tokens": 256,
+      "output_tokens": 4,
+      "chat_template": false,
+      "per_trajectory": {
+        "full": {
+          "attention_calls": 64,
+          "tiles": 157184,
+          "upload_bytes": 1287651328,
+          "download_bytes": 39845888,
+          "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+        },
+        "prefix": {
+          "attention_calls": 64,
+          "tiles": 95744,
+          "upload_bytes": 784334848,
+          "download_bytes": 39845888,
+          "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+        }
+      },
+      "combined_upload_bytes_two_modes_teacher_and_free": 4143972352
+    },
+    {
+      "name": "context512-out4",
+      "input_tokens": 512,
+      "output_tokens": 4,
+      "chat_template": false,
+      "per_trajectory": {
+        "full": {
+          "attention_calls": 64,
+          "tiles": 574976,
+          "upload_bytes": 4710203392,
+          "download_bytes": 73400320,
+          "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+        },
+        "prefix": {
+          "attention_calls": 64,
+          "tiles": 321024,
+          "upload_bytes": 2629828608,
+          "download_bytes": 73400320,
+          "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+        }
+      },
+      "combined_upload_bytes_two_modes_teacher_and_free": 14680064000
+    },
+    {
+      "name": "context1024-out4",
+      "input_tokens": 1024,
+      "output_tokens": 4,
+      "chat_template": false,
+      "per_trajectory": {
+        "full": {
+          "attention_calls": 64,
+          "tiles": 2196992,
+          "upload_bytes": 17997758464,
+          "download_bytes": 140509184,
+          "note": "per FPGA trajectory, full-grid scheduler; teacher-forced plus free doubles traffic; not KV-cache allocation"
+        },
+        "prefix": {
+          "attention_calls": 64,
+          "tiles": 1164800,
+          "upload_bytes": 9542041600,
+          "download_bytes": 140509184,
+          "note": "per FPGA trajectory, causal-prefix prefill plus cached decode; not KV-cache allocation"
+        }
+      },
+      "combined_upload_bytes_two_modes_teacher_and_free": 55079600128
+    }
+  ],
+  "scope": "finite Llama longer-decode and matching Qwen/DeepSeek256/512/1024 context coverage; no broad language quality claim"
+}

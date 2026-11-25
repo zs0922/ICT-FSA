@@ -128,3 +128,13 @@ performance are still running; this case alone cannot establish optimization
 speedup. Host observation during the next prefix launch:32 logical CPUs,
 load averages3.179/2.506/1.468; this is one observation, not proof of idle-host
 isolation throughout the measurement. No CPU affinity was imposed.
+
+## Repeated32-token pair accepted
+
+Full/prefix32→4 repeated samples and saved trajectories now independently pass.
+Request P50 full7.367393s→prefix7.246200s; CPU2.866438s→2.934364s. The modest
+change is subject to session drift; it does not establish robust speedup.
+[Full performance report](llama-instruct-performance.md). The128-token pair
+remains running. Remaining numerical coverage is explicitly budgeted in
+[the finite extension plan](llama-remaining-numerical-plan.json); it has not
+been launched and does not count as acceptance.
