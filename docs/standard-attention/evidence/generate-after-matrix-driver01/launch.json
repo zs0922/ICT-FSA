@@ -1,0 +1,13 @@
+{
+  "status": "waiting_not_executed",
+  "worker_pid_observed": 1360813,
+  "matrix_pid_observed": 1318677,
+  "matrix_child_observed": 1347262,
+  "device_access_possible_at_observation": false,
+  "model_client_source": "a5374b15",
+  "matrix_source": "e8ff17ed",
+  "reference": "/home/zhangsi/ICT-FSA/standard-attention-generate-a5374b15/software-chat-reference-attempt01",
+  "report": "/home/zhangsi/ICT-FSA/standard-attention-generate-a5374b15/after-matrix-generate01.json",
+  "scope": "wait actual matrix process identity/boot; require five complete pairs and raw/source checks, idle mapping and pinned reference before full/prefix EOS calls; no programming/reset/retry",
+  "cancel_flag": "/home/zhangsi/ICT-FSA/standard-attention-generate-a5374b15/after-matrix-generate01.cancel"
+}

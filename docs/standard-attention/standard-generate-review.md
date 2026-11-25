@@ -172,3 +172,30 @@ drift, and requiring a reference before FPGA input/device loading. The complete
 host suite passes124 tests in14.786s.
 [Review](evidence/generate-native-guard01/review.json). Real-weight acceptance
 of this new gate and actual FPGA generate() remain pending.
+
+## New strict reference accepted; deferred FPGA execution
+
+Source `a5374b15` is frozen separately in
+`/home/zhangsi/ICT-FSA/standard-attention-generate-a5374b15`.
+`software-chat-reference-attempt01` now passes real-weight double-native
+bitwise validation and software EOS generation: eight tokens ending128009,
+128 software attention calls,17,408 emulated tiles. Its saved source/model
+hashes, repeated raw logits, argmax and strict reference-loader acceptance
+were independently checked. [Reference evidence](evidence/generate-native-reference01/review.json).
+The earlier outlier is retained; its cause is not claimed resolved.
+
+A frozen deferred worker (observed PID1360813) waits for the **actual** matrix
+process1318677 to exit. It checks PID start identity and unchanged host boot,
+requires the matrix's five-pair terminal state, recomputes all paired saved
+logit/traffic/source checks, checks reference hashes, device mapping/idle and
+image/MMIO file hashes. Only then may it invoke full/prefix FPGA `generate()`.
+Each model call still performs its own double-native and pinned-reference gate
+before device open. Any error stops without retry/reset/programming.
+[Driver and launch evidence](evidence/generate-after-matrix-driver01/launch.json).
+
+Current observation: worker `waiting_for_matrix`, possible device access false;
+1024-token matrix child1347262 is live. This is scheduled work, not FPGA
+`generate()` acceptance. Report/log are `after-matrix-generate01.json/.log` in
+that new client directory. Creating `after-matrix-generate01.cancel` stops
+before the next board call (a running model call is allowed to finish); it
+does not cancel outstanding DMA. The driver source is frozen while running.

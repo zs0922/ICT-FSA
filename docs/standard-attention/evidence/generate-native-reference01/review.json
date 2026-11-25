@@ -1,0 +1,14 @@
+{
+  "status": "real_weight_repeat_validated_reference_checked",
+  "source": "a5374b15",
+  "generated_tokens": 8,
+  "attention_dispatches": 128,
+  "emulated_tiles": 17408,
+  "fpga_calls": 0,
+  "reference_files": {
+    "provenance.json": "2d4a3d2cb116dd94b7708172a1a36805929c236a56fa595cc91899b42f4aa2e6",
+    "summary.json": "84f5191dab849e9106eb2d9d044bb1c3bba55662f7c82633563dcb98f5d10404",
+    "logits.pt": "e5bac1ea226e85971549ad004835dc5ab16258a700406e62a7829f640a3290e7"
+  },
+  "scope": "independent software reference validation; no FPGA generate acceptance yet"
+}
