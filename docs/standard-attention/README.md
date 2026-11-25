@@ -570,3 +570,5 @@ See [diagnosis and acceptance](deepseek-pv-underflow.md). Pre-publication packag
 `43ba5aff2a9b4b20f9741c40ad6618e3d0182d21140ac679ed6b9d10173fb23b`.
 Full Qwen/DeepSeek replay and fresh physical acceptance remain pending. Older
 physical runs use the pre-repair guard and do not certify this candidate.
+
+User-provided [Llama Instruct acceptance](llama-instruct-acceptance.md) is tracked separately from the original base-model target.

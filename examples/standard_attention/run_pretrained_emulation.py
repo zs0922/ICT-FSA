@@ -18,6 +18,9 @@ from transformers_adapter import TransformersAttentionAdapter
 REVISION='c1899de289a04d12100db370d81485cdf75e47ca'
 
 MODELS={
+    'llama-instruct': ('llama_instruct_snapshot.json', {'model_type':'llama',
+        'num_hidden_layers':16,'num_attention_heads':32,'num_key_value_heads':8,
+        'head_dim':64,'hidden_size':2048,'vocab_size':128256}),
     'qwen3': ('qwen3_snapshot.json', {'model_type':'qwen3','num_hidden_layers':28,
         'num_attention_heads':16,'num_key_value_heads':8,'head_dim':128}),
     'deepseek-qwen': ('deepseek_snapshot.json', {'model_type':'qwen2','num_hidden_layers':28,
