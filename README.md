@@ -10,6 +10,7 @@
 | 冻结模型性能基线 | `e1516238` | [六组原始基线](docs/standard-attention/expanded-baseline.md) |
 | 已验收的主机准备优化 | `255c05b1` | [六组A/B结果](docs/standard-attention/prepared-gqa-acceptance.md)；两模型256/512/1024长上下文共六组已独立核对 |
 | 已验收范围内的可选因果裁剪 | `cb5c4d3f` | [独立运行目录与验收顺序](docs/standard-attention/causal-prefix-proposal.md)；8组attention及两模型32/128成对数值板测通过，四组重复性能、六组长上下文及[八组多提示词板测](docs/standard-attention/prompt-board-acceptance.md)已独立验收；[成对复现命令](docs/standard-attention/prefix-reproduction.md) |
+| Llama Instruct 集成 | `e8ff17ed` | [固定日期聊天与6/32/128-token板测](docs/standard-attention/llama-instruct-acceptance.md)；[复现命令](docs/standard-attention/llama-instruct-reproduction.md)，重复性能运行中 |
 | 多提示词软件参考 | `7d1ed122` | [真实权重成对参考](docs/standard-attention/prompt-diversity.md)；零FPGA调用，不替代板测 |
 
 [当前验收清单](docs/standard-attention/acceptance-audit-current.md)保留未完成项；

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "tests": 111,
+  "seconds": 14.898,
+  "host_source": "e8ff17ed",
+  "command": "/tmp/fsa-standard-model-env/bin/python -m unittest discover -s examples/standard_attention -p 'test_*.py'",
+  "scope": "software suite including emulation and POSIX interruption children; not a new RTL/physical board fault experiment"
+}

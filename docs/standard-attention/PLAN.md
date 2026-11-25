@@ -40,12 +40,13 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 1. Preserve the completed same-source cb5c4d3f full/prefix repeated matrix and
    independent raw-sample/source/logit/traffic reviews. Retain prefix opt-in
    within tested scope; see prefix-performance-acceptance.md.
-2. Execute the frozen same-source256/512/1024 paired context plan after that
-   matrix is reviewed. Existing full-grid long-context passes do not certify the
-   new prefix schedule. Then extend the already software-checked diverse prompts
-   to serial board execution with explicit accounting.
-3. Keep Llama pretrained weight access and actual integration outstanding; the
-   random two-layer topology fixture is not a substitute for Llama-3.2-1B.
+2. Preserve the independently checked six Qwen/DeepSeek256/512/1024 paired
+   contexts and eight diverse-prompt board pairs. They do not establish broad quality.
+3. User-provided Llama Instruct now passes actual6/32/128 input and fixed-date
+   chat paired trajectories. Finish its running32/128 repeated performance matrix,
+   independently review saved samples/logits/source/traffic, then extend context
+   and generation coverage with an explicit cost budget. The base checkpoint
+   remains a distinct model identity, not silently replaced.
 4. Extend host interruption checks without touching the live device. Physical
    outstanding-DMA quiescence and coordinated PCIe/fabric/HBM recovery require
    a separately verified procedure; no automatic reset/programming is authorized.
