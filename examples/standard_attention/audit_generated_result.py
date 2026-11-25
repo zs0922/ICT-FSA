@@ -8,6 +8,14 @@ from plan_context_extension import budget
 from compare_prefix_model import prefix_budget
 
 
+# The frozen generate runner records exactly these implementation sources plus
+# its model lock. Checking only entries supplied by the result accepts omissions.
+REQUIRED_SOURCES=frozenset((
+    "run_pretrained_generate.py", "standard_generate.py", "generation_reference.py",
+    "test_backend.py", "run_pretrained_emulation.py", "run_pretrained_fpga.py",
+    "backend.py", "transformers_adapter.py", "xdma_transport.py", "mmio.py",
+    "descriptor.py", "qk_layout.py", "value_layout.py", "output_layout.py"))
+
 def review_data(p,s,c,t,cfg):
     if s.get('status')!='completed_numerical_measurement' or not s.get('token_ids_match') or not s.get('native_repeat_consistent'):
         raise ValueError('incomplete/failed generation')
@@ -83,10 +91,13 @@ def audit(result,repo,commit,reference=None):
     result=Path(result);p=json.loads((result/'provenance.json').read_text());s=json.loads((result/'summary.json').read_text())
     resolved=subprocess.check_output(['git','rev-parse','--verify',commit+'^{commit}'],cwd=repo,text=True).strip()
     def source(path):return subprocess.check_output(['git','show',resolved+':'+path],cwd=repo)
+    lock_name,cfg=MODELS[p['model']]
+    if set(p.get('source_hashes',{})) != REQUIRED_SOURCES | {lock_name}:
+        raise ValueError('incomplete or unexpected source manifest')
     for name,want in p['source_hashes'].items():
         if Path(name).name!=name or hashlib.sha256(source('examples/standard_attention/'+name)).hexdigest()!=want:
             raise ValueError('source mismatch: '+name)
-    lock_name,cfg=MODELS[p['model']];lock=json.loads(source('examples/standard_attention/'+lock_name))
+    lock=json.loads(source('examples/standard_attention/'+lock_name))
     if (p['repo'],p['revision'],p['model_files'])!=(lock['repo'],lock['revision'],lock['files']):raise ValueError('model lock mismatch')
     t=torch.load(result/'logits.pt',weights_only=True,map_location='cpu');c=json.loads((result/'calls.json').read_text())
     checked=review_data(p,s,c,t,cfg)

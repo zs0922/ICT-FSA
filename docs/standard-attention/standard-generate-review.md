@@ -237,3 +237,14 @@ auditor:45 inputs,8 EOS-terminated outputs,128 layer calls,17,408 emulated
 tiles,5120 output blocks. [Evidence](evidence/generated-result-audit01/review.json).
 No hardware image authentication, physical recovery or broad model-quality
 claim follows from this evidence audit.
+
+## Complete source-manifest requirement
+
+The auditor now requires the exact generate-runner implementation list plus
+the selected model lock before checking hashes. Previously iterating only the
+provided entries could accept a record with missing source entries. Missing,
+empty and extra-entry corruption cases are now rejected; the actual a5374b15
+software reference still passes. The complete host suite passes127 tests
+in13.989s. [Review](evidence/generate-manifest-completeness01/review.json).
+This updates only the independent local auditor, not the frozen live model
+client, its source hashes or any historical result.

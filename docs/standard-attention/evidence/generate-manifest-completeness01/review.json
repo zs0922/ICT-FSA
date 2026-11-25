@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "source_parent": "0df07b5d6b99e7cc64d1a4e34244a7c01cbd5c65",
+  "full_tests": 127,
+  "seconds": 13.989,
+  "change": "reject omitted, empty or unexpected generate source manifests before supplied-entry hash checks",
+  "sources": {
+    "audit_generated_result.py": "92c203c5d2519ac47c6adbbd8dc1a85f40343fe34764794d2466324eb87e6f8c",
+    "test_generated_result_audit.py": "741770cdaf4f35766ee1639b80ff2f110dbb7c7a397426bbd0d00e804b3d6375"
+  },
+  "scope": "host evidence auditor only; no changes to frozen running model sources or device",
+  "real_software_audit": "real-software-audit.json"
+}
