@@ -12,6 +12,30 @@ from transformers_adapter import TransformersAttentionAdapter
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+def retain_and_close(out,saved,calls,summary,transport,primary_error=None):
+    """Try each artifact and close even if storage fails; preserve primary error.
+
+    Closing the transport is not device cancellation or workspace quiescence.
+    """
+    errors=[]
+    if saved:
+        try:torch.save(saved,out/'logits.pt')
+        except BaseException as exc:errors.append(('logits',exc))
+    try:(out/'calls.json').write_text(json.dumps(calls,indent=2)+'\n')
+    except BaseException as exc:errors.append(('calls',exc))
+    if transport is not None:
+        try:transport.close()
+        except BaseException as exc:errors.append(('transport close',exc))
+    if errors:
+        summary.update(status='failed',artifact_or_close_errors=[f'{label}: {exc!r}' for label,exc in errors])
+        if summary.get('device_access_possible'):summary['workspace_reusable']=False
+    try:(out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    except BaseException as exc:errors.append(('summary',exc))
+    if errors:
+        error=primary_error if primary_error is not None else errors[0][1]
+        for label,exc in errors:error.add_note(f'{label} retention/cleanup failed: {exc!r}')
+        if primary_error is None:raise error
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',choices=MODELS,required=True);p.add_argument('--mode',choices=('software','fpga'),required=True)
@@ -47,7 +71,7 @@ def main():
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     transport=None;backend=None;adapter=None;summary=dict(status='running',device_access_possible=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    saved={}
+    saved={};primary_error=None
     try:
         tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
         model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
@@ -95,14 +119,13 @@ def main():
             hardware_execution_seconds=None)
         if not same:raise RuntimeError('generation token divergence; preserve evidence and stop')
     except BaseException as exc:
+        primary_error=exc
         summary.update(status='failed',error=repr(exc),workspace_reusable=False if a.mode=='fpga' else None)
         if backend is not None:summary['backend_failure_state']=dict(poisoned=backend.poisoned,port_poisoned=backend.port.poisoned,inflight=repr(backend.port.inflight))
         raise
     finally:
-        if saved:torch.save(saved,a.out/'logits.pt')
-        (a.out/'calls.json').write_text(json.dumps(adapter.records if adapter else [],indent=2)+'\n')
-        (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-        if a.mode=='fpga' and transport is not None:transport.close()
+        retain_and_close(a.out,saved,adapter.records if adapter else [],summary,
+                         transport if a.mode=='fpga' else None,primary_error)
     print(json.dumps(summary,indent=2),flush=True)
 
 if __name__=='__main__':main()

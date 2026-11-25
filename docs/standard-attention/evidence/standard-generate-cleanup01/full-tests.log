@@ -1,0 +1,11 @@
+...............................Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+........................CHECKED: frozen plan and repeated prerequisites; zero board access
+START software decode32-out16
+..START software decode32-out16
+START board decode32-out16 full
+...............................................................
+----------------------------------------------------------------------
+Ran 120 tests in 14.924s
+
+OK
+PLANNED: ten Llama runs; no board access

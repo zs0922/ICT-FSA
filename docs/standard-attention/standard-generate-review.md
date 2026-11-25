@@ -88,3 +88,26 @@ This software run overlapped the separate512-token board numerical matrix
 after repeated performance measurement had completed. Its wall times are not
 a fair performance comparison and cannot be substituted into fixed-token tables.
 Actual FPGA `generate()` remains pending until that matrix releases the device.
+
+## Artifact-write and cleanup failure path
+
+A source audit found that sequential artifact writes in the new client's
+`finally` could skip transport close if `torch.save` or JSON output failed.
+The corrected source attempts logits/calls retention and transport close
+independently, records artifact/close errors, and writes final summary last.
+A primary model/transport exception remains the propagated error; secondary
+retention/close failures are attached as notes. With no primary error, the
+first retention/close error is raised. Catchable interruption follows the same
+cleanup path. Possible device access prevents workspace reuse after failure.
+
+Five targeted tests pass, including mock storage/close failures and reduced
+GenerationMixin EOS behavior. [Review](evidence/standard-generate-cleanup01/review.json).
+Close is only attempted; close failure is reported and no claim of all physical
+resources being released follows. Closing descriptors does not cancel DMA or
+prove fabric/HBM quiescence. The already completed86146a10 software record
+remains retained under its original source pin; no running source was replaced.
+
+After the cleanup correction, the complete host software suite passes120 tests
+in14.924s. The final suite also checks the conservative workspace-reuse marker
+after an artifact error with possible device access. This software result does
+not certify physical quiescence or upgrade the earlier86146a10 model run.

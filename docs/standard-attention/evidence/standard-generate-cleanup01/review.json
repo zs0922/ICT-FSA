@@ -1,0 +1,12 @@
+{
+  "status": "targeted_tests_pass",
+  "tests": 5,
+  "scope": "fake transport plus real reduced GenerationMixin; storage error/KeyboardInterrupt still attempt close, primary error retained across archive/close failures, final-summary write failure closes; no physical DMA cancellation/reset evidence",
+  "sources": {
+    "run_pretrained_generate.py": "9f545ecbf94d83a5f662a8edfe6fee88bd0efa2593306d2db9a0328854615811",
+    "test_generate_cleanup.py": "aa57223307261564e99ac1cf66176e4ee93ebf2237a13411fe37c4f750abd0d9"
+  },
+  "full_tests": 120,
+  "full_seconds": 14.924,
+  "source_parent": "19db3577"
+}
