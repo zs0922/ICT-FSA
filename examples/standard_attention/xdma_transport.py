@@ -15,7 +15,7 @@ class XDMATransport:
     observable_write_response=False
     execution_backend='xdma-sa01-unverified-image'
 
-    def __init__(self, *, device, bdf, mmio_module, workspace_base, workspace_limit):
+    def __init__(self, *, device, bdf, mmio_module, workspace_base, workspace_limit, native_shadow_library=None):
         if not re.fullmatch(r'xdma[0-9]+',device) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]',bdf):
             raise ValueError('explicit xdmaN and canonical lowercase BDF required')
         if (type(workspace_base) is not int or type(workspace_limit) is not int
@@ -30,6 +30,11 @@ class XDMATransport:
             if not stat.S_ISCHR(node.stat().st_mode):raise RuntimeError(f'not character device: {node}')
         spec=importlib.util.spec_from_file_location('sa01_explicit_mmio',Path(mmio_module).resolve(strict=True))
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        self.native_shadow=None
+        if native_shadow_library is not None:
+            from native_shadow import load
+            self.native_shadow=load(native_shadow_library)
+            self.write_shadow_checked=self._write_shadow_checked
         self.mmio=None;self.read_fd=self.write_fd=None;self.poisoned=False;self.closed=False
         self.base,self.limit=workspace_base,workspace_limit
         try:
@@ -58,6 +63,16 @@ class XDMATransport:
             raise ValueError('invalid SA01 write')
         try:self.mmio.dev_mmio_write(address,value,'w')
         except BaseException:self.poisoned=True;raise
+    def _write_shadow_checked(self,address,payload):
+        self._healthy()
+        if address!=0x9080 or type(payload) is not bytes or len(payload)!=104:
+            raise ValueError('exact SA01 shadow and packed descriptor required')
+        try:
+            pointer,offset=self.mmio._map_page(address)
+            if offset+104>self.mmio.page_size:raise ValueError('shadow crosses MMIO mapping')
+            self.native_shadow.write_shadow(pointer+offset,payload)
+        except BaseException:self.poisoned=True;raise
+
     def _span(self,address,size):
         self._healthy()
         if (type(address) is not int or type(size) is not int or address%32 or size<=0

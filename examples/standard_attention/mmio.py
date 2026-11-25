@@ -71,12 +71,16 @@ class DescriptorPort:
         try:
             if self._read(STATUS) & (BUSY | PENDING | DONE | ERROR):
                 raise RuntimeError('endpoint is not idle')
-            for i, value in enumerate(struct.unpack('<26I', payload)):
-                offset=SHADOW + 4*i
-                self._write(offset, value)
-                if not getattr(self.transport, 'observable_write_response', True):
-                    if self._read(offset) != value:
-                        raise RuntimeError('descriptor shadow readback mismatch; START not issued')
+            batch=getattr(self.transport, 'write_shadow_checked', None)
+            if batch is not None:
+                batch(self.base + SHADOW, payload)
+            else:
+                for i, value in enumerate(struct.unpack('<26I', payload)):
+                    offset=SHADOW + 4*i
+                    self._write(offset, value)
+                    if not getattr(self.transport, 'observable_write_response', True):
+                        if self._read(offset) != value:
+                            raise RuntimeError('descriptor shadow readback mismatch; START not issued')
             # After this point even a transport failure may leave hardware active.
             self.inflight = descriptor
             self._write(COMMAND, START)

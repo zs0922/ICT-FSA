@@ -101,6 +101,7 @@ def main():
     p.add_argument('--benchmark-pairs',type=int,default=0,help='optional repeated protocol, minimum 10 measured pairs; expensive')
     p.add_argument('--benchmark-warmups',type=int,default=3)
     p.add_argument('--dry-run',action='store_true',help='validate inputs/load CPU model; never open device')
+    p.add_argument('--native-shadow-library',type=Path,help='explicit opt-in native descriptor shadow helper')
     p.add_argument('--causal-prefix',action='store_true',help='experimental visible-prefix schedule; not the frozen full-grid baseline')
     a=p.parse_args()
     if a.new_tokens<1 or a.threads<1:raise ValueError('positive tokens/threads required')
@@ -127,7 +128,10 @@ def main():
         'source_hashes':{name:sha256(Path(__file__).with_name(name)) for name in
             ('run_pretrained_fpga.py','benchmark_requests.py','run_pretrained_emulation.py',MODELS[a.model][0],'backend.py','transformers_adapter.py',
              'xdma_transport.py','mmio.py','descriptor.py','qk_layout.py','value_layout.py','output_layout.py')},
-        'mmio_module_sha256':sha256(a.mmio_module)}
+        'mmio_module_sha256':sha256(a.mmio_module),
+        'native_shadow_library':str(a.native_shadow_library.resolve()) if a.native_shadow_library else None,
+        'native_shadow_sha256':sha256(a.native_shadow_library) if a.native_shadow_library else None,
+        'native_shadow_sources':{n:sha256(Path(__file__).with_name(n)) for n in ('native_shadow.py','native_shadow.c')} if a.native_shadow_library else None}
     (a.out/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     tokenizer=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True)
     model=AutoModelForCausalLM.from_pretrained(a.snapshot,local_files_only=True,
@@ -142,7 +146,7 @@ def main():
     try:
         # Open once and retain the same workspace/session through both trajectories.
         transport=XDMATransport(device=a.device,bdf=a.bdf,mmio_module=a.mmio_module,
-            workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576)
+            workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576,native_shadow_library=a.native_shadow_library)
         backend=AttentionBackend(transport,workspace_base=a.workspace_base,workspace_limit=a.workspace_base+24576,causal_prefix=a.causal_prefix)
         benchmark=None
         if a.benchmark_pairs:
