@@ -43,9 +43,12 @@ loaded-board identity cannot be inherited from the old d16 IFETCH image.
 2. Preserve the independently checked six Qwen/DeepSeek256/512/1024 paired
    contexts and eight diverse-prompt board pairs. They do not establish broad quality.
 3. User-provided Llama Instruct now passes actual6/32/128 input and fixed-date
-   chat paired trajectories. Finish its running32/128 repeated performance matrix,
-   independently review saved samples/logits/source/traffic, then extend context
-   and generation coverage with an explicit cost budget. The base checkpoint
+   chat paired trajectories. Both32/128 repeated performance pairs independently
+   pass, as do16-output decode/chat and256/512-input numerical pairs.1024 full
+   has passed its independent source/logit/traffic review; its prefix process is
+   active. Finish that pair, then independently audit the queued EOS-aware
+   framework-generation full/prefix results. See llama-extension-results.md
+   and standard-generate-review.md. The base checkpoint
    remains a distinct model identity, not silently replaced.
 4. Extend host interruption checks without touching the live device. Physical
    outstanding-DMA quiescence and coordinated PCIe/fabric/HBM recovery require

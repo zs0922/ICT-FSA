@@ -99,3 +99,8 @@ tokenization changes, the complete host suite passed111 tests in14.898s.
 [Result](evidence/llama-host-regression01/review.json). This includes software
 protocol/emulation, saved-evidence corruption and POSIX interruption tests;
 it does not add physical reset/quiescence evidence or a new routed design.
+
+The complete current host suite at9482357c now passes127 tests in14.146s,
+including the subsequently added saved-generation auditor. [Full regression](evidence/host-regression-9482357c/review.json).
+This supersedes the124-test count for current host code only; the running
+a5374b15/e8ff17ed model archives retain their original source pins and evidence.
