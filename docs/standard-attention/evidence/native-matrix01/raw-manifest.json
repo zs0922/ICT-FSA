@@ -1,0 +1,261 @@
+{
+  "remote_root": "/home/zhangsi/ICT-FSA/standard-attention-native-75b493ed",
+  "local_copy": "/tmp/native-matrix-review01",
+  "files": [
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/benchmark/samples.jsonl",
+      "bytes": 446891503,
+      "sha256": "cbbfd669ad1138b1c4fa41c6bd04f2df016329b00f622676727232065acc38a8"
+    },
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/calls.json",
+      "bytes": 92814084,
+      "sha256": "60d0f4c36a70ab4b81b1b47dd0e02f2a290793dfa0b27585c268c74712bf420e"
+    },
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/logits.pt",
+      "bytes": 197100078,
+      "sha256": "f20794f318ba2e3ce4c1265cc6bfa31c5f28b9d079e605871b3e3ee74ddeb2ef"
+    },
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/provenance.json",
+      "bytes": 3753,
+      "sha256": "3766675ff5437d175a990c0a34b1cbfb30a99b50e27111e808f4ab1c28f7e2b2"
+    },
+    {
+      "relative_path": "bench-in128-out128-native-attempt01/summary.json",
+      "bytes": 44549,
+      "sha256": "f7835c4f34729dbc0b876bc4d522854ae5d9f1e63edd87d1b3066dd5ed962bd3"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/benchmark/samples.jsonl",
+      "bytes": 446439595,
+      "sha256": "8b2a07101196f3ebb53871bc5294f02541819aa1ea065592cf47123490328701"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/calls.json",
+      "bytes": 92736040,
+      "sha256": "b861c543c81a0fd7598f57cb3a4a47eb4c8806575373994f60e4f96b31468ccd"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/logits.pt",
+      "bytes": 197100078,
+      "sha256": "f20794f318ba2e3ce4c1265cc6bfa31c5f28b9d079e605871b3e3ee74ddeb2ef"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/provenance.json",
+      "bytes": 3394,
+      "sha256": "83e4b1c77ee386efb9af1cf3d26bc5fda32a7c8024a64568ba0d7c1c7fe2b1f4"
+    },
+    {
+      "relative_path": "bench-in128-out128-python-attempt01/summary.json",
+      "bytes": 44285,
+      "sha256": "0d19cd6e0fd83477c4a81d65228d59c42cc3c4b2eeca3d86858b4bc6871b49e3"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/benchmark/samples.jsonl",
+      "bytes": 111565612,
+      "sha256": "15584f8ab42cf87a0e00212562d131aa1767a5bf5c27bc062e7d56749f936774"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/calls.json",
+      "bytes": 23177170,
+      "sha256": "6ad9bd0db706074e58dfa028f0ba7a29f64e190b66e245af9e7aab6719760f4f"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/logits.pt",
+      "bytes": 49270546,
+      "sha256": "1475ddba239e5f7a38dfc076f1092ed1143ffac0e8030194e19dd9f811454887"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/provenance.json",
+      "bytes": 3753,
+      "sha256": "3766675ff5437d175a990c0a34b1cbfb30a99b50e27111e808f4ab1c28f7e2b2"
+    },
+    {
+      "relative_path": "bench-in128-out32-native-attempt01/summary.json",
+      "bytes": 14728,
+      "sha256": "bbdc0bb254ea3a0174f6e179ee4eb8a3284ad021cb02e81b6e8b50534bca6569"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/benchmark/samples.jsonl",
+      "bytes": 111464728,
+      "sha256": "acfe3ed4b9721199c01130dac95f968f41eedbe6cf72d5f069daf53a4a379d40"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/calls.json",
+      "bytes": 23167353,
+      "sha256": "10e3e57d0543ad3566f7a8602d19e695b8c72ca5e8a781bb1a497f8a948a242d"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/logits.pt",
+      "bytes": 49270546,
+      "sha256": "1475ddba239e5f7a38dfc076f1092ed1143ffac0e8030194e19dd9f811454887"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/provenance.json",
+      "bytes": 3394,
+      "sha256": "83e4b1c77ee386efb9af1cf3d26bc5fda32a7c8024a64568ba0d7c1c7fe2b1f4"
+    },
+    {
+      "relative_path": "bench-in128-out32-python-attempt01/summary.json",
+      "bytes": 14755,
+      "sha256": "a9f455339faf5d018704cc9a3a57b5a20553898c5391e984677d66cbd64ac322"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/benchmark/samples.jsonl",
+      "bytes": 13950869,
+      "sha256": "c369cc99fca9cb96928e2d3ffe7039cbf3ac02a48352566d0bd48ecb8e906f3a"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/calls.json",
+      "bytes": 2895186,
+      "sha256": "fcf7e00fd771f071b9be05f650369ea918631e39510627b967fc675e7e69680b"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/logits.pt",
+      "bytes": 6159522,
+      "sha256": "9f62b8f9cbbb2e19cdb8502def57c18559286ed1a71dc06ad39a7f2a88c0e8f3"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/provenance.json",
+      "bytes": 3753,
+      "sha256": "3766675ff5437d175a990c0a34b1cbfb30a99b50e27111e808f4ab1c28f7e2b2"
+    },
+    {
+      "relative_path": "bench-in128-out4-native-attempt01/summary.json",
+      "bytes": 6045,
+      "sha256": "c82a250bc75ceda20c0f3a500c8806a1a84d7c71b019638d0f9093a0faf06720"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/benchmark/samples.jsonl",
+      "bytes": 13936770,
+      "sha256": "b16973469591c90fd9d84bbe074254729c180e8bfa99b79b5e95b534884d5658"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/calls.json",
+      "bytes": 2892952,
+      "sha256": "7522c52082274c45661bf1fa0d759bd7b422a5aa1ff1228aee3b0e50c0704ed6"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/logits.pt",
+      "bytes": 6159522,
+      "sha256": "9f62b8f9cbbb2e19cdb8502def57c18559286ed1a71dc06ad39a7f2a88c0e8f3"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/provenance.json",
+      "bytes": 3394,
+      "sha256": "83e4b1c77ee386efb9af1cf3d26bc5fda32a7c8024a64568ba0d7c1c7fe2b1f4"
+    },
+    {
+      "relative_path": "bench-in128-out4-python-attempt01/summary.json",
+      "bytes": 6040,
+      "sha256": "a528aa51af3fdc2901613f3a8c99166938834c377f034cb2d59208966afbedd1"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/benchmark/samples.jsonl",
+      "bytes": 14004538,
+      "sha256": "f51f5fe9589d8d2210a711d638dc2599e0a4887da47bf11a4250f3b589c38e15"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/calls.json",
+      "bytes": 2902765,
+      "sha256": "83fac8d5cd4422b566241e314fb351b10f2759614aab3a487b79e8cced69a8ea"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/logits.pt",
+      "bytes": 6159522,
+      "sha256": "e558571513c38e959cc7d1205391fcc73fea914bb4041a8874e939020095b733"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/provenance.json",
+      "bytes": 3408,
+      "sha256": "b4ec2e767bcc4b6adc5188e50a2fe3d4f123e08ec4c2d97b081b74803e0c6cf6"
+    },
+    {
+      "relative_path": "bench-in32-out4-native-attempt01/summary.json",
+      "bytes": 4949,
+      "sha256": "0e3f5e8b130c69a2e2dc0d3fcdaf9849c436dc8fb6603a8a3e1f2820ccb1759c"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/benchmark/samples.jsonl",
+      "bytes": 13976509,
+      "sha256": "d2a89404fdcc44523c757a645c05f730f5b2f1ff5a43239248f13ae1f540270b"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/benchmark/summary.json",
+      "bytes": 322,
+      "sha256": "ba0182ce79af19e10d6a87173564095cf7ae2023c398665d418f839ce6f089a6"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/calls.json",
+      "bytes": 2898795,
+      "sha256": "08aa30613fe6030c62858cec31b71fc9ddfa7ec791db6e6ed383b85c0e5209b4"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/logits.pt",
+      "bytes": 6159522,
+      "sha256": "e558571513c38e959cc7d1205391fcc73fea914bb4041a8874e939020095b733"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/provenance.json",
+      "bytes": 3049,
+      "sha256": "f7e620df832ff007052038bb511cc41a3d50ca561a6648b08b14437fd51cb1c0"
+    },
+    {
+      "relative_path": "bench-in32-out4-python-attempt01/summary.json",
+      "bytes": 4938,
+      "sha256": "33ca3d79ee05a1a70e855cd33aed201350b07a16eff9d2c3ac1a2e01f2cd7fbd"
+    },
+    {
+      "relative_path": "driver.json",
+      "bytes": 14666,
+      "sha256": "1db879efdce0b339fafb65177dba34174bc9bcd5c803bc5797ab8b897c852579"
+    },
+    {
+      "relative_path": "native-build01/build.json",
+      "bytes": 843,
+      "sha256": "94127cdcc47482d6fe1aa8b3fe7b5a946afe78d563f5c7f832808bf3fd3dd1a9"
+    },
+    {
+      "relative_path": "native-matrix-evidence01.tar.gz",
+      "bytes": 648014528,
+      "sha256": "add9ccad443619e06d1a29379c7395c90a1dfa44ef26ec149d30d08359e26b41"
+    }
+  ]
+}

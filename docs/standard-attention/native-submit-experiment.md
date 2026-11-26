@@ -57,3 +57,7 @@ measurement review. Long decode is fixed-count numerical/performance coverage,
 not EOS-aware quality testing. Report is `native-matrix01.json`, log is
 `native-matrix-driver01.log` in that new runtime. The archived driver specifies
 all commands. No comparison is accepted until actual outputs are reviewed.
+
+## Completed matrix
+
+All four pairs completed and passed independent saved-result review. See [2026-11-26 results](native-submit-results-20261126.md) for token throughput, timing decomposition, CPU comparison and limitations. Native remains opt-in.
