@@ -57,9 +57,9 @@ def review(root,repo,commit,out):
     (out/'review.json').write_text(json.dumps(report,indent=2)+'\n')
     fields=[k for k in rows[0] if k!='stages_mean_s']
     with (out/'metrics.csv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore',lineterminator='\n');w.writeheader();w.writerows(rows)
     with (out/'stages.csv').open('w') as f:
-        keys=list(next(r['stages_mean_s'] for r in rows if r['stages_mean_s']));w=csv.writer(f);w.writerow(['input_tokens','output_tokens','submit_mode','request_mean_s',*keys])
+        keys=list(next(r['stages_mean_s'] for r in rows if r['stages_mean_s']));w=csv.writer(f,lineterminator="\n");w.writerow(['input_tokens','output_tokens','submit_mode','request_mean_s',*keys])
         for r in rows:
             if r['stages_mean_s']:w.writerow([r['input_tokens'],r['output_tokens'],r['submit_mode'],r['request_mean_s'],*[r['stages_mean_s'][k] for k in keys]])
     return report
