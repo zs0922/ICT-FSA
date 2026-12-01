@@ -100,19 +100,56 @@ python3 prototypes/standard_attention/run_frozen_implementation.py "$ELAB"
 同时报告 TTFT、decode tokens/s、含prefill吞吐、host分段时间、设备busy/idle及阶段计数。
 不将输入准备/上传或计数读取移出窗口后，冒充端到端优化收益。
 
-## 已启动的物理实现（待验收）
+## 第一轮物理实现已结束：复位 recovery 未通过
 
 功能实现提交：`55f13764`。封包 SHA256：
 `4ea68932ca02a0210ee87657a695c20e1d8836b17b99d708741fd01705c67df1`。
-NM37 全新实现已经启动，当前尚无 routed 时序或资源结论：
+NM37 全新实现于北京时间 2026-12-01 17:32 结束，退出码为1。
+所有553,985条可布线网络已完成、routing errors为0；已生成 `post_route.dcp`，
+但最终时序门禁失败，没有导出 bitstream：
 
 - elaboration：`/tmp/fsa-nm37-attention-elaboration.7FZp8t`
 - 实现输出：`/tmp/fsa-nm37-standard-implementation.BSEXE4`
 - 冻结驱动记录：`/tmp/fsa-frozen-implementation-launch.nzy5al3z`
 - 目标：DUT150MHz / APB100MHz；原算术流水、约束目标不变。
 
-查看 `implementation.log`；终态以 `exit-code.txt` 和实际报告为准。没有此文件不能认定
-已完成。该脚本不导出 bit、不烧录；即使返回0也要检查新观测逻辑开销和完整报告。
+| 最终检查 | 结果 |
+|---|---:|
+| 全局最大延迟 WNS / TNS | −0.513ns / −1.655ns，4个失败端点 |
+| 全局 hold WHS / THS | +0.008ns / 0，0个失败端点 |
+| pulse width WPWS / TPWS | 0 / 0，0个失败端点 |
+| DUT150 同域普通 setup | +0.037ns，0个失败端点 |
+| DUT / APB 时钟周期 | 6.667ns / 10.000ns |
+
+4个最大延迟违例均为 **APB100→DUT150 reset recovery**，不是普通算术或计数器数据路径：
+
+- 3个端点：`wrangler/nodeOut_reset_catcher_1/.../sync_0_reg/C` →
+  `dutDomain/ram_startup/axiResetN_axiResetSync/sync_reg[0..2]/CLR`，各−0.513ns。
+  数据路径5.116ns，其中逻辑0.142ns、布线4.974ns（97.224%）。
+- 1个端点：`wrangler/deglitched_deglitch/reg_0_reg/C` →
+  `wrangler/nodeOut_reset_catcher/.../sync_0_reg_rep/CLR`，−0.117ns；
+  数据路径3.267ns，其中布线3.188ns（97.582%）。
+
+同一器件、工具和 routed 报告阶段，与前一版 PV bank-swap 基线比较：
+
+| 资源 | 前一版 SA01 | MET1 第一轮 | 变化 |
+|---|---:|---:|---:|
+| 总 LUT | 380,924 | 386,995 | +6,071（+1.59%） |
+| FF | 133,849 | 138,328 | +4,479（+3.35%） |
+| DSP | 514 | 514 | 0 |
+| RAMB36 | 60 | 60 | 0 |
+
+这是整板净变化，包含实现工具的映射/布局差异，不能全部归为观察器模块独占资源。
+新增 MET1 会改变布局负载；负路径落在既有复位逻辑不等于它对物理时序没有影响。
+DRC 汇总没有 Error/Critical，仍有既有类型的流水/时钟等警告；CDC/约束尚未完成本轮验收。
+
+[本轮完整报告及结构化结果](evidence/device-metrics-routed-20261201/result.json)
+已经归档，117份冻结输入哈希逐项复核通过，DCP哈希留存。未改变约束以消除负slack，
+未导出/烧录，未把仿真计数冒充板测结果。
+
+下一步核验 DUT/APB reset catcher 和 HBM reset 同步器的实际连接、属性及布局，
+修复复位释放的物理实现并做启动回归，再完整实现。不能直接将4个CLR设为false path，
+也不能将同源APB/DUT两域整体设为异步来绕过检查。
 
 默认不启用 MET1 的封包回归为226,196 cycles，与现有
 [pv-bank-swap基线记录](../standard-attention/pv-bank-swap-review.md)中相同测试的周期和

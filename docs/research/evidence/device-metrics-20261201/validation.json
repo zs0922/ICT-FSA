@@ -25,8 +25,9 @@
   },
   "implementation_commit": "55f13764",
   "physical_run": {
-    "status_at_record": "running, no timing/resource acceptance",
+    "status_at_record": "completed with exit 1: reset recovery timing failed",
     "output": "/tmp/fsa-nm37-standard-implementation.BSEXE4",
-    "driver_evidence": "/tmp/fsa-frozen-implementation-launch.nzy5al3z"
+    "driver_evidence": "/tmp/fsa-frozen-implementation-launch.nzy5al3z",
+    "result": "../device-metrics-routed-20261201/result.json"
   }
 }

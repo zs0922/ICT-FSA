@@ -1,0 +1,119 @@
+{
+  "status": "routed_timing_failed",
+  "implementation_exit_code": 1,
+  "run_directory": "/tmp/fsa-nm37-standard-implementation.BSEXE4",
+  "implementation_commit": "55f13764",
+  "frozen_inputs_verified": 117,
+  "checkpoint_sha256": "499493f98411586e6c85b6b9f0ececc9f0ddf4fa18c3edadf31ed77c8209acd2",
+  "target_mhz": {
+    "dut": 150,
+    "apb": 100
+  },
+  "timing": {
+    "metrics": {
+      "wns_ns": -0.513,
+      "tns_ns": -1.655,
+      "setup_failing": 4,
+      "setup_total": 373952,
+      "whs_ns": 0.008,
+      "ths_ns": 0.0,
+      "hold_failing": 0,
+      "hold_total": 373952,
+      "wpws_ns": 0.0,
+      "tpws_ns": 0.0,
+      "pulse_failing": 0,
+      "pulse_total": 156767
+    },
+    "timing_summary_pass": false,
+    "failures": [
+      "wns"
+    ],
+    "full_physical_acceptance": false,
+    "remaining_review": [
+      "route completion",
+      "DRC",
+      "clock periods",
+      "unconstrained endpoints",
+      "exceptions",
+      "CDC/reset"
+    ]
+  },
+  "negative_global_paths": [
+    {
+      "slack_ns": -0.513,
+      "source": "wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg/C",
+      "destination": "dutDomain/ram_startup/axiResetN_axiResetSync/sync_reg[0]/CLR",
+      "type": "Recovery (Max at Slow Process Corner)",
+      "group": "**async_default**",
+      "data_delay": "5.116ns  (logic 0.142ns (2.776%)  route 4.974ns (97.224%))"
+    },
+    {
+      "slack_ns": -0.513,
+      "source": "wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg/C",
+      "destination": "dutDomain/ram_startup/axiResetN_axiResetSync/sync_reg[1]/CLR",
+      "type": "Recovery (Max at Slow Process Corner)",
+      "group": "**async_default**",
+      "data_delay": "5.116ns  (logic 0.142ns (2.776%)  route 4.974ns (97.224%))"
+    },
+    {
+      "slack_ns": -0.513,
+      "source": "wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg/C",
+      "destination": "dutDomain/ram_startup/axiResetN_axiResetSync/sync_reg[2]/CLR",
+      "type": "Recovery (Max at Slow Process Corner)",
+      "group": "**async_default**",
+      "data_delay": "5.116ns  (logic 0.142ns (2.776%)  route 4.974ns (97.224%))"
+    },
+    {
+      "slack_ns": -0.117,
+      "source": "wrangler/deglitched_deglitch/reg_0_reg/C",
+      "destination": "wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep/CLR",
+      "type": "Recovery (Max at Slow Process Corner)",
+      "group": "**async_default**",
+      "data_delay": "3.267ns  (logic 0.079ns (2.418%)  route 3.188ns (97.582%))"
+    }
+  ],
+  "dut_intra_clock_setup_ns": 0.037,
+  "route": {
+    "fully_routed": 553985,
+    "routing_errors": 0
+  },
+  "resources": {
+    "previous_pv_bank_swap": {
+      "lut": 380924,
+      "logic_lut": 367202,
+      "lutram": 13260,
+      "srl": 462,
+      "ff": 133849,
+      "ramb36": 60,
+      "ramb18": 0,
+      "uram": 0,
+      "dsp": 514
+    },
+    "met1": {
+      "lut": 386995,
+      "logic_lut": 373276,
+      "lutram": 13257,
+      "srl": 462,
+      "ff": 138328,
+      "ramb36": 60,
+      "ramb18": 0,
+      "uram": 0,
+      "dsp": 514
+    },
+    "delta": {
+      "lut": 6071,
+      "logic_lut": 6074,
+      "lutram": -3,
+      "srl": 0,
+      "ff": 4479,
+      "ramb36": 0,
+      "ramb18": 0,
+      "uram": 0,
+      "dsp": 0
+    },
+    "baseline_resource_report_sha256": "1f30ed38c2e4a951abd0d1d2a93564842857221ac625f33abd28452d91eb6c40"
+  },
+  "bitstream_exported": false,
+  "board_metrics_measured": false,
+  "causality_limit": "Timing failure is reset recovery; metrics changed placement, so this is not proof of zero physical impact. No exceptions changed."
+}
