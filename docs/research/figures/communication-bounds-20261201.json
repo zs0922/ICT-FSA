@@ -1,0 +1,61 @@
+{
+  "evidence": {
+    "review": "docs/standard-attention/evidence/native-matrix01/review.json",
+    "sha256": "b7fdc769ad50c28d5b39b4d0a85c8de92f6c2f51542abd884185d31d456524eb",
+    "source_commit": "75b493ed",
+    "kind": "archived measured time; schedule-derived counts; hypothetical bounds"
+  },
+  "native_llama_128_in_128_out": {
+    "request_mean_s": 420.86897320579885,
+    "request_p50_s": 420.54229623250285,
+    "stages_mean_s": {
+      "prepare_seconds": 38.8669395941688,
+      "upload_seconds": 58.870376491398204,
+      "control_submit_seconds": 47.07776009532681,
+      "control_wait_seconds": 162.5176990255306,
+      "download_seconds": 6.764603419220657,
+      "head_other_seconds": 52.07762651809611,
+      "outside_heads_seconds": 54.69396806205771
+    },
+    "stages_percent": {
+      "prepare_seconds": 9.234926323533815,
+      "upload_seconds": 13.987815742979809,
+      "control_submit_seconds": 11.185847162058788,
+      "control_wait_seconds": 38.61479685414153,
+      "download_seconds": 1.607294395615346,
+      "head_other_seconds": 12.37383362366104,
+      "outside_heads_seconds": 12.995485898009674
+    },
+    "reconstructed_tiles": 829440,
+    "reconstructed_upload_bytes": 6794772480,
+    "reconstructed_download_bytes": 283115520,
+    "pwrite_calls": 1658880,
+    "pread_calls": 69120,
+    "submit_mmio_api_operations_excluding_wait_ack": 46448640,
+    "upload_payload_MB_per_s_during_calls": 115.41921225852552,
+    "download_payload_MB_per_s_during_calls": 41.85249340642314,
+    "ideal_speedup_remove_submit_only_others_fixed": 1.1259466740899906
+  },
+  "hypothetical_resident_decode_layer": {
+    "q_heads": 32,
+    "kv_heads": 8,
+    "d": 64,
+    "dv": 64,
+    "kv_tokens_including_current": 1024,
+    "current_host_payload_bytes": 16908288,
+    "proposed_compact_incremental_host_payload_bytes": 15360,
+    "payload_reduction_factor_not_speedup": 1100.8,
+    "kv_capacity_bytes_all_16_layers": {
+      "1024": 50331648,
+      "4096": 201326592,
+      "8192": 402653184
+    },
+    "assumptions": [
+      "previous KV already resident; initialization excluded only from steady-step bound",
+      "compact Q/O; new K/V uploaded once per KV head",
+      "FP16 Q/K and FP32 V/O, no extra history copy/readback",
+      "HBM still reads historical KV; model CPU work and metadata excluded",
+      "not a measured latency or model speedup"
+    ]
+  }
+}
