@@ -1,0 +1,1 @@
+PASS: full MMIO attention tiles=29 final_jobs=17 rejects=2 AXIL_writes=3043 AXIL_reads=48632 AR=506 Rbeats=7136 AW=134 Wbeats=1856 B=134 WbeforeAW=278 cycles=263747 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR

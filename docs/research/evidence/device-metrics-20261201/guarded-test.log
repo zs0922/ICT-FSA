@@ -1,0 +1,1 @@
+PASS: guarded MMIO attention tiles=29 final_jobs=17 rejects=6 AXIL_writes=3155 AXIL_reads=49252 AR=512 Rbeats=7200 AW=137 Wbeats=1888 B=137 WbeforeAW=283 cycles=268123 true_exp_mixed_error=2.57985208e-05 abs=2.59773347e-05; real 26word/START/STATUS/ACK, AXI memory, sliced QK/PWL64/PV/NR

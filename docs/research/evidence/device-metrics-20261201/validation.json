@@ -22,5 +22,11 @@
     "nm37_structure": "PASS unchanged legacy RTL, one standard core and 256 PEs",
     "board_metrics": "NOT RUN",
     "new_bitstream": "NOT EXPORTED"
+  },
+  "implementation_commit": "55f13764",
+  "physical_run": {
+    "status_at_record": "running, no timing/resource acceptance",
+    "output": "/tmp/fsa-nm37-standard-implementation.BSEXE4",
+    "driver_evidence": "/tmp/fsa-frozen-implementation-launch.nzy5al3z"
   }
 }

@@ -1,0 +1,25 @@
+test_error_priority_and_mismatch (test_mmio.Tests.test_error_priority_and_mismatch) ... ok
+test_no_io_on_bad_descriptor_or_capability (test_mmio.Tests.test_no_io_on_bad_descriptor_or_capability) ... ok
+test_repeated_context_and_completion (test_mmio.Tests.test_repeated_context_and_completion) ... ok
+test_timeout_retains_task_and_never_retries (test_mmio.Tests.test_timeout_retains_task_and_never_retries) ... ok
+test_transport_failure_and_poll_validation (test_mmio.Tests.test_transport_failure_and_poll_validation) ... ok
+test_words_and_dimensions (test_mmio.Tests.test_words_and_dimensions) ... ok
+test_busy_owner (test_backend.Tests.test_busy_owner) ... ok
+test_dma_failure_poison (test_backend.Tests.test_dma_failure_poison) ... ok
+test_invalid_late_tile_before_dma (test_backend.Tests.test_invalid_late_tile_before_dma) ... ok
+test_prefill_decode_tails_and_reuse (test_backend.Tests.test_prefill_decode_tails_and_reuse) ... ok
+test_short_readback_poison (test_backend.Tests.test_short_readback_poison) ... ok
+test_workspace (test_backend.Tests.test_workspace) ... ok
+test_metrics_writes_require_explicit_opt_in (test_xdma_transport.Tests.test_metrics_writes_require_explicit_opt_in) ... ok
+test_mmap_readback_success (test_xdma_transport.Tests.test_mmap_readback_success) ... ok
+test_mmap_shadow_failure_no_start (test_xdma_transport.Tests.test_mmap_shadow_failure_no_start) ... ok
+test_offsets_reuse_and_close (test_xdma_transport.Tests.test_offsets_reuse_and_close) ... ok
+test_rejected_start_detected (test_xdma_transport.Tests.test_rejected_start_detected) ... ok
+test_short_read_poison (test_xdma_transport.Tests.test_short_read_poison) ... ok
+test_short_write_no_retry (test_xdma_transport.Tests.test_short_write_no_retry) ... ok
+test_span (test_xdma_transport.Tests.test_span) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.296s
+
+OK

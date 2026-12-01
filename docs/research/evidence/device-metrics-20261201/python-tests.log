@@ -1,0 +1,30 @@
+test_64bit_split_and_absent_event_decoding (test_device_metrics.Tests.test_64bit_split_and_absent_event_decoding) ... ok
+test_busy_pending_done_error_prevent_start_without_ack (test_device_metrics.Tests.test_busy_pending_done_error_prevent_start_without_ack) ... ok
+test_capture_failure_does_not_replace_workload_exception (test_device_metrics.Tests.test_capture_failure_does_not_replace_workload_exception) ... ok
+test_capture_failure_on_normal_exit_propagates (test_device_metrics.Tests.test_capture_failure_on_normal_exit_propagates) ... ok
+test_conservation_bounds_and_lane_checks (test_device_metrics.Tests.test_conservation_bounds_and_lane_checks) ... ok
+test_epoch_change_before_stop_does_not_stop_other_owner (test_device_metrics.Tests.test_epoch_change_before_stop_does_not_stop_other_owner) ... ok
+test_epoch_wrap_is_reported_as_overflow (test_device_metrics.Tests.test_epoch_wrap_is_reported_as_overflow) ... ok
+test_ignored_index_and_torn_snapshot (test_device_metrics.Tests.test_ignored_index_and_torn_snapshot) ... ok
+test_ignored_start_and_stop_detected_without_retry (test_device_metrics.Tests.test_ignored_start_and_stop_detected_without_retry) ... ok
+test_no_io_for_invalid_clock_or_provenance (test_device_metrics.Tests.test_no_io_for_invalid_clock_or_provenance) ... ok
+test_partial_fault_overflow_retained_with_invalid_reasons (test_device_metrics.Tests.test_partial_fault_overflow_retained_with_invalid_reasons) ... ok
+test_probe_is_read_only_and_old_image_fails_without_writes (test_device_metrics.Tests.test_probe_is_read_only_and_old_image_fails_without_writes) ... ok
+test_successive_epochs_and_no_running_bank_reads (test_device_metrics.Tests.test_successive_epochs_and_no_running_bank_reads) ... ok
+test_work_window_derived_metrics_and_units (test_device_metrics.Tests.test_work_window_derived_metrics_and_units) ... ok
+test_workload_exception_rethrown_with_partial_snapshot (test_device_metrics.Tests.test_workload_exception_rethrown_with_partial_snapshot) ... ok
+test_default_helper_does_no_metrics_work (test_device_metrics_runner.Tests.test_default_helper_does_no_metrics_work) ... ok
+test_default_trajectory_path_never_probes_metrics (test_device_metrics_runner.Tests.test_default_trajectory_path_never_probes_metrics) ... ok
+test_dry_run_with_metrics_has_zero_device_access (test_device_metrics_runner.Tests.test_dry_run_with_metrics_has_zero_device_access) ... ok
+test_failed_request_preserves_partial_metrics_file (test_device_metrics_runner.Tests.test_failed_request_preserves_partial_metrics_file) ... ok
+test_fpga_only_windows_include_teacher_free_and_benchmark (test_device_metrics_runner.Tests.test_fpga_only_windows_include_teacher_free_and_benchmark) ... ok
+test_journal_error_after_success_is_not_hidden_or_retried (test_device_metrics_runner.Tests.test_journal_error_after_success_is_not_hidden_or_retried) ... ok
+test_journal_error_preserves_workload_exception_and_secondary_detail (test_device_metrics_runner.Tests.test_journal_error_preserves_workload_exception_and_secondary_detail) ... ok
+test_journal_persists_first_window_before_later_exception (test_device_metrics_runner.Tests.test_journal_persists_first_window_before_later_exception) ... ok
+test_one_whole_request_and_failure_records (test_device_metrics_runner.Tests.test_one_whole_request_and_failure_records) ... ok
+test_options_require_explicit_frequency_source (test_device_metrics_runner.Tests.test_options_require_explicit_frequency_source) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.028s
+
+OK

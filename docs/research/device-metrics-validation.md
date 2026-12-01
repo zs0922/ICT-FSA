@@ -99,3 +99,21 @@ python3 prototypes/standard_attention/run_frozen_implementation.py "$ELAB"
 板上测量要保留原模型/input/output token口径，分别比较仪表关闭与启用的端到端耗时，
 同时报告 TTFT、decode tokens/s、含prefill吞吐、host分段时间、设备busy/idle及阶段计数。
 不将输入准备/上传或计数读取移出窗口后，冒充端到端优化收益。
+
+## 已启动的物理实现（待验收）
+
+功能实现提交：`55f13764`。封包 SHA256：
+`4ea68932ca02a0210ee87657a695c20e1d8836b17b99d708741fd01705c67df1`。
+NM37 全新实现已经启动，当前尚无 routed 时序或资源结论：
+
+- elaboration：`/tmp/fsa-nm37-attention-elaboration.7FZp8t`
+- 实现输出：`/tmp/fsa-nm37-standard-implementation.BSEXE4`
+- 冻结驱动记录：`/tmp/fsa-frozen-implementation-launch.nzy5al3z`
+- 目标：DUT150MHz / APB100MHz；原算术流水、约束目标不变。
+
+查看 `implementation.log`；终态以 `exit-code.txt` 和实际报告为准。没有此文件不能认定
+已完成。该脚本不导出 bit、不烧录；即使返回0也要检查新观测逻辑开销和完整报告。
+
+默认不启用 MET1 的封包回归为226,196 cycles，与现有
+[pv-bank-swap基线记录](../standard-attention/pv-bank-swap-review.md)中相同测试的周期和
+数值误差一致；这是一项仿真回归对照，不是物理时序或板测性能等价证明。

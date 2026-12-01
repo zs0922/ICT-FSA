@@ -1,0 +1,2 @@
+PASS: four leaf categories, reset/fault, input/output stalls, PV 256 issues / 512 kept lanes; arithmetic stubs only
+- /tmp/sa01-stage-events-h1o5iwkm/event_test.sv:113: Verilog $finish

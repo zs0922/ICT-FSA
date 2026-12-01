@@ -30,7 +30,7 @@ def main():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'svg.fonttype':'none'})
+    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'svg.fonttype':'none','svg.hashsalt':'met1-simulated-v1'})
     fig,(ax,ts)=plt.subplots(2,1,figsize=(11.5,8.0),gridspec_kw={'height_ratios':[1.5,1]})
     fig.subplots_adjust(top=.75,bottom=.18,hspace=.7,left=.13,right=.97)
     fig.suptitle('MET1 observation validated on real attention RTL',fontsize=18,x=.13,ha='left',y=.97)
@@ -56,16 +56,19 @@ def main():
         ts.plot([x,x],[0,y*.48],color='#8793a1',lw=.8)
         ts.scatter([x],[0],s=24,color='#237a9b')
         # Near-coincident end events use separate vertical levels.
-        yy=y*(.62+(.45 if i in (6,7) else 0))
+        yy=y*(1.5 if i in (6,7) else .65)
         ts.annotate(f'{label}\n{x}',(x,0),xytext=(x,yy),ha='center',va='center',fontsize=8,
                     arrowprops={'arrowstyle':'-','color':'#8793a1','lw':.7})
-    ts.axhline(0,color='#8793a1',lw=1);ts.set_xlim(0,elapsed+230);ts.set_ylim(-1.5,1.5)
+    ts.axhline(0,color='#8793a1',lw=1);ts.set_xlim(0,elapsed+230);ts.set_ylim(-1.9,1.9)
     ts.set_yticks([]);ts.set_xlabel('Accepted-event offsets from START (DUT cycles)')
     ts.spines[['top','right','left']].set_visible(False)
     fig.text(.13,.04,'Stage histograms overlap; they are not a timeline or additive latency. Feedback wait may contain live arithmetic.\n'
              'PV: 256 group issues / 4,096 eligible MAC lanes. AXI: 2,048 read + 1,024 write bytes. No board speedup is claimed.',fontsize=9)
     a.out.mkdir(parents=True,exist_ok=True)
-    for ext in ('svg','png'):fig.savefig(a.out/f'met1-simulated-tile.{ext}',dpi=160)
+    for ext in ('svg','png'):
+        target=a.out/f'met1-simulated-tile.{ext}'
+        fig.savefig(target,dpi=160,metadata={'Date':None} if ext=='svg' else None)
+        if ext=='svg':target.write_text('\n'.join(line.rstrip() for line in target.read_text().splitlines())+'\n')
     plt.close(fig)
     (a.out/'met1-simulated-tile.json').write_text(json.dumps(r,indent=2)+'\n')
     print(f'PASS: {len(records)} frozen simulation windows checked; rendered first tile')

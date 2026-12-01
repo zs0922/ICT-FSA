@@ -1,0 +1,1 @@
+PASS: attention_metrics width=8 exact counts, phase partitions, timestamps, memory ordering, freeze/restart/reset, partial/fault and saturation (397 edges)
