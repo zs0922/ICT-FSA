@@ -1,0 +1,5784 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="907.2pt" height="387.073313pt" viewBox="0 0 907.2 387.073313" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 387.073313
+L 907.2 387.073313
+L 907.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.15 132.962033
+L 249.93 132.962033
+Q 252.162 132.962033 252.162 130.670513
+L 252.162 73.382513
+Q 252.162 71.090993 249.93 71.090993
+L 21.15 71.090993
+Q 18.918 71.090993 18.918 73.382513
+L 18.918 130.670513
+Q 18.918 132.962033 21.15 132.962033
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #4f6076; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 300.15 132.962033
+L 523.35 132.962033
+Q 525.582 132.962033 525.582 130.670513
+L 525.582 73.382513
+Q 525.582 71.090993 523.35 71.090993
+L 300.15 71.090993
+Q 297.918 71.090993 297.918 73.382513
+L 297.918 130.670513
+Q 297.918 132.962033 300.15 132.962033
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #4f6076; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 254.722588 102.026513
+Q 275.040678 102.026513 293.569915 102.026513
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 288.369915 99.426513
+L 293.569915 102.026513
+L 288.369915 104.626513
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 21.15 267.588833
+L 152.28 267.588833
+Q 154.512 267.588833 154.512 265.297313
+L 154.512 187.958513
+Q 154.512 185.666993 152.28 185.666993
+L 21.15 185.666993
+Q 18.918 185.666993 18.918 187.958513
+L 18.918 265.297313
+Q 18.918 267.588833 21.15 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #2878b5; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 154.277275 226.914353
+Q 159.811382 226.914353 163.556635 226.914353
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 158.356635 224.314353
+L 163.556635 226.914353
+L 158.356635 229.514353
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 167.346 267.588833
+L 298.476 267.588833
+Q 300.708 267.588833 300.708 265.297313
+L 300.708 187.958513
+Q 300.708 185.666993 298.476 185.666993
+L 167.346 185.666993
+Q 165.114 185.666993 165.114 187.958513
+L 165.114 265.297313
+Q 165.114 267.588833 167.346 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #67a9cf; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 300.473275 226.914353
+Q 306.007382 226.914353 309.752635 226.914353
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 304.552635 224.314353
+L 309.752635 226.914353
+L 304.552635 229.514353
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 313.542 267.588833
+L 444.672 267.588833
+Q 446.904 267.588833 446.904 265.297313
+L 446.904 187.958513
+Q 446.904 185.666993 444.672 185.666993
+L 313.542 185.666993
+Q 311.31 185.666993 311.31 187.958513
+L 311.31 265.297313
+Q 311.31 267.588833 313.542 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #8c78ad; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 446.669275 226.914353
+Q 452.203382 226.914353 455.948635 226.914353
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 450.748635 224.314353
+L 455.948635 226.914353
+L 450.748635 229.514353
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 459.738 267.588833
+L 590.868 267.588833
+Q 593.1 267.588833 593.1 265.297313
+L 593.1 187.958513
+Q 593.1 185.666993 590.868 185.666993
+L 459.738 185.666993
+Q 457.506 185.666993 457.506 187.958513
+L 457.506 265.297313
+Q 457.506 267.588833 459.738 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #43a27c; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 592.865275 226.914353
+Q 598.399382 226.914353 602.144635 226.914353
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 596.944635 224.314353
+L 602.144635 226.914353
+L 596.944635 229.514353
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 605.934 267.588833
+L 737.064 267.588833
+Q 739.296 267.588833 739.296 265.297313
+L 739.296 187.958513
+Q 739.296 185.666993 737.064 185.666993
+L 605.934 185.666993
+Q 603.702 185.666993 603.702 187.958513
+L 603.702 265.297313
+Q 603.702 267.588833 605.934 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #e89b32; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 739.061275 226.914353
+Q 744.595382 226.914353 748.340635 226.914353
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 743.140635 224.314353
+L 748.340635 226.914353
+L 743.140635 229.514353
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 752.13 267.588833
+L 883.26 267.588833
+Q 885.492 267.588833 885.492 265.297313
+L 885.492 187.958513
+Q 885.492 185.666993 883.26 185.666993
+L 752.13 185.666993
+Q 749.898 185.666993 749.898 187.958513
+L 749.898 265.297313
+Q 749.898 267.588833 752.13 267.588833
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #cf6479; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 323.308584 131.113136
+Q 205.289327 157.882465 89.014612 184.256094
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 94.660924 185.641432
+L 89.014612 184.256094
+L 93.510669 180.570247
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 494.5754 131.254311
+Q 581.942187 157.882979 667.597835 183.990107
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #e89b32; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 663.381777 179.987002
+L 667.597835 183.990107
+L 661.865716 184.96109
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #e89b32; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #e89b32; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 819.953105 184.571548
+Q 674.012689 144.993242 529.798765 105.883151
+" clip-path="url(#p6fe1bcefd2)" style="fill: none; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 534.136958 109.753562
+L 529.798765 105.883151
+L 535.498009 104.734843
+z
+" clip-path="url(#p6fe1bcefd2)" style="fill: #445566; stroke: #445566; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- CPU：打包 / 上传 / descriptor -->
+    <g style="fill: #ffffff" transform="translate(58.332031 98.28286) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-26" d="M 4122 4306
+L 4122 3641
+Q 3803 3938 3442 4084
+Q 3081 4231 2675 4231
+Q 1875 4231 1450 3742
+Q 1025 3253 1025 2328
+Q 1025 1406 1450 917
+Q 1875 428 2675 428
+Q 3081 428 3442 575
+Q 3803 722 4122 1019
+L 4122 359
+Q 3791 134 3420 21
+Q 3050 -91 2638 -91
+Q 1578 -91 968 557
+Q 359 1206 359 2328
+Q 359 3453 968 4101
+Q 1578 4750 2638 4750
+Q 3056 4750 3426 4639
+Q 3797 4528 4122 4306
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-33" d="M 1259 4147
+L 1259 2394
+L 2053 2394
+Q 2494 2394 2734 2622
+Q 2975 2850 2975 3272
+Q 2975 3691 2734 3919
+Q 2494 4147 2053 4147
+L 1259 4147
+z
+M 628 4666
+L 2053 4666
+Q 2838 4666 3239 4311
+Q 3641 3956 3641 3272
+Q 3641 2581 3239 2228
+Q 2838 1875 2053 1875
+L 1259 1875
+L 1259 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-38" d="M 556 4666
+L 1191 4666
+L 1191 1831
+Q 1191 1081 1462 751
+Q 1734 422 2344 422
+Q 2950 422 3222 751
+Q 3494 1081 3494 1831
+L 3494 4666
+L 4128 4666
+L 4128 1753
+Q 4128 841 3676 375
+Q 3225 -91 2344 -91
+Q 1459 -91 1007 375
+Q 556 841 556 1753
+L 556 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6ebc" d="M 3600 3075
+Q 3600 2650 3200 2650
+Q 2800 2650 2800 3075
+Q 2800 3525 3200 3525
+Q 3600 3525 3600 3075
+z
+M 3600 350
+Q 3600 -100 3200 -100
+Q 2800 -100 2800 350
+Q 2800 775 3200 775
+Q 3600 775 3600 350
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2feb" d="M 2850 4900
+L 6075 4900
+L 6075 4425
+L 5025 4425
+L 5025 25
+Q 5000 -550 4250 -550
+L 3725 -500
+L 3625 0
+L 4250 -50
+Q 4525 -50 4525 175
+L 4525 4425
+L 2850 4425
+L 2850 4900
+z
+M 325 4125
+L 1250 4125
+L 1250 5175
+L 1750 5175
+L 1750 4125
+L 2525 4125
+L 2525 3650
+L 1750 3650
+L 1750 2350
+L 2525 2675
+L 2625 2225
+L 1750 1825
+L 1750 -25
+Q 1725 -575 1200 -575
+L 450 -500
+L 350 25
+L 1125 -75
+Q 1250 -75 1250 225
+L 1250 1625
+L 425 1325
+L 250 1850
+L 1250 2175
+L 1250 3650
+L 325 3650
+L 325 4125
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-209d" d="M 1700 5225
+L 2175 5125
+L 1950 4525
+L 5500 4525
+Q 5500 1850 5325 1362
+Q 5150 875 4675 875
+L 4400 900
+L 4275 1425
+L 4675 1400
+Q 4825 1400 4900 1750
+Q 4975 2100 4975 4050
+L 1700 4050
+Q 1250 3300 675 2800
+L 325 3125
+Q 1250 3975 1700 5225
+z
+M 1775 1400
+L 1775 200
+Q 1775 75 1925 50
+Q 2075 25 3250 25
+Q 5075 25 5300 150
+Q 5525 275 5575 800
+L 6075 625
+Q 5925 -75 5575 -300
+Q 5300 -450 3250 -450
+Q 1750 -450 1512 -350
+Q 1275 -250 1275 100
+L 1275 3250
+L 4000 3250
+L 4000 1400
+L 1775 1400
+z
+M 3500 2775
+L 1775 2775
+L 1775 1875
+L 3500 1875
+L 3500 2775
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-12" d="M 1625 4666
+L 2156 4666
+L 531 -594
+L 0 -594
+L 1625 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1ba2" d="M 2675 5075
+L 3200 5075
+L 3200 3325
+L 5650 3325
+L 5650 2825
+L 3200 2825
+L 3200 200
+L 5950 200
+L 5950 -300
+L 500 -300
+L 500 200
+L 2675 200
+L 2675 5075
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1cb8" d="M 1775 5175
+L 2275 5025
+L 1625 3600
+L 1625 -575
+L 1125 -575
+L 1125 2800
+L 500 2050
+L 250 2550
+Q 1325 3800 1775 5175
+z
+M 3700 5200
+L 4250 5125
+L 4100 4450
+L 5850 4450
+L 5850 3975
+L 3975 3975
+L 3775 3275
+L 6050 3275
+L 6050 2800
+L 3625 2800
+L 3350 2100
+L 5700 2100
+L 5700 1625
+Q 5250 900 4650 375
+L 5350 -100
+L 5050 -550
+Q 4050 175 2575 750
+L 2800 1200
+L 4175 600
+Q 4675 1050 5100 1625
+L 2925 1625
+L 2725 2100
+L 3075 2800
+L 1975 2800
+L 1975 3275
+L 3225 3275
+L 3450 3975
+L 2300 3975
+L 2300 4450
+L 3575 4450
+L 3700 5200
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-47" d="M 2906 2969
+L 2906 4863
+L 3481 4863
+L 3481 0
+L 2906 0
+L 2906 525
+Q 2725 213 2448 61
+Q 2172 -91 1784 -91
+Q 1150 -91 751 415
+Q 353 922 353 1747
+Q 353 2572 751 3078
+Q 1150 3584 1784 3584
+Q 2172 3584 2448 3432
+Q 2725 3281 2906 2969
+z
+M 947 1747
+Q 947 1113 1208 752
+Q 1469 391 1925 391
+Q 2381 391 2643 752
+Q 2906 1113 2906 1747
+Q 2906 2381 2643 2742
+Q 2381 3103 1925 3103
+Q 1469 3103 1208 2742
+Q 947 2381 947 1747
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-48" d="M 3597 1894
+L 3597 1613
+L 953 1613
+Q 991 1019 1311 708
+Q 1631 397 2203 397
+Q 2534 397 2845 478
+Q 3156 559 3463 722
+L 3463 178
+Q 3153 47 2828 -22
+Q 2503 -91 2169 -91
+Q 1331 -91 842 396
+Q 353 884 353 1716
+Q 353 2575 817 3079
+Q 1281 3584 2069 3584
+Q 2775 3584 3186 3129
+Q 3597 2675 3597 1894
+z
+M 3022 2063
+Q 3016 2534 2758 2815
+Q 2500 3097 2075 3097
+Q 1594 3097 1305 2825
+Q 1016 2553 972 2059
+L 3022 2063
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-56" d="M 2834 3397
+L 2834 2853
+Q 2591 2978 2328 3040
+Q 2066 3103 1784 3103
+Q 1356 3103 1142 2972
+Q 928 2841 928 2578
+Q 928 2378 1081 2264
+Q 1234 2150 1697 2047
+L 1894 2003
+Q 2506 1872 2764 1633
+Q 3022 1394 3022 966
+Q 3022 478 2636 193
+Q 2250 -91 1575 -91
+Q 1294 -91 989 -36
+Q 684 19 347 128
+L 347 722
+Q 666 556 975 473
+Q 1284 391 1588 391
+Q 1994 391 2212 530
+Q 2431 669 2431 922
+Q 2431 1156 2273 1281
+Q 2116 1406 1581 1522
+L 1381 1569
+Q 847 1681 609 1914
+Q 372 2147 372 2553
+Q 372 3047 722 3315
+Q 1072 3584 1716 3584
+Q 2034 3584 2315 3537
+Q 2597 3491 2834 3397
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-46" d="M 3122 3366
+L 3122 2828
+Q 2878 2963 2633 3030
+Q 2388 3097 2138 3097
+Q 1578 3097 1268 2742
+Q 959 2388 959 1747
+Q 959 1106 1268 751
+Q 1578 397 2138 397
+Q 2388 397 2633 464
+Q 2878 531 3122 666
+L 3122 134
+Q 2881 22 2623 -34
+Q 2366 -91 2075 -91
+Q 1284 -91 818 406
+Q 353 903 353 1747
+Q 353 2603 823 3093
+Q 1294 3584 2113 3584
+Q 2378 3584 2631 3529
+Q 2884 3475 3122 3366
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-55" d="M 2631 2963
+Q 2534 3019 2420 3045
+Q 2306 3072 2169 3072
+Q 1681 3072 1420 2755
+Q 1159 2438 1159 1844
+L 1159 0
+L 581 0
+L 581 3500
+L 1159 3500
+L 1159 2956
+Q 1341 3275 1631 3429
+Q 1922 3584 2338 3584
+Q 2397 3584 2469 3576
+Q 2541 3569 2628 3553
+L 2631 2963
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-4c" d="M 603 3500
+L 1178 3500
+L 1178 0
+L 603 0
+L 603 3500
+z
+M 603 4863
+L 1178 4863
+L 1178 4134
+L 603 4134
+L 603 4863
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-53" d="M 1159 525
+L 1159 -1331
+L 581 -1331
+L 581 3500
+L 1159 3500
+L 1159 2969
+Q 1341 3281 1617 3432
+Q 1894 3584 2278 3584
+Q 2916 3584 3314 3078
+Q 3713 2572 3713 1747
+Q 3713 922 3314 415
+Q 2916 -91 2278 -91
+Q 1894 -91 1617 61
+Q 1341 213 1159 525
+z
+M 3116 1747
+Q 3116 2381 2855 2742
+Q 2594 3103 2138 3103
+Q 1681 3103 1420 2742
+Q 1159 2381 1159 1747
+Q 1159 1113 1420 752
+Q 1681 391 2138 391
+Q 2594 391 2855 752
+Q 3116 1113 3116 1747
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-57" d="M 1172 4494
+L 1172 3500
+L 2356 3500
+L 2356 3053
+L 1172 3053
+L 1172 1153
+Q 1172 725 1289 603
+Q 1406 481 1766 481
+L 2356 481
+L 2356 0
+L 1766 0
+Q 1100 0 847 248
+Q 594 497 594 1153
+L 594 3053
+L 172 3053
+L 172 3500
+L 594 3500
+L 594 4494
+L 1172 4494
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-52" d="M 1959 3097
+Q 1497 3097 1228 2736
+Q 959 2375 959 1747
+Q 959 1119 1226 758
+Q 1494 397 1959 397
+Q 2419 397 2687 759
+Q 2956 1122 2956 1747
+Q 2956 2369 2687 2733
+Q 2419 3097 1959 3097
+z
+M 1959 3584
+Q 2709 3584 3137 3096
+Q 3566 2609 3566 1747
+Q 3566 888 3137 398
+Q 2709 -91 1959 -91
+Q 1206 -91 779 398
+Q 353 888 353 1747
+Q 353 2609 779 3096
+Q 1206 3584 1959 3584
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-26"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(69.828125 0)"/>
+     <use xlink:href="#DejaVuSans-38" transform="translate(130.125 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebc" transform="translate(203.3125 0)"/>
+     <use xlink:href="#DroidSansFallback-2feb" transform="translate(303.3125 0)"/>
+     <use xlink:href="#DroidSansFallback-209d" transform="translate(403.3125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(503.3125 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(535.09375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(568.78125 0)"/>
+     <use xlink:href="#DroidSansFallback-1ba2" transform="translate(600.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-1cb8" transform="translate(700.5625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(800.5625 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(832.34375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(866.03125 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(897.8125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(961.296875 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(1022.828125 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(1074.921875 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(1129.90625 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(1171.015625 0)"/>
+     <use xlink:href="#DejaVuSans-53" transform="translate(1198.796875 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(1262.28125 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(1301.484375 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(1362.671875 0)"/>
+    </g>
+    <!-- 等待、ACK；每个 Q head 逐 tile 调度 -->
+    <g style="fill: #ffffff" transform="translate(39.528906 112.108055) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-48e1" d="M 1375 5225
+L 1875 5075
+L 1725 4800
+L 3175 4800
+L 3175 4375
+L 2375 4375
+L 2750 3975
+L 2300 3725
+L 1825 4375
+L 1425 4375
+Q 1125 3975 725 3675
+L 325 3975
+Q 1075 4550 1375 5225
+z
+M 3975 5225
+L 4450 5075
+L 4325 4800
+L 6050 4800
+L 6050 4375
+L 5050 4375
+L 5275 4100
+L 4825 3850
+L 4475 4375
+L 4050 4375
+L 3475 3750
+L 3050 4050
+Q 3675 4575 3975 5225
+z
+M 825 3350
+L 2975 3350
+L 2975 3675
+L 3475 3675
+L 3475 3350
+L 5525 3350
+L 5525 2900
+L 3475 2900
+L 3475 2425
+L 6025 2425
+L 6025 1975
+L 375 1975
+L 375 2425
+L 2975 2425
+L 2975 2900
+L 825 2900
+L 825 3350
+z
+M 650 1475
+L 4325 1475
+L 4325 1825
+L 4825 1825
+L 4825 1475
+L 5825 1475
+L 5825 1025
+L 4825 1025
+L 4825 75
+Q 4825 -275 4637 -412
+Q 4450 -550 3800 -550
+L 2900 -450
+L 2825 50
+Q 3300 -75 3800 -75
+Q 4325 -75 4325 150
+L 4325 1025
+L 650 1025
+L 650 1475
+z
+M 1575 925
+L 2350 225
+L 1925 -100
+L 1150 625
+L 1575 925
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2d1d" d="M 1625 5175
+L 2050 4950
+Q 1575 4025 650 3350
+L 350 3750
+Q 1225 4425 1625 5175
+z
+M 1850 3750
+L 2275 3525
+Q 2025 3025 1600 2500
+L 1600 -600
+L 1125 -600
+L 1125 2000
+L 600 1525
+L 300 1925
+Q 1300 2725 1850 3750
+z
+M 2625 4450
+L 3975 4450
+L 3975 5200
+L 4475 5200
+L 4475 4450
+L 5825 4450
+L 5825 4000
+L 4475 4000
+L 4475 3250
+L 6050 3250
+L 6050 2775
+L 2300 2775
+L 2300 3250
+L 3975 3250
+L 3975 4000
+L 2625 4000
+L 2625 4450
+z
+M 2350 2050
+L 4875 2050
+L 4875 2600
+L 5375 2600
+L 5375 2050
+L 6075 2050
+L 6075 1575
+L 5375 1575
+L 5375 -25
+Q 5350 -575 4600 -575
+L 3900 -500
+L 3825 25
+L 4600 -75
+Q 4875 -75 4875 175
+L 4875 1575
+L 2350 1575
+L 2350 2050
+z
+M 3300 1325
+Q 3600 925 3800 450
+L 3325 225
+Q 3150 725 2850 1125
+L 3300 1325
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-51" d="M 1825 -425
+L 1450 -750
+Q 950 50 150 650
+L 525 950
+Q 1425 225 1825 -425
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-24" d="M 2188 4044
+L 1331 1722
+L 3047 1722
+L 2188 4044
+z
+M 1831 4666
+L 2547 4666
+L 4325 0
+L 3669 0
+L 3244 1197
+L 1141 1197
+L 716 0
+L 50 0
+L 1831 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-2e" d="M 628 4666
+L 1259 4666
+L 1259 2694
+L 3353 4666
+L 4166 4666
+L 1850 2491
+L 4331 0
+L 3500 0
+L 1259 2247
+L 1259 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6ebd" d="M 3650 3075
+Q 3650 2650 3275 2650
+Q 2875 2650 2875 3075
+Q 2875 3525 3275 3525
+Q 3650 3525 3650 3075
+z
+M 3550 750
+L 3575 675
+Q 3425 25 3025 -825
+L 2600 -825
+L 2925 750
+L 3550 750
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-3967" d="M 1800 5200
+L 2275 5050
+L 2050 4550
+L 5775 4550
+L 5775 4100
+L 1775 4100
+Q 1400 3450 875 2975
+L 450 3300
+Q 1400 4175 1800 5200
+z
+M 450 2125
+L 1450 2125
+L 1575 3625
+L 5225 3625
+L 5175 2125
+L 6075 2125
+L 6075 1675
+L 5150 1675
+L 5050 650
+L 5750 650
+L 5750 175
+L 5000 175
+Q 5000 -625 4225 -625
+L 3675 -575
+L 3575 -75
+L 4225 -125
+Q 4425 -125 4475 175
+L 1125 175
+L 1400 1675
+L 450 1675
+L 450 2125
+z
+M 4650 2125
+L 4700 3150
+L 2050 3150
+L 1975 2125
+L 4650 2125
+z
+M 3150 3075
+Q 3600 2800 3900 2450
+L 3425 2175
+Q 3175 2500 2700 2800
+L 3150 3075
+z
+M 4550 650
+L 4625 1675
+L 1925 1675
+L 1750 650
+L 4550 650
+z
+M 3075 1600
+Q 3525 1325 3800 1000
+L 3325 725
+Q 3075 1025 2625 1325
+L 3075 1600
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1bc2" d="M 3150 5175
+L 3675 5050
+L 3550 4825
+Q 4425 3275 6150 2675
+L 5850 2125
+Q 4175 2850 3250 4350
+Q 2250 2925 650 2025
+L 300 2425
+Q 2175 3550 3150 5175
+z
+M 2950 3050
+L 3450 3050
+L 3450 -575
+L 2950 -575
+L 2950 3050
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-34" d="M 2522 4238
+Q 1834 4238 1429 3725
+Q 1025 3213 1025 2328
+Q 1025 1447 1429 934
+Q 1834 422 2522 422
+Q 3209 422 3611 934
+Q 4013 1447 4013 2328
+Q 4013 3213 3611 3725
+Q 3209 4238 2522 4238
+z
+M 3406 84
+L 4238 -825
+L 3475 -825
+L 2784 -78
+Q 2681 -84 2626 -87
+Q 2572 -91 2522 -91
+Q 1538 -91 948 567
+Q 359 1225 359 2328
+Q 359 3434 948 4092
+Q 1538 4750 2522 4750
+Q 3503 4750 4090 4092
+Q 4678 3434 4678 2328
+Q 4678 1516 4351 937
+Q 4025 359 3406 84
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-4b" d="M 3513 2113
+L 3513 0
+L 2938 0
+L 2938 2094
+Q 2938 2591 2744 2837
+Q 2550 3084 2163 3084
+Q 1697 3084 1428 2787
+Q 1159 2491 1159 1978
+L 1159 0
+L 581 0
+L 581 4863
+L 1159 4863
+L 1159 2956
+Q 1366 3272 1645 3428
+Q 1925 3584 2291 3584
+Q 2894 3584 3203 3211
+Q 3513 2838 3513 2113
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-44" d="M 2194 1759
+Q 1497 1759 1228 1600
+Q 959 1441 959 1056
+Q 959 750 1161 570
+Q 1363 391 1709 391
+Q 2188 391 2477 730
+Q 2766 1069 2766 1631
+L 2766 1759
+L 2194 1759
+z
+M 3341 1997
+L 3341 0
+L 2766 0
+L 2766 531
+Q 2569 213 2275 61
+Q 1981 -91 1556 -91
+Q 1019 -91 701 211
+Q 384 513 384 1019
+Q 384 1609 779 1909
+Q 1175 2209 1959 2209
+L 2766 2209
+L 2766 2266
+Q 2766 2663 2505 2880
+Q 2244 3097 1772 3097
+Q 1472 3097 1187 3025
+Q 903 2953 641 2809
+L 641 3341
+Q 956 3463 1253 3523
+Q 1550 3584 1831 3584
+Q 2591 3584 2966 3190
+Q 3341 2797 3341 1997
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5da8" d="M 750 5025
+Q 1250 4700 1650 4250
+L 1300 3825
+Q 875 4325 400 4650
+L 750 5025
+z
+M 325 2950
+L 1575 2950
+L 1575 550
+Q 1950 275 2500 200
+Q 3050 125 6100 125
+L 5850 -425
+L 3850 -425
+Q 2100 -425 1375 200
+L 650 -525
+L 300 0
+L 1075 475
+L 1075 2475
+L 325 2475
+L 325 2950
+z
+M 2175 4950
+L 5775 4950
+L 5775 4475
+L 4350 4475
+L 3900 4075
+Q 4225 3625 4350 3125
+L 4450 3050
+Q 4975 3475 5325 4075
+L 5750 3750
+Q 5400 3175 4825 2750
+L 6000 1550
+L 5625 1175
+L 4500 2425
+L 4525 1800
+Q 4525 450 3675 450
+L 2925 550
+L 2825 1075
+L 3675 975
+Q 3850 975 3937 1137
+Q 4025 1300 4025 2025
+Q 3250 1350 2275 950
+L 2000 1425
+Q 3100 1850 3975 2650
+L 3900 2975
+L 3900 3025
+Q 3225 2450 2350 2100
+L 2050 2575
+Q 2975 2925 3725 3525
+L 3525 3800
+L 3000 3475
+L 2275 3150
+L 1950 3575
+Q 2975 3900 3725 4475
+L 2175 4475
+L 2175 4950
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-4f" d="M 603 4863
+L 1178 4863
+L 1178 0
+L 603 0
+L 603 4863
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-599b" d="M 1275 5175
+Q 1700 4675 1975 4125
+L 1500 3850
+Q 1250 4400 825 4900
+L 1275 5175
+z
+M 325 3325
+L 1675 3325
+L 1675 425
+L 2200 1000
+L 2525 700
+Q 2175 225 1575 -250
+L 1200 75
+L 1200 2875
+L 325 2875
+L 325 3325
+z
+M 5875 4975
+L 5875 100
+Q 5875 -550 5325 -550
+L 4625 -500
+L 4525 -50
+L 5225 -100
+Q 5400 -100 5400 225
+L 5400 4525
+L 3225 4525
+L 3225 2450
+Q 3225 725 2850 -575
+L 2425 -325
+Q 2775 975 2775 2600
+L 2775 4975
+L 5875 4975
+z
+M 3475 3750
+L 4050 3750
+L 4050 4275
+L 4525 4275
+L 4525 3750
+L 5100 3750
+L 5100 3325
+L 4525 3325
+L 4525 2800
+L 5200 2800
+L 5200 2375
+L 3425 2375
+L 3425 2800
+L 4050 2800
+L 4050 3325
+L 3475 3325
+L 3475 3750
+z
+M 3525 1975
+L 5075 1975
+L 5075 450
+L 3525 450
+L 3525 1975
+z
+M 3975 875
+L 4625 875
+L 4625 1550
+L 3975 1550
+L 3975 875
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2c3e" d="M 3450 5200
+L 3700 4675
+L 5925 4675
+L 5925 4225
+L 1375 4225
+L 1375 2275
+Q 1375 675 725 -575
+L 250 -275
+Q 850 950 875 2175
+L 875 4675
+L 3150 4675
+L 2950 5050
+L 3450 5200
+z
+M 1500 3575
+L 2450 3575
+L 2450 4050
+L 2925 4050
+L 2925 3575
+L 4450 3575
+L 4450 4050
+L 4925 4050
+L 4925 3575
+L 5875 3575
+L 5875 3150
+L 4925 3150
+L 4925 2150
+L 2450 2150
+L 2450 3150
+L 1500 3150
+L 1500 3575
+z
+M 4450 2575
+L 4450 3150
+L 2925 3150
+L 2925 2575
+L 4450 2575
+z
+M 1750 1725
+L 5475 1725
+L 5475 1350
+Q 5050 725 4250 275
+Q 4925 0 6100 -50
+L 5950 -550
+Q 4525 -500 3650 -25
+Q 2725 -400 1525 -600
+L 1225 -150
+Q 2350 0 3125 275
+Q 2550 650 2075 1300
+L 1750 1300
+L 1750 1725
+z
+M 2700 1300
+Q 3175 775 3700 525
+Q 4350 850 4750 1300
+L 2700 1300
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-48e1"/>
+     <use xlink:href="#DroidSansFallback-2d1d" transform="translate(100 0)"/>
+     <use xlink:href="#DroidSansFallback-51" transform="translate(200 0)"/>
+     <use xlink:href="#DejaVuSans-24" transform="translate(300 0)"/>
+     <use xlink:href="#DejaVuSans-26" transform="translate(366.65625 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(436.484375 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebd" transform="translate(502.0625 0)"/>
+     <use xlink:href="#DroidSansFallback-3967" transform="translate(602.0625 0)"/>
+     <use xlink:href="#DroidSansFallback-1bc2" transform="translate(702.0625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(802.0625 0)"/>
+     <use xlink:href="#DejaVuSans-34" transform="translate(833.84375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(912.5625 0)"/>
+     <use xlink:href="#DejaVuSans-4b" transform="translate(944.34375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(1007.71875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(1069.25 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(1130.53125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1194.015625 0)"/>
+     <use xlink:href="#DroidSansFallback-5da8" transform="translate(1225.796875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1325.796875 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(1357.578125 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(1396.78125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(1424.5625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(1452.34375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1513.875 0)"/>
+     <use xlink:href="#DroidSansFallback-599b" transform="translate(1545.65625 0)"/>
+     <use xlink:href="#DroidSansFallback-2c3e" transform="translate(1645.65625 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- HBM 工作区：QK / V / O -->
+    <g style="fill: #ffffff" transform="translate(348.621172 98.218407) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-2b" d="M 628 4666
+L 1259 4666
+L 1259 2753
+L 3553 2753
+L 3553 4666
+L 4184 4666
+L 4184 0
+L 3553 0
+L 3553 2222
+L 1259 2222
+L 1259 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-25" d="M 1259 2228
+L 1259 519
+L 2272 519
+Q 2781 519 3026 730
+Q 3272 941 3272 1375
+Q 3272 1813 3026 2020
+Q 2781 2228 2272 2228
+L 1259 2228
+z
+M 1259 4147
+L 1259 2741
+L 2194 2741
+Q 2656 2741 2882 2914
+Q 3109 3088 3109 3444
+Q 3109 3797 2882 3972
+Q 2656 4147 2194 4147
+L 1259 4147
+z
+M 628 4666
+L 2241 4666
+Q 2963 4666 3353 4366
+Q 3744 4066 3744 3513
+Q 3744 3084 3544 2831
+Q 3344 2578 2956 2516
+Q 3422 2416 3680 2098
+Q 3938 1781 3938 1306
+Q 3938 681 3513 340
+Q 3088 0 2303 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-30" d="M 628 4666
+L 1569 4666
+L 2759 1491
+L 3956 4666
+L 4897 4666
+L 4897 0
+L 4281 0
+L 4281 4097
+L 3078 897
+L 2444 897
+L 1241 4097
+L 1241 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2b7d" d="M 625 4825
+L 5775 4825
+L 5775 4350
+L 3425 4350
+L 3425 100
+L 6025 100
+L 6025 -375
+L 375 -375
+L 375 100
+L 2925 100
+L 2925 4350
+L 625 4350
+L 625 4825
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1cf4" d="M 1575 5175
+L 2075 5025
+L 1625 3875
+L 1625 -575
+L 1125 -575
+L 1125 2925
+L 500 2050
+L 250 2550
+Q 1175 3800 1575 5175
+z
+M 2900 5175
+L 3425 5050
+L 3175 4300
+L 6075 4300
+L 6075 3825
+L 3875 3825
+L 3875 2850
+L 5675 2850
+L 5675 2400
+L 3875 2400
+L 3875 1425
+L 5750 1425
+L 5750 950
+L 3875 950
+L 3875 -575
+L 3375 -575
+L 3375 3825
+L 2975 3825
+Q 2650 3050 2100 2425
+L 1750 2825
+Q 2500 3775 2900 5175
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-20d2" d="M 5750 4975
+L 5750 4500
+L 1150 4500
+L 1150 125
+L 5950 125
+L 5950 -350
+L 650 -350
+L 650 4975
+L 5750 4975
+z
+M 4525 4150
+L 5000 3900
+L 3925 2375
+L 5200 975
+L 4800 575
+L 3575 1975
+Q 3075 1350 1900 475
+L 1600 925
+Q 2350 1425 3200 2350
+L 1650 3750
+L 2050 4050
+L 3525 2750
+Q 4075 3400 4525 4150
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-39" d="M 1831 0
+L 50 4666
+L 709 4666
+L 2188 738
+L 3669 4666
+L 4325 4666
+L 2547 0
+L 1831 0
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-32" d="M 2522 4238
+Q 1834 4238 1429 3725
+Q 1025 3213 1025 2328
+Q 1025 1447 1429 934
+Q 1834 422 2522 422
+Q 3209 422 3611 934
+Q 4013 1447 4013 2328
+Q 4013 3213 3611 3725
+Q 3209 4238 2522 4238
+z
+M 2522 4750
+Q 3503 4750 4090 4092
+Q 4678 3434 4678 2328
+Q 4678 1225 4090 567
+Q 3503 -91 2522 -91
+Q 1538 -91 948 565
+Q 359 1222 359 2328
+Q 359 3434 948 4092
+Q 1538 4750 2522 4750
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-2b"/>
+     <use xlink:href="#DejaVuSans-25" transform="translate(75.203125 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(143.8125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(230.09375 0)"/>
+     <use xlink:href="#DroidSansFallback-2b7d" transform="translate(261.875 0)"/>
+     <use xlink:href="#DroidSansFallback-1cf4" transform="translate(361.875 0)"/>
+     <use xlink:href="#DroidSansFallback-20d2" transform="translate(461.875 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebc" transform="translate(561.875 0)"/>
+     <use xlink:href="#DejaVuSans-34" transform="translate(661.875 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(740.59375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(806.171875 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(837.953125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(871.640625 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(903.421875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(971.828125 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(1003.609375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1037.296875 0)"/>
+     <use xlink:href="#DejaVuSans-32" transform="translate(1069.078125 0)"/>
+    </g>
+    <!-- QK 先读完；V 可并行预取 -->
+    <g style="fill: #ffffff" transform="translate(347.055391 112.086571) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-1ee0" d="M 1675 5100
+L 2175 4950
+L 1875 4125
+L 3000 4125
+L 3000 5175
+L 3500 5175
+L 3500 4125
+L 5550 4125
+L 5550 3650
+L 3500 3650
+L 3500 2575
+L 5950 2575
+L 5950 2100
+L 4125 2100
+L 4125 225
+Q 4125 25 4650 25
+Q 5300 25 5400 175
+Q 5500 325 5525 1100
+L 6050 950
+Q 6000 -25 5800 -250
+Q 5600 -475 4650 -475
+Q 4025 -475 3812 -375
+Q 3600 -275 3600 50
+L 3600 2100
+L 2625 2100
+Q 2525 -50 775 -550
+L 450 -75
+Q 1975 350 2100 2100
+L 475 2100
+L 475 2575
+L 3000 2575
+L 3000 3650
+L 1650 3650
+Q 1400 3125 1100 2750
+L 650 3100
+Q 1375 4025 1675 5100
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5993" d="M 1225 5175
+Q 1575 4700 1800 4175
+L 1325 3900
+Q 1125 4425 775 4900
+L 1225 5175
+z
+M 325 3325
+L 1500 3325
+L 1500 475
+L 1900 950
+L 2225 650
+Q 1925 175 1400 -250
+L 1050 75
+L 1050 2875
+L 325 2875
+L 325 3325
+z
+M 2825 4600
+L 4000 4600
+L 4000 5175
+L 4525 5175
+L 4525 4600
+L 5700 4600
+L 5700 4175
+L 4525 4175
+L 4525 3575
+L 5925 3575
+L 5925 3175
+L 5425 2275
+L 5050 2550
+L 5400 3150
+L 2575 3150
+L 2575 3575
+L 4000 3575
+L 4000 4175
+L 2825 4175
+L 2825 4600
+z
+M 3450 2950
+Q 3825 2725 4125 2400
+L 3825 2025
+L 3175 2650
+L 3450 2950
+z
+M 2450 1325
+L 4125 1325
+Q 4300 1850 4300 2900
+L 4775 2900
+Q 4775 1925 4650 1325
+L 6050 1325
+L 6050 875
+L 4500 875
+Q 4050 -75 2575 -575
+L 2350 -175
+Q 3450 200 3925 875
+L 2450 875
+L 2450 1325
+z
+M 2925 2425
+L 3675 1775
+L 3400 1450
+L 2650 2150
+L 2925 2425
+z
+M 4900 650
+Q 5600 300 6150 -175
+L 5825 -600
+Q 5225 -50 4550 325
+L 4900 650
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2924" d="M 5775 4625
+L 5775 3500
+L 5250 3500
+L 5250 4125
+L 1125 4125
+L 1125 3500
+L 600 3500
+L 600 4625
+L 2950 4625
+L 2775 5100
+L 3300 5250
+Q 3475 4975 3550 4625
+L 5775 4625
+z
+M 1375 3450
+L 5000 3450
+L 5000 2975
+L 1375 2975
+L 1375 3450
+z
+M 600 2300
+L 5800 2300
+L 5800 1825
+L 4150 1825
+L 4150 225
+Q 4150 25 4700 25
+Q 5350 25 5462 137
+Q 5575 250 5600 900
+L 6125 725
+Q 6075 -75 5875 -275
+Q 5675 -475 4700 -475
+Q 4050 -475 3837 -362
+Q 3625 -250 3625 50
+L 3625 1825
+L 2675 1825
+Q 2400 -150 600 -575
+L 375 -75
+Q 1925 300 2125 1825
+L 600 1825
+L 600 2300
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2187" d="M 325 4825
+L 6100 4825
+L 6100 4350
+L 5150 4350
+L 5150 0
+Q 5125 -575 4275 -575
+L 3775 -525
+L 3675 -50
+L 4200 -100
+Q 4650 -100 4650 175
+L 4650 4350
+L 325 4350
+L 325 4825
+z
+M 3425 3375
+L 3425 1175
+L 1525 1175
+L 1525 825
+L 1025 825
+L 1025 3375
+L 3425 3375
+z
+M 1525 1650
+L 2925 1650
+L 2925 2900
+L 1525 2900
+L 1525 1650
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2c0e" d="M 1875 5225
+L 2550 4450
+L 2150 4125
+L 1450 4925
+L 1875 5225
+z
+M 4350 5200
+L 4900 5050
+L 4300 4025
+L 5775 4025
+L 5775 3550
+L 4550 3550
+L 4550 2125
+L 6075 2125
+L 6075 1650
+L 4550 1650
+L 4550 -575
+L 4050 -575
+L 4050 1650
+L 2400 1650
+Q 2325 225 750 -675
+L 475 -225
+Q 1825 525 1900 1650
+L 350 1650
+L 350 2125
+L 1900 2125
+L 1900 3550
+L 725 3550
+L 725 4025
+L 3725 4025
+L 4350 5200
+z
+M 4050 2125
+L 4050 3550
+L 2400 3550
+L 2400 2125
+L 4050 2125
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-55e4" d="M 1625 5175
+L 2050 4950
+Q 1575 4025 650 3350
+L 350 3750
+Q 1225 4425 1625 5175
+z
+M 1850 3750
+L 2275 3525
+Q 2025 3025 1600 2500
+L 1600 -600
+L 1125 -600
+L 1125 2000
+L 600 1525
+L 300 1925
+Q 1300 2725 1850 3750
+z
+M 2800 4825
+L 5825 4825
+L 5825 4350
+L 2800 4350
+L 2800 4825
+z
+M 2550 3200
+L 6075 3200
+L 6075 2725
+L 5150 2725
+L 5150 -25
+Q 5125 -575 4425 -575
+L 3700 -500
+L 3600 0
+L 4425 -75
+Q 4625 -75 4625 175
+L 4625 2725
+L 2550 2725
+L 2550 3200
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-661c" d="M 400 4925
+L 2525 4925
+L 2525 4475
+Q 2175 3800 1700 3200
+L 1900 2950
+L 2700 2950
+L 2700 2500
+L 2225 1475
+L 1825 1700
+L 2150 2475
+L 1625 2475
+L 1625 -50
+Q 1600 -575 1125 -575
+L 700 -525
+L 600 -25
+L 1050 -75
+Q 1150 -75 1150 225
+L 1150 2475
+L 350 2475
+L 350 2950
+L 1325 2950
+L 575 3625
+L 925 3975
+L 1375 3550
+L 1975 4475
+L 400 4475
+L 400 4925
+z
+M 5825 4025
+L 5825 775
+L 5325 775
+L 5325 3575
+L 3625 3575
+L 3625 750
+L 3150 750
+L 3150 4025
+L 4075 4025
+L 4150 4525
+L 2875 4525
+L 2875 4975
+L 6050 4975
+L 6050 4525
+L 4650 4525
+L 4575 4025
+L 5825 4025
+z
+M 4250 3050
+L 4700 3050
+L 4650 1275
+Q 4375 -25 2875 -575
+L 2550 -150
+Q 4075 400 4200 1650
+L 4250 3050
+z
+M 4925 825
+Q 5550 400 6150 -175
+L 5775 -575
+Q 5250 0 4525 550
+L 4925 825
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-216e" d="M 400 4975
+L 3225 4975
+L 3225 4500
+L 2925 4500
+L 2925 1175
+L 3300 1225
+L 3375 775
+L 2925 700
+L 2925 -575
+L 2425 -575
+L 2425 625
+L 425 350
+L 325 850
+L 775 900
+L 775 4500
+L 400 4500
+L 400 4975
+z
+M 1275 3700
+L 2425 3700
+L 2425 4500
+L 1275 4500
+L 1275 3700
+z
+M 1275 2450
+L 2425 2450
+L 2425 3250
+L 1275 3250
+L 1275 2450
+z
+M 1275 950
+L 2425 1100
+L 2425 2000
+L 1275 2000
+L 1275 950
+z
+M 3350 4875
+L 5875 4875
+Q 5725 2775 4975 1250
+Q 5400 575 6125 -150
+L 5800 -550
+Q 5125 100 4700 750
+Q 4175 -50 3475 -500
+L 3200 -100
+Q 3975 450 4425 1250
+Q 3875 2400 3650 4400
+L 3350 4400
+L 3350 4875
+z
+M 4100 4400
+Q 4275 2800 4700 1800
+Q 5200 3000 5325 4400
+L 4100 4400
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-34"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(78.71875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(144.296875 0)"/>
+     <use xlink:href="#DroidSansFallback-1ee0" transform="translate(176.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-5993" transform="translate(276.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-2924" transform="translate(376.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebd" transform="translate(476.078125 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(576.078125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(644.484375 0)"/>
+     <use xlink:href="#DroidSansFallback-2187" transform="translate(676.265625 0)"/>
+     <use xlink:href="#DroidSansFallback-2c0e" transform="translate(776.265625 0)"/>
+     <use xlink:href="#DroidSansFallback-55e4" transform="translate(876.265625 0)"/>
+     <use xlink:href="#DroidSansFallback-661c" transform="translate(976.265625 0)"/>
+     <use xlink:href="#DroidSansFallback-216e" transform="translate(1076.265625 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- PCIe -->
+    <g transform="translate(263.982187 87.704513) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-2c" d="M 628 4666
+L 1259 4666
+L 1259 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-33"/>
+     <use xlink:href="#DejaVuSans-26" transform="translate(60.296875 0)"/>
+     <use xlink:href="#DejaVuSans-2c" transform="translate(130.125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(159.625 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- QK 阵列 -->
+    <g style="fill: #ffffff" transform="translate(66.030703 216.551741) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-63cd" d="M 3750 5175
+L 4250 5075
+L 4025 4375
+L 5925 4375
+L 5925 3900
+L 3875 3900
+Q 3575 3100 3200 2525
+L 4025 2525
+L 4025 3325
+L 4525 3325
+L 4525 2525
+L 5700 2525
+L 5700 2050
+L 4525 2050
+L 4525 1300
+L 6000 1300
+L 6000 825
+L 4525 825
+L 4525 -600
+L 4025 -600
+L 4025 825
+L 2600 825
+L 2600 1300
+L 4025 1300
+L 4025 2050
+L 2725 2050
+L 2600 2525
+Q 3025 3100 3325 3900
+L 2625 3900
+L 2625 4375
+L 3525 4375
+L 3750 5175
+z
+M 2375 4950
+L 2375 4500
+L 1775 3000
+Q 2300 2300 2300 1625
+Q 2300 625 1550 625
+L 1200 675
+L 1100 1175
+L 1550 1100
+Q 1850 1100 1850 1625
+Q 1850 2275 1300 2925
+L 1875 4500
+L 950 4500
+L 950 -575
+L 500 -575
+L 500 4950
+L 2375 4950
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1faf" d="M 475 4875
+L 3675 4875
+L 3675 4400
+L 2075 4400
+L 1800 3475
+L 3275 3475
+Q 3025 575 775 -575
+L 475 -150
+Q 2375 700 2750 3000
+L 1625 3000
+L 1325 2400
+L 2100 1675
+L 1750 1250
+L 1075 1975
+L 700 1450
+L 375 1850
+Q 1225 2950 1600 4400
+L 475 4400
+L 475 4875
+z
+M 5250 5175
+L 5750 5175
+L 5750 75
+Q 5750 -300 5600 -437
+Q 5450 -575 5000 -575
+Q 4600 -575 4250 -450
+L 4150 75
+Q 4575 -75 5000 -75
+Q 5250 -75 5250 175
+L 5250 5175
+z
+M 3900 4500
+L 4400 4500
+L 4400 875
+L 3900 875
+L 3900 4500
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-34"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(78.71875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(144.296875 0)"/>
+     <use xlink:href="#DroidSansFallback-63cd" transform="translate(176.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-1faf" transform="translate(276.078125 0)"/>
+    </g>
+    <!-- 256 PE -->
+    <g style="fill: #ffffff" transform="translate(67.677266 229.753889) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-15" d="M 1228 531
+L 3431 531
+L 3431 0
+L 469 0
+L 469 531
+Q 828 903 1448 1529
+Q 2069 2156 2228 2338
+Q 2531 2678 2651 2914
+Q 2772 3150 2772 3378
+Q 2772 3750 2511 3984
+Q 2250 4219 1831 4219
+Q 1534 4219 1204 4116
+Q 875 4013 500 3803
+L 500 4441
+Q 881 4594 1212 4672
+Q 1544 4750 1819 4750
+Q 2544 4750 2975 4387
+Q 3406 4025 3406 3419
+Q 3406 3131 3298 2873
+Q 3191 2616 2906 2266
+Q 2828 2175 2409 1742
+Q 1991 1309 1228 531
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-18" d="M 691 4666
+L 3169 4666
+L 3169 4134
+L 1269 4134
+L 1269 2991
+Q 1406 3038 1543 3061
+Q 1681 3084 1819 3084
+Q 2600 3084 3056 2656
+Q 3513 2228 3513 1497
+Q 3513 744 3044 326
+Q 2575 -91 1722 -91
+Q 1428 -91 1123 -41
+Q 819 9 494 109
+L 494 744
+Q 775 591 1075 516
+Q 1375 441 1709 441
+Q 2250 441 2565 725
+Q 2881 1009 2881 1497
+Q 2881 1984 2565 2268
+Q 2250 2553 1709 2553
+Q 1456 2553 1204 2497
+Q 953 2441 691 2322
+L 691 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-19" d="M 2113 2584
+Q 1688 2584 1439 2293
+Q 1191 2003 1191 1497
+Q 1191 994 1439 701
+Q 1688 409 2113 409
+Q 2538 409 2786 701
+Q 3034 994 3034 1497
+Q 3034 2003 2786 2293
+Q 2538 2584 2113 2584
+z
+M 3366 4563
+L 3366 3988
+Q 3128 4100 2886 4159
+Q 2644 4219 2406 4219
+Q 1781 4219 1451 3797
+Q 1122 3375 1075 2522
+Q 1259 2794 1537 2939
+Q 1816 3084 2150 3084
+Q 2853 3084 3261 2657
+Q 3669 2231 3669 1497
+Q 3669 778 3244 343
+Q 2819 -91 2113 -91
+Q 1303 -91 875 529
+Q 447 1150 447 2328
+Q 447 3434 972 4092
+Q 1497 4750 2381 4750
+Q 2619 4750 2861 4703
+Q 3103 4656 3366 4563
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-28" d="M 628 4666
+L 3578 4666
+L 3578 4134
+L 1259 4134
+L 1259 2753
+L 3481 2753
+L 3481 2222
+L 1259 2222
+L 1259 531
+L 3634 531
+L 3634 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-15"/>
+     <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(190.875 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(222.65625 0)"/>
+     <use xlink:href="#DejaVuSans-28" transform="translate(282.953125 0)"/>
+    </g>
+    <!-- 256 DSP -->
+    <g style="fill: #ffffff" transform="translate(63.425938 242.956038) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-27" d="M 1259 4147
+L 1259 519
+L 2022 519
+Q 2988 519 3436 956
+Q 3884 1394 3884 2338
+Q 3884 3275 3436 3711
+Q 2988 4147 2022 4147
+L 1259 4147
+z
+M 628 4666
+L 1925 4666
+Q 3281 4666 3915 4102
+Q 4550 3538 4550 2338
+Q 4550 1131 3912 565
+Q 3275 0 1925 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-36" d="M 3425 4513
+L 3425 3897
+Q 3066 4069 2747 4153
+Q 2428 4238 2131 4238
+Q 1616 4238 1336 4038
+Q 1056 3838 1056 3469
+Q 1056 3159 1242 3001
+Q 1428 2844 1947 2747
+L 2328 2669
+Q 3034 2534 3370 2195
+Q 3706 1856 3706 1288
+Q 3706 609 3251 259
+Q 2797 -91 1919 -91
+Q 1588 -91 1214 -16
+Q 841 59 441 206
+L 441 856
+Q 825 641 1194 531
+Q 1563 422 1919 422
+Q 2459 422 2753 634
+Q 3047 847 3047 1241
+Q 3047 1584 2836 1778
+Q 2625 1972 2144 2069
+L 1759 2144
+Q 1053 2284 737 2584
+Q 422 2884 422 3419
+Q 422 4038 858 4394
+Q 1294 4750 2059 4750
+Q 2388 4750 2728 4690
+Q 3069 4631 3425 4513
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-15"/>
+     <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(190.875 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(222.65625 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(299.65625 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(363.140625 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- 跨维度片累加 -->
+    <g style="fill: #ffffff" transform="translate(199.911 216.572795) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-5b80" d="M 550 4875
+L 2350 4875
+L 2350 2875
+L 1775 2875
+L 1775 2100
+L 2300 2100
+L 2300 1650
+L 1775 1650
+L 1775 475
+L 2250 625
+L 2325 200
+Q 1475 -175 425 -475
+L 250 25
+L 550 100
+L 550 2300
+L 1025 2300
+L 1025 225
+L 1325 325
+L 1325 2875
+L 550 2875
+L 550 4875
+z
+M 1025 3325
+L 1875 3325
+L 1875 4425
+L 1025 4425
+L 1025 3325
+z
+M 2500 4525
+L 3725 4525
+L 4025 5200
+L 4500 5100
+L 4275 4525
+L 5975 4525
+L 5975 4075
+L 4950 4075
+Q 5375 3475 6125 3125
+L 5750 2700
+Q 4850 3200 4425 4075
+L 4050 4075
+Q 3500 3175 2800 2700
+L 2400 3075
+Q 3050 3500 3450 4075
+L 2500 4075
+L 2500 4525
+z
+M 3475 3175
+L 4975 3175
+L 4975 2750
+L 3475 2750
+L 3475 3175
+z
+M 2525 2225
+L 6075 2225
+L 6075 1775
+L 3775 1775
+L 3650 1250
+L 5725 1250
+Q 5600 -200 5150 -450
+Q 4975 -575 3850 -575
+L 3775 -150
+L 4800 -125
+Q 5050 -75 5125 825
+L 3050 825
+L 3275 1775
+L 2525 1775
+L 2525 2225
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c8c" d="M 3575 -150
+L 3575 -575
+L 3075 -575
+L 3075 3425
+L 2750 3075
+L 2500 3525
+Q 3175 4300 3475 5200
+L 3975 5025
+L 3575 4200
+L 3575 4150
+L 4575 4150
+L 4200 5000
+L 4675 5175
+Q 4950 4700 5125 4150
+L 6075 4150
+L 6075 3675
+L 4950 3675
+L 4950 2850
+L 5925 2850
+L 5925 2425
+L 4950 2425
+L 4950 1575
+L 5925 1575
+L 5925 1125
+L 4950 1125
+L 4950 300
+L 6125 300
+L 6125 -150
+L 3575 -150
+z
+M 3575 3675
+L 3575 2850
+L 4475 2850
+L 4475 3675
+L 3575 3675
+z
+M 3575 2425
+L 3575 1575
+L 4475 1575
+L 4475 2425
+L 3575 2425
+z
+M 3575 1125
+L 3575 300
+L 4475 300
+L 4475 1125
+L 3575 1125
+z
+M 2125 4175
+L 2575 4000
+Q 1950 2675 1150 1775
+L 2300 2100
+L 2425 1700
+Q 1575 1375 525 1200
+L 375 1625
+Q 925 2150 1425 2950
+L 525 2800
+L 425 3275
+Q 1000 3975 1375 5175
+L 1850 5025
+Q 1500 3975 975 3300
+L 1700 3375
+L 2125 4175
+z
+M 2425 975
+L 2525 525
+L 525 -50
+L 325 475
+L 2425 975
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-3fdf" d="M 1150 5100
+L 1650 5100
+L 1650 3600
+L 3500 3600
+L 3500 5125
+L 4000 5125
+L 4000 3600
+L 5725 3600
+L 5725 3125
+L 1650 3125
+L 1650 2125
+L 4750 2125
+L 4750 -575
+L 4250 -575
+L 4250 1650
+L 1600 1650
+Q 1425 300 675 -575
+L 275 -250
+Q 1150 800 1150 2325
+L 1150 5100
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4ac7" d="M 950 5025
+L 5525 5025
+L 5525 2825
+L 950 2825
+L 950 5025
+z
+M 1450 4150
+L 2975 4150
+L 2975 4575
+L 1450 4575
+L 1450 4150
+z
+M 3475 4575
+L 3475 4150
+L 5050 4150
+L 5050 4575
+L 3475 4575
+z
+M 1450 3300
+L 2975 3300
+L 2975 3700
+L 1450 3700
+L 1450 3300
+z
+M 3475 3700
+L 3475 3300
+L 5050 3300
+L 5050 3700
+L 3475 3700
+z
+M 2400 2175
+L 3400 2225
+L 4125 2675
+L 4525 2400
+Q 3225 1525 1850 1175
+Q 3750 1225 4775 1375
+L 4300 1775
+L 4700 2050
+L 5875 1000
+L 5450 675
+L 5150 1000
+L 3525 875
+L 3525 0
+Q 3525 -350 3400 -487
+Q 3275 -625 2825 -625
+L 2425 -600
+L 2350 -100
+L 2825 -150
+Q 3000 -150 3000 75
+L 3000 850
+L 850 775
+L 775 1250
+Q 1725 1475 2650 1875
+L 1200 1800
+L 1125 2150
+Q 1800 2350 2225 2725
+L 2700 2575
+L 2075 2175
+L 2400 2175
+z
+M 4250 675
+Q 5075 425 5875 -125
+L 5600 -550
+Q 4800 25 3975 300
+L 4250 675
+z
+M 1925 575
+L 2225 250
+Q 1650 -200 550 -550
+L 350 -100
+Q 1325 150 1925 575
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2038" d="M 375 4050
+L 1275 4050
+L 1275 5175
+L 1775 5175
+L 1775 4050
+L 3100 4050
+Q 3100 775 2937 112
+Q 2775 -550 2100 -550
+L 1575 -500
+L 1450 -25
+L 2100 -75
+Q 2400 -75 2475 225
+Q 2550 525 2587 1375
+Q 2625 2225 2625 3575
+L 1775 3575
+Q 1750 500 575 -650
+L 225 -275
+Q 1250 800 1275 3575
+L 375 3575
+L 375 4050
+z
+M 5850 4650
+L 5850 -225
+L 5375 -225
+L 5375 200
+L 4050 200
+L 4050 -250
+L 3575 -250
+L 3575 4650
+L 5850 4650
+z
+M 4050 650
+L 5375 650
+L 5375 4200
+L 4050 4200
+L 4050 650
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-5b80"/>
+     <use xlink:href="#DroidSansFallback-4c8c" transform="translate(100 0)"/>
+     <use xlink:href="#DroidSansFallback-2c3e" transform="translate(200 0)"/>
+     <use xlink:href="#DroidSansFallback-3fdf" transform="translate(300 0)"/>
+     <use xlink:href="#DroidSansFallback-4ac7" transform="translate(400 0)"/>
+     <use xlink:href="#DroidSansFallback-2038" transform="translate(500 0)"/>
+    </g>
+    <!-- 16 FP32 add -->
+    <g style="fill: #ffffff" transform="translate(198.584125 229.775803) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-14" d="M 794 531
+L 1825 531
+L 1825 4091
+L 703 3866
+L 703 4441
+L 1819 4666
+L 2450 4666
+L 2450 531
+L 3481 531
+L 3481 0
+L 794 0
+L 794 531
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-29" d="M 628 4666
+L 3309 4666
+L 3309 4134
+L 1259 4134
+L 1259 2759
+L 3109 2759
+L 3109 2228
+L 1259 2228
+L 1259 0
+L 628 0
+L 628 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-16" d="M 2597 2516
+Q 3050 2419 3304 2112
+Q 3559 1806 3559 1356
+Q 3559 666 3084 287
+Q 2609 -91 1734 -91
+Q 1441 -91 1130 -33
+Q 819 25 488 141
+L 488 750
+Q 750 597 1062 519
+Q 1375 441 1716 441
+Q 2309 441 2620 675
+Q 2931 909 2931 1356
+Q 2931 1769 2642 2001
+Q 2353 2234 1838 2234
+L 1294 2234
+L 1294 2753
+L 1863 2753
+Q 2328 2753 2575 2939
+Q 2822 3125 2822 3475
+Q 2822 3834 2567 4026
+Q 2313 4219 1838 4219
+Q 1578 4219 1281 4162
+Q 984 4106 628 3988
+L 628 4550
+Q 988 4650 1302 4700
+Q 1616 4750 1894 4750
+Q 2613 4750 3031 4423
+Q 3450 4097 3450 3541
+Q 3450 3153 3228 2886
+Q 3006 2619 2597 2516
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(216.546875 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(276.84375 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(340.46875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(404.09375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(435.875 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(497.15625 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(560.640625 0)"/>
+    </g>
+    <!-- 32 DSP -->
+    <g style="fill: #ffffff" transform="translate(213.121312 242.977952) scale(0.11 -0.11)">
+     <use xlink:href="#DejaVuSans-16"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(236.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(299.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- scale / mask / max -->
+    <g style="fill: #ffffff" transform="translate(327.476609 216.283186) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-50" d="M 3328 2828
+Q 3544 3216 3844 3400
+Q 4144 3584 4550 3584
+Q 5097 3584 5394 3201
+Q 5691 2819 5691 2113
+L 5691 0
+L 5113 0
+L 5113 2094
+Q 5113 2597 4934 2840
+Q 4756 3084 4391 3084
+Q 3944 3084 3684 2787
+Q 3425 2491 3425 1978
+L 3425 0
+L 2847 0
+L 2847 2094
+Q 2847 2600 2669 2842
+Q 2491 3084 2119 3084
+Q 1678 3084 1418 2786
+Q 1159 2488 1159 1978
+L 1159 0
+L 581 0
+L 581 3500
+L 1159 3500
+L 1159 2956
+Q 1356 3278 1631 3431
+Q 1906 3584 2284 3584
+Q 2666 3584 2933 3390
+Q 3200 3197 3328 2828
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-4e" d="M 581 4863
+L 1159 4863
+L 1159 1991
+L 2875 3500
+L 3609 3500
+L 1753 1863
+L 3688 0
+L 2938 0
+L 1159 1709
+L 1159 0
+L 581 0
+L 581 4863
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-5b" d="M 3513 3500
+L 2247 1797
+L 3578 0
+L 2900 0
+L 1881 1375
+L 863 0
+L 184 0
+L 1544 1831
+L 300 3500
+L 978 3500
+L 1906 2253
+L 2834 3500
+L 3513 3500
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-56"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(52.09375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(107.078125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(168.359375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(196.140625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(257.671875 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(289.453125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(323.140625 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(354.921875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(452.328125 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(513.609375 0)"/>
+     <use xlink:href="#DejaVuSans-4e" transform="translate(565.703125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(623.609375 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(655.390625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(689.078125 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(720.859375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(818.265625 0)"/>
+     <use xlink:href="#DejaVuSans-5b" transform="translate(879.546875 0)"/>
+    </g>
+    <!-- 16 scale lanes -->
+    <g style="fill: #ffffff" transform="translate(339.806922 229.486194) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-51" d="M 3513 2113
+L 3513 0
+L 2938 0
+L 2938 2094
+Q 2938 2591 2744 2837
+Q 2550 3084 2163 3084
+Q 1697 3084 1428 2787
+Q 1159 2491 1159 1978
+L 1159 0
+L 581 0
+L 581 3500
+L 1159 3500
+L 1159 2956
+Q 1366 3272 1645 3428
+Q 1925 3584 2291 3584
+Q 2894 3584 3203 3211
+Q 3513 2838 3513 2113
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(211.125 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(266.109375 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(327.390625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(355.171875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(416.703125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(448.484375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(476.265625 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(537.546875 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(600.921875 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(662.453125 0)"/>
+    </g>
+    <!-- 32 DSP -->
+    <g style="fill: #ffffff" transform="translate(359.317312 242.688342) scale(0.11 -0.11)">
+     <use xlink:href="#DejaVuSans-16"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(236.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(299.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- online softmax -->
+    <g style="fill: #ffffff" transform="translate(484.568625 215.972092) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-49" d="M 2375 4863
+L 2375 4384
+L 1825 4384
+Q 1516 4384 1395 4259
+Q 1275 4134 1275 3809
+L 1275 3500
+L 2222 3500
+L 2222 3053
+L 1275 3053
+L 1275 0
+L 697 0
+L 697 3053
+L 147 3053
+L 147 3500
+L 697 3500
+L 697 3744
+Q 697 4328 969 4595
+Q 1241 4863 1831 4863
+L 2375 4863
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-52"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(61.1875 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(124.5625 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(152.34375 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(180.125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(243.5 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(305.03125 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(336.8125 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(388.90625 0)"/>
+     <use xlink:href="#DejaVuSans-49" transform="translate(450.09375 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(483.546875 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(522.75 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(620.15625 0)"/>
+     <use xlink:href="#DejaVuSans-5b" transform="translate(681.4375 0)"/>
+    </g>
+    <!-- 16 组算术 -->
+    <g style="fill: #ffffff" transform="translate(500.056281 229.797288) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-4c5c" d="M 2125 4175
+L 2575 4000
+Q 1950 2675 1150 1775
+L 2300 2100
+L 2425 1700
+Q 1575 1375 525 1200
+L 375 1625
+Q 925 2150 1425 2950
+L 525 2800
+L 425 3275
+Q 1000 3975 1375 5175
+L 1850 5025
+Q 1500 3975 975 3300
+L 1700 3375
+L 2125 4175
+z
+M 2425 975
+L 2525 525
+L 525 -50
+L 325 475
+L 2425 975
+z
+M 5650 4950
+L 5650 125
+L 6125 125
+L 6125 -350
+L 2525 -350
+L 2525 125
+L 3075 125
+L 3075 4950
+L 5650 4950
+z
+M 3550 3325
+L 5175 3325
+L 5175 4500
+L 3550 4500
+L 3550 3325
+z
+M 3550 1725
+L 5175 1725
+L 5175 2900
+L 3550 2900
+L 3550 1725
+z
+M 3550 125
+L 5175 125
+L 5175 1275
+L 3550 1275
+L 3550 125
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-492f" d="M 1375 5225
+L 1875 5075
+L 1725 4800
+L 3175 4800
+L 3175 4375
+L 2375 4375
+L 2750 3975
+L 2300 3725
+L 1825 4375
+L 1425 4375
+Q 1125 3975 725 3675
+L 325 3975
+Q 1075 4550 1375 5225
+z
+M 3975 5225
+L 4450 5075
+L 4325 4800
+L 6050 4800
+L 6050 4375
+L 5050 4375
+L 5275 4100
+L 4825 3850
+L 4475 4375
+L 4050 4375
+L 3475 3750
+L 3050 4050
+Q 3675 4575 3975 5225
+z
+M 1025 3675
+L 5425 3675
+L 5425 1250
+L 4450 1250
+L 4450 875
+L 6075 875
+L 6075 425
+L 4450 425
+L 4450 -550
+L 3950 -550
+L 3950 425
+L 2450 425
+Q 2300 -175 1100 -575
+L 750 -100
+Q 1725 125 1900 425
+L 325 425
+L 325 875
+L 1975 875
+L 1975 1250
+L 1025 1250
+L 1025 3675
+z
+M 1500 2975
+L 4950 2975
+L 4950 3250
+L 1500 3250
+L 1500 2975
+z
+M 1500 2325
+L 4950 2325
+L 4950 2600
+L 1500 2600
+L 1500 2325
+z
+M 1500 1675
+L 4950 1675
+L 4950 1950
+L 1500 1950
+L 1500 1675
+z
+M 3950 875
+L 3950 1250
+L 2475 1250
+L 2475 875
+L 3950 875
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-34c7" d="M 450 3675
+L 2925 3675
+L 2925 5150
+L 3425 5150
+L 3425 3675
+L 5925 3675
+L 5925 3200
+L 3725 3200
+Q 4600 1425 5925 625
+L 5650 100
+Q 4275 1025 3425 2775
+L 3425 -600
+L 2925 -600
+L 2925 2750
+Q 2075 1100 750 150
+L 425 575
+Q 1825 1575 2625 3200
+L 450 3200
+L 450 3675
+z
+M 4275 5050
+L 5275 4375
+L 4925 4000
+Q 4525 4425 4000 4700
+L 4275 5050
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DroidSansFallback-4c5c" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DroidSansFallback-492f" transform="translate(259.03125 0)"/>
+     <use xlink:href="#DroidSansFallback-34c7" transform="translate(359.03125 0)"/>
+    </g>
+    <!-- 128 DSP -->
+    <g style="fill: #ffffff" transform="translate(502.013937 242.999436) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-1b" d="M 2034 2216
+Q 1584 2216 1326 1975
+Q 1069 1734 1069 1313
+Q 1069 891 1326 650
+Q 1584 409 2034 409
+Q 2484 409 2743 651
+Q 3003 894 3003 1313
+Q 3003 1734 2745 1975
+Q 2488 2216 2034 2216
+z
+M 1403 2484
+Q 997 2584 770 2862
+Q 544 3141 544 3541
+Q 544 4100 942 4425
+Q 1341 4750 2034 4750
+Q 2731 4750 3128 4425
+Q 3525 4100 3525 3541
+Q 3525 3141 3298 2862
+Q 3072 2584 2669 2484
+Q 3125 2378 3379 2068
+Q 3634 1759 3634 1313
+Q 3634 634 3220 271
+Q 2806 -91 2034 -91
+Q 1263 -91 848 271
+Q 434 634 434 1313
+Q 434 1759 690 2068
+Q 947 2378 1403 2484
+z
+M 1172 3481
+Q 1172 3119 1398 2916
+Q 1625 2713 2034 2713
+Q 2441 2713 2670 2916
+Q 2900 3119 2900 3481
+Q 2900 3844 2670 4047
+Q 2441 4250 2034 4250
+Q 1625 4250 1398 4047
+Q 1172 3844 1172 3481
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-1b" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(190.875 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(222.65625 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(299.65625 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(363.140625 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- PV -->
+    <g style="fill: #ffffff" transform="translate(664.420328 216.283186) scale(0.11 -0.11)">
+     <use xlink:href="#DejaVuSans-33"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(60.296875 0)"/>
+    </g>
+    <!-- 16 FP32 FMA -->
+    <g style="fill: #ffffff" transform="translate(635.854703 229.485334) scale(0.11 -0.11)">
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(216.546875 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(276.84375 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(340.46875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(404.09375 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(435.875 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(493.390625 0)"/>
+     <use xlink:href="#DejaVuSans-24" transform="translate(579.671875 0)"/>
+    </g>
+    <!-- 32 DSP -->
+    <g style="fill: #ffffff" transform="translate(651.709313 242.687483) scale(0.11 -0.11)">
+     <use xlink:href="#DejaVuSans-16"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(236.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(299.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- 末 tile 归一化 -->
+    <g style="fill: #ffffff" transform="translate(783.602734 216.551311) scale(0.11 -0.11)">
+     <defs>
+      <path id="DroidSansFallback-34c3" d="M 425 4200
+L 2925 4200
+L 2925 5175
+L 3425 5175
+L 3425 4200
+L 5950 4200
+L 5950 3750
+L 3425 3750
+L 3425 2800
+L 5700 2800
+L 5700 2325
+L 3725 2325
+Q 4625 1075 6125 475
+L 5850 -75
+Q 4375 650 3425 2000
+L 3425 -575
+L 2925 -575
+L 2925 2000
+Q 2050 650 600 -175
+L 275 275
+Q 1725 1050 2575 2325
+L 675 2325
+L 675 2800
+L 2925 2800
+L 2925 3750
+L 425 3750
+L 425 4200
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2cea" d="M 1750 5175
+L 2250 5175
+L 2250 2325
+Q 2250 550 1150 -575
+L 750 -250
+Q 1750 800 1750 2325
+L 1750 5175
+z
+M 675 4650
+L 1175 4650
+L 1175 1050
+L 675 1050
+L 675 4650
+z
+M 2800 2650
+L 5325 2650
+L 5325 4050
+L 2725 4050
+L 2725 4525
+L 5850 4525
+L 5850 -350
+L 5325 -350
+L 5325 75
+L 2600 75
+L 2600 550
+L 5325 550
+L 5325 2175
+L 2800 2175
+L 2800 2650
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1b98" d="M 525 2800
+L 5850 2800
+L 5850 2325
+L 525 2325
+L 525 2800
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-20ae" d="M 1775 5175
+L 2275 5025
+L 1625 3600
+L 1625 -575
+L 1125 -575
+L 1125 2800
+L 500 2050
+L 250 2550
+Q 1325 3800 1775 5175
+z
+M 3200 5050
+L 3725 5050
+L 3725 2925
+Q 4675 3625 5425 4550
+L 5800 4250
+Q 4900 3075 3725 2275
+L 3725 325
+Q 3725 150 3812 87
+Q 3900 25 4350 25
+Q 5050 25 5075 75
+Q 5350 75 5437 275
+Q 5525 475 5550 1250
+L 6075 1025
+Q 5975 -50 5775 -262
+Q 5575 -475 4100 -475
+Q 3525 -475 3362 -337
+Q 3200 -200 3200 125
+L 3200 1950
+L 2550 1600
+L 2300 2025
+L 3200 2550
+L 3200 5050
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-34c3"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(100 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(131.78125 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(170.984375 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(198.765625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(226.546875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(288.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-2cea" transform="translate(319.859375 0)"/>
+     <use xlink:href="#DroidSansFallback-1b98" transform="translate(419.859375 0)"/>
+     <use xlink:href="#DroidSansFallback-20ae" transform="translate(519.859375 0)"/>
+    </g>
+    <!-- 1 reciprocal + 16 mul -->
+    <g style="fill: #ffffff" transform="translate(758.229688 229.754319) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-e" d="M 2944 4013
+L 2944 2272
+L 4684 2272
+L 4684 1741
+L 2944 1741
+L 2944 0
+L 2419 0
+L 2419 1741
+L 678 1741
+L 678 2272
+L 2419 2272
+L 2419 4013
+L 2944 4013
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-58" d="M 544 1381
+L 544 3500
+L 1119 3500
+L 1119 1403
+Q 1119 906 1312 657
+Q 1506 409 1894 409
+Q 2359 409 2629 706
+Q 2900 1003 2900 1516
+L 2900 3500
+L 3475 3500
+L 3475 0
+L 2900 0
+L 2900 538
+Q 2691 219 2414 64
+Q 2138 -91 1772 -91
+Q 1169 -91 856 284
+Q 544 659 544 1381
+z
+M 1991 3584
+L 1991 3584
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-14"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(95.40625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(134.3125 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(195.84375 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(250.828125 0)"/>
+     <use xlink:href="#DejaVuSans-53" transform="translate(278.609375 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(342.09375 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(381 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(442.1875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(497.171875 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(558.453125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(586.234375 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(618.015625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(701.8125 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(733.59375 0)"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(797.21875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(860.84375 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(892.625 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(990.03125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(1053.40625 0)"/>
+    </g>
+    <!-- 34 DSP -->
+    <g style="fill: #ffffff" transform="translate(797.905313 242.956467) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-17" d="M 2419 4116
+L 825 1625
+L 2419 1625
+L 2419 4116
+z
+M 2253 4666
+L 3047 4666
+L 3047 1625
+L 3713 1625
+L 3713 1100
+L 3047 1100
+L 3047 0
+L 2419 0
+L 2419 1100
+L 313 1100
+L 313 1709
+L 2253 4666
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-16"/>
+     <use xlink:href="#DejaVuSans-17" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-27" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(236.03125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(299.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- Q/K → scratchpad -->
+    <g transform="translate(129.96 156.450112) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-c1c" d="M 5050 2147
+L 5050 1866
+L 3822 638
+L 3447 1013
+L 4175 1741
+L 366 1741
+L 366 2272
+L 4175 2272
+L 3447 3000
+L 3822 3375
+L 5050 2147
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-34"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(78.71875 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(112.40625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(177.984375 0)"/>
+     <use xlink:href="#DejaVuSans-c1c" transform="translate(209.765625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(293.5625 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(325.34375 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(377.4375 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(432.421875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(473.53125 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(534.8125 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(574.015625 0)"/>
+     <use xlink:href="#DejaVuSans-4b" transform="translate(629 0)"/>
+     <use xlink:href="#DejaVuSans-53" transform="translate(692.375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(755.859375 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(817.140625 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- V 预取 / 缓冲 -->
+    <g transform="translate(565.2 142.128112) scale(0.1 -0.1)">
+     <defs>
+      <path id="DroidSansFallback-4cab" d="M 2125 4175
+L 2575 4000
+Q 1950 2675 1150 1775
+L 2300 2100
+L 2425 1700
+Q 1575 1375 525 1200
+L 375 1625
+Q 925 2150 1425 2950
+L 525 2800
+L 425 3275
+Q 1000 3975 1375 5175
+L 1850 5025
+Q 1500 3975 975 3300
+L 1700 3375
+L 2125 4175
+z
+M 2425 975
+L 2525 525
+L 525 -50
+L 325 475
+L 2425 975
+z
+M 5725 5100
+L 5975 4675
+Q 4725 4425 2900 4350
+L 2750 4800
+Q 4250 4800 5725 5100
+z
+M 3375 4225
+Q 3675 3875 3850 3475
+L 4875 3475
+Q 5200 3975 5350 4500
+L 5875 4350
+Q 5700 3900 5400 3475
+L 5925 3475
+L 5925 3050
+L 4175 3050
+L 4100 2575
+L 6075 2575
+L 6075 2125
+L 4000 2125
+L 3875 1675
+L 5675 1675
+L 5675 1250
+Q 5450 625 5050 250
+Q 5500 25 6125 -125
+L 5875 -600
+Q 5175 -400 4650 -50
+Q 4050 -425 3275 -600
+L 3050 -125
+Q 3750 0 4225 275
+Q 3875 600 3625 1000
+Q 3325 375 2875 -150
+L 2475 150
+Q 3225 1075 3500 2125
+L 2725 2125
+L 2725 2575
+L 3600 2575
+L 3650 3050
+L 2850 3050
+L 2850 3475
+L 3350 3475
+L 3000 3975
+L 3375 4225
+z
+M 3975 1250
+Q 4225 825 4625 525
+Q 4975 800 5175 1250
+L 3975 1250
+z
+M 4350 4300
+L 4725 3775
+L 4350 3550
+Q 4225 3825 4000 4075
+L 4350 4300
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1f4a" d="M 875 5000
+Q 1350 4425 1675 3725
+L 1200 3450
+Q 925 4125 425 4725
+L 875 5000
+z
+M 1250 2175
+L 1675 1900
+Q 1375 675 825 -450
+L 325 -75
+Q 900 1000 1250 2175
+z
+M 5875 4025
+L 5875 1125
+L 5375 1125
+L 5375 1575
+L 4275 1575
+L 4275 -575
+L 3775 -575
+L 3775 1575
+L 2700 1575
+L 2700 1125
+L 2200 1125
+L 2200 4025
+L 3775 4025
+L 3775 5175
+L 4275 5175
+L 4275 4025
+L 5875 4025
+z
+M 2700 2050
+L 3775 2050
+L 3775 3550
+L 2700 3550
+L 2700 2050
+z
+M 4275 3550
+L 4275 2050
+L 5375 2050
+L 5375 3550
+L 4275 3550
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-39"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(68.40625 0)"/>
+     <use xlink:href="#DroidSansFallback-661c" transform="translate(100.1875 0)"/>
+     <use xlink:href="#DroidSansFallback-216e" transform="translate(200.1875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(300.1875 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(331.96875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(365.65625 0)"/>
+     <use xlink:href="#DroidSansFallback-4cab" transform="translate(397.4375 0)"/>
+     <use xlink:href="#DroidSansFallback-1f4a" transform="translate(497.4375 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- O 写回 / CPU 读回 -->
+    <g transform="translate(687.96 113.484112) scale(0.1 -0.1)">
+     <defs>
+      <path id="DroidSansFallback-1f31" d="M 5925 4950
+L 5925 3625
+L 5425 3625
+L 5425 4525
+L 975 4525
+L 975 3625
+L 475 3625
+L 475 4950
+L 5925 4950
+z
+M 1950 3025
+L 1850 2300
+L 5575 2300
+Q 5450 325 5200 -100
+Q 4950 -525 4300 -525
+L 3300 -425
+L 3200 75
+L 4300 -50
+Q 4625 -50 4775 275
+Q 4925 600 4975 1825
+L 1275 1825
+L 1600 4150
+L 2125 4100
+L 2025 3500
+L 5250 3500
+L 5250 3025
+L 1950 3025
+z
+M 425 1275
+L 4525 1275
+L 4525 800
+L 425 800
+L 425 1275
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2476" d="M 5725 4825
+L 5725 -575
+L 5225 -575
+L 5225 -125
+L 1200 -125
+L 1200 -575
+L 700 -575
+L 700 4825
+L 5725 4825
+z
+M 1200 350
+L 5225 350
+L 5225 4350
+L 1200 4350
+L 1200 350
+z
+M 2025 3575
+L 4375 3575
+L 4375 1125
+L 2025 1125
+L 2025 3575
+z
+M 2525 1600
+L 3875 1600
+L 3875 3100
+L 2525 3100
+L 2525 1600
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-32"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(78.71875 0)"/>
+     <use xlink:href="#DroidSansFallback-1f31" transform="translate(110.5 0)"/>
+     <use xlink:href="#DroidSansFallback-2476" transform="translate(210.5 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(310.5 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(342.28125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(375.96875 0)"/>
+     <use xlink:href="#DejaVuSans-26" transform="translate(407.75 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(477.578125 0)"/>
+     <use xlink:href="#DejaVuSans-38" transform="translate(537.875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(611.0625 0)"/>
+     <use xlink:href="#DroidSansFallback-5993" transform="translate(642.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-2476" transform="translate(742.84375 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- 原融合链：score 经 CMP 回驻 PE → PE 内 EXP / P 驻留 → 同阵列 PV → accumulator -->
+    <g transform="translate(29.52 302.534513) scale(0.12 -0.12)">
+     <defs>
+      <path id="DroidSansFallback-2137" d="M 5950 4975
+L 5950 4500
+L 1225 4500
+L 1225 2425
+Q 1225 750 700 -600
+L 250 -325
+Q 725 1000 725 2575
+L 725 4975
+L 5950 4975
+z
+M 1825 3875
+L 3050 3875
+L 3225 4425
+L 3700 4300
+L 3550 3875
+L 5550 3875
+L 5550 1450
+L 4000 1450
+L 4000 -50
+Q 3975 -575 3425 -575
+Q 3025 -575 2675 -475
+L 2575 25
+Q 2950 -100 3350 -100
+Q 3500 -100 3500 200
+L 3500 1450
+L 1825 1450
+L 1825 3875
+z
+M 2275 2900
+L 5075 2900
+L 5075 3425
+L 2275 3425
+L 2275 2900
+z
+M 2275 1900
+L 5075 1900
+L 5075 2475
+L 2275 2475
+L 2275 1900
+z
+M 2425 1275
+L 2825 1000
+Q 2300 75 1600 -450
+L 1250 -75
+Q 2000 550 2425 1275
+z
+M 4900 1150
+Q 5475 700 6025 50
+L 5575 -300
+L 4475 875
+L 4900 1150
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5525" d="M 450 4975
+L 2975 4975
+L 2975 4550
+L 450 4550
+L 450 4975
+z
+M 600 4175
+L 2750 4175
+L 2750 2925
+L 600 2925
+L 600 4175
+z
+M 1050 3300
+L 2350 3300
+L 2350 3825
+L 1050 3825
+L 1050 3300
+z
+M 3075 2575
+L 3075 25
+Q 3075 -525 2475 -525
+L 2175 -525
+L 2075 -100
+L 2425 -100
+Q 2675 -100 2675 125
+L 2675 2150
+L 800 2150
+L 800 -575
+L 375 -575
+L 375 2575
+L 3075 2575
+z
+M 950 1250
+L 1725 1250
+Q 1975 1625 2100 2050
+L 2450 1950
+L 2125 1250
+L 2525 1250
+L 2525 875
+L 1925 875
+L 1925 -300
+L 1525 -300
+L 1525 875
+L 950 875
+L 950 1250
+z
+M 1325 2050
+L 1625 1450
+L 1325 1300
+L 1025 1925
+L 1325 2050
+z
+M 3475 4000
+L 4425 4000
+L 4425 5175
+L 4900 5175
+L 4900 4000
+L 5850 4000
+L 5850 1450
+L 4900 1450
+L 4900 225
+L 5350 325
+L 5150 975
+L 5550 1150
+L 6025 -425
+L 5575 -625
+L 5475 -100
+L 3450 -500
+L 3350 -25
+L 4425 150
+L 4425 1450
+L 3475 1450
+L 3475 4000
+z
+M 5400 1900
+L 5400 3550
+L 4900 3550
+L 4900 1900
+L 5400 1900
+z
+M 4425 1900
+L 4425 3550
+L 3900 3550
+L 3900 1900
+L 4425 1900
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-21a0" d="M 3150 5250
+L 3675 5100
+L 3500 4900
+Q 4750 3900 6125 3350
+L 5825 2850
+Q 4500 3425 3200 4575
+Q 2025 3475 525 2800
+L 250 3250
+Q 2275 4200 3150 5250
+z
+M 1300 3100
+L 5075 3100
+L 5075 2600
+L 1300 2600
+L 1300 3100
+z
+M 5300 1925
+L 5300 -575
+L 4800 -575
+L 4800 -175
+L 1550 -175
+L 1550 -575
+L 1050 -575
+L 1050 1925
+L 5300 1925
+z
+M 1550 300
+L 4800 300
+L 4800 1450
+L 1550 1450
+L 1550 300
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6296" d="M 925 5175
+L 1375 5025
+L 1200 4400
+L 2150 4400
+L 2150 3950
+L 1025 3950
+Q 850 3500 550 3125
+L 250 3450
+Q 675 4125 925 5175
+z
+M 1100 2950
+L 800 2950
+L 800 3375
+L 2050 3375
+L 2050 2950
+L 1575 2950
+L 1575 2000
+L 2150 2000
+L 2150 1550
+L 1575 1550
+L 1575 200
+L 2075 500
+L 2150 50
+Q 1800 -225 1325 -425
+L 1100 -200
+L 1100 1550
+L 425 1550
+L 425 2000
+L 1100 2000
+L 1100 2950
+z
+M 4550 5200
+L 5000 5100
+L 4825 4425
+L 6025 4425
+L 6025 4000
+L 4700 4000
+Q 4500 3275 4225 2750
+L 4750 2750
+L 4750 3625
+L 5200 3625
+L 5200 2750
+L 5950 2750
+L 5950 2350
+L 5200 2350
+L 5200 1575
+L 6075 1575
+L 6075 1150
+L 5200 1150
+L 5200 175
+L 4750 175
+L 4750 1150
+L 3700 1150
+L 3700 1575
+L 4750 1575
+L 4750 2350
+L 3800 2350
+L 3700 2775
+Q 4000 3300 4225 4000
+L 3750 4000
+L 3750 4425
+L 4350 4425
+L 4550 5200
+z
+M 2800 4900
+L 3125 3925
+L 2675 3775
+Q 2550 4325 2325 4750
+L 2800 4900
+z
+M 2325 2975
+L 3175 2975
+L 3175 425
+Q 3450 125 3837 50
+Q 4225 -25 6050 -25
+L 5850 -525
+L 4625 -525
+Q 3450 -525 3025 125
+L 2425 -525
+L 2100 -50
+L 2750 350
+L 2750 2525
+L 2325 2525
+L 2325 2975
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c67" d="M 2125 4175
+L 2575 4000
+Q 1950 2675 1150 1775
+L 2300 2100
+L 2425 1700
+Q 1575 1375 525 1200
+L 375 1625
+Q 925 2150 1425 2950
+L 525 2800
+L 425 3275
+Q 1000 3975 1375 5175
+L 1850 5025
+Q 1500 3975 975 3300
+L 1700 3375
+L 2125 4175
+z
+M 2425 975
+L 2525 525
+L 525 -50
+L 325 475
+L 2425 975
+z
+M 4300 2825
+Q 3625 2325 2750 2100
+L 2425 2575
+Q 4225 2975 4925 4275
+L 2725 4275
+L 2725 4725
+L 5500 4725
+L 5500 4350
+Q 5225 3675 4700 3150
+L 6125 2550
+L 5900 2075
+Q 5100 2525 4300 2825
+z
+M 2825 1825
+L 5750 1825
+L 5750 1375
+L 4475 1375
+L 4475 0
+L 5950 0
+L 5950 -450
+L 2375 -450
+L 2375 0
+L 3975 0
+L 3975 1375
+L 2825 1375
+L 2825 1825
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6813" d="M 425 5000
+L 2675 5000
+L 2475 2375
+L 2950 2375
+Q 2875 350 2662 -100
+Q 2450 -550 1900 -550
+L 1450 -550
+L 1350 -75
+Q 2025 -75 2125 0
+Q 2225 75 2275 375
+L 2400 1900
+L 550 1900
+L 800 4150
+L 1300 4075
+L 1100 2375
+L 1975 2375
+L 2175 4525
+L 425 4525
+L 425 5000
+z
+M 1825 1425
+L 1900 975
+Q 1275 600 500 325
+L 325 825
+Q 1150 1075 1825 1425
+z
+M 4375 5175
+Q 4675 4825 4875 4400
+L 4450 4150
+Q 4275 4550 3950 4925
+L 4375 5175
+z
+M 3075 3975
+L 6025 3975
+L 6025 3500
+L 4825 3500
+L 4825 2050
+L 5850 2050
+L 5850 1600
+L 4825 1600
+L 4825 150
+L 6100 150
+L 6100 -325
+L 3050 -325
+L 3050 150
+L 4325 150
+L 4325 1600
+L 3275 1600
+L 3275 2050
+L 4325 2050
+L 4325 3500
+L 3075 3500
+L 3075 3975
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1f1d" d="M 2925 5200
+L 3425 5200
+L 3425 4075
+L 5675 4075
+L 5675 150
+Q 5675 -525 4950 -525
+L 4050 -425
+L 3925 100
+L 4925 0
+Q 5175 0 5175 275
+L 5175 3600
+L 3400 3600
+L 3300 2975
+Q 4225 2225 5000 1250
+L 4650 825
+Q 3950 1800 3175 2500
+Q 2725 1425 1700 675
+L 1450 1150
+Q 2800 2150 2925 3600
+L 1250 3600
+L 1250 -575
+L 750 -575
+L 750 4075
+L 2925 4075
+L 2925 5200
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-3b" d="M 403 4666
+L 1081 4666
+L 2241 2931
+L 3406 4666
+L 4084 4666
+L 2584 2425
+L 4184 0
+L 3506 0
+L 2194 1984
+L 872 0
+L 191 0
+L 1856 2491
+L 403 4666
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-42f1" d="M 5550 2275
+L 5550 -575
+L 5050 -575
+L 5050 -225
+L 1325 -225
+L 1325 -575
+L 825 -575
+L 825 2275
+L 5550 2275
+z
+M 1325 1250
+L 2925 1250
+L 2925 1800
+L 1325 1800
+L 1325 1250
+z
+M 3450 1800
+L 3450 1250
+L 5050 1250
+L 5050 1800
+L 3450 1800
+z
+M 1325 250
+L 2925 250
+L 2925 800
+L 1325 800
+L 1325 250
+z
+M 3450 250
+L 5050 250
+L 5050 800
+L 3450 800
+L 3450 250
+z
+M 2625 5175
+L 2975 4775
+Q 2200 4450 1200 4300
+L 1200 3125
+L 2100 3500
+L 1850 3925
+L 2250 4150
+Q 2650 3550 2925 2850
+L 2475 2650
+L 2300 3075
+L 950 2500
+L 725 2775
+L 725 4675
+Q 1825 4850 2625 5175
+z
+M 3150 4850
+L 5725 4850
+Q 5700 3325 5500 2925
+Q 5300 2525 4825 2525
+L 4450 2575
+L 4350 3075
+L 4800 3025
+Q 5000 3025 5087 3262
+Q 5175 3500 5200 4400
+L 4325 4400
+Q 4300 3175 3375 2475
+L 3025 2850
+Q 3825 3500 3850 4400
+L 3150 4400
+L 3150 4850
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-21a4" d="M 5775 4975
+L 5775 75
+Q 5775 -575 5075 -575
+L 4375 -525
+L 4275 -25
+L 5075 -75
+Q 5275 -75 5275 175
+L 5275 4500
+L 1125 4500
+L 1125 -625
+L 625 -625
+L 625 4975
+L 5775 4975
+z
+M 1575 3800
+L 4850 3800
+L 4850 3325
+L 1575 3325
+L 1575 3800
+z
+M 1900 2625
+L 4525 2625
+L 4525 675
+L 1900 675
+L 1900 2625
+z
+M 2400 1150
+L 4025 1150
+L 4025 2150
+L 2400 2150
+L 2400 1150
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-2137"/>
+     <use xlink:href="#DroidSansFallback-5525" transform="translate(100 0)"/>
+     <use xlink:href="#DroidSansFallback-21a0" transform="translate(200 0)"/>
+     <use xlink:href="#DroidSansFallback-6296" transform="translate(300 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebc" transform="translate(400 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(500 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(552.09375 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(607.078125 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(668.265625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(707.171875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(768.703125 0)"/>
+     <use xlink:href="#DroidSansFallback-4c67" transform="translate(800.484375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(900.484375 0)"/>
+     <use xlink:href="#DejaVuSans-26" transform="translate(932.265625 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(1002.09375 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(1088.375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1148.671875 0)"/>
+     <use xlink:href="#DroidSansFallback-2476" transform="translate(1180.453125 0)"/>
+     <use xlink:href="#DroidSansFallback-6813" transform="translate(1280.453125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1380.453125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(1412.234375 0)"/>
+     <use xlink:href="#DejaVuSans-28" transform="translate(1472.53125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1535.71875 0)"/>
+     <use xlink:href="#DejaVuSans-c1c" transform="translate(1567.5 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1651.296875 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(1683.078125 0)"/>
+     <use xlink:href="#DejaVuSans-28" transform="translate(1743.375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1806.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-1f1d" transform="translate(1838.34375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1938.34375 0)"/>
+     <use xlink:href="#DejaVuSans-28" transform="translate(1970.125 0)"/>
+     <use xlink:href="#DejaVuSans-3b" transform="translate(2033.3125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(2101.8125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2162.109375 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(2193.890625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2227.578125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(2259.359375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2319.65625 0)"/>
+     <use xlink:href="#DroidSansFallback-6813" transform="translate(2351.4375 0)"/>
+     <use xlink:href="#DroidSansFallback-42f1" transform="translate(2451.4375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2551.4375 0)"/>
+     <use xlink:href="#DejaVuSans-c1c" transform="translate(2583.21875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2667.015625 0)"/>
+     <use xlink:href="#DroidSansFallback-21a4" transform="translate(2698.796875 0)"/>
+     <use xlink:href="#DroidSansFallback-63cd" transform="translate(2798.796875 0)"/>
+     <use xlink:href="#DroidSansFallback-1faf" transform="translate(2898.796875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2998.796875 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(3030.578125 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(3090.875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3159.28125 0)"/>
+     <use xlink:href="#DejaVuSans-c1c" transform="translate(3191.0625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3274.859375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(3306.640625 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(3367.921875 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(3422.90625 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(3477.890625 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(3541.265625 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(3638.671875 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(3702.046875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(3729.828125 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(3791.109375 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(3830.3125 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(3891.5 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- 当前绕过原 CMP / accumulator 路径；P、V 保留 FP32。单活动 tile，尚无跨 tile 运算重叠。 -->
+    <g transform="translate(29.52 331.178513) scale(0.12 -0.12)">
+     <defs>
+      <path id="DroidSansFallback-2ceb" d="M 2950 5200
+L 3450 5200
+L 3450 3150
+L 5500 3150
+L 5500 -575
+L 5000 -575
+L 5000 -225
+L 775 -225
+L 775 250
+L 5000 250
+L 5000 1225
+L 975 1225
+L 975 1700
+L 5000 1700
+L 5000 2675
+L 825 2675
+L 825 3150
+L 2950 3150
+L 2950 5200
+z
+M 1250 4950
+Q 1750 4350 2075 3675
+L 1600 3400
+Q 1300 4075 800 4675
+L 1250 4950
+z
+M 5050 4925
+L 5575 4750
+Q 5250 3925 4825 3375
+L 4325 3650
+Q 4800 4300 5050 4925
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1fe5" d="M 2075 5250
+Q 2350 4925 2525 4525
+L 2050 4325
+L 1625 5025
+L 2075 5250
+z
+M 4350 5175
+L 4925 5000
+L 4375 4250
+L 6000 4250
+L 6000 3800
+L 425 3800
+L 425 4250
+L 3775 4250
+L 4350 5175
+z
+M 5175 3500
+L 5650 3500
+L 5650 125
+Q 5650 -250 5537 -387
+Q 5425 -525 5075 -525
+L 4350 -450
+L 4250 50
+L 5000 -50
+Q 5175 -50 5175 250
+L 5175 3500
+z
+M 3075 3300
+L 3075 75
+Q 3075 -525 2450 -525
+L 1950 -475
+L 1850 0
+L 2425 -50
+Q 2625 -50 2625 200
+L 2625 775
+L 1225 775
+L 1225 -575
+L 775 -575
+L 775 3300
+L 3075 3300
+z
+M 1225 2250
+L 2625 2250
+L 2625 2850
+L 1225 2850
+L 1225 2250
+z
+M 1225 1225
+L 2625 1225
+L 2625 1825
+L 1225 1825
+L 1225 1225
+z
+M 3900 3175
+L 4375 3175
+L 4375 475
+L 3900 475
+L 3900 3175
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c6d" d="M 5575 4850
+L 5625 4375
+L 4125 4050
+L 4375 3475
+Q 4975 3775 5350 4125
+L 5625 3775
+L 4675 3075
+Q 5050 2750 5325 2750
+Q 5550 2750 5550 3300
+L 6000 3200
+Q 5925 2250 5350 2250
+Q 4800 2250 4250 2850
+L 2875 2300
+L 2600 2750
+L 3975 3275
+L 3675 3950
+L 2800 3750
+L 2725 4225
+L 3575 4400
+L 3475 5100
+L 3975 5150
+L 4050 4525
+L 5575 4850
+z
+M 2475 1975
+L 6025 1975
+L 6025 1500
+L 4950 1500
+L 4950 150
+Q 4950 -25 5225 -25
+Q 5500 -25 5562 37
+Q 5625 100 5625 600
+L 6125 450
+Q 6100 -175 5962 -325
+Q 5825 -475 5225 -475
+Q 4525 -475 4500 -50
+L 4500 1500
+L 3975 1500
+Q 3875 -50 2700 -600
+L 2400 -150
+Q 3375 325 3475 1500
+L 2475 1500
+L 2475 1975
+z
+M 2000 4150
+L 2450 3975
+Q 1825 2575 1075 1750
+L 2150 2075
+L 2275 1700
+Q 1475 1375 525 1200
+L 375 1600
+Q 900 2150 1375 2950
+L 525 2825
+L 425 3275
+Q 950 4000 1300 5175
+L 1775 5025
+Q 1450 3925 950 3300
+L 1600 3375
+L 2000 4150
+z
+M 2175 950
+L 2275 500
+Q 1475 175 525 -50
+L 325 475
+L 2175 950
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5d5f" d="M 750 5025
+Q 1250 4700 1650 4250
+L 1300 3825
+Q 875 4325 400 4650
+L 750 5025
+z
+M 325 2950
+L 1575 2950
+L 1575 550
+Q 1950 275 2500 200
+Q 3050 125 6100 125
+L 5850 -425
+L 3850 -425
+Q 2100 -425 1375 200
+L 650 -525
+L 300 0
+L 1075 475
+L 1075 2475
+L 325 2475
+L 325 2950
+z
+M 4375 5150
+L 4875 5150
+L 4875 4175
+L 6000 4175
+L 6000 3700
+L 4875 3700
+L 4875 875
+Q 4850 325 4150 325
+Q 3800 325 3500 450
+L 3400 950
+Q 3725 800 4075 800
+Q 4375 800 4375 1075
+L 4375 3700
+L 2275 3700
+L 2275 4175
+L 4375 4175
+L 4375 5150
+z
+M 2900 3200
+Q 3300 2525 3500 1700
+L 2975 1525
+Q 2775 2375 2400 3050
+L 2900 3200
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5b87" d="M 625 4875
+L 2675 4875
+L 2675 2875
+L 2000 2875
+L 2000 2100
+L 2675 2100
+L 2675 1650
+L 2000 1650
+L 2000 425
+L 2800 625
+L 2875 200
+Q 1775 -175 425 -475
+L 250 25
+L 625 100
+L 625 2300
+L 1100 2300
+L 1100 200
+L 1550 300
+L 1550 2875
+L 625 2875
+L 625 4875
+z
+M 1100 3325
+L 2175 3325
+L 2175 4425
+L 1100 4425
+L 1100 3325
+z
+M 3750 5200
+L 4250 5075
+L 4075 4600
+L 5700 4600
+L 5700 4150
+Q 5350 3375 4825 2875
+Q 5425 2500 6125 2275
+L 5900 1800
+Q 5100 2050 4450 2525
+Q 3875 2075 2975 1800
+L 2800 2250
+Q 3525 2475 4050 2850
+L 3500 3575
+L 3100 3150
+L 2800 3500
+Q 3450 4200 3750 5200
+z
+M 3750 3975
+Q 4050 3525 4425 3175
+Q 4875 3625 5125 4150
+L 3875 4150
+L 3750 3975
+z
+M 5675 1725
+L 5675 -575
+L 5200 -575
+L 5200 -225
+L 3600 -225
+L 3600 -575
+L 3150 -575
+L 3150 1725
+L 5675 1725
+z
+M 3600 225
+L 5200 225
+L 5200 1300
+L 3600 1300
+L 3600 225
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2d1c" d="M 1625 5175
+L 2050 4950
+Q 1575 4025 650 3350
+L 350 3750
+Q 1225 4425 1625 5175
+z
+M 1850 3750
+L 2275 3525
+Q 2025 3025 1600 2500
+L 1600 -600
+L 1125 -600
+L 1125 2000
+L 600 1525
+L 300 1925
+Q 1300 2725 1850 3750
+z
+M 4300 2825
+Q 3625 2325 2750 2100
+L 2425 2575
+Q 4225 2975 4925 4275
+L 2725 4275
+L 2725 4725
+L 5500 4725
+L 5500 4350
+Q 5225 3675 4700 3150
+L 6125 2550
+L 5900 2075
+Q 5100 2525 4300 2825
+z
+M 2825 1825
+L 5750 1825
+L 5750 1375
+L 4475 1375
+L 4475 0
+L 5950 0
+L 5950 -450
+L 2375 -450
+L 2375 0
+L 3975 0
+L 3975 1375
+L 2825 1375
+L 2825 1825
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1d75" d="M 1575 5175
+L 2075 5025
+L 1625 3875
+L 1625 -575
+L 1125 -575
+L 1125 2925
+L 500 2050
+L 250 2550
+Q 1175 3800 1575 5175
+z
+M 2450 4975
+L 5475 4975
+L 5475 3025
+L 4225 3025
+L 4225 2350
+L 5950 2350
+L 5950 1900
+L 4450 1900
+Q 5100 825 6150 300
+L 5900 -200
+Q 4900 400 4225 1425
+L 4225 -575
+L 3725 -575
+L 3725 1425
+Q 3100 375 2150 -250
+L 1825 175
+Q 2875 825 3475 1900
+L 1975 1900
+L 1975 2350
+L 3725 2350
+L 3725 3025
+L 2450 3025
+L 2450 4975
+z
+M 2950 3475
+L 5000 3475
+L 5000 4525
+L 2950 4525
+L 2950 3475
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-52" d="M 150 125
+Q 150 475 400 725
+Q 650 975 1025 975
+Q 1375 975 1625 725
+Q 1875 475 1875 125
+Q 1875 -225 1625 -475
+Q 1375 -725 1025 -725
+Q 650 -725 400 -475
+Q 150 -225 150 125
+z
+M 550 125
+Q 550 -350 1025 -350
+Q 1200 -350 1337 -212
+Q 1475 -75 1475 125
+Q 1475 575 1025 575
+Q 550 575 550 125
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-20ed" d="M 2125 5225
+Q 2400 4950 2600 4600
+L 2150 4400
+Q 1975 4750 1700 5025
+L 2125 5225
+z
+M 4325 5225
+L 4850 5100
+Q 4675 4650 4400 4275
+L 5350 4275
+L 5350 1550
+L 3450 1550
+L 3450 975
+L 5950 975
+L 5950 525
+L 3450 525
+L 3450 -625
+L 2925 -625
+L 2925 525
+L 425 525
+L 425 975
+L 2925 975
+L 2925 1550
+L 1025 1550
+L 1025 4275
+L 3825 4275
+Q 4150 4750 4325 5225
+z
+M 1525 3150
+L 2925 3150
+L 2925 3800
+L 1525 3800
+L 1525 3150
+z
+M 3450 3800
+L 3450 3150
+L 4850 3150
+L 4850 3800
+L 3450 3800
+z
+M 1525 2025
+L 2925 2025
+L 2925 2675
+L 1525 2675
+L 1525 2025
+z
+M 3450 2675
+L 3450 2025
+L 4850 2025
+L 4850 2675
+L 3450 2675
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-3ad3" d="M 900 5125
+Q 1450 4825 1900 4400
+L 1575 3975
+Q 1075 4450 550 4775
+L 900 5125
+z
+M 650 3575
+L 1575 2950
+L 1225 2525
+Q 800 2950 300 3225
+L 650 3575
+z
+M 1225 2000
+L 1650 1700
+Q 1350 525 775 -575
+L 275 -225
+Q 875 825 1225 2000
+z
+M 5525 5175
+L 5750 4750
+L 4350 4400
+L 4350 3350
+L 6125 3350
+L 6125 2875
+L 4350 2875
+L 4350 1925
+L 5750 1925
+L 5750 -575
+L 5250 -575
+L 5250 -225
+L 2950 -225
+L 2950 -575
+L 2450 -575
+L 2450 1925
+L 3850 1925
+L 3850 2875
+L 2075 2875
+L 2075 3350
+L 3850 3350
+L 3850 4300
+L 2625 4100
+L 2425 4600
+Q 4100 4800 5525 5175
+z
+M 2950 250
+L 5250 250
+L 5250 1475
+L 2950 1475
+L 2950 250
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2040" d="M 3175 4075
+L 3950 4075
+L 3950 5175
+L 4450 5175
+L 4450 4075
+L 5925 4075
+Q 5900 525 5725 25
+Q 5550 -475 5125 -475
+L 4375 -400
+L 4300 100
+L 5100 25
+Q 5250 25 5300 450
+Q 5450 1425 5450 3600
+L 4450 3600
+Q 4425 575 3000 -575
+L 2650 -200
+Q 3925 875 3950 3600
+L 3175 3600
+L 3175 4075
+z
+M 575 4725
+L 2700 4725
+L 2700 4275
+L 575 4275
+L 575 4725
+z
+M 375 3275
+L 2900 3275
+L 2900 2800
+L 1800 2800
+Q 1375 1350 875 700
+Q 1625 775 2450 1050
+L 2075 1950
+L 2525 2075
+Q 2925 1350 3125 450
+L 2675 325
+L 2600 625
+Q 1600 300 475 200
+L 325 650
+Q 875 1400 1250 2800
+L 375 2800
+L 375 3275
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6eae" d="M 3650 750
+L 3700 675
+L 3150 -825
+L 2700 -825
+L 3025 750
+L 3650 750
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-29b2" d="M 2925 5175
+L 3425 5175
+L 3425 3525
+L 5700 3525
+L 5700 50
+Q 5700 -550 5025 -550
+L 4300 -475
+L 4175 0
+L 5000 -75
+Q 5200 -75 5200 175
+L 5200 3050
+L 1250 3050
+L 1250 -575
+L 750 -575
+L 750 3525
+L 2925 3525
+L 2925 5175
+z
+M 4950 5025
+L 5425 4750
+Q 4975 4100 4500 3700
+L 4125 4050
+Q 4625 4500 4950 5025
+z
+M 1500 4975
+L 2200 4050
+L 1750 3700
+L 1050 4675
+L 1500 4975
+z
+M 2000 2375
+L 4450 2375
+L 4450 375
+L 2000 375
+L 2000 2375
+z
+M 2500 850
+L 3950 850
+L 3950 1900
+L 2500 1900
+L 2500 850
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-3378" d="M 750 4875
+L 5650 4875
+L 5650 4400
+L 3350 4400
+L 3225 3000
+L 5950 3000
+L 5950 2525
+L 3850 2525
+L 3850 175
+Q 3850 0 4425 0
+Q 5150 0 5325 87
+Q 5500 175 5525 825
+L 6050 675
+Q 6000 -75 5775 -275
+Q 5550 -475 4425 -475
+Q 3750 -475 3550 -362
+Q 3350 -250 3350 25
+L 3350 2525
+L 3125 2525
+Q 2700 600 700 -600
+L 350 -200
+Q 2175 900 2575 2525
+L 450 2525
+L 450 3000
+L 2700 3000
+L 2850 4400
+L 750 4400
+L 750 4875
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5d68" d="M 750 5025
+Q 1250 4700 1650 4250
+L 1300 3825
+Q 875 4325 400 4650
+L 750 5025
+z
+M 325 2950
+L 1575 2950
+L 1575 550
+Q 1950 275 2500 200
+Q 3050 125 6100 125
+L 5850 -425
+L 3850 -425
+Q 2100 -425 1375 200
+L 650 -525
+L 300 0
+L 1075 475
+L 1075 2475
+L 325 2475
+L 325 2950
+z
+M 2525 5000
+L 5425 5000
+L 5425 4525
+L 2525 4525
+L 2525 5000
+z
+M 2050 3450
+L 5925 3450
+L 5925 2975
+L 3875 2975
+Q 3425 1725 3000 1200
+L 4950 1425
+L 4375 2200
+L 4825 2475
+Q 5500 1700 5925 800
+L 5450 525
+L 5225 975
+Q 3950 725 2500 650
+L 2350 1150
+Q 2900 1775 3300 2975
+L 2050 2975
+L 2050 3450
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-5f65" d="M 5375 5075
+L 5625 4650
+L 3425 4550
+L 3425 4150
+L 6025 4150
+L 6025 3700
+L 3425 3700
+L 3425 3350
+L 5475 3350
+L 5475 1225
+L 3425 1225
+L 3425 875
+L 5775 875
+L 5775 425
+L 3425 425
+L 3425 75
+L 6000 75
+L 6000 -400
+L 350 -400
+L 350 75
+L 2925 75
+L 2925 425
+L 600 425
+L 600 875
+L 2925 875
+L 2925 1225
+L 850 1225
+L 850 3350
+L 2925 3350
+L 2925 3700
+L 400 3700
+L 400 4150
+L 2925 4150
+L 2925 4525
+L 825 4475
+L 675 4925
+Q 3025 4925 5375 5075
+z
+M 1325 2500
+L 2925 2500
+L 2925 2900
+L 1325 2900
+L 1325 2500
+z
+M 3425 2900
+L 3425 2500
+L 5025 2500
+L 5025 2900
+L 3425 2900
+z
+M 1325 1675
+L 2925 1675
+L 2925 2075
+L 1325 2075
+L 1325 1675
+z
+M 3425 2075
+L 3425 1675
+L 5025 1675
+L 5025 2075
+L 3425 2075
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2178" d="M 1450 5100
+L 4900 5100
+L 4900 4750
+L 4150 4375
+L 5100 4175
+L 4875 3875
+L 3500 4175
+Q 2775 3975 1575 3850
+L 1450 4200
+L 2550 4325
+L 1875 4425
+L 2000 4675
+L 3450 4500
+L 4250 4750
+L 1450 4750
+L 1450 5100
+z
+M 3300 3775
+L 5600 3775
+L 5600 3425
+Q 5400 3200 5100 3025
+L 5825 2800
+L 5600 2475
+L 4675 2800
+Q 4175 2600 3425 2475
+L 3275 2825
+L 4025 2975
+L 3525 3075
+L 3650 3350
+L 4575 3150
+L 5025 3425
+L 3300 3425
+L 3300 3775
+z
+M 650 3750
+L 2925 3750
+L 2925 3400
+L 2450 3000
+L 3175 2775
+L 2950 2475
+L 2000 2775
+Q 1525 2575 750 2450
+L 600 2825
+L 1350 2950
+L 850 3075
+L 975 3325
+L 1900 3125
+L 2375 3400
+L 650 3400
+L 650 3750
+z
+M 5900 2400
+L 5900 1425
+L 5425 1425
+L 5425 1975
+L 950 1975
+L 950 1425
+L 500 1425
+L 500 2400
+L 5900 2400
+z
+M 5000 1750
+L 5000 -100
+L 5850 -100
+L 5850 -475
+L 500 -475
+L 500 -100
+L 1450 -100
+L 1450 1750
+L 5000 1750
+z
+M 1900 1150
+L 4550 1150
+L 4550 1400
+L 1900 1400
+L 1900 1150
+z
+M 1900 525
+L 4550 525
+L 4550 775
+L 1900 775
+L 1900 525
+z
+M 1900 -100
+L 4550 -100
+L 4550 175
+L 1900 175
+L 1900 -100
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-2ceb"/>
+     <use xlink:href="#DroidSansFallback-1fe5" transform="translate(100 0)"/>
+     <use xlink:href="#DroidSansFallback-4c6d" transform="translate(200 0)"/>
+     <use xlink:href="#DroidSansFallback-5d5f" transform="translate(300 0)"/>
+     <use xlink:href="#DroidSansFallback-2137" transform="translate(400 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(500 0)"/>
+     <use xlink:href="#DejaVuSans-26" transform="translate(531.78125 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(601.609375 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(687.890625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(748.1875 0)"/>
+     <use xlink:href="#DejaVuSans-12" transform="translate(779.96875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(813.65625 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(845.4375 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(906.71875 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(961.703125 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(1016.6875 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(1080.0625 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(1177.46875 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(1240.84375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(1268.625 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(1329.90625 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(1369.109375 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(1430.296875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1471.40625 0)"/>
+     <use xlink:href="#DroidSansFallback-5b87" transform="translate(1503.1875 0)"/>
+     <use xlink:href="#DroidSansFallback-2d1c" transform="translate(1603.1875 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebd" transform="translate(1703.1875 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(1803.1875 0)"/>
+     <use xlink:href="#DroidSansFallback-51" transform="translate(1863.484375 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(1963.484375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2031.890625 0)"/>
+     <use xlink:href="#DroidSansFallback-1d75" transform="translate(2063.671875 0)"/>
+     <use xlink:href="#DroidSansFallback-42f1" transform="translate(2163.671875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2263.671875 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(2295.453125 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(2352.96875 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(2413.265625 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(2476.890625 0)"/>
+     <use xlink:href="#DroidSansFallback-52" transform="translate(2540.515625 0)"/>
+     <use xlink:href="#DroidSansFallback-20ed" transform="translate(2640.515625 0)"/>
+     <use xlink:href="#DroidSansFallback-3ad3" transform="translate(2740.515625 0)"/>
+     <use xlink:href="#DroidSansFallback-2040" transform="translate(2840.515625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(2940.515625 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(2972.296875 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(3011.5 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(3039.28125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(3067.0625 0)"/>
+     <use xlink:href="#DroidSansFallback-6eae" transform="translate(3128.59375 0)"/>
+     <use xlink:href="#DroidSansFallback-29b2" transform="translate(3228.59375 0)"/>
+     <use xlink:href="#DroidSansFallback-3378" transform="translate(3328.59375 0)"/>
+     <use xlink:href="#DroidSansFallback-5b80" transform="translate(3428.59375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3528.59375 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(3560.375 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(3599.578125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(3627.359375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(3655.140625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3716.671875 0)"/>
+     <use xlink:href="#DroidSansFallback-5d68" transform="translate(3748.453125 0)"/>
+     <use xlink:href="#DroidSansFallback-492f" transform="translate(3848.453125 0)"/>
+     <use xlink:href="#DroidSansFallback-5f65" transform="translate(3948.453125 0)"/>
+     <use xlink:href="#DroidSansFallback-2178" transform="translate(4048.453125 0)"/>
+     <use xlink:href="#DroidSansFallback-52" transform="translate(4148.453125 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- DSP 为同版本综合层级归因：256+32+32+128+32+34=514；并非 514 个等价 FMA。 -->
+    <g style="fill: #555555" transform="translate(29.52 362.686913) scale(0.1 -0.1)">
+     <defs>
+      <path id="DroidSansFallback-1bd2" d="M 850 3475
+L 2650 3475
+L 2700 5175
+L 3225 5175
+L 3200 3475
+L 5700 3475
+Q 5700 625 5500 50
+Q 5300 -525 4500 -525
+L 3850 -450
+L 3725 50
+L 4500 -25
+Q 4825 -25 4950 100
+Q 5075 225 5137 937
+Q 5200 1650 5200 3000
+L 3150 3000
+Q 2950 550 825 -575
+L 550 -100
+Q 2400 850 2625 3000
+L 850 3000
+L 850 3475
+z
+M 1625 4950
+Q 2025 4475 2275 3925
+L 1750 3725
+Q 1525 4275 1150 4725
+L 1625 4950
+z
+M 3675 2325
+Q 4075 1775 4325 1150
+L 3775 900
+Q 3550 1550 3200 2075
+L 3675 2325
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-3fe0" d="M 800 5050
+L 1250 5050
+L 1250 3525
+L 1925 3525
+L 1925 5175
+L 2400 5175
+L 2400 3525
+L 2675 3525
+L 2675 3075
+L 1250 3075
+L 1250 2050
+L 2450 2050
+L 2450 -575
+L 1975 -575
+L 1975 1600
+L 1250 1600
+Q 1175 250 725 -550
+L 325 -250
+Q 800 650 800 1950
+L 800 5050
+z
+M 3575 2925
+Q 3525 975 2975 -350
+L 2525 -50
+Q 3075 1250 3075 3375
+L 3075 4700
+Q 4350 4850 5400 5150
+L 5800 4750
+Q 4775 4450 3575 4300
+L 3575 3375
+L 5750 3375
+Q 5650 1900 5050 875
+Q 5425 325 6050 -75
+L 5800 -525
+Q 5200 -175 4750 425
+Q 4300 -175 3625 -550
+L 3325 -125
+Q 4025 250 4450 875
+Q 3900 1875 3700 2925
+L 3575 2925
+z
+M 4150 2925
+Q 4325 2100 4750 1375
+Q 5100 2075 5200 2925
+L 4150 2925
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-34c4" d="M 525 4075
+L 2925 4075
+L 2925 5200
+L 3425 5200
+L 3425 4075
+L 5825 4075
+L 5825 3600
+L 3800 3600
+Q 4700 1800 6100 975
+L 5825 450
+Q 4350 1425 3425 3300
+L 3425 1125
+L 4850 1125
+L 4850 650
+L 3425 650
+L 3425 -575
+L 2925 -575
+L 2925 650
+L 1525 650
+L 1525 1125
+L 2925 1125
+L 2925 3250
+Q 2050 1500 600 450
+L 275 900
+Q 875 1300 1537 2075
+Q 2200 2850 2550 3600
+L 525 3600
+L 525 4075
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c94" d="M 2000 4150
+L 2450 3975
+Q 1825 2575 1075 1750
+L 2150 2075
+L 2275 1700
+Q 1475 1375 525 1200
+L 375 1600
+Q 900 2150 1375 2950
+L 525 2825
+L 425 3275
+Q 950 4000 1300 5175
+L 1775 5025
+Q 1450 3925 950 3300
+L 1600 3375
+L 2000 4150
+z
+M 2175 950
+L 2275 500
+Q 1475 175 525 -50
+L 325 475
+L 2175 950
+z
+M 5975 4475
+L 5975 3275
+L 5500 3275
+L 5500 4025
+L 3150 4025
+L 3150 3300
+L 2675 3300
+L 2675 4475
+L 4050 4475
+L 3850 5050
+L 4325 5225
+L 4600 4475
+L 5975 4475
+z
+M 3325 3425
+L 5300 3425
+L 5300 2975
+L 3325 2975
+L 3325 3425
+z
+M 2650 2350
+L 6075 2350
+L 6075 1900
+L 4550 1900
+L 4550 25
+Q 4550 -300 4437 -437
+Q 4325 -575 3925 -575
+Q 3650 -575 3425 -475
+L 3325 -25
+Q 3625 -125 3925 -125
+Q 4075 -125 4075 100
+L 4075 1900
+L 2650 1900
+L 2650 2350
+z
+M 3225 1550
+L 3625 1275
+Q 3275 475 2800 25
+L 2475 425
+Q 2950 925 3225 1550
+z
+M 5250 1500
+L 6125 350
+L 5700 -50
+Q 5350 600 4850 1225
+L 5250 1500
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-29da" d="M 1350 3400
+L 1350 2500
+Q 1350 750 725 -600
+L 250 -300
+Q 825 1050 850 2300
+L 850 5025
+L 5875 5025
+L 5875 3400
+L 1350 3400
+z
+M 5375 4600
+L 1350 4600
+L 1350 3850
+L 5375 3850
+L 5375 4600
+z
+M 2150 2850
+L 5425 2850
+L 5425 2375
+L 2150 2375
+L 2150 2850
+z
+M 3025 1250
+L 1650 1250
+L 1650 1725
+L 5975 1725
+L 5975 1250
+L 3625 1250
+Q 3150 400 2625 0
+L 4875 200
+L 4275 800
+L 4700 1050
+Q 5475 400 5975 -375
+L 5500 -650
+L 5200 -200
+Q 3625 -450 1875 -525
+L 1725 -75
+Q 2475 400 3025 1250
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c3f" d="M 2000 4150
+L 2450 3975
+Q 1825 2575 1075 1750
+L 2150 2075
+L 2275 1700
+Q 1475 1375 525 1200
+L 375 1600
+Q 900 2150 1375 2950
+L 525 2825
+L 425 3275
+Q 950 4000 1300 5175
+L 1775 5025
+Q 1450 3925 950 3300
+L 1600 3375
+L 2000 4150
+z
+M 2175 950
+L 2275 500
+Q 1475 175 525 -50
+L 325 475
+L 2175 950
+z
+M 2475 4950
+L 5225 4950
+L 5225 4525
+L 4825 3275
+L 5950 3275
+Q 5675 1550 4975 700
+Q 5450 275 6075 -100
+L 5700 -550
+Q 5125 -175 4625 325
+Q 4125 -175 3375 -550
+L 3100 -125
+Q 3825 225 4275 675
+Q 3700 1350 3275 2175
+Q 3125 525 2300 -575
+L 1900 -225
+Q 2400 425 2625 1300
+Q 2850 2175 2925 4500
+L 2475 4500
+L 2475 4950
+z
+M 3350 3125
+Q 3850 1825 4625 1025
+Q 5175 1825 5350 2825
+L 4425 2825
+L 4300 3225
+L 4725 4500
+L 3400 4500
+L 3350 3125
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2478" d="M 5825 4975
+L 5825 -575
+L 5325 -575
+L 5325 -225
+L 1075 -225
+L 1075 -575
+L 575 -575
+L 575 4975
+L 5825 4975
+z
+M 1075 250
+L 5325 250
+L 5325 4500
+L 1075 4500
+L 1075 250
+z
+M 1425 3300
+L 2925 3300
+L 2925 4225
+L 3400 4225
+L 3400 3300
+L 5025 3300
+L 5025 2825
+L 3350 2825
+L 3250 2425
+Q 4175 1850 5025 1075
+L 4700 625
+Q 3900 1400 3050 1975
+Q 2575 1125 1675 600
+L 1375 1025
+Q 2625 1775 2850 2825
+L 1425 2825
+L 1425 3300
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-20" d="M 678 2906
+L 4684 2906
+L 4684 2381
+L 678 2381
+L 678 2906
+z
+M 678 1631
+L 4684 1631
+L 4684 1100
+L 678 1100
+L 678 1631
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-64f6" d="M 2250 5175
+L 2750 5175
+L 2750 -550
+L 2250 -550
+L 2250 650
+L 325 650
+L 325 1125
+L 2250 1125
+L 2250 2200
+L 625 2200
+L 625 2675
+L 2250 2675
+L 2250 3725
+L 625 3725
+L 625 4200
+L 2250 4200
+L 2250 5175
+z
+M 3575 5175
+L 4075 5175
+L 4075 4200
+L 5850 4200
+L 5850 3725
+L 4075 3725
+L 4075 2675
+L 5625 2675
+L 5625 2200
+L 4075 2200
+L 4075 1125
+L 6050 1125
+L 6050 650
+L 4075 650
+L 4075 -575
+L 3575 -575
+L 3575 5175
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-1c8f" d="M 1775 5175
+L 2275 5025
+L 1625 3600
+L 1625 -575
+L 1125 -575
+L 1125 2800
+L 500 2050
+L 250 2550
+Q 1325 3800 1775 5175
+z
+M 3925 5175
+L 4400 5025
+L 4225 4725
+Q 5075 3750 6150 3050
+L 5850 2600
+Q 4800 3325 3950 4350
+Q 3125 3275 2025 2550
+L 1775 2975
+Q 3275 4025 3925 5175
+z
+M 4600 2850
+L 5100 2850
+L 5100 -600
+L 4600 -600
+L 4600 2850
+z
+M 2750 2800
+L 3250 2800
+L 3250 1875
+Q 3250 100 2225 -600
+L 1875 -225
+Q 2700 400 2750 1950
+L 2750 2800
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-27"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(77 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(140.484375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(200.78125 0)"/>
+     <use xlink:href="#DroidSansFallback-1bd2" transform="translate(232.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-21a4" transform="translate(332.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-3fe0" transform="translate(432.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-34c4" transform="translate(532.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-4c94" transform="translate(632.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-21a0" transform="translate(732.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-29da" transform="translate(832.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-4c3f" transform="translate(932.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-2cea" transform="translate(1032.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-2478" transform="translate(1132.5625 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebc" transform="translate(1232.5625 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(1332.5625 0)"/>
+     <use xlink:href="#DejaVuSans-18" transform="translate(1396.1875 0)"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(1459.8125 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(1523.4375 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(1607.234375 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(1670.859375 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(1734.484375 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(1818.28125 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(1881.90625 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(1945.53125 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(2029.328125 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(2092.953125 0)"/>
+     <use xlink:href="#DejaVuSans-1b" transform="translate(2156.578125 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(2220.203125 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(2304 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(2367.625 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(2431.25 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(2515.046875 0)"/>
+     <use xlink:href="#DejaVuSans-17" transform="translate(2578.671875 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(2642.296875 0)"/>
+     <use xlink:href="#DejaVuSans-18" transform="translate(2726.09375 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(2789.71875 0)"/>
+     <use xlink:href="#DejaVuSans-17" transform="translate(2853.34375 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebd" transform="translate(2916.96875 0)"/>
+     <use xlink:href="#DroidSansFallback-2c0e" transform="translate(3016.96875 0)"/>
+     <use xlink:href="#DroidSansFallback-64f6" transform="translate(3116.96875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3216.96875 0)"/>
+     <use xlink:href="#DejaVuSans-18" transform="translate(3248.75 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(3312.375 0)"/>
+     <use xlink:href="#DejaVuSans-17" transform="translate(3376 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3439.625 0)"/>
+     <use xlink:href="#DroidSansFallback-1bc2" transform="translate(3471.40625 0)"/>
+     <use xlink:href="#DroidSansFallback-48e1" transform="translate(3571.40625 0)"/>
+     <use xlink:href="#DroidSansFallback-1c8f" transform="translate(3671.40625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3771.40625 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(3803.1875 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(3860.703125 0)"/>
+     <use xlink:href="#DejaVuSans-24" transform="translate(3946.984375 0)"/>
+     <use xlink:href="#DroidSansFallback-52" transform="translate(4015.390625 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- 当前 SA01：QK 阵列 + 独立 FP32 后处理（结构示意） -->
+    <g transform="translate(238.988281 21.145312) scale(0.17 -0.17)">
+     <defs>
+      <path id="DejaVuSans-13" d="M 2034 4250
+Q 1547 4250 1301 3770
+Q 1056 3291 1056 2328
+Q 1056 1369 1301 889
+Q 1547 409 2034 409
+Q 2525 409 2770 889
+Q 3016 1369 3016 2328
+Q 3016 3291 2770 3770
+Q 2525 4250 2034 4250
+z
+M 2034 4750
+Q 2819 4750 3233 4129
+Q 3647 3509 3647 2328
+Q 3647 1150 3233 529
+Q 2819 -91 2034 -91
+Q 1250 -91 836 529
+Q 422 1150 422 2328
+Q 422 3509 836 4129
+Q 1250 4750 2034 4750
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4084" d="M 1925 5200
+L 2350 4950
+Q 2100 4450 1675 3950
+Q 2100 3050 2100 1700
+Q 2100 -575 1250 -575
+L 625 -450
+L 500 75
+Q 900 -50 1250 -50
+Q 1600 -50 1600 1700
+L 1575 2150
+Q 1125 1375 525 925
+L 275 1400
+Q 975 1900 1500 2875
+L 1325 3575
+Q 875 3125 575 2950
+L 275 3325
+Q 675 3600 1075 4050
+Q 800 4500 400 4900
+L 825 5125
+L 1400 4425
+Q 1725 4800 1925 5200
+z
+M 5800 4150
+L 5800 1675
+L 4450 1675
+L 4450 225
+L 5325 375
+L 4975 1125
+L 5425 1325
+Q 5850 550 6150 -350
+L 5650 -575
+L 5500 -100
+Q 4150 -350 2425 -425
+L 2300 75
+L 3975 175
+L 3975 1675
+L 3125 1675
+L 3125 1225
+L 2625 1225
+L 2625 4150
+L 3975 4150
+L 3975 5175
+L 4450 5175
+L 4450 4150
+L 5800 4150
+z
+M 3125 2150
+L 3975 2150
+L 3975 3675
+L 3125 3675
+L 3125 2150
+z
+M 4450 3675
+L 4450 2150
+L 5300 2150
+L 5300 3675
+L 4450 3675
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4863" d="M 600 4050
+L 2975 4050
+L 2625 5025
+L 3175 5200
+Q 3400 4675 3525 4050
+L 5825 4050
+L 5825 3575
+L 600 3575
+L 600 4050
+z
+M 4600 3400
+L 5175 3275
+Q 4800 1525 4175 125
+L 6075 125
+L 6075 -350
+L 325 -350
+L 325 125
+L 3600 125
+Q 4275 1725 4600 3400
+z
+M 1775 3300
+Q 2375 2075 2675 600
+L 2125 400
+Q 1825 1900 1250 3125
+L 1775 3300
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-21a6" d="M 5325 5125
+L 5575 4675
+Q 3850 4425 1500 4300
+L 1500 3525
+L 5925 3525
+L 5925 3050
+L 1500 3050
+Q 1500 1400 1325 700
+Q 1150 0 700 -550
+L 250 -175
+Q 650 275 812 937
+Q 975 1600 975 4725
+Q 3650 4875 5325 5125
+z
+M 5500 2175
+L 5500 -550
+L 5000 -550
+L 5000 -125
+L 2500 -125
+L 2500 -575
+L 2000 -575
+L 2000 2175
+L 5500 2175
+z
+M 2500 350
+L 5000 350
+L 5000 1700
+L 2500 1700
+L 2500 350
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-269c" d="M 1550 5200
+L 2025 5050
+L 1775 4075
+L 3300 4075
+L 3300 3575
+L 3250 3300
+Q 2950 1975 2550 1250
+Q 3075 625 3850 325
+Q 4625 25 6100 0
+L 5875 -525
+Q 4400 -500 3625 -187
+Q 2850 125 2250 800
+Q 1600 -125 700 -550
+L 475 -50
+Q 1375 325 1950 1175
+Q 1600 1750 1325 2750
+L 700 1650
+L 350 2025
+Q 1100 3300 1550 5200
+z
+M 1575 3450
+Q 1850 2400 2250 1700
+Q 2625 2425 2800 3575
+L 1625 3575
+L 1575 3450
+z
+M 4050 5175
+L 4550 5175
+L 4550 3375
+Q 5475 2950 6125 2350
+L 5825 1900
+Q 5275 2425 4550 2825
+L 4550 525
+L 4050 525
+L 4050 5175
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-419e" d="M 375 4850
+L 2250 4850
+L 2250 4375
+L 1550 4375
+L 1550 2925
+L 2150 2925
+L 2150 2475
+L 1550 2475
+L 1550 950
+L 2150 1225
+L 2225 750
+Q 1425 350 425 75
+L 325 575
+L 1075 800
+L 1075 2475
+L 450 2475
+L 450 2925
+L 1075 2925
+L 1075 4375
+L 375 4375
+L 375 4850
+z
+M 2600 4900
+L 5750 4900
+L 5750 2025
+L 4425 2025
+L 4425 1300
+L 5750 1300
+L 5750 825
+L 4425 825
+L 4425 100
+L 6075 100
+L 6075 -375
+L 2250 -375
+L 2250 100
+L 3925 100
+L 3925 825
+L 2600 825
+L 2600 1300
+L 3925 1300
+L 3925 2025
+L 2600 2025
+L 2600 4900
+z
+M 3075 3675
+L 3925 3675
+L 3925 4425
+L 3075 4425
+L 3075 3675
+z
+M 4425 4425
+L 4425 3675
+L 5275 3675
+L 5275 4425
+L 4425 4425
+z
+M 3075 2500
+L 3925 2500
+L 3925 3225
+L 3075 3225
+L 3075 2500
+z
+M 4425 3225
+L 4425 2500
+L 5275 2500
+L 5275 3225
+L 4425 3225
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6eaa" d="M 4100 4575
+L 4700 4575
+Q 3050 3575 3050 1750
+Q 3050 -25 4700 -1000
+L 4100 -1000
+Q 3375 -675 2912 87
+Q 2450 850 2450 1750
+Q 2450 2675 2912 3437
+Q 3375 4200 4100 4575
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-4c6b" d="M 2125 4175
+L 2575 4000
+Q 1950 2675 1150 1775
+L 2300 2100
+L 2425 1700
+Q 1575 1375 525 1200
+L 375 1625
+Q 925 2150 1425 2950
+L 525 2800
+L 425 3275
+Q 1000 3975 1375 5175
+L 1850 5025
+Q 1500 3975 975 3300
+L 1700 3375
+L 2125 4175
+z
+M 2425 975
+L 2525 525
+L 525 -50
+L 325 475
+L 2425 975
+z
+M 2725 4350
+L 4125 4350
+L 4125 5175
+L 4625 5175
+L 4625 4350
+L 6075 4350
+L 6075 3875
+L 4625 3875
+L 4625 3000
+L 5850 3000
+L 5850 2525
+L 2950 2525
+L 2950 3000
+L 4125 3000
+L 4125 3875
+L 2725 3875
+L 2725 4350
+z
+M 5775 1900
+L 5775 -575
+L 5300 -575
+L 5300 -150
+L 3575 -150
+L 3575 -575
+L 3100 -575
+L 3100 1900
+L 5775 1900
+z
+M 3575 325
+L 5300 325
+L 5300 1425
+L 3575 1425
+L 3575 325
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-351c" d="M 400 4025
+L 1325 4025
+L 1325 5175
+L 1825 5175
+L 1825 4025
+L 2700 4025
+L 2700 3550
+L 1825 3550
+L 1825 3300
+L 2775 2125
+L 2450 1650
+L 1825 2625
+L 1825 -575
+L 1325 -575
+L 1325 2250
+Q 1025 1400 500 775
+L 150 1125
+Q 975 2150 1275 3550
+L 400 3550
+L 400 4025
+z
+M 3525 5175
+L 3975 5025
+L 3675 4175
+L 5900 4175
+Q 5900 650 5687 37
+Q 5475 -575 4900 -575
+L 4375 -475
+L 4275 25
+L 4825 -75
+Q 5100 -75 5225 312
+Q 5350 700 5400 3700
+L 3475 3700
+Q 3200 3125 2875 2700
+L 2475 3025
+Q 3200 3975 3525 5175
+z
+M 4475 2300
+Q 4925 1550 5075 775
+L 4575 625
+L 4500 975
+Q 3700 700 2800 600
+L 2650 1050
+Q 3175 1750 3525 3100
+L 4025 2950
+Q 3650 1675 3225 1125
+Q 3775 1175 4350 1425
+L 4000 2200
+L 4475 2300
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-46d2" d="M 925 4825
+L 5475 4825
+L 5475 4350
+L 925 4350
+L 925 4825
+z
+M 475 3225
+L 5925 3225
+L 5925 2750
+L 3475 2750
+L 3475 50
+Q 3475 -300 3325 -437
+Q 3175 -575 2675 -575
+L 2075 -550
+L 1975 -50
+L 2675 -100
+Q 2975 -100 2975 125
+L 2975 2750
+L 475 2750
+L 475 3225
+z
+M 4525 2125
+Q 5425 1225 6075 225
+L 5650 -175
+Q 5000 900 4125 1800
+L 4525 2125
+z
+M 1750 2100
+L 2200 1825
+Q 1500 500 750 -275
+L 325 100
+Q 1200 1025 1750 2100
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-2ea7" d="M 3275 5250
+Q 3475 5025 3550 4775
+L 5625 4775
+L 5625 4350
+L 4800 4350
+L 4475 3750
+L 6025 3750
+L 6025 3325
+L 400 3325
+L 400 3750
+L 1875 3750
+L 1550 4350
+L 750 4350
+L 750 4775
+L 2925 4775
+L 2750 5100
+L 3275 5250
+z
+M 2425 3750
+L 3900 3750
+L 4200 4350
+L 2150 4350
+L 2425 3750
+z
+M 1050 3000
+L 5275 3000
+L 5275 1125
+L 1050 1125
+L 1050 3000
+z
+M 1550 2225
+L 4775 2225
+L 4775 2575
+L 1550 2575
+L 1550 2225
+z
+M 1550 1525
+L 4775 1525
+L 4775 1900
+L 1550 1900
+L 1550 1525
+z
+M 5425 975
+Q 5825 450 6100 -200
+L 5600 -425
+Q 5350 250 4975 775
+L 5425 975
+z
+M 3300 975
+L 3575 350
+L 3125 200
+Q 3025 550 2825 825
+L 3300 975
+z
+M 1075 925
+L 1475 700
+Q 1100 -25 700 -450
+L 325 -100
+Q 775 375 1075 925
+z
+M 1725 850
+L 2225 850
+L 2225 225
+Q 2225 75 2337 25
+Q 2450 -25 3100 -25
+L 3725 0
+L 4325 50
+Q 4400 150 4450 575
+L 4950 300
+Q 4875 -250 4675 -400
+Q 4550 -500 3100 -500
+Q 2075 -500 1900 -387
+Q 1725 -275 1725 75
+L 1725 850
+z
+" transform="scale(0.015625)"/>
+      <path id="DroidSansFallback-6eab" d="M 2300 -1000
+L 1700 -1000
+Q 3350 -25 3350 1750
+Q 3350 3575 1700 4575
+L 2300 4575
+Q 3025 4200 3487 3437
+Q 3950 2675 3950 1750
+Q 3950 850 3487 87
+Q 3025 -675 2300 -1000
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DroidSansFallback-2ceb"/>
+     <use xlink:href="#DroidSansFallback-1fe5" transform="translate(100 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(200 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(231.78125 0)"/>
+     <use xlink:href="#DejaVuSans-24" transform="translate(297.125 0)"/>
+     <use xlink:href="#DejaVuSans-13" transform="translate(365.53125 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(429.15625 0)"/>
+     <use xlink:href="#DroidSansFallback-6ebc" transform="translate(492.78125 0)"/>
+     <use xlink:href="#DejaVuSans-34" transform="translate(592.78125 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(671.5 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(737.078125 0)"/>
+     <use xlink:href="#DroidSansFallback-63cd" transform="translate(768.859375 0)"/>
+     <use xlink:href="#DroidSansFallback-1faf" transform="translate(868.859375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(968.859375 0)"/>
+     <use xlink:href="#DejaVuSans-e" transform="translate(1000.640625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1084.4375 0)"/>
+     <use xlink:href="#DroidSansFallback-4084" transform="translate(1116.21875 0)"/>
+     <use xlink:href="#DroidSansFallback-4863" transform="translate(1216.21875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1316.21875 0)"/>
+     <use xlink:href="#DejaVuSans-29" transform="translate(1348 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(1405.515625 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(1465.8125 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(1529.4375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1593.0625 0)"/>
+     <use xlink:href="#DroidSansFallback-21a6" transform="translate(1624.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-269c" transform="translate(1724.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-419e" transform="translate(1824.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-6eaa" transform="translate(1924.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-4c6b" transform="translate(2024.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-351c" transform="translate(2124.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-46d2" transform="translate(2224.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-2ea7" transform="translate(2324.84375 0)"/>
+     <use xlink:href="#DroidSansFallback-6eab" transform="translate(2424.84375 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6fe1bcefd2">
+   <rect x="7.2" y="36.145312" width="892.8" height="343.728"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,171 @@
+{
+  "hardware_commit": "fa8d586c533398c2ed31a66bf5ef022d1d6d5975",
+  "bit_sha256": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+  "clock_mhz": 150,
+  "evidence_kind": "archived routed resources + RTL/payload derivations; no new device measurement",
+  "resources_routed_whole_board": {
+    "CLB LUTs": {
+      "used": 380924,
+      "available": 1303680,
+      "percent": 29.22
+    },
+    "CLB Registers": {
+      "used": 133849,
+      "available": 2607360,
+      "percent": 5.13
+    },
+    "DSPs": {
+      "used": 514,
+      "available": 9024,
+      "percent": 5.7
+    },
+    "RAMB36/FIFO": {
+      "used": 60,
+      "available": 2016,
+      "percent": 2.98
+    },
+    "URAM": {
+      "used": 0,
+      "available": 960,
+      "percent": 0.0
+    }
+  },
+  "dsp_synthesis_by_stage": {
+    "qk_mesh": 256,
+    "cross_slice_add": 32,
+    "score_finalize": 32,
+    "online_softmax": 128,
+    "pv": 32,
+    "normalize": 34
+  },
+  "cycle_derivations": [
+    {
+      "d": 16,
+      "dv": 16,
+      "example": "equal QK and value dimensions",
+      "softmax_arithmetic_cycles": 238,
+      "pv_arithmetic_cycles": 1360,
+      "pv_local_nonfinal_cycles_excluding_weights_begin": 1408,
+      "normalize_product_cycles": 80
+    },
+    {
+      "d": 64,
+      "dv": 64,
+      "example": "equal QK and value dimensions",
+      "softmax_arithmetic_cycles": 238,
+      "pv_arithmetic_cycles": 5440,
+      "pv_local_nonfinal_cycles_excluding_weights_begin": 5632,
+      "normalize_product_cycles": 320
+    },
+    {
+      "d": 128,
+      "dv": 128,
+      "example": "equal QK and value dimensions",
+      "softmax_arithmetic_cycles": 238,
+      "pv_arithmetic_cycles": 10880,
+      "pv_local_nonfinal_cycles_excluding_weights_begin": 11264,
+      "normalize_product_cycles": 640
+    }
+  ],
+  "arithmetic_intensity": [
+    {
+      "case": "完整单tile",
+      "q": 16,
+      "k": 16,
+      "d": 64,
+      "dv": 64,
+      "causal": false,
+      "query_start": 0,
+      "tiles": 1,
+      "useful_qk_pv_flops": 65536,
+      "padded_qk_pv_slot_flops": 65536,
+      "semantic_slot_fraction": 1.0,
+      "upload_payload_bytes": 8192,
+      "download_payload_bytes": 4096,
+      "host_payload_ai": 5.333333333333333,
+      "aggregate_hbm_payload_ai": 2.6666666666666665
+    },
+    {
+      "case": "16 query / KV1024",
+      "q": 16,
+      "k": 1024,
+      "d": 64,
+      "dv": 64,
+      "causal": false,
+      "query_start": 0,
+      "tiles": 64,
+      "useful_qk_pv_flops": 4194304,
+      "padded_qk_pv_slot_flops": 4194304,
+      "semantic_slot_fraction": 1.0,
+      "upload_payload_bytes": 524288,
+      "download_payload_bytes": 4096,
+      "host_payload_ai": 7.937984496124031,
+      "aggregate_hbm_payload_ai": 3.9689922480620154
+    },
+    {
+      "case": "decode 1 query / KV1024",
+      "q": 1,
+      "k": 1024,
+      "d": 64,
+      "dv": 64,
+      "causal": true,
+      "query_start": 1023,
+      "tiles": 64,
+      "useful_qk_pv_flops": 262144,
+      "padded_qk_pv_slot_flops": 4194304,
+      "semantic_slot_fraction": 0.0625,
+      "upload_payload_bytes": 524288,
+      "download_payload_bytes": 4096,
+      "host_payload_ai": 0.49612403100775193,
+      "aggregate_hbm_payload_ai": 0.24806201550387597
+    },
+    {
+      "case": "causal prefill 1024",
+      "q": 1024,
+      "k": 1024,
+      "d": 64,
+      "dv": 64,
+      "causal": true,
+      "query_start": 0,
+      "tiles": 2080,
+      "useful_qk_pv_flops": 134348800,
+      "padded_qk_pv_slot_flops": 136314880,
+      "semantic_slot_fraction": 0.9855769230769231,
+      "upload_payload_bytes": 17039360,
+      "download_payload_bytes": 262144,
+      "host_payload_ai": 7.765151515151516,
+      "aggregate_hbm_payload_ai": 3.882575757575758
+    }
+  ],
+  "reciprocal_cycles": {
+    "valid16": 912,
+    "valid1": 72
+  },
+  "assumptions": [
+    "d=dv=64 in payload examples; single head",
+    "FMA=2 useful QK/PV FLOPs; excludes softmax/rescale/normalization",
+    "Input payload is uploaded and then read by core; final output is written and downloaded",
+    "Aggregate HBM payload counts both copies, excludes protocol/ECC/refresh and memory internal traffic",
+    "Only last KV tile normalizes/downloads; no KV hardware residency across calls",
+    "No phase cycle counter or measured bubble histogram exists in current SA01 ABI"
+  ],
+  "source_sha256": {
+    "prototypes/standard_attention/autonomous_attention.sv": "f818fa32fc3e91c3992f29213b7cc89194e368b3c70f7a2c8056a603231d7f6b",
+    "prototypes/standard_attention/controller_attention.sv": "a96330f783f972e1b70af2440eae8fbe01da1ca9208a32c821027db764f8b279",
+    "prototypes/standard_attention/memory_controller_attention.sv": "17b3834054d2ebddc236f58c4cf509936a2bfbf3ebf4fe19ccc68a9ea880d686",
+    "prototypes/standard_attention/score_finalize.sv": "ca3ac77abf36b6e071f36ee35537626f53ab2f9cd0539f5ae11a7086fd918c63",
+    "prototypes/standard_attention/online_softmax.sv": "76cd77f4b701b179e65665d91069e88956a780fce9a1c6a20b685d9c04da9612",
+    "prototypes/standard_attention/pv_accumulate.sv": "993533e730e6fcf60a056421091070fdb856844a32a38d118c0085aa1f4fdbe3",
+    "prototypes/standard_attention/normalize.sv": "d35dac1e01ebe1c52fdea302becea1c61568fbb2237b8de00d17066ad104d913",
+    "prototypes/standard_attention/GenerateControllerAttention.scala": "90028feececf0474a4f67c1131b8dcfcd8063b64d84a0249dac24789cfff7bd7",
+    "examples/standard_attention/backend.py": "bc828da046fb694472dda5df9105efeb9f1adad85a807a29922517fb795649e0",
+    "examples/standard_attention/qk_layout.py": "acb7871c0bacfd1daaace4c0be5c932a11d42df9b66e509f701358b7f795c627",
+    "examples/standard_attention/value_layout.py": "f4540f5387c47baf7e49d87910569b23e1ab27cfe9214d296961539267c7df86",
+    "docs/standard-attention/evidence/pv-bank-swap-bitstream-export/experiment.json": "686f27b1e77074345fc1ca7fa19b18772fc9ac2f56e487ff0fc441de791264fa",
+    "docs/standard-attention/evidence/pv-bank-swap-bitstream-export/utilization.txt.gz": "160673dedd3a70f931e4ef739d63701ab875274ff8e2e4ea5351ba1bf252db4a",
+    "docs/standard-attention/evidence/pv-bank-swap-routed-timing/post_synth_utilization.txt.gz": "408e18e7721e20eecf487ca448c055efaab4ad2088783861f6fc7887742cdcee",
+    "docs/standard-attention/evidence/pv-bank-swap-routed-timing/timing.txt.gz": "9d20420d0fe065214e45c749496fe272a23d081dacfdc688315e02c390a0bd28",
+    "docs/standard-attention/evidence/pv-bank-swap-routed-timing/global_max_top100.txt.gz": "8a09fc8271ab87bdf5d130dfc7cbbcb72b5478111fa560ea767e3a6dd26eb5e2",
+    "docs/standard-attention/evidence/native-matrix01/review.json": "b7fdc769ad50c28d5b39b4d0a85c8de92f6c2f51542abd884185d31d456524eb"
+  }
+}
