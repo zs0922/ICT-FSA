@@ -1,0 +1,2 @@
+# Archived evidence is copied byte-for-byte, including original CRLF/spacing.
+evidence/* -text -whitespace

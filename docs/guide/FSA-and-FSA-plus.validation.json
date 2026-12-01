@@ -1,0 +1,40 @@
+{
+  "markdown": "FSA-and-FSA-plus.zh-CN.md",
+  "markdown_sha256": "fd167794493edc9b50bbf9f8f317c24a84153a2fbe10861c3f03ffc232952f2b",
+  "html": "FSA-and-FSA-plus.html",
+  "html_sha256": "5a3035c4ccbf6f18503b94aabd23e404b1fab71a6e880a2cdd756607bc8bce19",
+  "characters": 40474,
+  "chapter_entries": 21,
+  "checked_local_targets": 59,
+  "embedded_images": [
+    {
+      "path": "figures/02-pipeline.png",
+      "sha256": "5df1f1d2393a2435026ded6aa145386cd7380dc7e5e78eb4c7aab9d6e3fabd8d"
+    },
+    {
+      "path": "figures/03-attention.png",
+      "sha256": "ae2d2e318acf6ed58a4cd4c40d47b9d7320e7bfb440ecbefd2acdb38a42e474b"
+    },
+    {
+      "path": "figures/01-system.png",
+      "sha256": "65f87ccbcfd18e6226821e7bdfa81038d0b6906123710325da9ad9dfa4de592e"
+    },
+    {
+      "path": "figures/04-prefill-decode.png",
+      "sha256": "a28c3378c262a49150ce6efa402b312a83b854f578bc61dd325b4d34c59a29df"
+    },
+    {
+      "path": "figures/05-fsa-vs-plus.png",
+      "sha256": "33543794f39eb1b5ad900c31959e6643bab2cbaed42afb53dac51523363de01b"
+    },
+    {
+      "path": "../research/figures/sa01-schedule.png",
+      "sha256": "815a9a52fe4f745d47324db026ea3a2be826a03d4a1de1f9b3e4fd9f9703b41c"
+    },
+    {
+      "path": "figures/06-bottlenecks.png",
+      "sha256": "64e9176332cde7f17a9c0aa837f2489f91b69f806b847d5b91497d2c7391035b"
+    }
+  ],
+  "scope": "Document validation only; no new RTL, timing, or board measurement."
+}

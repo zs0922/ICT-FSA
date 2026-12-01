@@ -1,0 +1,35 @@
+{
+  "copied_utc_date": "2026-12-01",
+  "files": [
+    {
+      "file": "NM37_M1_SHIFTRIGHTJAM.md",
+      "source_path": "/home/zhangsi/tmp/FSA-m1/optimization-reports/NM37_M1_SHIFTRIGHTJAM.md",
+      "sha256": "269cc5df968e3b98f1d51482611c39fc3a4ff013382f37cbc1deae43348aa996",
+      "purpose": "Historical evidence snapshot; do not treat as current SA01 board metrics."
+    },
+    {
+      "file": "NM37_M1_PIPELINE.md",
+      "source_path": "/home/zhangsi/tmp/FSA-m1/optimization-reports/NM37_M1_PIPELINE.md",
+      "sha256": "f1a74c8ae00cf93265d3e58cb4be0b24db8a2a6f042d3de1a3af4f6efcd94864",
+      "purpose": "Historical evidence snapshot; do not treat as current SA01 board metrics."
+    },
+    {
+      "file": "legacy-ifetch-comparison.md",
+      "source_path": "/home/zhangsi/tmp/FSA-m1/inst-fetch-board02-results/comparison/comparison.md",
+      "sha256": "05e40e8ea1b4d47e28c68a57d31113d4f1cab33f7f879fd931e9709190cc7f6c",
+      "purpose": "Historical evidence snapshot; do not treat as current SA01 board metrics."
+    },
+    {
+      "file": "legacy-host-analysis.md",
+      "source_path": "/home/zhangsi/tmp/FSA-m1/board-analysis-20261112/ANALYSIS.md",
+      "sha256": "8a15503a347c40d5d1e20b5be6dde66a3dca8142a28c80dbfb0e1abaccc1edf6",
+      "purpose": "Historical evidence snapshot; do not treat as current SA01 board metrics."
+    },
+    {
+      "file": "legacy-host-comparison.csv",
+      "source_path": "/home/zhangsi/tmp/FSA-m1/board-analysis-20261112/comparison.csv",
+      "sha256": "de32968ec11c4fffd0d59962f42eca88ed20aaf4d0661392b1d9a6882dd19cf0",
+      "purpose": "Historical evidence snapshot; do not treat as current SA01 board metrics."
+    }
+  ]
+}

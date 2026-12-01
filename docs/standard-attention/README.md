@@ -1,5 +1,7 @@
 # Standard causal-model attention development
 
+[FSA / FSA+ 中文学习手册](../guide/FSA-and-FSA-plus.zh-CN.md)：19章解释原始设计、软硬件交互、提频与后端优化，并以当前证据区分历史与现状。[带目录的离线阅读版](../guide/FSA-and-FSA-plus.html)。
+
 [MET1 设备阶段测量（独立实验分支）](../research/device-measurement-v1.md)：新计数 RTL、Python 读取及验收入口；旧 bit 不支持此扩展，板测状态见验收记录。
 
 [研究边界与六篇相关工作精读（2026-12-01）](../research/README.md)：区分历史FSA、当前上游与SA01；本阶段只做研究判断，不改变硬件或既有结果。
