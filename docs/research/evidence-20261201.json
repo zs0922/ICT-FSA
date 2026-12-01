@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-01",
+  "scope": "Stage 1: literature and read-only source/evidence review; not novelty certification",
+  "audit_commit": "d986fc0a5aee9cff5181b58444674e862a83a497",
+  "benchmark_source_commit": "75b493edb93db7a32f3cce4341ad5ee8baccaede",
+  "hardware": {
+    "commit": "fa8d586c533398c2ed31a66bf5ef022d1d6d5975",
+    "bit_sha256_from_existing_delivery_record": "91231c1276114d037973983cf15b1dbcfd7ee48e9d215bdc71c758da9fc9bd43",
+    "unchanged_at_audit_pin": [
+      "prototypes/standard_attention/*.sv",
+      "generators/fsa/src/main/scala/fsa/AXI4StandardAttention.scala"
+    ],
+    "note": "No claim that all test/build files are unchanged; no board/image readback this stage."
+  },
+  "historical_original": {
+    "branch_pin": "474e92dc018df7a7a818aa329db967ebb829108c",
+    "nm37_branch_pin": "87cd26500fc88f7051771e3cb1670001375c6b1f",
+    "provenance_object": "474e92dc:docs/baselines/original-provenance.json",
+    "upstream_repository": "https://github.com/VCA-EPFL/chipyard-fsa",
+    "upstream_commit": "54671054fedcd2c1f65bb2dd6939abdaf8071814",
+    "fsa_gitlink": "f4051d9e6e1aac80b74fee9c9cff0096e19f7acf",
+    "easyfloat_gitlink": "44e1c369659c2c397548d2aecfc4ded3a74a111e",
+    "frozen_kernel_url": "https://github.com/VCA-EPFL/FSA/blob/f4051d9e6e1aac80b74fee9c9cff0096e19f7acf/python/main.py"
+  },
+  "current_upstream": {
+    "repository": "https://github.com/VCA-EPFL/FSA",
+    "commit": "3d2c70b6c365deddc099bee72c72150895a3da45",
+    "files": [
+      {
+        "path": "python/main.py",
+        "line_ranges": [
+          [
+            10,
+            16
+          ],
+          [
+            42,
+            63
+          ],
+          [
+            230,
+            237
+          ]
+        ],
+        "sha256": "2da68248ae78308d81e5db0a96dc29a7de57eb94ca2b3b0cccee24379f5a5e40",
+        "url": "https://github.com/VCA-EPFL/FSA/blob/3d2c70b6c365deddc099bee72c72150895a3da45/python/main.py"
+      },
+      {
+        "path": "src/main/scala/fsa/sa/CMP.scala",
+        "line_ranges": [
+          [
+            17,
+            21
+          ],
+          [
+            43,
+            49
+          ],
+          [
+            80,
+            85
+          ]
+        ],
+        "sha256": "843fd8c61459499894d2434d3363508b4344a38bd6b5eff745c93359b35f474a",
+        "url": "https://github.com/VCA-EPFL/FSA/blob/3d2c70b6c365deddc099bee72c72150895a3da45/src/main/scala/fsa/sa/CMP.scala"
+      }
+    ],
+    "note": "Code inspection establishes causal implementation exists, not validation of arbitrary decode offsets or tails."
+  },
+  "local_files": [
+    {
+      "path": "generators/fsa/src/main/scala/fsa/AXI4StandardAttention.scala",
+      "sha256": "f3999987ca11c5e8f3a2dfb161a3fdcb4b61b0c106bab762d5f7da2425a253a1",
+      "line_ranges": [
+        [
+          1,
+          15
+        ],
+        [
+          115,
+          132
+        ]
+      ],
+      "note": "Compile-time legacy replacement and SA01 configuration"
+    },
+    {
+      "path": "examples/standard_attention/backend.py",
+      "sha256": "bc828da046fb694472dda5df9105efeb9f1adad85a807a29922517fb795649e0",
+      "line_ranges": [
+        [
+          19,
+          36
+        ],
+        [
+          64,
+          94
+        ],
+        [
+          111,
+          180
+        ]
+      ],
+      "note": "Workspace, numeric domain, invocation-local GQA packing cache, serial head/tile uploads"
+    },
+    {
+      "path": "examples/standard_attention/mmio.py",
+      "sha256": "068fd89a95e071f41ce71ce96fd46af13ff60bcc8debb7373f1be6c67ff164eb",
+      "line_ranges": [
+        [
+          24,
+          36
+        ],
+        [
+          69,
+          130
+        ]
+      ],
+      "note": "Descriptor/shadow readback, START, polling, ACK and poison handling"
+    },
+    {
+      "path": "examples/standard_attention/qk_layout.py",
+      "sha256": "acb7871c0bacfd1daaace4c0be5c932a11d42df9b66e509f701358b7f795c627",
+      "line_ranges": [
+        [
+          20,
+          62
+        ]
+      ],
+      "note": "Physical query/key layout and padding"
+    },
+    {
+      "path": "prototypes/standard_attention/controller_attention.sv",
+      "sha256": "a96330f783f972e1b70af2440eae8fbe01da1ca9208a32c821027db764f8b279",
+      "line_ranges": [
+        [
+          65,
+          140
+        ]
+      ],
+      "note": "Single active task and pipeline connections"
+    },
+    {
+      "path": "prototypes/standard_attention/controller_online_softmax.sv",
+      "sha256": "1b3952034d7ff0ab18c66ddce0230c930c0034846009368363b335d990a0be2c",
+      "line_ranges": [
+        [
+          60,
+          112
+        ]
+      ],
+      "note": "Online context checks and score/softmax interfaces"
+    },
+    {
+      "path": "prototypes/standard_attention/online_softmax.sv",
+      "sha256": "76cd77f4b701b179e65665d91069e88956a780fce9a1c6a20b685d9c04da9612",
+      "line_ranges": [
+        [
+          110,
+          170
+        ]
+      ],
+      "note": "Input collection and sequential online updates"
+    },
+    {
+      "path": "prototypes/standard_attention/pv_accumulate.sv",
+      "sha256": "993533e730e6fcf60a056421091070fdb856844a32a38d118c0085aa1f4fdbe3",
+      "line_ranges": [
+        [
+          1,
+          15
+        ],
+        [
+          49,
+          72
+        ],
+        [
+          100,
+          160
+        ]
+      ],
+      "note": "Sixteen FP32 FMA lanes and dependency commit interval"
+    },
+    {
+      "path": "prototypes/standard_attention/score_finalize.sv",
+      "sha256": "ca3ac77abf36b6e071f36ee35537626f53ab2f9cd0539f5ae11a7086fd918c63",
+      "line_ranges": [
+        [
+          45,
+          80
+        ]
+      ],
+      "note": "Mask/scale and conservative tiny-score rejection"
+    },
+    {
+      "path": "prototypes/standard_attention/attention_mmio.sv",
+      "sha256": "012c9240507add5095fc711f90d4c78cde4de3aa7097ce4e39867188282ade0d",
+      "line_ranges": [
+        [
+          80,
+          103
+        ]
+      ],
+      "note": "Status/job/capability registers"
+    },
+    {
+      "path": "examples/standard_attention/run_pretrained_fpga.py",
+      "sha256": "4258ceddbe93c82678d598c2fdb5eb7d99944b95a9061bc834188e00622a98a4",
+      "line_ranges": [
+        [
+          110,
+          143
+        ]
+      ],
+      "note": "CPU threads and float32 eager reference"
+    },
+    {
+      "path": "generators/fsa/python/main.py",
+      "sha256": "a3c9c147e13c5041ce93da8492db890a579a084587ea42c1d05413a25bdd4d15",
+      "line_ranges": [
+        [
+          1,
+          32
+        ],
+        [
+          235,
+          247
+        ]
+      ],
+      "note": "Local legacy kernel dimensions; distinct from current upstream"
+    },
+    {
+      "path": "generators/fsa/src/main/scala/fsa/FSA.scala",
+      "sha256": "ee9bad31478b8abc1e99a4ddc98103be2bc974afc7234af6bae70a28b4b5e322",
+      "line_ranges": [
+        [
+          130,
+          145
+        ]
+      ],
+      "note": "Legacy attentionScale based on array rows"
+    },
+    {
+      "path": "generators/fsa/src/main/scala/fsa/Accumulator.scala",
+      "sha256": "c3fefed6f18756f130038e9b7ee330ae4fda7e05c76804d46ae5f4d46ae87532",
+      "line_ranges": [
+        [
+          82,
+          96
+        ]
+      ],
+      "note": "Legacy scale configuration"
+    },
+    {
+      "path": "docs/standard-attention/final-delivery-review.md",
+      "sha256": "e67d738d8e65dba09e427c9db364effc01fe0be29d465450d1ea2be540071969",
+      "line_ranges": null,
+      "note": "Existing hardware and bitstream provenance"
+    },
+    {
+      "path": "docs/standard-attention/native-submit-results-20261126.md",
+      "sha256": "7cda902de833ec3977aaec945685f8f525ecb19fd04af314064514334dcb81c5",
+      "line_ranges": null,
+      "note": "Existing benchmark and timing definitions"
+    },
+    {
+      "path": "docs/standard-attention/evidence/native-matrix01/review.json",
+      "sha256": "b7fdc769ad50c28d5b39b4d0a85c8de92f6c2f51542abd884185d31d456524eb",
+      "line_ranges": null,
+      "note": "Existing independently reviewed benchmark values"
+    },
+    {
+      "path": "docs/history/NM37/source-provenance.json",
+      "sha256": "08ee681243047f8be3438bdcda602511892507751c2209498285feafe85817e4",
+      "line_ranges": null,
+      "note": "Historical provenance"
+    },
+    {
+      "path": "generators/LOCAL_SOURCES.json",
+      "sha256": "84c6205a6c7ebd145e68c77a7b751acc67cd400b077b6351eff5fc74c84c65a4",
+      "line_ranges": null,
+      "note": "Vendored core provenance"
+    }
+  ],
+  "papers": [
+    {
+      "id": "fsa",
+      "title": "SystolicAttention",
+      "version": "arXiv 2507.11331v4, 2025-12-08",
+      "url": "https://arxiv.org/pdf/2507.11331v4",
+      "venue": "MICRO 2026",
+      "venue_evidence": "https://www.microarch.org/micro59/program/",
+      "locations": [
+        "section 3: PDF pp4-6",
+        "sections 4-5: pp6-9",
+        "section 6.1: pp9-10",
+        "sections 6.2.3 and 6.3: p11"
+      ],
+      "evaluation": [
+        "RTL simulation performance",
+        "ASIC array synthesis excluding SRAM/DMA",
+        "CUDA approximation substitution for model accuracy"
+      ],
+      "downloaded_pdf_sha256": "cd90e2fd65543c6dfd8a9fe3a2f2fe3ac068cd3559a0cbe245d85ac3f2e17d5d",
+      "access": "Downloaded full PDF; binaries not redistributed in this repository"
+    },
+    {
+      "id": "fusemax",
+      "title": "FuseMax",
+      "version": "arXiv 2406.10491v3, 2024-10-31",
+      "url": "https://arxiv.org/pdf/2406.10491v3",
+      "venue": "MICRO 2024",
+      "venue_evidence": "https://microarch.org/micro57/program/",
+      "locations": [
+        "sections III-IV: PDF pp4-9",
+        "section V: pp9-11",
+        "section VI: pp11-14",
+        "appendix: pp14-15"
+      ],
+      "evaluation": [
+        "Timeloop/Accelergy modeling",
+        "Encoder-style artifact; not board execution"
+      ],
+      "downloaded_pdf_sha256": "892bd05d74daeff8c265c150ee4ea189081a54adc800ca4a9026932f38425bc3",
+      "access": "Downloaded full PDF; binaries not redistributed in this repository"
+    },
+    {
+      "id": "flashinfer",
+      "title": "FlashInfer",
+      "version": "MLSys 2025 final main paper",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2025/file/dbf02b21d77409a2db30e56866a8ab3a-Paper-Conference.pdf",
+      "venue": "MLSys 2025",
+      "locations": [
+        "sections 3.1-3.3: PDF pp4-7",
+        "section 4: pp8-10"
+      ],
+      "evaluation": [
+        "Actual GPU kernel and integrated serving measurements"
+      ],
+      "downloaded_pdf_sha256": "37beb3967fcae981febb3e93d7ae40c59d4b0c6debf12a1529ed803922eeada4",
+      "access": "Downloaded full PDF; binaries not redistributed in this repository"
+    },
+    {
+      "id": "flashinfer-supplement",
+      "title": "FlashInfer supplemental material",
+      "version": "MLSys 2025 final supplement",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2025/file/dbf02b21d77409a2db30e56866a8ab3a-Supplemental-Conference.pdf",
+      "venue": "MLSys 2025",
+      "locations": [
+        "A: PDF p1, GQA head-to-query fusion",
+        "D: p2, workspace",
+        "G.4: pp3-4, integration overhead/regression"
+      ],
+      "evaluation": [
+        "Supplement to GPU measurements"
+      ],
+      "downloaded_pdf_sha256": "a745a53a6eb9cc6f930b71fe7ef7b6ab9a70a69dc27911b36da46e0f4824f47c",
+      "access": "Downloaded full PDF; binaries not redistributed in this repository"
+    },
+    {
+      "id": "plena",
+      "title": "PLENA",
+      "version": "ISCA 2026 accepted author manuscript; PDF page numbering includes institutional cover",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/686985736/WuetalISCA2026CombatingtheMemoryWalls.pdf",
+      "venue": "ISCA 2026",
+      "doi": "10.1109/ISCA66397.2026.00023",
+      "locations": [
+        "sections III-A-F: PDF pp5-7",
+        "section III-G and Table II: p8",
+        "section V-A and Table III: p10",
+        "section V-E: pp13-14"
+      ],
+      "evaluation": [
+        "Predictive 7nm synthesis",
+        "Models checked against single-block RTL",
+        "System throughput from analytic simulator"
+      ],
+      "access": "Web full-text and PDF page images; local download returned HTTP 403; no local PDF hash",
+      "downloaded_pdf_sha256": null
+    },
+    {
+      "id": "flightllm",
+      "title": "FlightLLM",
+      "version": "arXiv 2401.03868v2",
+      "url": "https://arxiv.org/pdf/2401.03868v2",
+      "venue": "FPGA 2024",
+      "locations": [
+        "section 3: PDF pp4-5",
+        "section 4: pp5-7",
+        "section 5: pp7-8",
+        "section 6: pp8-10"
+      ],
+      "evaluation": [
+        "U280 board experiments",
+        "VHK158 simulation checked against RTL",
+        "Compressed full-model execution"
+      ],
+      "access": "Web full-text close reading; no local PDF hash recorded",
+      "downloaded_pdf_sha256": null
+    },
+    {
+      "id": "neupims",
+      "title": "NeuPIMs",
+      "version": "arXiv 2403.00579v3, 2024-03-29",
+      "url": "https://arxiv.org/pdf/2403.00579v3",
+      "venue": "ASPLOS 2024",
+      "doi": "10.1145/3620666.3651380",
+      "locations": [
+        "sections 4-5: PDF pp5-7",
+        "section 6: pp7-9",
+        "section 8: pp10-12"
+      ],
+      "evaluation": [
+        "ONNXim + DRAMsim3 simulation",
+        "Measured GPU reference"
+      ],
+      "access": "Web full-text close reading; no local PDF hash recorded",
+      "downloaded_pdf_sha256": null
+    }
+  ],
+  "inspected_external_artifact": {
+    "repository": "https://github.com/FPSG-UIUC/micro24-fusemax-artifact",
+    "commit": "f543beb9f53eaf6a6e1caacb78788d38c93a1c9a",
+    "path": "workspace/inputs/yamls/area_energy/architecture/accel_fusemax/accel-top-2d-path.yaml",
+    "evaluation": "Static configuration reading only; artifact not executed"
+  },
+  "existing_benchmark_selected_rows": [
+    {
+      "model": "Llama-3.2-1B-Instruct",
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "submit_mode": "native",
+      "backend": "CPU",
+      "ttft_p50_s": 3.341151014508796,
+      "decode_tokens_s": 4.26889181488985,
+      "including_prefill_tokens_s": 3.8650028288970817,
+      "request_p50_s": 33.165775809997285,
+      "request_mean_s": 33.1176989168016,
+      "decode_p50_s": 29.726909745499142,
+      "measured_total_s": 331.176989168016,
+      "stages_mean_s": {}
+    },
+    {
+      "model": "Llama-3.2-1B-Instruct",
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "submit_mode": "native",
+      "backend": "FPGA+CPU",
+      "ttft_p50_s": 12.402219707997574,
+      "decode_tokens_s": 0.31097724798002496,
+      "including_prefill_tokens_s": 0.30413265920985305,
+      "request_p50_s": 420.54229623250285,
+      "request_mean_s": 420.86897320579885,
+      "decode_p50_s": 408.1852498715016,
+      "measured_total_s": 4208.689732057988,
+      "stages_mean_s": {
+        "prepare_seconds": 38.8669395941688,
+        "upload_seconds": 58.870376491398204,
+        "control_submit_seconds": 47.07776009532681,
+        "control_wait_seconds": 162.5176990255306,
+        "download_seconds": 6.764603419220657,
+        "total_seconds": 366.17500514374115,
+        "head_other_seconds": 52.07762651809611,
+        "outside_heads_seconds": 54.69396806205771
+      }
+    }
+  ],
+  "not_performed": [
+    "New board access or programming",
+    "RTL modification, simulation or physical implementation",
+    "External paper artifact reproduction",
+    "New device cycle profiling",
+    "Exhaustive novelty search",
+    "Push"
+  ]
+}

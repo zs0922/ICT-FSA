@@ -1,5 +1,7 @@
 # Standard causal-model attention development
 
+[研究边界与六篇相关工作精读（2026-12-01）](../research/README.md)：区分历史FSA、当前上游与SA01；本阶段只做研究判断，不改变硬件或既有结果。
+
 [实验集成交付总结与范围](final-delivery-review.md)：计划内模型矩阵及EOS板测已完成，物理恢复边界明确保留。
 
 [当前性能基线与指标口径（2026-11-24）](baseline-snapshot-20261124.md)。[Prefix 成对复现命令](prefix-reproduction.md)。
