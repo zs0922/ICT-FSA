@@ -51,7 +51,9 @@ module controller_attention (
  output logic [511:0] weight_bits, output logic [3:0] weight_index,
  output logic [15:0] weight_keep,
  output logic numerator_valid,numerator_ready,
- output logic [511:0] numerator_bits, output logic [7:0] numerator_index
+ output logic [511:0] numerator_bits, output logic [7:0] numerator_index,
+ output logic [11:0] perf_stage, output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue, output logic [4:0] perf_mac_lanes
 );
  logic task_active,pv_started,norm_started,fresh_reg,last_reg;
  logic context_error,history_present,context_finished;
@@ -117,6 +119,7 @@ module controller_attention (
    end
  end
  controller_online_softmax scores(
+   .perf_stage(perf_stage[5:0]),.perf_arith_active(perf_arith_active[1:0]),
    .begin_valid(accepted_begin),.begin_ready(inner_begin_ready),
    .cmd_valid(cmd_valid && gate && task_active),.cmd_ready(inner_cmd_ready),
    .write_valid(write_valid && gate && !busy),.write_ready(inner_write_ready),
@@ -125,6 +128,8 @@ module controller_attention (
    .out_valid(inner_weight_valid),.out_ready(inner_weight_ready),
    .out_bits(weight_bits),.out_keep(weight_keep),.out_index(weight_index),.*);
  pv_accumulate pv(
+   .perf_class(perf_stage[8:6]),.perf_arith_active(perf_arith_active[2]),
+   .perf_mac_issue(perf_mac_issue),.perf_mac_lanes(perf_mac_lanes),
    .begin_valid(pv_begin),.begin_ready(pv_begin_ready),
    .fresh(fresh_reg),.value_dim(dim_reg),.row_valid(max_valid),
    .weight_valid(weight_valid),.weight_ready(pv_weight_ready),
@@ -133,6 +138,7 @@ module controller_attention (
    .out_bits(numerator_bits),.out_index(numerator_index),
    .tile_done(),.protocol_error(pv_error),.*);
  normalize norm(
+   .perf_class(perf_stage[11:9]),.perf_arith_active(perf_arith_active[3]),
    .begin_valid(norm_begin),.begin_ready(norm_begin_ready),
    .value_dim(dim_reg),.denominator(denominator_bits),.row_valid(max_valid),
    .in_valid(numerator_valid && norm_started && last_reg),.in_ready(norm_in_ready),

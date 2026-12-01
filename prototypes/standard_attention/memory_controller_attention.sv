@@ -61,7 +61,9 @@ module memory_controller_attention (
  output logic [511:0] weight_bits, output logic [3:0] weight_index,
  output logic [15:0] weight_keep,
  output logic numerator_valid,numerator_ready,
- output logic [511:0] numerator_bits, output logic [7:0] numerator_index
+ output logic [511:0] numerator_bits, output logic [7:0] numerator_index,
+ output logic [11:0] perf_stage, output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue, output logic [4:0] perf_mac_lanes
 );
  logic active,compute_complete,fetch_complete,fetch_started;
  logic [63:0] address_reg;
@@ -108,6 +110,8 @@ module memory_controller_attention (
    end
  end
  controller_attention compute(
+   .perf_stage(perf_stage),.perf_arith_active(perf_arith_active),
+   .perf_mac_issue(perf_mac_issue),.perf_mac_lanes(perf_mac_lanes),
    .begin_valid(start_fire),.begin_ready(compute_begin_ready),
    .cmd_valid(cmd_valid && gate && active && fetch_started),.cmd_ready(compute_cmd_ready),
    .write_valid(write_valid && gate && !busy),.write_ready(compute_write_ready),

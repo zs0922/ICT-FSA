@@ -1,5 +1,6 @@
 // Isolated AXI4-Lite32 descriptor mailbox. Offsets are local to a 256-byte
-// prototype page: no production MMIO base/address map has been assigned.
+// SA01 page (board mapping supplied externally). MET1 is an optional extension
+// of this page; descriptor ABI and arithmetic behavior remain unchanged.
 // AW and W are buffered independently; each paired write has exactly one
 // commit point and one response, irrespective of B backpressure.
 // No software reset/cancellation: reset requires coordinated core/bus reset.
@@ -22,7 +23,13 @@ module attention_mmio (
  output logic [31:0] query_base, query_end, key_base, kv_length,
  output logic [63:0] qk_address, value_address, output_address,
  output logic [63:0] memory_base, memory_limit, q_identity,
- output logic [31:0] job_id, context_id
+ output logic [31:0] job_id, context_id,
+ output logic metrics_start, metrics_stop,
+ output logic [6:0] metrics_index,
+ input logic [63:0] metrics_value,
+ input logic metrics_running, metrics_valid, metrics_overflow,
+ input logic metrics_fault, metrics_partial,
+ input logic [31:0] metrics_epoch
 );
  logic aw_held,w_held;
  logic [7:0] aw_address;
@@ -39,6 +46,11 @@ module attention_mmio (
  wire control_blocked=occupied || done || error || core_error || core_done;
  wire write_commit=aw_held && w_held && !s_b_valid;
  wire [31:0] status_word={28'd0,(error || core_error),done,pending,occupied};
+ wire metrics_command=write_commit && aw_address==8'h2c && w_strb==4'hf;
+ // Commands take effect at the paired AXI write commit, never on AW or W alone.
+ assign metrics_start=!reset && metrics_command && w_data==32'd1 &&
+                      !metrics_running && !control_blocked;
+ assign metrics_stop=!reset && metrics_command && w_data==32'd2 && metrics_running;
  assign s_aw_ready=!reset && !aw_held && !s_b_valid;
  assign s_w_ready=!reset && !w_held && !s_b_valid;
  assign s_ar_ready=!reset && !s_r_valid;
@@ -72,6 +84,7 @@ module attention_mmio (
      s_b_valid<=0;s_b_resp<=0;s_r_valid<=0;s_r_data<=0;s_r_resp<=0;
      pending<=0;active<=0;done<=0;error<=0;error_code<=0;
      submitted_job_id<=0;completed_job_id<=0;
+     metrics_index<=0;
      for(integer i=0;i<26;i=i+1) begin shadow[i]<=0;snapshot[i]<=0;end
    end else begin
      if(s_aw_valid && s_aw_ready) begin aw_held<=1;aw_address<=s_aw_address;end
@@ -93,6 +106,21 @@ module attention_mmio (
          8'h10:s_r_data<=submitted_job_id;
          8'h14:s_r_data<=completed_job_id;
          8'h18:s_r_data<=error_code;
+         8'h20:s_r_data<=32'h4d455431;
+         8'h24:s_r_data<=32'd1;
+         8'h28:s_r_data<={27'd0,metrics_partial,metrics_fault,metrics_overflow,metrics_valid,metrics_running};
+         8'h2c:s_r_data<=0;
+         8'h30:s_r_data<={25'd0,metrics_index};
+         8'h34:begin
+           if(metrics_running || !metrics_valid) s_r_resp<=2'b10;
+           else s_r_data<=metrics_value[31:0];
+         end
+         8'h38:begin
+           if(metrics_running || !metrics_valid) s_r_resp<=2'b10;
+           else s_r_data<=metrics_value[63:32];
+         end
+         8'h3c:s_r_data<=32'd72;
+         8'h40:s_r_data<=metrics_epoch;
          default:s_r_resp<=2'b10;
        endcase
      end
@@ -117,6 +145,11 @@ module attention_mmio (
            if(occupied || !done || error || core_error || core_done) s_b_resp<=2'b10;
            else done<=0;
          end else s_b_resp<=2'b10;
+       end else if(aw_address==8'h2c && w_strb==4'hf) begin
+         if(!metrics_start && !metrics_stop) s_b_resp<=2'b10;
+       end else if(aw_address==8'h30 && w_strb==4'hf) begin
+         if(w_data>=32'd72) s_b_resp<=2'b10;
+         else metrics_index<=w_data[6:0];
        end else s_b_resp<=2'b10;
      end
      if(desc_fire) begin pending<=0;active<=1;end

@@ -43,7 +43,8 @@ module controller_online_softmax (
  output logic score_valid, score_ready,
  output logic [511:0] score_bits, tile_max_bits,
  output logic [15:0] score_keep, tile_max_valid,
- output logic [3:0] score_index
+ output logic [3:0] score_index,
+ output logic [5:0] perf_stage, output logic [1:0] perf_arith_active
 );
  logic task_active, online_started, fresh_reg, context_error;
  logic inner_busy, inner_error, online_busy, online_error;
@@ -95,6 +96,7 @@ module controller_online_softmax (
    end
  end
  controller_score_finalize scores(
+   .perf_class(perf_stage[2:0]),.perf_arith_active(perf_arith_active[0]),
    .begin_valid(accepted_begin),.begin_ready(inner_begin_ready),
    .cmd_valid(cmd_valid && gate && task_active),.cmd_ready(inner_cmd_ready),
    .write_valid(write_valid && gate && !busy),.write_ready(inner_write_ready),
@@ -104,6 +106,7 @@ module controller_online_softmax (
    .out_bits(score_bits),.out_keep(score_keep),.out_index(score_index),
    .max_bits(tile_max_bits),.max_valid(tile_max_valid),.tile_done(),.*);
  online_softmax online(
+   .perf_class(perf_stage[5:3]),.perf_arith_active(perf_arith_active[1]),
    .begin_valid(online_begin),.begin_ready(online_begin_ready),.fresh(fresh_reg),
    .in_valid(score_valid),.in_ready(online_in_ready),
    .in_bits(score_bits),.in_keep(score_keep),.in_index(score_index),

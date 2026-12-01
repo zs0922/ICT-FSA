@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 from unittest.mock import patch
+from unittest.mock import Mock
 from xdma_transport import XDMATransport
 from test_backend import EmulatedTransport
 from backend import AttentionBackend
@@ -26,6 +27,19 @@ class Tests(unittest.TestCase):
         self.assertEqual((r,w),(t.read_fd,t.write_fd))
         t.close();t.close()
         with self.assertRaises(RuntimeError):t.download(32,32)
+    def test_metrics_writes_require_explicit_opt_in(self):
+        t=self.transport();t.mmio=Mock()
+        for address,value in ((0x902c,1),(0x9030,0)):
+            with self.assertRaises(ValueError):t.write32(address,value)
+        t.mmio.dev_mmio_write.assert_not_called()
+        t.enable_metrics=True
+        for address,value in ((0x902c,1),(0x902c,2),(0x9030,0),(0x9030,71)):
+            t.write32(address,value)
+        self.assertEqual(t.mmio.dev_mmio_write.call_count,4)
+        for address,value in ((0x902c,0),(0x902c,3),(0x9030,72),(0x9030,-1),(0x9034,0)):
+            with self.assertRaises(ValueError):t.write32(address,value)
+        self.assertEqual(t.mmio.dev_mmio_write.call_count,4)
+        self.assertFalse(t.poisoned)
     def test_short_read_poison(self):
         t=self.transport()
         with self.assertRaises(OSError):t.download(0,32)

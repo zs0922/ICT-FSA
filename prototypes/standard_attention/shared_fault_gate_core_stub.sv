@@ -1,6 +1,11 @@
 // CONTROL-ONLY TEST DOUBLE. No arithmetic or memory datapath acceptance.
 // request_enable[0] forces inner_done; done_job_id counts accepted descriptors.
 module autonomous_attention (
+ output logic [11:0] perf_stage,
+ output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue,
+ output logic [4:0] perf_mac_lanes,
+
  input logic clk, reset, flush,
  output logic cmd_valid, cmd_dot,
  output logic [8:0] cmd_addr,
@@ -75,6 +80,7 @@ module autonomous_attention (
  input logic [255:0] qk_r_data, input logic [1:0] qk_r_resp,
  input logic qk_r_last
 );
+ assign perf_stage=0; assign perf_arith_active=0; assign perf_mac_issue=0; assign perf_mac_lanes=0;
 logic [31:0] accepted;
 always_ff @(posedge clk) if(reset) accepted<=0; else if(desc_valid && desc_ready) accepted<=accepted+1;
 assign tile_done=request_enable[0] && !reset;

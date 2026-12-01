@@ -75,7 +75,9 @@ module autonomous_attention (
  output logic [2:0] qk_ar_size, output logic [1:0] qk_ar_burst,
  input logic qk_r_valid, output logic qk_r_ready,
  input logic [255:0] qk_r_data, input logic [1:0] qk_r_resp,
- input logic qk_r_last
+ input logic qk_r_last,
+ output logic [11:0] perf_stage, output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue, output logic [4:0] perf_mac_lanes
 );
  logic [0:0] saved_fresh;
  logic [7:0] saved_head_dim;
@@ -222,6 +224,8 @@ module autonomous_attention (
    .io_out_bits_address(qk_out_address),.io_out_bits_data(qk_out_data),
    .io_busy(qk_busy),.io_done(qk_done),.io_error(qk_error));
  writeback_controller_attention compute(
+   .perf_stage(perf_stage),.perf_arith_active(perf_arith_active),
+   .perf_mac_issue(perf_mac_issue),.perf_mac_lanes(perf_mac_lanes),
    .busy(inner_busy),.protocol_error(inner_error),.tile_done(inner_done),
    .fresh(saved_fresh),
    .head_dim(saved_head_dim),

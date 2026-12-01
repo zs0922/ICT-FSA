@@ -2,6 +2,10 @@
 // Local read IDs require diplomacy remapping before board use.
 // Fault closes publication/admission; child buses continue draining.
 module shared_autonomous_attention (
+ output logic [11:0] perf_stage,
+ output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue,
+ output logic [4:0] perf_mac_lanes,
  input logic clk, reset, flush,
  output logic cmd_valid, cmd_dot,
  output logic [8:0] cmd_addr,

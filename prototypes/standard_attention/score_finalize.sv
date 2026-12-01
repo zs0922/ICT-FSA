@@ -13,7 +13,9 @@ module score_finalize (
  output logic [511:0] out_bits, output logic [15:0] out_keep,
  output logic [3:0] out_index,
  output logic [511:0] max_bits, output logic [15:0] max_valid,
- output logic tile_done, output logic protocol_error
+ output logic tile_done, output logic protocol_error,
+ // Read-only stage observation; see docs/research/device-stage-events.md.
+ output logic [2:0] perf_class, output logic perf_arith_active
 );
  typedef enum logic [2:0] {IDLE, CAPTURE, MULTIPLY, COMMIT, PREFETCH, EMIT, FAULT} state_t;
  state_t state;
@@ -74,6 +76,23 @@ module score_finalize (
         in_bits[lane*32+23+:8]<=minimum_exponent) bad_input=1;
      if(scaled_hold[lane][30:23]==8'hff ||
         (scaled_hold[lane][30:23]==0 && scaled_hold[lane][22:0]!=0)) bad_result=1;
+   end
+ end
+ // Observation only: no perf signal feeds control or datapath.
+ always_comb begin
+   perf_class=3'd0; perf_arith_active=1'b0;
+   if(!reset) begin
+     case(state)
+       IDLE: perf_class=begin_valid && begin_ready ? 3'd1 : 3'd0;
+       CAPTURE: perf_class=in_valid ? 3'd1 : 3'd2;
+       MULTIPLY: begin
+         perf_arith_active=1'b1;
+         perf_class=arithmetic_age<2 ? 3'd3 : 3'd1;
+       end
+       COMMIT, PREFETCH: perf_class=3'd5;
+       EMIT: perf_class=out_ready ? 3'd1 : 3'd4;
+       default: perf_class=3'd6;
+     endcase
    end
  end
  always_ff @(posedge clk) begin

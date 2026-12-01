@@ -1,0 +1,101 @@
+# MET1 实现与验收记录（2026-12-01）
+
+已在 `codex/sa01-device-metrics` 独立工作区完成第一版实现。旧 SA01 源码工作区、
+bitstream 和板测目录未改动；未 push，未访问或烧录板卡。
+
+## 本次实际修改
+
+- 四个后处理阶段增加观察输出；各级透传至裸 MMIO 和板级 guarded wrapper。
+- 72 项 64-bit 计数/时间戳，支持请求级 START/STOP、冻结读取、epoch、饱和及部分窗口标记。
+- 统计共享 AXI 外侧真实握手，并独立跟踪 outstanding，支持 W 先于 AW 等合法顺序。
+- 原 SA01 mailbox 增加 MET1 保留地址扩展；不改 descriptor、ready/valid、浮点/PE 流水。
+- Python 后端复用原 transport；只有显式 `--device-metrics` 才访问新计数器。
+- 模型 runner 按完整 FPGA 请求采集，正常路径默认不启用；每个窗口及时写 JSONL，
+  最终输出 JSON 汇总，保留异常窗口，不做设备 reset/retry。
+
+审查修复了两处测量问题：排除的 START/STOP 边沿若恰有新事务，必须标记 partial；
+长 benchmark 必须逐窗口落盘，避免后续进程中断丢掉已完成测量。
+
+## 已完成验收
+
+| 验证 | 结果 | 能证明的范围 |
+|---|---|---|
+| 新 Python observer / runner | 25 项通过 | 模拟 transport / 轻量模型桩，协议、计时边界、异常与日志持久化 |
+| 原 MMIO / backend / transport | 20 项通过 | 实际 Torch 软件测试，原调度/输入验证和默认路径回归 |
+| 观察器 RTL | 64-bit 和 8-bit 两组通过，各397测试边沿 | 精确值、饱和、冻结、同时AXI事件、跨窗口和故障 |
+| 阶段事件 RTL | 两种 normalize 编译变体通过 | 真实FSM、算术协议桩，不是数值验证 |
+| MMIO + 真正生成算术 RTL | 29 tiles / 17 final jobs / 2 faults | d16/64/128、causal、padding、多tile；计数对独立bus monitor |
+| guarded + 真正生成算术 RTL | 29 tiles / 17 final jobs / 6 faults | 同上，并验证实际板级guard路径 |
+| 自包含封包，旧控制路径不启用MET1 | 29 tiles / 17 final jobs / 6 faults | 新包保持默认attention执行可用 |
+| NM37 三种配置 elaboration / 结构审查 | 通过 | 旧默认RTL保持，standard一个core、256PE，AXI连接检查 |
+
+真实算术 RTL 回归中观测到的最大输出绝对误差为 `2.59773347e-5`，针对测试向量和
+真 exp 参考；不将它外推为所有输入或模型误差界限。
+[原始数据、日志与来源索引](evidence/device-metrics-20261201/validation.json)均随代码保存。
+
+## 一条可核验的仿真画像
+
+下表来自 guarded 回归的第一个完整无 mask tile：query/key=16，head/value dimension=16。
+AXI 存储模型注入响应间隙和背压，**不是实际 HBM 板测**。
+
+| 指标 | cycles / 数量 |
+|---|---:|
+| 整个 START/STOP 观察窗口 | 3,274 cycles |
+| core busy / idle | 3,035 / 239 cycles |
+| PV arithmetic residency | 1,360 cycles |
+| PV fixed feedback wait | 544 cycles |
+| PV 输出背压 | 958 cycles |
+| normalize feedback wait | 928 cycles |
+| AXI R gap | 104 cycles |
+| PV group issue / 有效 MAC lane | 256 / 4,096 |
+| 本接口 AXI 读 / 写载荷 | 2,048 / 1,024 bytes |
+
+可以确认仪表能区分反馈等待、下游背压和读响应间隙。PV 背压与 normalize 的串行
+倒数/输出调度相符；这些类别会重叠，不能相加或替换成“整体 bubble”。
+当前不能据此声称板上已经消除访存瓶颈，也不把这个小 tile 的周期折算为 LLM tokens/s。
+
+![真实RTL仿真计数与事件锚点](figures/device-metrics/met1-simulated-tile.png)
+
+图的上半部分是独立阶段直方图，不是各阶段连续运行的甘特图；下半部分是成功传输
+的事件锚点，不表示结果最早有效时刻。可从原始JSONL重新生成：
+
+```bash
+MPLCONFIGDIR=/tmp/sa01-metrics-mpl python3 docs/research/render_device_metrics.py \
+  docs/research/evidence/device-metrics-20261201/guarded-metrics.jsonl \
+  --out /tmp/sa01-metrics-figure
+```
+
+## 从源码复现本阶段
+
+在本分支工作区、已配置的相同 Scala/Chisel/EasyFloat 工具环境执行。脚本创建新目录，
+只读复用已安装工具/依赖；不覆盖已有产物。
+
+```bash
+python3 -m unittest discover -s examples/standard_attention -p 'test_device_metrics*.py' -v
+python3 prototypes/standard_attention/test_device_stage_events.py
+bash prototypes/standard_attention/run_attention_metrics.sh
+bash prototypes/standard_attention/run_attention_mmio.sh
+bash prototypes/standard_attention/run_mmio_attention.sh
+bash prototypes/standard_attention/run_guarded_mmio_attention.sh
+
+# PACKAGE 必须不存在；FSA_TOOL_JAR / FSA_MAVEN_CACHE / FSA_CONST_PYTHON 可显式指定已安装依赖。
+export PACKAGE=/absolute/path/to/new-met1-package
+bash prototypes/standard_attention/package_attention.sh "$PACKAGE"
+bash prototypes/standard_attention/run_packaged_attention.sh "$PACKAGE"
+bash prototypes/standard_attention/run_nm37_elaboration.sh "$PACKAGE"
+# 将上一步打印的新目录赋值；不要指向旧 SA01 elaboration。
+export ELAB=/absolute/path/to/new-met1-elaboration
+python3 prototypes/standard_attention/audit_nm37_elaboration.py "$ELAB"
+python3 prototypes/standard_attention/run_frozen_implementation.py "$ELAB"
+```
+
+## 物理和板级验收边界
+
+本记录中的已通过项不包含布局布线、时序/资源开销或板上 MET1 验证。计数器虽然不反馈
+运算通路，新增扇出、64-bit 累加和读出选择逻辑仍可能影响布局布线，不能宣称零开销。
+需检查新实现保持 DUT150/APB100、setup/hold、DRC及实际资源，再导出独立测试 bit。
+用户确认烧录新 bit 后，先核验 MET1，再跑 attention 的小尺寸/长序列和模型分阶段测量。
+
+板上测量要保留原模型/input/output token口径，分别比较仪表关闭与启用的端到端耗时，
+同时报告 TTFT、decode tokens/s、含prefill吞吐、host分段时间、设备busy/idle及阶段计数。
+不将输入准备/上传或计数读取移出窗口后，冒充端到端优化收益。

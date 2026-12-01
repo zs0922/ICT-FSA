@@ -12,7 +12,8 @@ module online_softmax (
  output logic [511:0] out_bits, output logic [15:0] out_keep, output logic [3:0] out_index,
  output logic [511:0] alpha_bits,max_bits,denominator_bits,
  output logic [15:0] max_valid,
- output logic tile_done,protocol_error,busy
+ output logic tile_done,protocol_error,busy,
+ output logic [2:0] perf_class, output logic perf_arith_active
 );
  typedef enum logic [2:0] {IDLE,CAPTURE,VALIDATE,INIT,ACCUM,EMIT,FAULT} state_t;
  state_t state;
@@ -91,6 +92,24 @@ module online_softmax (
         !finite_normal_zero(exp_value[lane]) || exp_value[lane][31] ||
         greater(exp_value[lane],32'h3f800000) ||
         !finite_normal_zero(sum[lane]) || sum[lane][31]) bad_arithmetic=1;
+   end
+ end
+ // State occupancy differs from useful arithmetic issue rate.
+ always_comb begin
+   perf_class=3'd0; perf_arith_active=1'b0;
+   if(!reset) begin
+     case(state)
+       IDLE: perf_class=begin_valid && begin_ready ? 3'd1 : 3'd0;
+       CAPTURE: perf_class=in_valid ? 3'd1 : 3'd2;
+       VALIDATE: perf_class=3'd5;
+       INIT, ACCUM: begin
+         perf_arith_active=1'b1;
+         perf_class=(phase==0 || phase==DELTA_PHASE || phase==BASE2_PHASE ||
+           phase==EXP_PHASE || phase==SUM_PHASE || phase==COMMIT_PHASE) ? 3'd1 : 3'd3;
+       end
+       EMIT: perf_class=out_ready ? 3'd1 : 3'd4;
+       default: perf_class=3'd6;
+     endcase
    end
  end
  always_ff @(posedge clk) begin

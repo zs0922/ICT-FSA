@@ -15,7 +15,11 @@ class XDMATransport:
     observable_write_response=False
     execution_backend='xdma-sa01-unverified-image'
 
-    def __init__(self, *, device, bdf, mmio_module, workspace_base, workspace_limit, native_shadow_library=None):
+    def __init__(self, *, device, bdf, mmio_module, workspace_base, workspace_limit, native_shadow_library=None,
+                 enable_metrics=False):
+        if type(enable_metrics) is not bool:
+            raise ValueError('enable_metrics must be an explicit bool')
+        self.enable_metrics = enable_metrics
         if not re.fullmatch(r'xdma[0-9]+',device) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]',bdf):
             raise ValueError('explicit xdmaN and canonical lowercase BDF required')
         if (type(workspace_base) is not int or type(workspace_limit) is not int
@@ -57,8 +61,11 @@ class XDMATransport:
         except BaseException:self.poisoned=True;raise
     def write32(self,address,value):
         self._healthy()
+        metrics_allowed = (getattr(self,'enable_metrics',False) and
+                           ((address==0x902c and value in (1,2)) or
+                            (address==0x9030 and type(value) is int and 0<=value<72)))
         if (type(address) is not int or address%4 or not
-                (address==0x900c or 0x9080<=address<=0x90e4)
+                (address==0x900c or 0x9080<=address<=0x90e4 or metrics_allowed)
                 or type(value) is not int or not 0<=value<=0xffffffff):
             raise ValueError('invalid SA01 write')
         try:self.mmio.dev_mmio_write(address,value,'w')

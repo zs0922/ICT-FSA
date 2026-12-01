@@ -6,12 +6,12 @@
 #include <random>
 struct Bench {
  Vattention_mmio d;std::mt19937 rng{155009};unsigned cycle=0,writes=0,reads=0,starts=0,rejects=0,bstalls=0,rstalls=0;
- bool bh=false,rh=false;unsigned oldB=0,oldRResp=0;uint32_t oldR=0;
+ unsigned metricStarts=0,metricStops=0; bool bh=false,rh=false;unsigned oldB=0,oldRResp=0;uint32_t oldR=0;
  std::array<uint32_t,26> words{};
  void ck(bool x,const char*s){if(!x){std::fprintf(stderr,"FAIL MMIO %s cycle=%u\n",s,cycle);std::exit(1);}}
  void eval(){d.clk=0;d.eval();}
- void step(){eval();if(bh)ck(d.s_b_valid&&d.s_b_resp==oldB,"B unstable under backpressure");if(rh)ck(d.s_r_valid&&d.s_r_resp==oldRResp&&d.s_r_data==oldR,"R unstable under backpressure");bh=d.s_b_valid&&!d.s_b_ready;oldB=d.s_b_resp;rh=d.s_r_valid&&!d.s_r_ready;oldRResp=d.s_r_resp;oldR=d.s_r_data;if(bh)bstalls++;if(rh)rstalls++;if(d.desc_valid&&d.desc_ready)starts++;d.clk=1;d.eval();d.clk=0;d.eval();cycle++;}
- void reset(){d.reset=1;d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.desc_ready=0;d.core_busy=d.core_error=d.core_done=0;d.core_done_job_id=0;bh=rh=false;for(unsigned i=0;i<3;i++)step();d.reset=0;eval();ck(!d.desc_valid&&!d.s_b_valid&&!d.s_r_valid,"reset pending bus");words={};}
+ void step(){eval();if(bh)ck(d.s_b_valid&&d.s_b_resp==oldB,"B unstable under backpressure");if(rh)ck(d.s_r_valid&&d.s_r_resp==oldRResp&&d.s_r_data==oldR,"R unstable under backpressure");bh=d.s_b_valid&&!d.s_b_ready;oldB=d.s_b_resp;rh=d.s_r_valid&&!d.s_r_ready;oldRResp=d.s_r_resp;oldR=d.s_r_data;if(bh)bstalls++;if(rh)rstalls++;if(d.metrics_start)metricStarts++;if(d.metrics_stop)metricStops++;if(d.desc_valid&&d.desc_ready)starts++;d.clk=1;d.eval();d.clk=0;d.eval();cycle++;}
+ void reset(){d.reset=1;d.s_aw_valid=d.s_w_valid=d.s_ar_valid=0;d.s_b_ready=d.s_r_ready=0;d.desc_ready=0;d.core_busy=d.core_error=d.core_done=0;d.core_done_job_id=0;d.metrics_running=d.metrics_valid=d.metrics_overflow=d.metrics_fault=d.metrics_partial=0;d.metrics_value=0;d.metrics_epoch=0;bh=rh=false;for(unsigned i=0;i<3;i++)step();d.reset=0;eval();ck(!d.desc_valid&&!d.s_b_valid&&!d.s_r_valid,"reset pending bus");words={};}
  unsigned write(unsigned address,uint32_t data,unsigned strb=15,unsigned order=0){
   d.s_aw_address=address;d.s_w_data=data;d.s_w_strb=strb;d.s_b_ready=0;
   bool aw=false,w=false;unsigned n=0;for(;;){d.s_aw_valid=!aw&&(order!=2||n>=5);d.s_w_valid=!w&&(order!=1||n>=5);eval();bool a=d.s_aw_valid&&d.s_aw_ready,b=d.s_w_valid&&d.s_w_ready;step();aw|=a;w|=b;if(aw&&w)break;ck(++n<100,"AW/W timeout");}
@@ -32,6 +32,25 @@ struct Bench {
  void done(){d.core_busy=0;d.core_done=1;d.core_done_job_id=words[19];step();d.core_done=0;ck((read(8)&15)==4,"done status");ck(read(20)==words[19],"completion id");}
 };
 int main(){Bench b;b.reset();b.ck(b.read(0)==0x53413031&&b.read(4)==1,"cap/version");b.ck(b.read(8)==0,"idle status");
+ // MET1 control/read protocol: simulated observer status, no hardware cancel.
+ b.ck(b.read(0x20)==0x4d455431&&b.read(0x24)==1&&b.read(0x3c)==72,"MET1 capability");
+ b.read(0x34,2);b.read(0x38,2);
+ b.ck(b.write(0x30,71)==0&&b.read(0x30)==71,"metrics index");
+ b.ck(b.write(0x30,72)==2&&b.read(0x30)==71,"index overflow");
+ b.ck(b.write(0x30,0,7)==2&&b.write(0x2c,1,7)==2,"partial metrics write");
+ b.ck(b.write(0x2c,0)==2&&b.write(0x2c,2)==2,"invalid/stopped STOP");
+ b.d.core_busy=1;b.ck(b.write(0x2c,1)==2,"busy metrics START");b.d.core_busy=0;
+ unsigned starts=b.metricStarts;b.ck(b.write(0x2c,1,15,2)==0&&b.metricStarts==starts+1,"START paired commit once");
+ b.d.metrics_running=1;b.d.metrics_epoch=7;
+ b.ck(b.read(0x28)==1&&b.read(0x40)==7&&b.write(0x2c,1)==2,"running START rejection");
+ b.read(0x34,2);
+ unsigned stops=b.metricStops;b.d.core_busy=1;
+ b.ck(b.write(0x2c,2,15,1)==0&&b.metricStops==stops+1,"STOP allowed while busy, once");
+ b.d.core_busy=0;b.d.metrics_running=0;b.d.metrics_valid=1;
+ b.d.metrics_value=0xfedcba9876543210ULL;
+ b.ck(b.read(0x34)==0x76543210&&b.read(0x38)==0xfedcba98,"64-bit frozen bank read");
+ b.d.metrics_overflow=b.d.metrics_fault=b.d.metrics_partial=1;
+ b.ck(b.read(0x28)==30,"invalid snapshot flags");b.reset();
  // Every byte lane updates independently; zero strobe is a successful no-op.
  uint32_t expected=0;for(unsigned lane=0;lane<4;lane++){uint32_t value=0xa5b6c7d8;b.ck(b.write(0x80,value,1u<<lane,lane%3)==0,"WSTRB write");expected=(expected&~(255u<<(lane*8)))|(value&(255u<<(lane*8)));b.ck(b.read(0x80)==expected,"WSTRB byte merge");}b.ck(b.write(0x80,0,0)==0&&b.read(0x80)==expected,"zero strobe");
  for(unsigned addr:{0u,4u,8u,16u,20u,24u,28u,0x7cu,0xe8u,0xffu,0x81u})b.ck(b.write(addr,1)==2,"illegal write accepted");

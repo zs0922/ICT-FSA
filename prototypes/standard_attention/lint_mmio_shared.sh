@@ -22,7 +22,7 @@ print('PASS: accepted generated RTL hashes')
 PY
 P="$ROOT/prototypes/standard_attention"
 FILES=("$PRIOR"/rtl/*.sv)
-for name in score_tile score_capture controller_score_capture score_finalize controller_score_finalize online_softmax controller_online_softmax pv_accumulate normalize controller_attention memory_controller_attention writeback_controller_attention autonomous_attention attention_shared_read shared_autonomous_attention attention_mmio mmio_shared_attention; do
+for name in score_tile score_capture controller_score_capture score_finalize controller_score_finalize online_softmax controller_online_softmax pv_accumulate normalize controller_attention memory_controller_attention writeback_controller_attention autonomous_attention attention_shared_read shared_autonomous_attention attention_mmio attention_metrics mmio_shared_attention; do
  FILES+=("$P/$name.sv")
 done
 sha256sum "${FILES[@]}" "$P/lint_mmio_shared.sh" > "$OUT/source-sha256.txt"

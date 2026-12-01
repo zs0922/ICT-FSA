@@ -63,7 +63,9 @@ module writeback_controller_attention (
  output logic [511:0] weight_bits, output logic [3:0] weight_index,
  output logic [15:0] weight_keep,
  output logic numerator_valid,numerator_ready,
- output logic [511:0] numerator_bits, output logic [7:0] numerator_index
+ output logic [511:0] numerator_bits, output logic [7:0] numerator_index,
+ output logic [11:0] perf_stage, output logic [3:0] perf_arith_active,
+ output logic perf_mac_issue, output logic [4:0] perf_mac_lanes
 );
  logic active,last_reg,compute_complete,writer_complete,writer_started,address_error;
  logic [63:0] output_address_reg;
@@ -115,6 +117,8 @@ module writeback_controller_attention (
    end
  end
  memory_controller_attention compute(
+   .perf_stage(perf_stage),.perf_arith_active(perf_arith_active),
+   .perf_mac_issue(perf_mac_issue),.perf_mac_lanes(perf_mac_lanes),
    .begin_valid(accepted_begin),.begin_ready(compute_begin_ready),
    .cmd_valid(cmd_valid && execute_gate),.cmd_ready(compute_cmd_ready),
    .reserve_valid(reserve_valid && execute_gate),.reserve_ready(compute_reserve_ready),

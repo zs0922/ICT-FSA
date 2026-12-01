@@ -9,7 +9,8 @@ module normalize(
  input logic [511:0] numerator,input logic [6:0] in_index,
  output logic out_valid,input logic out_ready,
  output logic [511:0] out_bits,output logic [6:0] out_index,
- output logic done,protocol_error,busy
+ output logic done,protocol_error,busy,
+ output logic [2:0] perf_class, output logic perf_arith_active
 );
  localparam IDLE=0,RECIP=1,STREAM=2,FAULT=3,PRODUCT=4,PUBLISH=5;
  logic [2:0] state;
@@ -71,6 +72,35 @@ module normalize(
  .io_numerator_13(mul_input[416+:32]),.io_factors_13(factors[13]),.io_result_13(products[13]),
  .io_numerator_14(mul_input[448+:32]),.io_factors_14(factors[14]),.io_result_14(products[14]),
  .io_numerator_15(mul_input[480+:32]),.io_factors_15(factors[15]),.io_result_15(products[15]));
+ // Output backpressure takes priority in STREAM, where an older result
+ // can coexist with a missing next input. Reset/fault have higher priority.
+ always_comb begin
+  perf_class=3'd0; perf_arith_active=1'b0;
+  if(!reset) begin
+   case(state)
+    IDLE: perf_class=begin_valid && begin_ready ? 3'd1 : 3'd0;
+    RECIP: begin
+     perf_arith_active=rows[lane];
+     perf_class=!rows[lane] ? 3'd5 : (reciprocal_valid ? 3'd1 : 3'd3);
+    end
+    STREAM: begin
+     if(out_valid && !out_ready) perf_class=3'd4;
+     else if((in_valid && in_ready) || (out_valid && out_ready)) perf_class=3'd1;
+     else if(!received_all && !in_valid) perf_class=3'd2;
+     else perf_class=3'd5;
+`ifndef FSA_NORMALIZE_PRODUCT_PIPELINE
+     perf_arith_active=in_valid && in_ready;
+`endif
+    end
+    PRODUCT: begin
+     perf_arith_active=1'b1;
+     perf_class=product_age<2 ? 3'd3 : 3'd1;
+    end
+    PUBLISH: perf_class=3'd5;
+    default: perf_class=3'd6;
+   endcase
+  end
+ end
  always_ff @(posedge clk) begin
   if(reset) begin
    state<=IDLE;product_age<=0;product_input<=0;product_index<=0;protocol_error<=0;done<=0;out_valid<=0;out_bits<=0;out_index<=0;

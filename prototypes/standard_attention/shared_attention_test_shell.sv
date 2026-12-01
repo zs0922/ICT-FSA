@@ -104,6 +104,7 @@ module shared_attention_test_shell (
    end
  end
  shared_autonomous_attention dut(
+   .perf_stage(),.perf_arith_active(),.perf_mac_issue(),.perf_mac_lanes(),
    .ar_valid(s_ar_valid),.ar_ready(s_ar_ready),.ar_address(s_ar_address),
    .ar_len(s_ar_len),.ar_size(s_ar_size),.ar_burst(s_ar_burst),.ar_id(s_ar_id),
    .r_valid(s_r_valid),.r_ready(s_r_ready),.r_data(s_r_data),

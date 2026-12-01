@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "a5fadd04cfaf90630437941c1ed93ff04a8ae9d0",
+  "branch": "codex/sa01-device-metrics",
+  "scope": "software + real RTL simulation + board elaboration; no new hardware measurements",
+  "observer_abi": "MET1/v1",
+  "counter_count": 72,
+  "dut_target_mhz": 150,
+  "apb_target_mhz": 100,
+  "counter_sha256": "302e7b10ddcc2cb18a5449a751221c5da38f668dbc4f345dfd36e6e986b56e58",
+  "package_directory": "/home/zhangsi/tmp/FSA-m1/sa01-device-metrics-package01",
+  "package_bundle_sha256": "4ea68932ca02a0210ee87657a695c20e1d8836b17b99d708741fd01705c67df1",
+  "elaboration_directory": "/tmp/fsa-nm37-attention-elaboration.7FZp8t",
+  "results": {
+    "software_observer_and_runner_mock_tests": 25,
+    "existing_mmio_backend_transport_tests": 20,
+    "counter_unit_tests": "PASS 64bit and 8bit saturation; 397 edges each",
+    "leaf_observation_tests": "PASS two normalize variants; protocol arithmetic stubs",
+    "mmio_real_arithmetic": "PASS 29 tiles/17 final jobs/2 faults",
+    "guarded_real_arithmetic": "PASS 29 tiles/17 final jobs/6 faults",
+    "packaged_legacy_control_path_metrics_not_enabled": "PASS 29 tiles/17 final jobs/6 faults",
+    "max_observed_output_absolute_error_simulated": 2.59773347e-05,
+    "nm37_structure": "PASS unchanged legacy RTL, one standard core and 256 PEs",
+    "board_metrics": "NOT RUN",
+    "new_bitstream": "NOT EXPORTED"
+  }
+}

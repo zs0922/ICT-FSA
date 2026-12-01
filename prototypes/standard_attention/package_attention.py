@@ -18,7 +18,7 @@ HANDWRITTEN = (
     "attention_shared_read.sv", "shared_autonomous_attention.sv",
     "guarded_mmio_attention.sv", "attention_control_bridge.sv",
     "axi_control_attention.sv", "attention_board_guard.sv",
-    "attention_startup_guard.sv", "attention_write_id_guard.sv", "attention_mmio.sv",
+    "attention_startup_guard.sv", "attention_write_id_guard.sv", "attention_mmio.sv", "attention_metrics.sv",
 )
 GENERATED = ("AutonomousAttentionParts.sv",)
 TOP = "axi_control_attention"

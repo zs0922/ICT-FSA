@@ -158,11 +158,32 @@ struct Bench {
   std::array<uint32_t,26>a{};a[0]=t.count*16;a[1]=vd;a[2]=fresh|(last<<1)|(p.causal<<2);a[3]=p.qb;a[4]=p.qe;a[5]=p.kb;a[6]=p.kv;uint64_t fields[]={qkAddress,valueAddress,outputAddress,0,0x100000,7};for(unsigned i=0;i<6;i++){a[7+2*i]=fields[i];a[8+2*i]=fields[i]>>32;}a[19]=++job;a[20]=91;return a;
  }
  void submit(const std::array<uint32_t,26>&a){for(unsigned i=0;i<26;i++)check(write(0x80+i*4,a[i],i%3)==0,"shadow write");check(write(12,1)==0,"START write");check(read(16)==job,"submitted id");}
+ uint64_t metric(unsigned index){check(write(0x30,index)==0,"metrics index write");check(read(0x30)==index,"metrics index readback");uint64_t lo=read(0x34),hi=read(0x38);return lo|(hi<<32);}
+ void inspect_metrics(const unsigned* before,unsigned slices,unsigned vd,bool last){
+  check(write(0x2c,2)==0,"metrics STOP");check(read(0x28)==2,"clean frozen metrics status");
+  std::array<uint64_t,72> c{};for(unsigned i=0;i<72;i++)c[i]=metric(i);
+  check(c[0]>0&&c[1]+c[2]==c[0]&&c[71]-c[70]-1==c[0],"metrics time conservation");
+  check(c[3]==1&&c[4]==1&&c[5]==0,"descriptor/done conservation");
+  check(c[6]==slices&&c[7]==slices,"QK command counting");
+  unsigned now[]={arCount,rCount,awCount,wCount,bCount};unsigned idx[]={8,9,13,14,15};
+  for(unsigned i=0;i<5;i++)check(c[idx[i]]==now[i]-before[i],"AXI counts disagree with independent bus monitor");
+  uint64_t keep=0;for(auto k:expectedKeep)keep+=__builtin_popcount(k);
+  check(c[19]==16&&c[20]==16&&c[21]==vd&&c[22]==vd&&c[23]==(last?vd:0),"stage transfer counts");
+  check(c[24]==keep&&c[25]==keep*vd&&c[26]==uint64_t(vd)*256&&c[27]==uint64_t(vd)*16,"PV useful lanes / issued slots");
+  for(unsigned u=0;u<4;u++){uint64_t sum=0;for(unsigned cl=0;cl<7;cl++)sum+=c[28+u*7+cl];check(sum==c[0],"exclusive stage class conservation");check(c[56+u]<=c[0],"arithmetic residency bounds");}
+  for(unsigned i=60;i<70;i++)check(c[i]==UINT64_MAX||(c[i]>=1&&c[i]<=c[0]),"timestamp bounds");
+  check(c[31]>0&&c[38]>0&&c[45]>0,"fixed pipeline feedback waits must be observed");
+  check(c[11]>0,"injected read response gaps must be observed");
+  for(unsigned i=0;i<12;i++)step();check(metric(0)==c[0],"frozen snapshot mutated");
+  FILE*f=std::fopen("metrics-simulated.jsonl","a");check(f,"metrics evidence file");
+  std::fprintf(f,"{\"evidence\":\"Verilator RTL simulation, not board\",\"job_id\":%u,\"head_dim\":%u,\"value_dim\":%u,\"last_tile\":%s,\"values\":[",job,slices*16,vd,last?"true":"false");
+  for(unsigned i=0;i<72;i++)std::fprintf(f,"%s%llu",i?",":"",(unsigned long long)c[i]);std::fprintf(f,"]}\n");std::fclose(f);
+ }
  void finish(){unsigned st=0,guard=0;do{st=read(8);check(!(st&8),"unexpected hardware error STATUS");check(++guard<30000,"STATUS completion timeout");}while(!(st&4));check((st&15)==4&&read(20)==job,"completion STATUS/id");check(lastTile?doneW==valueDim*2:doneW==0,"completion before output write responses");if(lastTile){jobs++;if(jobs==1){FILE*f=std::fopen("attention-output.bin","wb");check(f,"output dump");for(unsigned i=0;i<valueDim*16;i++){uint32_t x=mem[outputAddress+i*4];unsigned char b[4]={uint8_t(x),uint8_t(x>>8),uint8_t(x>>16),uint8_t(x>>24)};std::fwrite(b,1,4,f);}std::fclose(f);f=std::fopen("attention-expected.bin","wb");check(f,"oracle dump");for(auto&r:expectedOut)for(auto x:r){unsigned char b[4]={uint8_t(x),uint8_t(x>>8),uint8_t(x>>16),uint8_t(x>>24)};std::fwrite(b,1,4,f);}std::fclose(f);}}
   histNum=nextNum;histIdealNum=nextIdealNum;histMax=nextMax;histDen=nextDen;histValid=nextValid;idealDen=nextIdeal;tiles++;check(write(12,2)==0&&read(8)==0,"completion ACK");
  }
 };
-int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO capability");auto run=[&](Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){b.submit(b.prepare(t,p,fresh,last,vd,seed));b.finish();};
+int main(){Bench b;b.reset();b.check(b.read(0)==0x53413031&&b.read(4)==1,"MMIO capability");auto run=[&](Tile&t,Desc p,bool fresh,bool last,unsigned vd,unsigned seed){unsigned before[]={b.arCount,b.rCount,b.awCount,b.wCount,b.bCount};b.check(b.write(0x2c,1)==0,"metrics START");b.submit(b.prepare(t,p,fresh,last,vd,seed));b.finish();b.inspect_metrics(before,t.count,vd,last);};
  {Tile t=make_tile(1,11);run(t,{0,16,0,16,false},true,true,16,3);}
  for(unsigned count:{1u,4u,8u})for(bool causal:{false,true}){Tile t=make_tile(count,11);run(t,{7,12,0,9,causal},true,true,count*16,3);}
  {Tile t=make_tile(4,15);run(t,{0,16,0,16,false},true,true,16,2);}

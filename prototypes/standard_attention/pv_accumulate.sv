@@ -15,7 +15,9 @@ module pv_accumulate (
  input logic [511:0] value_bits, input logic [7:0] value_index,
  output logic out_valid, input logic out_ready,
  output logic [511:0] out_bits, output logic [7:0] out_index,
- output logic tile_done,protocol_error
+ output logic tile_done,protocol_error,
+ output logic [2:0] perf_class, output logic perf_arith_active,
+ output logic perf_mac_issue, output logic [4:0] perf_mac_lanes
 );
  typedef enum logic [2:0] {IDLE,WEIGHTS,VALUES,SCALE,ACCUM,EMIT,FAULT,PREFETCH} state_t;
  state_t state;
@@ -92,6 +94,31 @@ module pv_accumulate (
      // tiny nonzero FMA result to signed zero. This is legal for PV; reject
      // nonfinite/subnormal outputs, not a valid zero with underflow indication.
      if(!valid_number(result[lane])) bad_result=1;
+   end
+ end
+ // Only the phase-0 ACCUM launch counts as a PV MAC issue. The keep
+ // mask counts semantically enabled lanes, including valid zero operands.
+ always_comb begin
+   perf_class=3'd0; perf_arith_active=1'b0;
+   perf_mac_issue=1'b0; perf_mac_lanes=5'd0;
+   if(!reset) begin
+     case(state)
+       IDLE: perf_class=begin_valid && begin_ready ? 3'd1 : 3'd0;
+       WEIGHTS: perf_class=weight_valid ? 3'd1 : 3'd2;
+       VALUES: perf_class=value_valid ? 3'd1 : 3'd2;
+       SCALE, ACCUM: begin
+         perf_arith_active=1'b1;
+         perf_class=(phase==0 || phase==3 || phase==4) ? 3'd1 : 3'd3;
+         if(state==ACCUM && phase==0) begin
+           perf_mac_issue=1'b1;
+           for(integer lane=0;lane<16;lane++)
+             perf_mac_lanes=perf_mac_lanes+{4'd0,(rows[lane] && keeps[key_index][lane])};
+         end
+       end
+       PREFETCH: perf_class=3'd5;
+       EMIT: perf_class=out_ready ? 3'd1 : 3'd4;
+       default: perf_class=3'd6;
+     endcase
    end
  end
  always_ff @(posedge clk) begin
