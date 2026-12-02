@@ -38,10 +38,12 @@ foreach {stem expected} {
    if {[reset_leaf_driver $cell I] ne "${base}/$parent/Q"} {error "Reset buffer input mismatch: $cell"}
    set enable_driver [reset_leaf_driver $cell CE]
    if {[get_property REF_NAME [get_cells -of_objects $enable_driver]] ne "VCC"} {error "Reset buffer enable not constant one: $cell"}
-   foreach prop {IS_I_INVERTED IS_CE_INVERTED} {
-    set value [string tolower [get_property $prop $cell]]
-    if {$value ni {0 false 1'b0}} {error "Inverted/unknown reset buffer: $cell $prop=$value"}
-    puts "RESET_BUFFER_PROPERTY_PASS: $cell $prop=$value"
+   if {[get_property CE_TYPE $cell] ne "ASYNC"} {error "Unexpected reset buffer CE_TYPE: $cell"}
+   # Routed netlists expose inversion on pins, not cell HDL parameters.
+   foreach pin {I CE} {
+    set value [get_property IS_INVERTED [get_pins $cell/$pin]]
+    if {$value ne "0"} {error "Inverted/unknown reset buffer pin: $cell/$pin IS_INVERTED=$value"}
+    puts "RESET_BUFFER_PROPERTY_PASS: $cell/$pin IS_INVERTED=$value"
    }
    puts "RESET_BUFFER_PASS: $cell input=${base}/$parent/Q CE=VCC noninverting"
    incr reset_buffer_count
