@@ -1,0 +1,61 @@
+# MET1 复位实现修复与并行分析准备
+
+本轮保持 PE、算术、150/100MHz 时钟和复位释放级数不变；不覆盖第一轮输出，
+不将 APB/DUT 时钟划为异步，不新增 false path，不自动烧录。
+
+## 诊断纠正
+
+第一轮的四个 recovery 违例不能全部归为跨 SLR 高扇出：
+
+| 路径 | 实际网表位置/扇出 | 第一轮 slack |
+|---|---|---:|
+| APB catcher → HBM axiResetSync 三个 CLR | X27Y57 → X9Y57，同 SLR；两段扇出2/3 | −0.513ns |
+| deglitched reset → DUT catcher 副本 CLR | X119Y156 → X123Y266，跨 SLR；扇出104 | −0.117ns |
+
+布线延迟占比高并不自动等于几何距离长。必须结合最小延迟/removal、时钟偏斜和
+实际布局判断；不能直接缩短路径而不检查 removal。独立只读诊断报告保留在
+`/tmp/met1-reset-diagnose-20261202-01`。合并 min 报告的200条上限主要覆盖
+Wrangler 路径，不能据此代替 HBM 三个端点的独立检查。
+定向报告 `/tmp/met1-hbm-reset-only-01` 已确认这三个端点的 removal 最差
+为 +0.246ns（Slow；数据2.293ns），Fast为 +0.351ns；与Wrangler的 +0.026ns
+不是同一条路径。Recovery仍为 −0.513ns。
+
+## 最小候选
+
+原脚本仅标注 XDMA catcher。新脚本先验证 DUT/APB/XDMA 三条链各3个 FDCE、
+接收时钟、C/CLR/CE 共网、2→1→0连接和常量输入，并对综合已生成的末级副本
+逐个验证 INIT/C/CLR/CE/D 与原末级等价，再统一标记 ASYNC_REG。
+验证失败时不写属性。没有修改逻辑、延迟、时钟或时序例外。
+
+`verify_reset_annotation.tcl` 在实际 post_synth DCP 上检查修改前后单元数、
+精确连接和 timing XDC 命令保持不变。这只能验证属性修改边界；是否改善时序必须
+由新的完整综合、布局布线证明，不能把属性验证当作物理通过。
+
+## 启动回归
+
+本轮复用已接受且哈希核验的生成 RTL，独立重新编译执行以下回归：
+
+| 回归 | 结果 | 独立输出 |
+|---|---|---|
+| HBM startup | PASS，27 scenarios / 36,315 checks | `/tmp/fsa-generated-hbm-startup.nDVObw` |
+| ResetWrangler | PASS，6 episodes / 901,090 checks | `/tmp/fsa-generated-reset-wrangler.LY8zeE` |
+| PCIe reset qualification | PASS，4 episodes / 55,134 checks | `/tmp/fsa-generated-pcie-reset.0kJ7SY` |
+
+覆盖停钟、复位重叠、中断释放、冷启动恢复等数字行为；不是亚稳态或板级恢复证明。
+本轮仅修改 post-synthesis 属性，因此复用相同 elaboration 是有意的物理 A/B；
+新的实现仍从供应商 IP、综合、布局和布线开始，不复用旧 routed DCP。
+
+## 并行任务与评价边界
+
+- [P1主机测量](p1-host-measurement.md)：9项离线测试通过；原 MET1 client 的30项测试也通过。
+  记录原轮询读数、真实 sleep 次数和外层总计时，未进行新板测。
+- [P2/P3接口与验收合同](p2-p3-experiment-contract.md)：批量 descriptor、KV驻留、
+  feature交错、提前倒数和GQA分别验收，不能混报收益。
+- 比较表须同时保留源码/bit、精度、形状、频率、资源、冷/热、完整计时边界；
+  模型指标包括模型名、输入/输出token、TTFT、decode tokens/s、含prefill tokens/s。
+- 主机 wait 不等于设备算术时间；设备各阶段可重叠，不能简单相加。
+- P0通过前没有新板级 bubble、吞吐或加速比；新镜像必须经过用户烧录确认后再测量。
+
+[P3周期调度模型](../../prototypes/standard_attention/experiments/README.md)已通过5项测试；
+它只分析理想端口下的feature交错，不是RTL实现或新性能数据。原MET1 feedback分类
+只包含phase1/2，不能拿模型中所有未发射周期代替这个计数器。
