@@ -3,14 +3,14 @@
 # post_synth checkpoints need timing propagation before clock-pin queries.
 update_timing
 set reset_chain_specs {
- {nodeOut_reset_catcher clk_out1_harnessSysPLL}
- {nodeOut_reset_catcher_1 clk_out2_harnessSysPLL}
- {nodeOut_reset_catcher_2 _pcie_io_clocks_axi_aclk}
+ {nodeOut_reset_catcher clk_out1_harnessSysPLL harnessSysPLL/clk_out1}
+ {nodeOut_reset_catcher_1 clk_out2_harnessSysPLL harnessSysPLL/clk_out2}
+ {nodeOut_reset_catcher_2 _pcie_io_clocks_axi_aclk pcie/blackbox/axi_aclk}
 }
 set reset_chain_cells {}
 set reset_chain_seen_clocks {}
 foreach spec $reset_chain_specs {
- lassign $spec catcher expected_clock
+ lassign $spec catcher expected_clock expected_pin
  set base wrangler/$catcher/io_sync_reset_chain/output_chain
  set chain {}
  foreach index {0 1 2} {
@@ -51,9 +51,19 @@ foreach spec $reset_chain_specs {
  if {$first_d ne $first_ce} {error "First stage does not share constant enable: $base"}
  set drivers [get_cells -of_objects [get_pins -of_objects $first_d -filter {DIRECTION == OUT}]]
  if {[llength $drivers] != 1 || [get_property REF_NAME $drivers] ne "VCC"} {error "Reset input is not constant one: $base"}
+ set endpoint [get_pins -quiet $expected_pin]
+ if {[llength $endpoint] != 1} {error "Missing exact domain output $expected_pin"}
+ set expected_nets [lsort [get_nets -segments -of_objects $endpoint]]
+ set actual_nets [lsort [get_nets -segments -of_objects [get_pins ${base}/sync_0_reg/C]]]
+ if {![llength $actual_nets] || $actual_nets ne $expected_nets} {error "Clock connectivity does not match exact domain output: $base -> $expected_pin"}
+ set clock_driver [get_pins -leaf -of_objects $actual_nets -filter {DIRECTION == OUT}]
+ if {[llength $clock_driver] != 1} {error "Ambiguous leaf clock driver: $base $clock_driver"}
  set clocks [get_clocks -quiet -of_objects [get_pins ${base}/sync_0_reg/C]]
- if {[llength $clocks] != 1 || [get_property NAME $clocks] ne $expected_clock} {error "Unexpected receiving clock for $base: $clocks; expected $expected_clock"}
- lappend reset_chain_seen_clocks [get_property NAME $clocks]
+ if {[llength $clocks] && ([llength $clocks] != 1 || [get_property NAME $clocks] ne $expected_clock)} {error "Unexpected receiving clock for $base: $clocks; expected $expected_clock"}
+ # Reopened post_synth DCP can retain deferred top-level XDC without active
+ # primary clock objects. Exact connected domain outputs are checked above;
+ # timing-clock identity remains mandatory in the implemented design audit.
+ lappend reset_chain_seen_clocks $clock_driver
  set clr_net [get_nets -of_objects [get_pins ${base}/sync_0_reg/CLR]]
  set clr_drivers [get_pins -of_objects $clr_net -filter {DIRECTION == OUT}]
  set source_clocks {}
@@ -64,7 +74,7 @@ foreach spec $reset_chain_specs {
    }
   }
  }
- puts "VERIFIED_RESET_CHAIN: base=$base stages=3 receive_clock=$clocks assertion_driver=$clr_drivers source_clocks=[lsort -unique $source_clocks]"
+ puts "VERIFIED_RESET_CHAIN: base=$base stages=3 expected_clock=$expected_clock active_clock=$clocks domain_output=$expected_pin leaf_clock_driver=$clock_driver assertion_driver=$clr_drivers source_clocks=[lsort -unique $source_clocks]"
  puts "VERIFIED_RESET_REPLICAS: base=$base count=[llength $replicas] cells=$replicas"
  set reset_chain_cells [concat $reset_chain_cells $chain $replicas]
 }

@@ -59,3 +59,33 @@ Wrangler 路径，不能据此代替 HBM 三个端点的独立检查。
 [P3周期调度模型](../../prototypes/standard_attention/experiments/README.md)已通过5项测试；
 它只分析理想端口下的feature交错，不是RTL实现或新性能数据。原MET1 feedback分类
 只包含phase1/2，不能拿模型中所有未发射周期代替这个计数器。
+
+## 属性验收与运行记录
+
+实际综合网表验证通过：9个原始级 + 6个DUT末级综合副本，共15个FDCE。
+[原始结果与前后时序约束](evidence/met1-reset-annotation-20261202/result.txt)已归档。
+独立重新打开的 post_synth DCP 没有激活DUT/APB主时钟对象，不能把它当作完整时序检查。
+注解脚本以精确PLL/XDMA输出pin与C pin的全层级net-segments相等验证实体连接；
+若时钟对象已激活，仍强制名字匹配。新的routed审查则必须9级全部具有正确实际clock，
+不允许缺失。这个阶段区别没有添加任何时序约束，也没有改变复位逻辑。
+
+冻结完整实现：`/tmp/fsa-nm37-standard-implementation.QhXNqj`；驱动记录
+`/tmp/fsa-frozen-implementation-launch.itco5zy7`，冻结于提交`25b3187e`。
+此run保留更严格的活动clock检查，尚未修改其输入。若当前综合上下文不能提供clock，
+它会明确失败，不能换掉冻结脚本继续冒充同一运行。当前尚未完成物理验收或导出。
+
+PV独立RTL实验已经完成，详见[原始结果](evidence/pv-feature-interleave-20261202/controlled-cycles.csv)。
+同输入、always-valid/ready、BEGIN到末输出握手（包含首尾）的周期为：
+
+| dv | 原PV | 1上下文候选 | 4上下文候选 |
+|---|---:|---:|---:|
+| 16 | 1425 | 1441 | 421 |
+| 64 | 5649 | 5713 | 1633 |
+| 128 | 11281 | 11409 | 3249 |
+
+fresh/continuation均一致，随机背压和故障测试另行保留。原版/N1/N4在100个合法tile、
+42752个输出word上各自通过独立oracle逐字比较。N4确有相邻拍MAC发射。
+候选尚未加入MET1，也没有整核、板测或模型加速结论；需要资源/端口和最终PnR验收。
+
+同一交互网表在真实约束激活后，`audit_reset_domains.tcl`已实际通过9级+6副本
+的强时钟/ASYNC_REG检查；未新建或放宽时钟约束。诊断完整日志已归档。

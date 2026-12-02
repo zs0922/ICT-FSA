@@ -1,0 +1,12 @@
+{
+  "kind": "post_synth_property_and_old_routed_diagnosis_not_new_timing_pass",
+  "checkpoint": "/tmp/fsa-nm37-standard-implementation.BSEXE4/design/obj/post_synth.dcp",
+  "property_test": "/tmp/met1-reset-annotation-verify05",
+  "files": {
+    "hbm-reset_max.txt": "bbb2d2b990af53d7621dd3269d7e90f0bd39850a3d8084a88268625ed24ad98a",
+    "result.txt": "0774fe8f78a2e7185e938bacc18ef20d54ae594a03ac315453afb2e37f8d00c5",
+    "hbm-reset_min.txt": "ba2b5dcd8034d3818dc3c395f16af3db2587392c86e76565d25f3bd355cdce19",
+    "before-timing.xdc": "fd79af0a617a3de5507a55e3d8512b66c4034af1a6fb9e29fc6a94f21232379d",
+    "after-timing.xdc": "55fe70fac8b488b68790eaf7f72ffc55e2a71293b24b9cc1ec329ea10ca7169d"
+  }
+}

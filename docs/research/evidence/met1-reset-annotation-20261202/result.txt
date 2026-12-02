@@ -1,0 +1,18 @@
+PASS: 15 FDCE properties verified (nine canonical stages plus equivalent final-stage replicas); exact connectivity and cell count unchanged; timing XDC commands unchanged.
+checkpoint=/tmp/fsa-nm37-standard-implementation.BSEXE4/design/obj/post_synth.dcp
+source=/home/zhangsi/tmp/FSA-m1/sa01-device-metrics/prototypes/standard_attention/annotate_reset_chain.tcl
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__0 ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__1 ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__2 ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3 ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__4 ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_2_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_1_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_2_reg ASYNC_REG=1 receiver=
+wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg ASYNC_REG=1 receiver=_pcie_io_clocks_axi_aclk
+wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg ASYNC_REG=1 receiver=_pcie_io_clocks_axi_aclk
+wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg ASYNC_REG=1 receiver=_pcie_io_clocks_axi_aclk
