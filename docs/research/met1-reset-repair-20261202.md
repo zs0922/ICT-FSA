@@ -100,3 +100,17 @@ fresh/continuation均一致，随机背压和故障测试另行保留。原版/N
 只有目录中的`experiment.json`状态为`exported`且`SHA256SUMS`通过，才代表导出成功。
 只有`launch.json`或等待进程存在不代表已有bit。失败保留`error.log`，不发布成功manifest。
 日志：`/tmp/met1-export-20261202-attempt01.log`。不会自动烧录，也未做新板测。
+
+## 完整实现通过与导出脚本修正
+
+QhXNqj于2026-12-02 04:27 UTC完成，exit=0。WNS +0.020ns、WHS +0.010ns，
+setup/hold/pulse失败数均0；553850条可布线网络全部完成，route errors=0。
+整板387071 LUT、138179 FF、514 DSP、60 RAMB36。原始报告归档于
+[evidence/met1-routed-20261202](evidence/met1-routed-20261202)。
+
+首次export attempt01在reset审查失败，未生成bit。实际网表查询发现
+`sync_0_reg_rep__3_bufg_place`类型为BUFGCE，但IS_SEQUENTIAL也为1，
+原审查把它误认为额外FDCE副本。15个FDCE的type/INIT/ASYNC及叶级输入驱动
+已读取；6个末级副本C/CLR/CE/D与原末级一致。修正审查将BUFGCE单独验证
+（精确命名、FDCE Q输入、VCC使能、无反相），同时加强FDCE输入驱动检查。
+不修改DCP、RTL或时序约束；attempt01全部保留。attempt02将重新执行实际检查后导出。

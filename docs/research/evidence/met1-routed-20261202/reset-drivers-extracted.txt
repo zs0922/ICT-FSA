@@ -1,0 +1,80 @@
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__0 REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__1 REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__2 REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3 REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place REF=BUFGCE INIT= ASYNC=
+PIN C DRIVERS=
+PIN CLR DRIVERS=
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__4 REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_2_reg/Q
+CELL wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_2_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout1_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/VCC/P
+CELL wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout2_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_1_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout2_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_2_reg/Q
+CELL wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_2_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=harnessSysPLL/inst/clkout2_buf/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/VCC/P
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg/Q
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg/Q
+CELL wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg REF=FDCE INIT=1'b0 ASYNC=1
+PIN C DRIVERS=pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/phy_clk_i/bufg_gt_userclk/O
+PIN CLR DRIVERS=wrangler/deglitched_deglitch/reg_0_reg/Q
+PIN CE DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
+PIN D DRIVERS=wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/VCC/P
