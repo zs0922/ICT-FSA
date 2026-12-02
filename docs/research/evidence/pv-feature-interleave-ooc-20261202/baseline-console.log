@@ -1,0 +1,578 @@
+
+****** Vivado v2020.2_AR75986 (64-bit)
+  **** SW Build 3064766 on Wed Nov 18 09:12:47 MST 2020
+  **** IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/zhangsi/.Xilinx/Vivado/2020.2/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source /tmp/fsa-pv-ooc.noipksux/inputs/synth_pv_ooc.tcl
+# set inputs [file normalize [lindex $argv 0]]
+# set variant [lindex $argv 1]
+# set out [file normalize [lindex $argv 2]]
+# file mkdir $out
+# set_param general.maxThreads 4
+# set part xcvu37p_CIV-fsvh2892-2L-e
+# create_project -in_memory -part $part
+# read_verilog -sv [file join $inputs PVArithmetic.sv]
+# if {$variant eq "baseline"} {
+#   set top pv_accumulate
+#   read_verilog -sv [file join $inputs pv_accumulate.sv]
+# } elseif {$variant eq "n4"} {
+#   set top pv_accumulate_interleaved
+#   read_verilog -sv [file join $inputs pv_accumulate_interleaved.sv]
+# } else {error "unknown variant"}
+# read_xdc [file join $inputs clock.xdc]
+# synth_design -mode out_of_context -top $top -part $part -flatten_hierarchy rebuilt
+Command: synth_design -mode out_of_context -top pv_accumulate -part xcvu37p_CIV-fsvh2892-2L-e -flatten_hierarchy rebuilt
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu37p_CIV'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu37p_CIV'
+INFO: [Device 21-403] Loading part xcvu37p_CIV-fsvh2892-2L-e
+WARNING: [Device 21-425] Part: xcvu37p_c is not listed in special parts list.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 81
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 3129.523 ; gain = 173.719 ; free physical = 277252 ; free virtual = 360257
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'pv_accumulate' [/tmp/fsa-pv-ooc.noipksux/inputs/pv_accumulate.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'PVArithmetic' [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:382]
+INFO: [Synth 8-6157] synthesizing module 'RawFloat_FMA' [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:71]
+INFO: [Synth 8-6157] synthesizing module 'ShiftRightJam' [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'ShiftRightJam' (1#1) [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'RawFloat_FMA' (2#1) [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:71]
+INFO: [Synth 8-6155] done synthesizing module 'PVArithmetic' (3#1) [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:382]
+INFO: [Synth 8-6155] done synthesizing module 'pv_accumulate' (4#1) [/tmp/fsa-pv-ooc.noipksux/inputs/pv_accumulate.sv:6]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 3225.461 ; gain = 269.656 ; free physical = 277141 ; free virtual = 360148
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 3243.273 ; gain = 287.469 ; free physical = 277151 ; free virtual = 360158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 3243.273 ; gain = 287.469 ; free physical = 277151 ; free virtual = 360158
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3243.273 ; gain = 0.000 ; free physical = 277158 ; free virtual = 360164
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/fsa-pv-ooc.noipksux/inputs/clock.xdc]
+Finished Parsing XDC File [/tmp/fsa-pv-ooc.noipksux/inputs/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3431.633 ; gain = 0.000 ; free physical = 277129 ; free virtual = 360136
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3431.633 ; gain = 0.000 ; free physical = 277126 ; free virtual = 360132
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 3431.633 ; gain = 475.828 ; free physical = 277244 ; free virtual = 360251
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvu37p_CIV-fsvh2892-2L-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 3431.633 ; gain = 475.828 ; free physical = 277244 ; free virtual = 360251
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 3431.633 ; gain = 475.828 ; free physical = 277244 ; free virtual = 360251
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6904] The RAM "pv_accumulate/keeps_reg" of size (depth=16 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "pv_accumulate/weights_reg" of size (depth=16 x width=512) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 3431.633 ; gain = 475.828 ; free physical = 277276 ; free virtual = 360284
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   76 Bit       Adders := 16    
+	   3 Input   75 Bit       Adders := 16    
+	   2 Input   24 Bit       Adders := 16    
+	   3 Input   12 Bit       Adders := 16    
+	   2 Input   12 Bit       Adders := 16    
+	   2 Input   11 Bit       Adders := 16    
+	   3 Input   11 Bit       Adders := 16    
+	   2 Input   10 Bit       Adders := 16    
+	   2 Input    9 Bit       Adders := 64    
+	   2 Input    8 Bit       Adders := 19    
+	  16 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 32    
++---Registers : 
+	              512 Bit    Registers := 4     
+	               75 Bit    Registers := 16    
+	               74 Bit    Registers := 16    
+	               48 Bit    Registers := 32    
+	               32 Bit    Registers := 64    
+	               16 Bit    Registers := 2     
+	               12 Bit    Registers := 32    
+	               11 Bit    Registers := 32    
+	               10 Bit    Registers := 32    
+	                9 Bit    Registers := 32    
+	                8 Bit    Registers := 3     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                1 Bit    Registers := 341   
++---RAMs : 
+	              64K Bit	(128 X 512 bit)          RAMs := 2     
+	               8K Bit	(16 X 512 bit)          RAMs := 1     
+	              256 Bit	(16 X 16 bit)          RAMs := 1     
++---Muxes : 
+	  13 Input  512 Bit        Muxes := 4     
+	   2 Input  512 Bit        Muxes := 3     
+	   2 Input  480 Bit        Muxes := 1     
+	   2 Input   76 Bit        Muxes := 48    
+	   2 Input   75 Bit        Muxes := 16    
+	   2 Input   74 Bit        Muxes := 144   
+	   2 Input   32 Bit        Muxes := 80    
+	   3 Input   32 Bit        Muxes := 16    
+	   2 Input   26 Bit        Muxes := 16    
+	   2 Input   24 Bit        Muxes := 16    
+	   2 Input   23 Bit        Muxes := 32    
+	   2 Input   11 Bit        Muxes := 16    
+	   2 Input    8 Bit        Muxes := 32    
+	   8 Input    8 Bit        Muxes := 2     
+	  50 Input    6 Bit        Muxes := 16    
+	   2 Input    5 Bit        Muxes := 2     
+	   7 Input    5 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 6     
+	   3 Input    3 Bit        Muxes := 2     
+	   3 Input    2 Bit        Muxes := 16    
+	   2 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 205   
+	  13 Input    1 Bit        Muxes := 1     
+	   8 Input    1 Bit        Muxes := 13    
+	   4 Input    1 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 18    
+	   7 Input    1 Bit        Muxes := 2     
+	  17 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 9024 (col length:94)
+BRAMs: 4032 (col length: RAMB18 288 RAMB36 144)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__6 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__5 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__4 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__1 is either unconnected or has no load
+INFO: [Synth 8-6851] RAM (bank0_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+INFO: [Synth 8-6851] RAM (bank1_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+INFO: [Synth 8-6851] RAM (bank1_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+INFO: [Synth 8-6904] The RAM "pv_accumulate__GB1/weights_reg" of size (depth=16 x width=512) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__7 is either unconnected or has no load
+INFO: [Synth 8-6904] The RAM "pv_accumulate__GB1/weights_reg" of size (depth=16 x width=512) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-3886] merging instance 'key_index_reg_rep[0]' (FDRE) to 'key_index_reg[0]'
+INFO: [Synth 8-3886] merging instance 'key_index_reg_rep[1]' (FDRE) to 'key_index_reg[1]'
+INFO: [Synth 8-3886] merging instance 'key_index_reg_rep[2]' (FDRE) to 'key_index_reg[2]'
+INFO: [Synth 8-3886] merging instance 'key_index_reg_rep[3]' (FDRE) to 'key_index_reg[3]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[0]' (FDRE) to 'emit_index_reg[0]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[1]' (FDRE) to 'emit_index_reg[1]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[2]' (FDRE) to 'emit_index_reg[2]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[3]' (FDRE) to 'emit_index_reg[3]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[4]' (FDRE) to 'emit_index_reg[4]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[5]' (FDRE) to 'emit_index_reg[5]'
+INFO: [Synth 8-3886] merging instance 'emit_index_reg_rep[6]' (FDRE) to 'emit_index_reg[6]'
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__9 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__8 is either unconnected or has no load
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '31' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+WARNING: [Synth 8-3936] Found unconnected internal register 'prodMantissa_reg' and it is trimmed from '48' to '17' bits. [/tmp/fsa-pv-ooc.noipksux/inputs/PVArithmetic.sv:266]
+DSP Report: Generating DSP prodMantissa0, operation Mode is: A*B.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa0.
+DSP Report: Generating DSP prodMantissa_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register prodMantissa_reg is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+DSP Report: operator prodMantissa0 is absorbed into DSP prodMantissa_reg.
+INFO: [Synth 8-6904] The RAM "pv_accumulate__GB4/keeps_reg" of size (depth=16 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__15 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port reset in module PVArithmetic__14 is either unconnected or has no load
+INFO: [Synth 8-6904] The RAM "pv_accumulate__GB4/keeps_reg" of size (depth=16 x width=16) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:01:14 . Memory (MB): peak = 3435.555 ; gain = 479.750 ; free physical = 268649 ; free virtual = 351695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping	Report (see note below)
++-------------------+-------------+-----------+----------------------+------------------+
+|Module Name        | RTL Object  | Inference | Size (Depth x Width) | Primitives       | 
++-------------------+-------------+-----------+----------------------+------------------+
+|pv_accumulate__GB0 | bank0_reg   | Implied   | 128 x 512            | RAM128X1D x 512	 | 
+|pv_accumulate__GB0 | bank1_reg   | Implied   | 128 x 512            | RAM128X1D x 512	 | 
+|pv_accumulate__GB1 | weights_reg | Implied   | 16 x 512             | RAM32M16 x 37	   | 
+|pv_accumulate__GB4 | keeps_reg   | Implied   | 16 x 16              | RAM32M16 x 2	    | 
++-------------------+-------------+-----------+----------------------+------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping	Report (see note below)
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name  | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|RawFloat_FMA | A*B            | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|RawFloat_FMA | (PCIN>>17)+A*B | 25     | 8      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:47 ; elapsed = 00:01:37 . Memory (MB): peak = 3735.797 ; gain = 779.992 ; free physical = 268592 ; free virtual = 351652
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:16 ; elapsed = 00:02:07 . Memory (MB): peak = 4170.008 ; gain = 1214.203 ; free physical = 268884 ; free virtual = 351946
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping	Report
++-------------------+-------------+-----------+----------------------+------------------+
+|Module Name        | RTL Object  | Inference | Size (Depth x Width) | Primitives       | 
++-------------------+-------------+-----------+----------------------+------------------+
+|pv_accumulate__GB4 | keeps_reg   | Implied   | 16 x 16              | RAM32M16 x 2	    | 
+|pv_accumulate__GB0 | bank0_reg   | Implied   | 128 x 512            | RAM128X1D x 512	 | 
+|pv_accumulate__GB0 | bank1_reg   | Implied   | 128 x 512            | RAM128X1D x 512	 | 
+|pv_accumulate__GB1 | weights_reg | Implied   | 16 x 512             | RAM32M16 x 37	   | 
++-------------------+-------------+-----------+----------------------+------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:25 ; elapsed = 00:02:43 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 266747 ; free virtual = 349813
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:29 ; elapsed = 00:02:46 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 266784 ; free virtual = 349905
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:29 ; elapsed = 00:02:46 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 266784 ; free virtual = 349905
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:32 ; elapsed = 00:02:49 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 267124 ; free virtual = 350215
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:32 ; elapsed = 00:02:49 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 267122 ; free virtual = 350213
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:33 ; elapsed = 00:02:50 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 267122 ; free virtual = 350213
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:33 ; elapsed = 00:02:50 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 267122 ; free virtual = 350213
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |CARRY8          |   544|
+|2     |DSP_ALU         |    32|
+|3     |DSP_A_B_DATA    |    32|
+|5     |DSP_C_DATA      |    32|
+|6     |DSP_MULTIPLIER  |    32|
+|7     |DSP_M_DATA      |    32|
+|8     |DSP_OUTPUT      |    32|
+|10    |DSP_PREADD      |    32|
+|11    |DSP_PREADD_DATA |    32|
+|12    |LUT1            |   182|
+|13    |LUT2            |  3481|
+|14    |LUT3            |  4963|
+|15    |LUT4            |  3455|
+|16    |LUT5            |  6010|
+|17    |LUT6            |  7237|
+|18    |MUXF7           |    75|
+|19    |MUXF8           |    32|
+|20    |RAM128X1D       |  1024|
+|21    |RAM32M16        |    39|
+|22    |FDRE            |  8883|
+|23    |FDSE            |    51|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:33 ; elapsed = 00:02:50 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 267133 ; free virtual = 350224
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 45 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:30 ; elapsed = 00:02:45 . Memory (MB): peak = 4181.934 ; gain = 1037.770 ; free physical = 276299 ; free virtual = 359390
+Synthesis Optimization Complete : Time (s): cpu = 00:01:36 ; elapsed = 00:02:52 . Memory (MB): peak = 4181.934 ; gain = 1226.129 ; free physical = 276305 ; free virtual = 359392
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.17 . Memory (MB): peak = 4181.934 ; gain = 0.000 ; free physical = 276301 ; free virtual = 359387
+INFO: [Netlist 29-17] Analyzing 1746 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/fsa-pv-ooc.noipksux/inputs/clock.xdc]
+Finished Parsing XDC File [/tmp/fsa-pv-ooc.noipksux/inputs/clock.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4194.020 ; gain = 0.000 ; free physical = 276324 ; free virtual = 359410
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1095 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 32 instances
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 1024 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 39 instances
+
+INFO: [Common 17-83] Releasing license: Synthesis
+43 Infos, 46 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:51 ; elapsed = 00:03:14 . Memory (MB): peak = 4194.020 ; gain = 1855.605 ; free physical = 276433 ; free virtual = 359520
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+# report_utilization -file [file join $out utilization.txt]
+# report_utilization -hierarchical -file [file join $out utilization-hier.txt]
+# report_timing_summary -file [file join $out timing-synth.txt]
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 4811.031 ; gain = 617.012 ; free physical = 275943 ; free virtual = 359030
+# set f [open [file join $out memory-cells.tsv] w]
+# puts $f "name\tref_name"
+# foreach c [get_cells -hier -filter {REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
+#  puts $f "$c\t[get_property REF_NAME $c]"
+# }
+# close $f
+# write_checkpoint -force [file join $out synthesized.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+INFO: [Common 17-1381] The checkpoint '/tmp/fsa-pv-ooc.noipksux/baseline/synthesized.dcp' has been generated.
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 03:17:26 2026...

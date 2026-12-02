@@ -1,0 +1,11 @@
+{
+  "kind": "OOC synthesis, not routed",
+  "part": "xcvu37p_CIV-fsvh2892-2L-e",
+  "clock_ns": 6.667,
+  "source_paths": [
+    "/tmp/fsa-pv-interleaved.WEYKsO/rtl/PVArithmetic.sv",
+    "/home/zhangsi/tmp/FSA-m1/sa01-device-metrics/prototypes/standard_attention/pv_accumulate.sv",
+    "/home/zhangsi/tmp/FSA-m1/sa01-device-metrics/prototypes/standard_attention/experiments/pv_accumulate_interleaved.sv",
+    "/home/zhangsi/tmp/FSA-m1/sa01-device-metrics/prototypes/standard_attention/experiments/synth_pv_ooc.tcl"
+  ]
+}

@@ -1,0 +1,63 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.2_AR75986 (lin64) Build 3064766 Wed Nov 18 09:12:47 MST 2020
+| Date         : Wed Dec  2 03:17:04 2026
+| Host         : server48 running 64-bit Ubuntu 24.04.3 LTS
+| Command      : report_utilization -hierarchical -file /tmp/fsa-pv-ooc.noipksux/baseline/utilization-hier.txt
+| Design       : pv_accumulate
+| Device       : xcvu37p_CIVfsvh2892-2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+-----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|         Instance        |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------+-----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| pv_accumulate           |           (top) |      24660 |      20252 |    4408 |    0 | 8934 |      0 |      0 |    0 |         32 |
+|   (pv_accumulate)       |           (top) |       7673 |       3265 |    4408 |    0 | 4582 |      0 |      0 |    0 |          0 |
+|   arithmetic[0].fma     |    PVArithmetic |       1101 |       1101 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     (arithmetic[0].fma) |    PVArithmetic |          1 |          1 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     rawFMA              | RawFloat_FMA_29 |       1100 |       1100 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[10].fma    |  PVArithmetic_0 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_28 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[11].fma    |  PVArithmetic_1 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_27 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[12].fma    |  PVArithmetic_2 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_26 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[13].fma    |  PVArithmetic_3 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_25 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[14].fma    |  PVArithmetic_4 |       1038 |       1038 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_24 |       1038 |       1038 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[15].fma    |  PVArithmetic_5 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_23 |       1057 |       1057 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[1].fma     |  PVArithmetic_6 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_22 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[2].fma     |  PVArithmetic_7 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_21 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[3].fma     |  PVArithmetic_8 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_20 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[4].fma     |  PVArithmetic_9 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_19 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[5].fma     | PVArithmetic_10 |       1101 |       1101 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     (arithmetic[5].fma) | PVArithmetic_10 |          1 |          1 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     rawFMA              | RawFloat_FMA_18 |       1100 |       1100 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[6].fma     | PVArithmetic_11 |       1090 |       1090 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     (arithmetic[6].fma) | PVArithmetic_11 |          1 |          1 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     rawFMA              | RawFloat_FMA_17 |       1089 |       1089 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[7].fma     | PVArithmetic_12 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_16 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[8].fma     | PVArithmetic_13 |       1037 |       1037 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              | RawFloat_FMA_15 |       1037 |       1037 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|   arithmetic[9].fma     | PVArithmetic_14 |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
+|     rawFMA              |    RawFloat_FMA |       1056 |       1056 |       0 |    0 |  272 |      0 |      0 |    0 |          2 |
++-------------------------+-----------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+

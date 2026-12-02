@@ -1,0 +1,172 @@
+{
+  "scope": "OOC synthesis only, no placement/routing or IO timing acceptance",
+  "part": "xcvu37p_CIV-fsvh2892-2L-e",
+  "requested_clock_ns": 6.667,
+  "rows": [
+    {
+      "variant": "baseline",
+      "LUT": 24660,
+      "logic_LUT": 20252,
+      "LUT_memory": 4408,
+      "FF": 8934,
+      "DSP": 32,
+      "BRAM_tiles": 0,
+      "memory_cells": [
+        {
+          "group": "bank0",
+          "ref": "RAM128X1D",
+          "count": 512
+        },
+        {
+          "group": "bank0",
+          "ref": "RAMD64E",
+          "count": 2048
+        },
+        {
+          "group": "bank1",
+          "ref": "RAM128X1D",
+          "count": 512
+        },
+        {
+          "group": "bank1",
+          "ref": "RAMD64E",
+          "count": 2048
+        },
+        {
+          "group": "keeps",
+          "ref": "RAM32M16",
+          "count": 2
+        },
+        {
+          "group": "keeps",
+          "ref": "RAMD32",
+          "count": 28
+        },
+        {
+          "group": "keeps",
+          "ref": "RAMS32",
+          "count": 4
+        },
+        {
+          "group": "weights",
+          "ref": "RAM32M16",
+          "count": 37
+        },
+        {
+          "group": "weights",
+          "ref": "RAMD32",
+          "count": 518
+        },
+        {
+          "group": "weights",
+          "ref": "RAMS32",
+          "count": 74
+        }
+      ]
+    },
+    {
+      "variant": "n4",
+      "LUT": 28536,
+      "logic_LUT": 21158,
+      "LUT_memory": 7378,
+      "FF": 7957,
+      "DSP": 32,
+      "BRAM_tiles": 0,
+      "memory_cells": [
+        {
+          "group": "accumulators",
+          "ref": "RAM32M16",
+          "count": 37
+        },
+        {
+          "group": "accumulators",
+          "ref": "RAMD32",
+          "count": 518
+        },
+        {
+          "group": "accumulators",
+          "ref": "RAMS32",
+          "count": 74
+        },
+        {
+          "group": "bank0",
+          "ref": "RAM64M8",
+          "count": 292
+        },
+        {
+          "group": "bank0",
+          "ref": "RAM64X1D",
+          "count": 4
+        },
+        {
+          "group": "bank0",
+          "ref": "RAMD64E",
+          "count": 2344
+        },
+        {
+          "group": "bank1",
+          "ref": "RAM128X1D",
+          "count": 1024
+        },
+        {
+          "group": "bank1",
+          "ref": "RAMD64E",
+          "count": 4096
+        },
+        {
+          "group": "keeps",
+          "ref": "RAM32M16",
+          "count": 2
+        },
+        {
+          "group": "keeps",
+          "ref": "RAMD32",
+          "count": 28
+        },
+        {
+          "group": "keeps",
+          "ref": "RAMS32",
+          "count": 4
+        },
+        {
+          "group": "values",
+          "ref": "RAM32M16",
+          "count": 37
+        },
+        {
+          "group": "values",
+          "ref": "RAMD32",
+          "count": 518
+        },
+        {
+          "group": "values",
+          "ref": "RAMS32",
+          "count": 74
+        },
+        {
+          "group": "weights",
+          "ref": "RAM32M16",
+          "count": 37
+        },
+        {
+          "group": "weights",
+          "ref": "RAMD32",
+          "count": 518
+        },
+        {
+          "group": "weights",
+          "ref": "RAMS32",
+          "count": 74
+        }
+      ]
+    }
+  ],
+  "delta_n4_minus_baseline": {
+    "LUT": 3876,
+    "logic_LUT": 906,
+    "LUT_memory": 2970,
+    "FF": -977,
+    "DSP": 0,
+    "BRAM_tiles": 0
+  }
+}

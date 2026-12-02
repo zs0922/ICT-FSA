@@ -143,3 +143,44 @@ are reported directly, without asserting a theoretical prediction. Any cycle
 comparison applies only to isolated PV with supplied operands and no downstream
 backpressure. It does not establish the attention tile, board frequency, resource
 cost or model-level performance. The randomized/fault-suite logs remain separate.
+
+## Matched out-of-context synthesis resource check
+
+```bash
+bash prototypes/standard_attention/experiments/run_pv_ooc.sh /tmp/fsa-pv-interleaved.WEYKsO/rtl
+```
+
+Replace the generated RTL path with the actual validated run. The sequential
+runner freezes the same `PVArithmetic.sv` for both variants, uses Vivado
+2020.2_AR75986, `xcvu37p_CIV-fsvh2892-2L-e`, and reads a 6.667ns clock constraint
+before identical out-of-context synthesis. It does not place or route.
+
+Actual result `/tmp/fsa-pv-ooc.noipksux`:
+
+| Resource | Original PV | N4 candidate | Difference |
+|---|---:|---:|---:|
+| LUT total | 24,660 | 28,536 | +3,876 (+15.72%) |
+| Logic LUT | 20,252 | 21,158 | +906 |
+| LUT as memory | 4,408 | 7,378 | +2,970 |
+| FF | 8,934 | 7,957 | −977 (−10.94%) |
+| DSP | 32 | 32 | 0 |
+| BRAM tiles | 0 | 0 | 0 |
+
+The baseline already uses distributed RAM for history/work, not BRAM. Candidate
+history/work remains distributed RAM: it did **not** expand into a whole FF
+bank in this synthesis. However, the port/access change is not free. The memory
+inventory shows baseline bank1 has 512 RAM128X1D macros versus N4's 1024; bank0
+also changes its memory mapping. N4 values/accumulators infer LUTRAM. This is
+consistent with extra memory replication/port support and helps explain why LUT
+memory grows even though FF falls. The memory inventory includes both macro and
+child cells: do not sum all rows as independent physical resources.
+
+These are standalone synthesis resources, not whole-board incremental counts.
+Neither the reported positive synthesis slack nor the requested 6.667ns period
+establishes routed 150MHz: placement, routing, clock/reset distribution, IO
+constraints, neighboring blocks and integration remain untested. Do not combine
+simulated cycle savings with assumed unchanged frequency to claim board speedup.
+
+Frozen inputs, hash verification, utilization, memory inventory and synthesized
+(non-routed) timing reports are archived in
+[the OOC evidence directory](../../../docs/research/evidence/pv-feature-interleave-ooc-20261202).
