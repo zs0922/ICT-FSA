@@ -114,3 +114,34 @@ setup/hold/pulse失败数均0；553850条可布线网络全部完成，route err
 已读取；6个末级副本C/CLR/CE/D与原末级一致。修正审查将BUFGCE单独验证
 （精确命名、FDCE Q输入、VCC使能、无反相），同时加强FDCE输入驱动检查。
 不修改DCP、RTL或时序约束；attempt01全部保留。attempt02将重新执行实际检查后导出。
+
+后续attempt02/03仍被新增的反相检查拒绝：错误地查询cell上的
+`IS_I_INVERTED`/`IS_CE_INVERTED`，实际属性为空，不能当成零。
+交互式读取完整property后确认，routed单元反相状态位于I/CE pin的
+`IS_INVERTED`，两者均为0；CE_TYPE=ASYNC。已按此修正，不接受缺失值。
+实际DCP重跑审查通过9原始级+6末级副本+1无反相常开BUFGCE，日志见
+[完整property与审查](evidence/met1-routed-20261202/buffer-properties-and-audit.txt)。
+最终审查修复提交2772c23d；前三次导出目录保留。attempt04使用已验证脚本。
+
+## 最终导出成功（2026-12-02 07:27 UTC）
+
+attempt04：Vivado与外层exporter exit均0，`write_bitstream completed successfully`，
+`experiment.json.status=exported`，全部SHA256SUMS校验通过。
+
+```text
+/home/zhangsi/tmp/FSA-m1/sa01-device-metrics-bits-20261202-attempt04/
+  STANDARD-ATTENTION-A150-APB100-MET1_EXPERIMENTAL.bit
+```
+
+- bit大小：84989293 bytes。
+- bit SHA256：`ce353cec88df2df326d869981120b474395e21887e59458ab01436fc115a7bd3`。
+- DCP SHA256：`c206c6b8bd3b1c9e9ce3e94cb8e742cebc330b03e19e3cab432a3fcb266f196c`，导出前后不变。
+- 117项冻结输入校验通过。硬件来源55f13764、实现驱动25b3187e、导出工具2772c23d，完整值在manifest。
+- 9级+6副本+1缓冲的真实复位审查通过；未新增时序例外。
+- 写bit阶段0 Critical Warnings、0 Errors；常规warning/advisory仍在日志。
+- 仅实验板测使用，完整CDC发布审查未由export关闭；未push、未烧录、没有新板测结果。
+- MET1用于后续PCIe/主机供给、访存、反馈、背压画像；PV交错候选尚未集成。
+
+[成功清单](evidence/met1-routed-20261202/export-experiment.json)及
+[实际导出日志](evidence/met1-routed-20261202/export-vivado.txt)已归档。
+归档SHA256SUMS引用的是原导出目录文件名，应在原导出目录运行校验。

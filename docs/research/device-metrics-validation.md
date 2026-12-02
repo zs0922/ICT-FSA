@@ -154,3 +154,12 @@ DRC 汇总没有 Error/Critical，仍有既有类型的流水/时钟等警告；
 默认不启用 MET1 的封包回归为226,196 cycles，与现有
 [pv-bank-swap基线记录](../standard-attention/pv-bank-swap-review.md)中相同测试的周期和
 数值误差一致；这是一项仿真回归对照，不是物理时序或板测性能等价证明。
+
+## 2026-12-02：复位属性修正后的整板实现
+
+新增完整run `/tmp/fsa-nm37-standard-implementation.QhXNqj` 已exit 0；
+150MHz setup WNS +0.020ns、hold WHS +0.010ns，setup/hold/pulse失败数均为0，
+553850条可布线网络全部完成。资源387071 LUT、138179 FF、514 DSP、60 RAMB36。
+该结果替代“当前尚未通过物理时序”的状态，但不删除先前失败run的历史记录。
+导出收尾记录见[复位修复报告](met1-reset-repair-20261202.md)。
+这仍是MET1观察器版本，未集成PV交错候选，没有新增板级性能数据。

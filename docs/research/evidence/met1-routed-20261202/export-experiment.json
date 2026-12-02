@@ -1,0 +1,37 @@
+{
+  "schema": "ict-fsa.met1-experimental-export",
+  "schema_version": 1,
+  "status": "exported",
+  "purpose": "EXPERIMENTAL_BOARD_TEST",
+  "release_approved": false,
+  "cdc_review": "not_closed_by_export",
+  "clock_mhz": 150,
+  "bitstream": {
+    "path": "STANDARD-ATTENTION-A150-APB100-MET1_EXPERIMENTAL.bit",
+    "sha256": "ce353cec88df2df326d869981120b474395e21887e59458ab01436fc115a7bd3",
+    "size_bytes": 84989293
+  },
+  "implementation": {
+    "path": "/tmp/fsa-nm37-standard-implementation.QhXNqj",
+    "inputs_sha256": "3445dcc123fb8f7b000c454e18c93f471dad54a5a6032b242760ae135a8fe032",
+    "frozen_input_count": 117
+  },
+  "dcp": {
+    "path": "/tmp/fsa-nm37-standard-implementation.QhXNqj/design/obj/post_route.dcp",
+    "sha256": "c206c6b8bd3b1c9e9ce3e94cb8e742cebc330b03e19e3cab432a3fcb266f196c"
+  },
+  "scripts": {
+    "export-original.tcl": "8842c494d75405c3f8bd9d7519d31aef50cc44f298c9dd515354dc122d3844c8",
+    "export.tcl": "7a1f502a53f5a1fb1cb1fbc49503da624f0a05a1d1a7f07a02af41cc68580780",
+    "audit_reset_domains.tcl": "7ba42c672b52e84d22d125597b53f45f7a5e163ac65a7da60b9d5cf23cf1fa66",
+    "export_met1_experiment.frozen.py": "d198ce6e5b18cb7544a75fa369533e18300b5b86ebeb454b864aa738a813108b"
+  },
+  "source": {
+    "implementation_driver_commit": "25b3187e30224e4244bb81adba6f28c7bbeab275",
+    "hardware_source_commit": "55f1376498ddcd315e2bb3d1c1244b029c7c4cce",
+    "export_tool_commit": "2772c23d7e5077ae093a343386b19d613acfeeff",
+    "export_tool_sha256": "d198ce6e5b18cb7544a75fa369533e18300b5b86ebeb454b864aa738a813108b",
+    "caller_provenance": "Explicit caller-supplied commits verified as git objects; not inferred from current HEAD or authenticated against elaboration inputs."
+  },
+  "validation": "Frozen inputs, unchanged DCP, existing strict 150MHz setup/hold/pulse/DRC guards and independent reset-domain/ASYNC_REG audit; not board/numerical acceptance"
+}

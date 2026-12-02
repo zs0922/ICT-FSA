@@ -1,0 +1,235 @@
+#-----------------------------------------------------------
+# Vivado v2020.2_AR75986 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:47 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Wed Dec  2 07:14:35 2026
+# Process ID: 66
+# Current directory: /home/zhangsi/tmp/FSA-m1
+# Command line: vivado -mode tcl -nojournal -log /tmp/met1-buffer-properties.log
+# Log file: /tmp/met1-buffer-properties.log
+# Journal file: 
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/zhangsi/.Xilinx/Vivado/2020.2/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+open_checkpoint /tmp/fsa-nm37-standard-implementation.QhXNqj/design/obj/post_route.dcp
+Command: open_checkpoint /tmp/fsa-nm37-standard-implementation.QhXNqj/design/obj/post_route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2338.398 ; gain = 0.000 ; free physical = 287086 ; free virtual = 374046
+INFO: [Device 21-403] Loading part xcvu37p_CIV-fsvh2892-2L-e
+WARNING: [Device 21-425] Part: xcvu37p_c is not listed in special parts list.
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3684.105 ; gain = 15.000 ; free physical = 285343 ; free virtual = 372303
+INFO: [Netlist 29-17] Analyzing 18035 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 3 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2020.2_AR75986
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 8243.199 ; gain = 779.453 ; free physical = 281032 ; free virtual = 367993
+Restored from archive | CPU: 22.990000 secs | Memory: 700.117302 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 8243.199 ; gain = 779.453 ; free physical = 281042 ; free virtual = 368003
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 8243.199 ; gain = 0.000 ; free physical = 281272 ; free virtual = 368233
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4189 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 482 instances
+  DSP48E2 => DSP48E2 (inverted pins: RSTB) (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 32 instances
+  HBM_ONE_STACK_INTF => HBM_ONE_STACK_INTF (HBM_REF_CLK, HBM_SNGLBLI_INTF_APB, HBM_SNGLBLI_INTF_AXI(x16)): 1 instance 
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 1024 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 62 instances
+  RAM16X1S => RAM32X1S (RAMS32): 1536 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 9 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 423 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 10 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 606 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 2 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2020.2_AR75986 (64-bit) build 3064766
+open_checkpoint: Time (s): cpu = 00:03:36 ; elapsed = 00:03:02 . Memory (MB): peak = 8243.199 ; gain = 5904.801 ; free physical = 281272 ; free virtual = 368233
+checkpoint_post_route
+report_property [get_cells wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place]
+Property            Type    Read-only  Value
+BEL                 string  false      BUFGCE.BUFCE
+CE_TYPE             string  false      ASYNC
+CLASS               string  true       cell
+IS_BEL_FIXED        bool    false      0
+IS_BLACKBOX         bool    true       0
+IS_BOUNDARY_INST    bool    true       0
+IS_DEBUGGABLE       bool    true       1
+IS_LOC_FIXED        bool    false      0
+IS_MATCHED          bool    true       1
+IS_ORIG_CELL        bool    true       1
+IS_PRIMITIVE        bool    true       1
+IS_REUSED           bool    true       0
+IS_SEQUENTIAL       bool    true       1
+LOC                 site    false      BUFGCE_X0Y62
+NAME                string  true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place
+PARENT              cell    true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain
+PHYS_OPT_MODIFIED   string  true       BUFG_OPT
+PRIMITIVE_COUNT     int     true       1
+PRIMITIVE_GROUP     enum    true       CLOCK
+PRIMITIVE_LEVEL     enum    true       LEAF
+PRIMITIVE_SUBGROUP  enum    true       BUFFER
+PRIMITIVE_TYPE      enum    true       CLOCK.BUFFER.BUFGCE
+REF_NAME            string  true       BUFGCE
+REUSE_STATUS        enum    true       
+SLR_INDEX           int     true       0
+STATUS              enum    true       PLACED
+report_property [get_pins wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/I]
+Property            Type     Read-only  Value
+CLASS               string   true       pin
+DIRECTION           enum     true       IN
+HD.ASSIGNED_PPLOCS  string*  true       
+HD.TANDEM           int      false      0
+HOLD_SLACK          double   true       needs timing update***
+IS_CLEAR            bool     true       0
+IS_CLOCK            bool     true       1
+IS_CONNECTED        bool     true       1
+IS_ENABLE           bool     true       0
+IS_INVERTED         bool     false      0
+IS_LEAF             bool     true       1
+IS_ORIG_PIN         bool     true       1
+IS_PRESET           bool     true       0
+IS_RESET            bool     true       0
+IS_REUSED           bool     true       0
+IS_SET              bool     true       0
+IS_SETRESET         bool     true       0
+IS_TIED             bool     true       0
+IS_WRITE_ENABLE     bool     true       0
+LOGIC_VALUE         string   true       needs timing update***
+NAME                string   true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/I
+PARENT_CELL         cell     true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place
+PARTITION_ID        int      true       0
+REF_NAME            string   true       BUFGCE
+REF_PIN_NAME        string   true       I
+SETUP_SLACK         double   true       needs timing update***
+report_property [get_pins wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/CE]
+Property            Type     Read-only  Value
+CLASS               string   true       pin
+DIRECTION           enum     true       IN
+HD.ASSIGNED_PPLOCS  string*  true       
+HD.TANDEM           int      false      0
+HOLD_SLACK          double   true       needs timing update***
+IS_CLEAR            bool     true       0
+IS_CLOCK            bool     true       0
+IS_CONNECTED        bool     true       1
+IS_ENABLE           bool     true       1
+IS_INVERTED         bool     false      0
+IS_LEAF             bool     true       1
+IS_ORIG_PIN         bool     true       1
+IS_PRESET           bool     true       0
+IS_RESET            bool     true       0
+IS_REUSED           bool     true       0
+IS_SET              bool     true       0
+IS_SETRESET         bool     true       0
+IS_TIED             bool     true       1
+IS_WRITE_ENABLE     bool     true       0
+LOGIC_VALUE         string   true       needs timing update***
+NAME                string   true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/CE
+PARENT_CELL         cell     true       wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place
+PARTITION_ID        int      true       0
+REF_NAME            string   true       BUFGCE
+REF_PIN_NAME        string   true       CE
+SETUP_SLACK         double   true       needs timing update***
+report_exceptions -file /tmp/met1-buffer-review-exceptions.txt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-3] User defined clock exists on pin pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/nm37_xdma_pcie4c_ip_gt_i/inst/gen_gtwizard_gtye4_top.nm37_xdma_pcie4c_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[27].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[3].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK [See /tmp/fsa-nm37-standard-implementation.QhXNqj/design/obj/ip/nm37_xdma/ip_0/source/ip_pcie4_uscale_plus_x1y0.xdc:116] and will prevent any subsequent automatic derivation of generated clocks on that pin. If the user defined clock specifies '-add', any existing auto-derived clocks on that pin are retained.
+report_exceptions: Time (s): cpu = 00:02:28 ; elapsed = 00:00:30 . Memory (MB): peak = 8636.199 ; gain = 393.000 ; free physical = 280674 ; free virtual = 367635
+source /home/zhangsi/tmp/FSA-m1/sa01-device-metrics/prototypes/standard_attention/audit_reset_domains.tcl
+# update_timing
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-3] User defined clock exists on pin pcie/blackbox/inst/pcie4c_ip_i/inst/nm37_xdma_pcie4c_ip_gt_top_i/diablo_gt.diablo_gt_phy_wrapper/gt_wizard.gtwizard_top_i/nm37_xdma_pcie4c_ip_gt_i/inst/gen_gtwizard_gtye4_top.nm37_xdma_pcie4c_ip_gt_gtwizard_gtye4_inst/gen_gtwizard_gtye4.gen_channel_container[27].gen_enabled_channel.gtye4_channel_wrapper_inst/channel_inst/gtye4_channel_gen.gen_gtye4_channel_inst[3].GTYE4_CHANNEL_PRIM_INST/TXOUTCLK [See /tmp/fsa-nm37-standard-implementation.QhXNqj/design/obj/ip/nm37_xdma/ip_0/source/ip_pcie4_uscale_plus_x1y0.xdc:116] and will prevent any subsequent automatic derivation of generated clocks on that pin. If the user defined clock specifies '-add', any existing auto-derived clocks on that pin are retained.
+update_timing: Time (s): cpu = 00:01:04 ; elapsed = 00:00:15 . Memory (MB): peak = 8636.199 ; gain = 0.000 ; free physical = 280745 ; free virtual = 367706
+# set reset_domain_count 0
+# set reset_replica_count 0
+# set reset_buffer_count 0
+# proc reset_leaf_driver {cell pin} {
+#  set nets [get_nets -quiet -segments -of_objects [get_pins -quiet $cell/$pin]]
+#  set drivers [get_pins -quiet -leaf -of_objects $nets -filter {DIRECTION == OUT}]
+#  if {[llength $drivers] != 1} {error "Missing/ambiguous reset driver: $cell/$pin drivers=$drivers"}
+#  return $drivers
+# }
+# foreach {stem expected} {
+#  nodeOut_reset_catcher clk_out1_harnessSysPLL
+#  nodeOut_reset_catcher_1 clk_out2_harnessSysPLL
+#  nodeOut_reset_catcher_2 _pcie_io_clocks_axi_aclk
+# } {
+#  set canonical {}
+#  foreach i {0 1 2} {
+#   set cell [get_cells -quiet wrangler/$stem/io_sync_reset_chain/output_chain/sync_${i}_reg]
+#   if {[llength $cell] != 1 || [get_property REF_NAME $cell] ne "FDCE"} {error "Missing reset stage $stem/$i"}
+#   lappend canonical $cell
+#   set clocks [get_clocks -quiet -of_objects [get_pins $cell/C]]
+#   if {[llength $clocks] != 1 || [get_property NAME $clocks] ne $expected} {error "Reset clock mismatch: $cell observed=$clocks expected=$expected"}
+#   if {![get_property ASYNC_REG $cell]} {error "Missing ASYNC_REG: $cell"}
+#   puts "RESET_DOMAIN_PASS: $cell clock=$clocks ASYNC_REG=1"
+#   incr reset_domain_count
+#  }
+#  set base wrangler/$stem/io_sync_reset_chain/output_chain
+#  foreach cell [get_cells -hier -quiet -filter "NAME =~ ${base}/sync_*_reg* && IS_SEQUENTIAL == 1"] {
+#   if {[lsearch -exact $canonical $cell] >= 0} {continue}
+#   # Vivado marks BUFGCE IS_SEQUENTIAL too; it is a distribution buffer,
+#   # not an additional synchronizer stage. Validate it separately, never skip it.
+#   if {[get_property REF_NAME $cell] eq "BUFGCE"} {
+#    if {![regexp {^(sync_0_reg_rep(__[0-9]+)?)_bufg_place$} [file tail $cell] ignored parent]} {error "Unknown reset buffer: $cell"}
+#    set parent_cell [get_cells -quiet ${base}/$parent]
+#    if {[llength $parent_cell] != 1 || [get_property REF_NAME $parent_cell] ne "FDCE"} {error "Missing reset buffer source: $cell"}
+#    if {[reset_leaf_driver $cell I] ne "${base}/$parent/Q"} {error "Reset buffer input mismatch: $cell"}
+#    set enable_driver [reset_leaf_driver $cell CE]
+#    if {[get_property REF_NAME [get_cells -of_objects $enable_driver]] ne "VCC"} {error "Reset buffer enable not constant one: $cell"}
+#    if {[get_property CE_TYPE $cell] ne "ASYNC"} {error "Unexpected reset buffer CE_TYPE: $cell"}
+#    # Routed netlists expose inversion on pins, not cell HDL parameters.
+#    foreach pin {I CE} {
+#     set value [get_property IS_INVERTED [get_pins $cell/$pin]]
+#     if {$value ne "0"} {error "Inverted/unknown reset buffer pin: $cell/$pin IS_INVERTED=$value"}
+#     puts "RESET_BUFFER_PROPERTY_PASS: $cell/$pin IS_INVERTED=$value"
+#    }
+#    puts "RESET_BUFFER_PASS: $cell input=${base}/$parent/Q CE=VCC noninverting"
+#    incr reset_buffer_count
+#    continue
+#   }
+#   if {![regexp {^sync_0_reg_rep(__[0-9]+)?(_replica(_[0-9]+)?)?$} [file tail $cell]]} {error "Unknown reset replica: $cell"}
+#   if {[get_property REF_NAME $cell] ne "FDCE" || [get_property INIT $cell] ne [get_property INIT [lindex $canonical 0]]} {error "Replica type/INIT mismatch: $cell"}
+#   foreach pin {C CLR CE D} {
+#    if {[reset_leaf_driver $cell $pin] ne [reset_leaf_driver [lindex $canonical 0] $pin]} {error "Replica input mismatch: $cell/$pin"}
+#   }
+#   set clocks [get_clocks -quiet -of_objects [get_pins $cell/C]]
+#   if {[llength $clocks] != 1 || [get_property NAME $clocks] ne $expected} {error "Replica clock mismatch: $cell observed=$clocks expected=$expected"}
+#   if {![get_property ASYNC_REG $cell]} {error "Missing ASYNC_REG on replica: $cell"}
+#   puts "RESET_REPLICA_DOMAIN_PASS: $cell clock=$clocks ASYNC_REG=1"
+#   incr reset_replica_count
+#  }
+# }
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_1_reg clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_2_reg clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__0 clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__1 clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__2 clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3 clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_BUFFER_PROPERTY_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/I IS_INVERTED=0
+RESET_BUFFER_PROPERTY_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place/CE IS_INVERTED=0
+RESET_BUFFER_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3_bufg_place input=wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__3/Q CE=VCC noninverting
+RESET_REPLICA_DOMAIN_PASS: wrangler/nodeOut_reset_catcher/io_sync_reset_chain/output_chain/sync_0_reg_rep__4 clock=clk_out1_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_0_reg clock=clk_out2_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_1_reg clock=clk_out2_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_1/io_sync_reset_chain/output_chain/sync_2_reg clock=clk_out2_harnessSysPLL ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_0_reg clock=_pcie_io_clocks_axi_aclk ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_1_reg clock=_pcie_io_clocks_axi_aclk ASYNC_REG=1
+RESET_DOMAIN_PASS: wrangler/nodeOut_reset_catcher_2/io_sync_reset_chain/output_chain/sync_2_reg clock=_pcie_io_clocks_axi_aclk ASYNC_REG=1
+# if {$reset_domain_count != 9} {error "Incomplete reset timing-domain audit"}
+# puts "PASS: nine canonical stages and $reset_replica_count final-stage replicas have exact implemented timing clocks and ASYNC_REG; $reset_buffer_count verified noninverting distribution buffers"
+PASS: nine canonical stages and 6 final-stage replicas have exact implemented timing clocks and ASYNC_REG; 1 verified noninverting distribution buffers
+exit
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 07:19:10 2026...

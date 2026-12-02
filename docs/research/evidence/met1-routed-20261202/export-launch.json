@@ -1,0 +1,15 @@
+{
+  "implementation": "/tmp/fsa-nm37-standard-implementation.QhXNqj",
+  "out": "/home/zhangsi/tmp/FSA-m1/sa01-device-metrics-bits-20261202-attempt04",
+  "wait_seconds": 0,
+  "implementation_driver_commit": "25b3187e30224e4244bb81adba6f28c7bbeab275",
+  "hardware_source_commit": "55f1376498ddcd315e2bb3d1c1244b029c7c4cce",
+  "export_tool_commit": "2772c23d7e5077ae093a343386b19d613acfeeff",
+  "frozen_files": {
+    "export-original.tcl": "8842c494d75405c3f8bd9d7519d31aef50cc44f298c9dd515354dc122d3844c8",
+    "export.tcl": "7a1f502a53f5a1fb1cb1fbc49503da624f0a05a1d1a7f07a02af41cc68580780",
+    "audit_reset_domains.tcl": "7ba42c672b52e84d22d125597b53f45f7a5e163ac65a7da60b9d5cf23cf1fa66",
+    "export_met1_experiment.frozen.py": "d198ce6e5b18cb7544a75fa369533e18300b5b86ebeb454b864aa738a813108b"
+  },
+  "vivado": "/opt/Xilinx_2020.2/Vivado/2020.2/bin/vivado"
+}
