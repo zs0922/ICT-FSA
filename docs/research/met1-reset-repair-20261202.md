@@ -89,3 +89,14 @@ fresh/continuation均一致，随机背压和故障测试另行保留。原版/N
 
 同一交互网表在真实约束激活后，`audit_reset_domains.tcl`已实际通过9级+6副本
 的强时钟/ASYNC_REG检查；未新建或放宽时钟约束。诊断完整日志已归档。
+
+## 自动导出已排队（尚非导出成功）
+
+导出工具提交`78c5ebef`，5项mock门禁测试通过。针对QhXNqj的收尾进程已经启动，
+最多等待6小时；实现exit0且冻结输入全部校验后，重新检查150MHz setup/hold/pulse、DRC
+和复位域/ASYNC属性再生成bit。等待前已经冻结所有Tcl、工具副本与提交信息。
+
+目标目录：`/home/zhangsi/tmp/FSA-m1/sa01-device-metrics-bits-20261202-attempt01`。
+只有目录中的`experiment.json`状态为`exported`且`SHA256SUMS`通过，才代表导出成功。
+只有`launch.json`或等待进程存在不代表已有bit。失败保留`error.log`，不发布成功manifest。
+日志：`/tmp/met1-export-20261202-attempt01.log`。不会自动烧录，也未做新板测。
