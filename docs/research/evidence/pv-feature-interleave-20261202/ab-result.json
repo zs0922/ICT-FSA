@@ -1,0 +1,33 @@
+{
+  "kind": "isolated_RTL_not_board",
+  "rows": [
+    {
+      "contexts": 0,
+      "tiles": 100,
+      "words": 42752,
+      "stalled_checks": 3493,
+      "suite_cycles": 242311,
+      "digest": "cff084606ad19b83",
+      "adjacent_issue_pairs": 0
+    },
+    {
+      "contexts": 1,
+      "tiles": 100,
+      "words": 42752,
+      "stalled_checks": 3507,
+      "suite_cycles": 245022,
+      "digest": "cff084606ad19b83",
+      "adjacent_issue_pairs": 0
+    },
+    {
+      "contexts": 4,
+      "tiles": 100,
+      "words": 42752,
+      "stalled_checks": 3593,
+      "suite_cycles": 74554,
+      "digest": "cff084606ad19b83",
+      "adjacent_issue_pairs": 32075
+    }
+  ],
+  "note": "Cycle totals include faults/reset/random stalls; not an end-to-end speedup."
+}

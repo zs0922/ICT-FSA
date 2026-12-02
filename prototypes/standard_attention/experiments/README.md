@@ -1,8 +1,10 @@
 # PV feature interleaving: executable scheduling model
 
-This directory is experimental analysis only. No RTL, board image, PnR input,
-FP32 implementation or existing test result is modified. The model predicts a
-schedule under explicit port assumptions; it does not measure speedup.
+This directory contains an analytical model and an isolated RTL candidate. No
+production RTL, board image, PnR input, FP32 arithmetic implementation or existing
+test result is modified. The model predicts a schedule under explicit port
+assumptions; it does not measure speedup. The separate RTL test below validates
+functional issue/return timing, not physical implementability or board speedup.
 
 Run from the repository root, using a fresh output directory:
 
@@ -76,3 +78,68 @@ No operand values are evaluated. Passing these tests establishes dependency orde
 single-issue and cycle accounting within the model, not numerical equivalence.
 The next gate is a separate RTL variant with random backpressure, tags, independent
 arithmetic oracle, resource synthesis and final routed timing.
+
+
+## Isolated C1 RTL experiment (not production integration)
+
+```bash
+bash prototypes/standard_attention/experiments/run_pv_interleaved.sh
+```
+
+The runner compiles current-source EasyFloat `PVArithmetic` (two internal FMA
+register cuts), then builds three independent Verilator executables: unchanged
+`pv_accumulate`, candidate CONTEXTS=1, and candidate CONTEXTS=4. No package manifest
+or production module reference points to the candidate. Default environment is
+the same as `../run_pv_accumulate.sh`; override FSA_TOOL_JAR/FSA_MAVEN_CACHE and
+CHISEL_FIRTOOL_PATH when required. It creates a fresh `/tmp` output directory.
+
+Candidate `pv_accumulate_interleaved.sv` preloads a group of V features, rotates
+eligible states, and tags every launch. At launch+3 the result is captured; at
+launch+4 it commits to that feature accumulator. A pending flag prevents that
+feature reissuing before commit. SCALE and keys 0..15 preserve the original
+per-feature sequence and identical FMA/FTZ. Query-lane masks remain independent.
+Final feature results go to the inactive history bank. History bank ownership
+still swaps only after the last output handshake. This standalone PV interface
+has no last_tile flag: “final” here is the final **PV feature publication**, not
+an entire attention-job or last-KV-tile test.
+
+N=1 adds an explicit group-complete transition cycle, so it is numerically equal
+but not cycle-identical to production or the simplified scheduling model. N=4
+uses register arrays and integer scheduler indexes in this prototype; synthesis
+mapping, port costs, dynamic muxes, timing closure and area are not accepted yet.
+No claim of unchanged BRAM or a 4x accelerator improvement follows.
+
+The test executes identical deterministic numerical fixtures for all variants,
+checking each output word against the independent IEEE FP32 FMA + signed-result
+FTZ recurrence before comparing cross-run digests. It covers dv16/64/128, fresh
+and continuation, masks/newly-valid rows, order-sensitive cancellation, signed
+FTZ, randomly withheld weights/V, and forced/random output stalls with payload
+stability checks. It additionally rejects invalid dimensions, bad context,
+NaN/Inf/subnormal inputs, wrong weight/value indexes and overflow, and resets
+with buffered/in-flight work before restarting. This is not exhaustive fault
+coverage and does not replace full SA01 or board startup regressions.
+
+`check_pv_ab.py` requires matching successful tile/word counts and digest, plus
+actual adjacent MAC-issue cycles in N=4. Suite cycle totals include reset/fault
+work and different randomized backpressure trajectories as control timing changes;
+**do not report their ratio as measured kernel/end-to-end speedup**. The next
+acceptance gate needs controlled no-stall/stall-pattern per-tile timing, full-core
+integration in an isolated branch, resources and routed frequency.
+
+### Controlled per-tile timing mode
+
+The runner also executes each built binary with `PV_CYCLE_MODE=1`. This is a
+separate fresh process using exactly the same six numerical fixtures (fresh then
+continuation for dv16/64/128), always-valid input sources and always-ready output.
+`controlled-cycles.csv/json` count the BEGIN handshake edge through the last
+output handshake edge **inclusive**. Reset, fault tests, setup outside BEGIN,
+and post-completion checking are outside this interval. The digest now hashes
+actual sampled output words before the accepting edge, after their independent
+oracle comparison. All three actual-output digests must match.
+
+The checker also verifies original cycles `17+88*dv` and candidate N1 cycles
+`17+89*dv`; N1 has one extra group-complete transition per feature. N4 measurements
+are reported directly, without asserting a theoretical prediction. Any cycle
+comparison applies only to isolated PV with supplied operands and no downstream
+backpressure. It does not establish the attention tile, board frequency, resource
+cost or model-level performance. The randomized/fault-suite logs remain separate.

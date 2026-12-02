@@ -1,0 +1,134 @@
+{
+  "boundary": "BEGIN handshake through last output handshake inclusive",
+  "conditions": "always-valid weights/V, always-ready output, no reset/fault inside timed interval",
+  "scope": "isolated PV only, not QK/softmax/HBM/normalize or end-to-end",
+  "actual_output_digest": "95be5c5a8f281b83",
+  "rows": [
+    {
+      "contexts": 0,
+      "dv": 16,
+      "fresh": true,
+      "cycles": 1425,
+      "words": 256
+    },
+    {
+      "contexts": 0,
+      "dv": 16,
+      "fresh": false,
+      "cycles": 1425,
+      "words": 256
+    },
+    {
+      "contexts": 0,
+      "dv": 64,
+      "fresh": true,
+      "cycles": 5649,
+      "words": 1024
+    },
+    {
+      "contexts": 0,
+      "dv": 64,
+      "fresh": false,
+      "cycles": 5649,
+      "words": 1024
+    },
+    {
+      "contexts": 0,
+      "dv": 128,
+      "fresh": true,
+      "cycles": 11281,
+      "words": 2048
+    },
+    {
+      "contexts": 0,
+      "dv": 128,
+      "fresh": false,
+      "cycles": 11281,
+      "words": 2048
+    },
+    {
+      "contexts": 1,
+      "dv": 16,
+      "fresh": true,
+      "cycles": 1441,
+      "words": 256
+    },
+    {
+      "contexts": 1,
+      "dv": 16,
+      "fresh": false,
+      "cycles": 1441,
+      "words": 256
+    },
+    {
+      "contexts": 1,
+      "dv": 64,
+      "fresh": true,
+      "cycles": 5713,
+      "words": 1024
+    },
+    {
+      "contexts": 1,
+      "dv": 64,
+      "fresh": false,
+      "cycles": 5713,
+      "words": 1024
+    },
+    {
+      "contexts": 1,
+      "dv": 128,
+      "fresh": true,
+      "cycles": 11409,
+      "words": 2048
+    },
+    {
+      "contexts": 1,
+      "dv": 128,
+      "fresh": false,
+      "cycles": 11409,
+      "words": 2048
+    },
+    {
+      "contexts": 4,
+      "dv": 16,
+      "fresh": true,
+      "cycles": 421,
+      "words": 256
+    },
+    {
+      "contexts": 4,
+      "dv": 16,
+      "fresh": false,
+      "cycles": 421,
+      "words": 256
+    },
+    {
+      "contexts": 4,
+      "dv": 64,
+      "fresh": true,
+      "cycles": 1633,
+      "words": 1024
+    },
+    {
+      "contexts": 4,
+      "dv": 64,
+      "fresh": false,
+      "cycles": 1633,
+      "words": 1024
+    },
+    {
+      "contexts": 4,
+      "dv": 128,
+      "fresh": true,
+      "cycles": 3249,
+      "words": 2048
+    },
+    {
+      "contexts": 4,
+      "dv": 128,
+      "fresh": false,
+      "cycles": 3249,
+      "words": 2048
+    }
+  ]
+}
