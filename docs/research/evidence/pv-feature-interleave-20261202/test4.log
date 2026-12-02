@@ -1,0 +1,2 @@
+adjacent_vector_MAC_issue_pairs=32075
+PASS: PV isolated legal A/B tiles=100 words=42752 stalls=3593 cycles=74554 digest=cff084606ad19b83

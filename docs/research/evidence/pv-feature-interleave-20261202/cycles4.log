@@ -1,0 +1,7 @@
+CYCLE,dv=16,fresh=1,cycles=421,words=256
+CYCLE,dv=16,fresh=0,cycles=421,words=256
+CYCLE,dv=64,fresh=1,cycles=1633,words=1024
+CYCLE,dv=64,fresh=0,cycles=1633,words=1024
+CYCLE,dv=128,fresh=1,cycles=3249,words=2048
+CYCLE,dv=128,fresh=0,cycles=3249,words=2048
+CYCLE_DIGEST=95be5c5a8f281b83
