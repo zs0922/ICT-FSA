@@ -39,7 +39,9 @@ foreach {stem expected} {
    set enable_driver [reset_leaf_driver $cell CE]
    if {[get_property REF_NAME [get_cells -of_objects $enable_driver]] ne "VCC"} {error "Reset buffer enable not constant one: $cell"}
    foreach prop {IS_I_INVERTED IS_CE_INVERTED} {
-    if {[get_property $prop $cell] != 0} {error "Inverted reset buffer: $cell $prop"}
+    set value [string tolower [get_property $prop $cell]]
+    if {$value ni {0 false 1'b0}} {error "Inverted/unknown reset buffer: $cell $prop=$value"}
+    puts "RESET_BUFFER_PROPERTY_PASS: $cell $prop=$value"
    }
    puts "RESET_BUFFER_PASS: $cell input=${base}/$parent/Q CE=VCC noninverting"
    incr reset_buffer_count
