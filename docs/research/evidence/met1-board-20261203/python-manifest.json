@@ -1,0 +1,15 @@
+{
+  "source_commit": "45540ca2e393ae341f1055e04f638b07b9a4876a",
+  "bitstream_sha256": "ce353cec88df2df326d869981120b474395e21887e59458ab01436fc115a7bd3",
+  "device": "xdma0",
+  "bdf": "0000:2a:00.0",
+  "precision": "Q/K fp16 V/O fp32; exact binary fraction inputs",
+  "numerical_contract": "FP64 softmax reference; mixed error <=0.002",
+  "clock_source": "routed MET1 DUT150MHz; user-confirmed image",
+  "causal": true,
+  "script_sha256": "b4c5a160ae6e32c678a7c270b12bb11dfc7f959be12af4c897802e5a87f8789b",
+  "torch": "2.6.0+cu124",
+  "threads": 1,
+  "schedule": "causal_prefix=False; Python control; default poll=100us",
+  "timing": "input creation/reference/journal excluded; packing/upload/submit/wait/download included"
+}

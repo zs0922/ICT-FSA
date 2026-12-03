@@ -1,0 +1,17 @@
+{
+  "source_commit": "45540ca2e393ae341f1055e04f638b07b9a4876a",
+  "bitstream_sha256": "ce353cec88df2df326d869981120b474395e21887e59458ab01436fc115a7bd3",
+  "device": "xdma0",
+  "bdf": "0000:2a:00.0",
+  "precision": "Q/K fp16 V/O fp32; exact binary fraction inputs",
+  "numerical_contract": "FP64 softmax reference; mixed error <=0.002",
+  "clock_source": "routed MET1 DUT150MHz; user-confirmed image",
+  "causal": true,
+  "script_sha256": "bbfd33e2406c75912588de86a54e1d09d600e6b2bad80ed951043f6616162c65",
+  "torch": "2.6.0+cu124",
+  "threads": 1,
+  "schedule": "causal_prefix=False; default poll=100us",
+  "native": "/home/zhangsi/tmp/FSA-m1/met1-native-20261203/_sa01_native.cpython-313-x86_64-linux-gnu.so",
+  "native_sha256": "f209cf0fea36a8c01636c6a371be25ef36f5ae764eb7d4bc1ec94c276951526d",
+  "timing": "input creation/reference/journal excluded; packing/upload/submit/wait/download included"
+}
