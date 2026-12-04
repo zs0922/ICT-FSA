@@ -1,0 +1,98 @@
+{
+  "q16-k16-d16": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.02458339740528816,
+      "pv_arithmetic_over_core_busy": 0.4477366255144033,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.53125
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.001100688739792326,
+    "pv_backpressure_over_core_busy": 0.3153909465020576,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q16-k16-d64": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.07814420802689136,
+      "pv_arithmetic_over_core_busy": 0.6439317716409607,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.53125
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.005031953831823593,
+    "pv_backpressure_over_core_busy": 0.1304435316816799,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q16-k16-d128": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.14073645999135395,
+      "pv_arithmetic_over_core_busy": 0.6948080975796667,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.53125
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.00977848320266895,
+    "pv_backpressure_over_core_busy": 0.08263618366434639,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q128-k128-d64": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.11759927039350368,
+      "pv_arithmetic_over_core_busy": 0.7480625917996733,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.50390625
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.008344366423203404,
+    "pv_backpressure_over_core_busy": 0.018942209930221506,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q1-k1024-d16": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.03469260148165157,
+      "pv_arithmetic_over_core_busy": 0.6742650596063017,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.0625
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.0002752001059520408,
+    "pv_backpressure_over_core_busy": 0.0009141001497419991,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q1-k1024-d64": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.11414259459040052,
+      "pv_arithmetic_over_core_busy": 0.7649240491672861,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.0625
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.0010271813604299897,
+    "pv_backpressure_over_core_busy": 0.0005756264386541502,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q1-k1024-d128": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.15364289721896485,
+      "pv_arithmetic_over_core_busy": 0.7827572182351675,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.0625
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.0014148833744553964,
+    "pv_backpressure_over_core_busy": 0.0005103569868433566,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  },
+  "q1024-k1024-d64": {
+    "samples": 10,
+    "ratios_from_summed_counters": {
+      "core_busy_over_window": 0.11481902996337615,
+      "pv_arithmetic_over_core_busy": 0.7635177351006046,
+      "pv_matrix_issues_over_pv_arithmetic": 0.18823529411764706,
+      "useful_lanes_over_issued_slots": 0.50048828125
+    },
+    "pv_matrix_useful_mac_over_16_per_cycle_reference": 0.008259009636644075,
+    "pv_backpressure_over_core_busy": 0.0024166950369969736,
+    "warning": "PV matrix-only accounting, not QK PE or whole-device utilization; factors are not independent speedups."
+  }
+}
