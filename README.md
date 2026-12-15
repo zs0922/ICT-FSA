@@ -1,5 +1,32 @@
 # ICT-FSA：版本选择与统一构建流程
 
+## 最新 attention 后端与测量分支（2026-12-15）
+
+默认分支 `codex/ict-fsa-integration` 保留板卡与历史版本的总入口。最新标准 attention / MET1 源码在 **`codex/sa01-device-metrics`**，固定提交 **`5b6810bed1c54362e1ceab3e1577e937ed8018da`**。下方 original～A150 的通用构建命令用于原 FSA 路线；标准 attention 使用其专用复现步骤，不能混用旧 A150、IFETCH 和 SA01 镜像。
+
+| 阶段 | 分支 | 固定提交 / 入口 | 已完成范围 |
+|---|---|---|---|
+| **当前 SA01 / MET1** | `codex/sa01-device-metrics` | [`5b6810bed1c54362e1ceab3e1577e937ed8018da`](https://github.com/zs0922/ICT-FSA/blob/5b6810bed1c54362e1ceab3e1577e937ed8018da/README.md) | DUT150/APB100；计数器版本完整布局布线、实验 bit 导出及224次attention板测；最新性能画像和研究诊断 |
+| 研究边界与数据流分析 | `codex/fsa-research-scope` | [`a5fadd04cfaf90630437941c1ed93ff04a8ae9d0`](https://github.com/zs0922/ICT-FSA/tree/a5fadd04cfaf90630437941c1ed93ff04a8ae9d0/docs/research) | 上游、SA01与相关工作的贡献边界，时序/资源/算术强度分析；后续MET1板测见上一行 |
+| 标准模型 native 提交 | `codex/a150-native-submit` | [`d986fc0a5aee9cff5181b58444674e862a83a497`](https://github.com/zs0922/ICT-FSA/blob/d986fc0a5aee9cff5181b58444674e862a83a497/docs/standard-attention/native-submit-results-20261126.md) | 同镜像Python/native提交对照；Llama性能与完整计时，FPGA混合后端仍慢于CPU |
+| 标准 causal attention 与真实模型 | `codex/a150-standard-attention` | [`2f6a34e517a76fb33e579147c75e5d0051ed4b65`](https://github.com/zs0922/ICT-FSA/blob/2f6a34e517a76fb33e579147c75e5d0051ed4b65/docs/standard-attention/final-delivery-review.md) | 已测d16/64/128、因果位置/尾块；Qwen3、DeepSeek蒸馏及Llama Instruct真实FPGA模型链路 |
+| 原FSA板端批量取指 | `codex/a150-inst-fetch` | [`a9f17468accdab1d441f1bbbd6d7425136b27af1`](https://github.com/zs0922/ICT-FSA/tree/a9f17468accdab1d441f1bbbd6d7425136b27af1/docs/inst-fetch) | 历史取指实现与导出阶段；后续同镜像板测结果已归档在[最新比较表](https://github.com/zs0922/ICT-FSA/blob/5b6810bed1c54362e1ceab3e1577e937ed8018da/docs/guide/evidence/legacy-ifetch-comparison.md) |
+| 原FSA Python后端与非因果小模型 | `codex/a150-llm-backend` | [`8c53680fcdc6ce84dfa4237606dcdd5734c5d3da`](https://github.com/zs0922/ICT-FSA/tree/8c53680fcdc6ce84dfa4237606dcdd5734c5d3da/docs/llm) | 设备/MMIO复用、指令准备及缓存优化、限定d16非因果板测；不等同标准自回归模型 |
+
+首次阅读可从[从零理解FSA与FSA+](https://github.com/zs0922/ICT-FSA/blob/5b6810bed1c54362e1ceab3e1577e937ed8018da/docs/guide/FSA-and-FSA-plus.zh-CN.md)开始，再看[最新MET1板测](https://github.com/zs0922/ICT-FSA/blob/5b6810bed1c54362e1ceab3e1577e937ed8018da/docs/research/met1-board-profile-20261203.md)及[研究问题与下一步实验](https://github.com/zs0922/ICT-FSA/blob/5b6810bed1c54362e1ceab3e1577e937ed8018da/docs/research/systolic-research-diagnosis-20261204.md)。
+
+在新目录获取当前工作版本：
+
+```bash
+git clone --branch codex/sa01-device-metrics https://github.com/zs0922/ICT-FSA.git ICT-FSA-sa01
+cd ICT-FSA-sa01
+git checkout --detach 5b6810bed1c54362e1ceab3e1577e937ed8018da
+```
+
+随后阅读该checkout的README。构建、运行、导出工具及测试版本分别以对应验收记录为准；本次文档提交不表示重新构建或重测。PV feature交错目前只有独立RTL/单元综合结果，**尚未加入MET1镜像**；SA01批量descriptor、板端KV驻留及完整物理故障恢复尚未完成。旧结果与历史提交保留，不在已有构建目录切换版本。
+
+---
+
 **以original-nm37为例：选择版本 → 设置环境 → 恢复依赖 → 编译/验证/仿真 → 布局布线 → 导出bitstream。** U280、NP19A及NM37优化版本沿用这条流程，具体替换项见第2节。`original`（U55C）仍使用上游make入口，请单独按[original README](https://github.com/zs0922/ICT-FSA/blob/474e92dc018df7a7a818aa329db967ebb829108c/README.md)执行，不使用下方统一入口。
 
 ## 1. 版本与commit对照表
