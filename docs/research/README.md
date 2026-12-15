@@ -19,4 +19,6 @@
 ## 设备测量实现
 
 - [MET1 设备测量规范](device-measurement-v1.md)：窗口、寄存器、计数含义与平台通用口径。
-- [实现验收记录](device-metrics-validation.md)：软件/RTL 验证及尚未完成的物理和板级步骤。
+- [初版实现验收记录](device-metrics-validation.md)：软件/RTL 验证及源码复现命令；其中首轮物理失败属于历史阶段。
+- [复位修复与最终导出](met1-reset-repair-20261202.md)：后续完整布局布线通过及实验 bitstream 导出证据，最终状态见文末。
+- [MET1 板测画像](met1-board-profile-20261203.md)：224次实际调用、数值与计数对账，以及测量边界。

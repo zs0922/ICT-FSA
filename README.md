@@ -1,6 +1,16 @@
 **学习入口：[从零理解 FSA 与 FSA+](docs/guide/FSA-and-FSA-plus.zh-CN.md) · [离线浏览器版](docs/guide/FSA-and-FSA-plus.html)。** 从基础概念、原FSA数据流到全部主要优化和真实模型测试，按19章组织。
 
-当前工作分支为 `codex/sa01-device-metrics`。已有标准attention板测基线与新MET1测量候选分别记录；MET1首轮完整布线存在复位recovery违例，尚无新bit或新板测，见[实际验收](docs/research/device-metrics-validation.md)。下方保留继承的标准模型与历史版本入口。
+当前工作分支为 `codex/sa01-device-metrics`，用于标准 attention（SA01）及设备阶段测量（MET1）。**MET1 已完成复位路径修复、150MHz 完整布局布线、实验 bitstream 导出和 224 次 attention 板测。** 最新验收入口如下；下方继承的标准模型和原 FSA 版本说明属于不同阶段，不能混用镜像或性能结论。
+
+| 内容 | 当前结果与入口 |
+|---|---|
+| MET1 硬件与导出 | [复位修复及最终导出](docs/research/met1-reset-repair-20261202.md)：DUT150/APB100，WNS +0.020ns、WHS +0.010ns；72项计数/时间戳，实验镜像已生成。文档按时间追加，最终结果见末尾“最终导出成功” |
+| MET1 实际板测 | [2026-12-03 板测画像](docs/research/met1-board-profile-20261203.md)：241/server48，xdma0 / 0000:2a:00.0；8种形状、两种提交方式，共224次调用，数值与计数对账通过。设备映射是该次记录，不应直接用于另一台机器 |
+| 源码、仿真与实现入口 | [MET1 实现验收与复现命令](docs/research/device-metrics-validation.md)；模型集成使用下方标准 attention 专用入口，旧 A150 非因果/IFETCH 镜像不能运行 SA01 后端 |
+| 性能判断与下一步 | [研究诊断与证伪实验](docs/research/systolic-research-diagnosis-20261204.md)：区分主机供给、反馈、通道映射和背压；本轮诊断未启用 causal-prefix，不能当作最强软件基线 |
+| 尚未集成的候选 | [PV feature 交错](prototypes/standard_attention/experiments/README.md)已完成独立 RTL 和单元综合对照，未加入当前 MET1 bit；SA01 批量 descriptor 与 KV 驻留仍见[实验合同](docs/research/p2-p3-experiment-contract.md)，不能写成已取得板级收益 |
+
+硬件、实现驱动、导出工具和主机测量的固定版本分别保存在上述记录中；本 README 的更新不代表重新运行了硬件或模型测试。旧构建与结果保持原样，生产级 CDC/物理故障恢复仍不在本次实验通过范围内。
 
 > 以下为 `codex/a150-standard-attention` 的标准 causal attention 集成实验说明。
 > 计划与范围见 [验收计划](docs/standard-attention/PLAN.md)，当前状态见 [标准 attention 入口](docs/standard-attention/README.md)，从固定源码编译、仿真和布局布线见 [完整复现步骤](docs/standard-attention/source-reproduction.md)。当前标准 attention 镜像已完成实验整板时序、导出及 Qwen3/DeepSeek 真实 FPGA 短序列生成验证；结果见 [实板报告](docs/standard-attention/board-results-151.md)。[扩展基线](docs/standard-attention/expanded-baseline.md)与六组A/B测量已完成，[主机准备优化验收](docs/standard-attention/prepared-gqa-acceptance.md)记录了1.39–1.83倍请求中位耗时改善及CPU波动限制；优化后端到端仍慢于CPU。[六组256/512/1024-token上下文验证](docs/standard-attention/context-extension.md)已完成并独立核对。生产级故障恢复、广泛模型质量和性能目标尚未完成。下方保留历史版本说明，不能作为本分支的运行入口。
@@ -21,7 +31,7 @@
 [实验集成交付总结](docs/standard-attention/final-delivery-review.md)汇总范围、结果与限制；
 [当前验收清单](docs/standard-attention/acceptance-audit-current.md)保留逐项证据；
 [异常与复位边界](docs/standard-attention/exception-reset-coverage.md)说明中断保护、
-物理故障恢复尚未验证以及不得自动重试的条件。当前没有push或自动烧录。
+物理故障恢复尚未验证以及不得自动重试的条件。各历史记录中的发布与烧录状态以其记录日期为准。
 
 > 以下是此前 A150 板端取指 RTL 实验（`codex/a150-inst-fetch`）的历史入口。
 > 请先阅读 [实验入口](docs/inst-fetch/README.md)；下方既有版本表不代表本实验已通过板测。
